@@ -16,8 +16,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
-use Inertia\Inertia;
-use Inertia\Response;
+use Illuminate\View\View;
 use RuntimeException;
 
 /**
@@ -27,7 +26,7 @@ class AdminController extends Controller
 {
     public function __construct(private readonly ContentPack $content, private readonly ClassFactory $factory, private readonly Manual $manual) {}
 
-    public function index(Request $request): Response
+    public function index(Request $request): View
     {
         $this->admin($request);
         $words = $this->content->file('faculty');
@@ -47,7 +46,7 @@ class AdminController extends Controller
             ];
         }
 
-        return Inertia::render('ashby/faculty/Admin', [
+        return view('ashby.faculty.admin', [
             'classes' => $classes,
             'instructors' => User::query()->whereIn('role', [User::ROLE_FACULTY, User::ROLE_ADMIN])->orderBy('name')->get()
                 ->map(fn (User $u): array => ['id' => $u->id, 'name' => $u->name, 'email' => $u->email, 'role' => $u->role])->all(),

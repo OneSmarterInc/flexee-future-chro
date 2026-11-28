@@ -386,3 +386,18 @@
         @apply fixed right-[max(3vw,12px)] bottom-[max(3vw,12px)] z-50 w-[min(380px,calc(100vw-24px))] rounded-[10px] border border-t-4 border-[#e3e6ea] border-t-[#ffd84a] bg-white p-4 shadow-[0_10px_30px_rgba(16,20,24,0.18)];
     }
 }
+
+/* Forms on the staff pages: a label above each box, in a grid. */
+@layer components {
+    .fields {
+        @apply grid max-w-[960px] [grid-template-columns:repeat(auto-fill,minmax(190px,1fr))] items-end gap-3;
+    }
+    .fields label {
+        @apply flex flex-col gap-1 text-[13px] font-semibold text-[#3b434c];
+    }
+    .fields input,
+    .fields select,
+    .fields textarea {
+        @apply min-h-10 w-full rounded-lg border border-[#c9ced4] bg-white px-2.5 py-2 text-[15px] font-normal text-[#101418];
+    }
+}
