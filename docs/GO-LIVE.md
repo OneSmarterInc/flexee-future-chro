@@ -4,7 +4,7 @@ For Mukesh. Decision B6: each merge to `main` deploys on its own through `.githu
 
 ## 1. The server (once)
 
-1. Set up the subdomain `chro.flexee.org` with a certificate, PHP 8.4, and a MySQL or MariaDB database with its own user. The workflow loads PHP's fileinfo from `/opt/alt/php84/usr/lib64/php/modules/fileinfo.so`. If the path is different on this account, tell Claude, and Claude will change the workflow.
+1. Set up the subdomain `chro.flexee.org` with a certificate, PHP 8.4, and a MySQL or MariaDB database with its own user. Turn on PHP's fileinfo for the domain in GoDaddy's PHP settings, for the website and the command line; `php -m` should list it.
 2. Give the server read access to the private repo: make a key pair on the server and add its public half to the repo under Settings, Deploy keys (read only).
 3. Clone it: `git clone git@github.com:OneSmarterInc/flexee-future-chro.git ~/public_html/chro.flexee.org`, and point the web root at `public/`.
 4. Make `.env` from `.env.example`. Set `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL=https://chro.flexee.org` and the `DB_` lines. Leave `ANTHROPIC_API_KEY` empty for now if you like; the site runs on the fixed replies without it. Never commit `.env`.
@@ -12,7 +12,7 @@ For Mukesh. Decision B6: each merge to `main` deploys on its own through `.githu
 
 ```
 cd ~/public_html/chro.flexee.org
-php -d extension=/opt/alt/php84/usr/lib64/php/modules/fileinfo.so /usr/local/lib/composer/composer.phar install --no-dev --prefer-dist --no-interaction --optimize-autoloader
+php /usr/local/lib/composer/composer.phar install --no-dev --prefer-dist --no-interaction --optimize-autoloader
 php artisan key:generate
 php artisan migrate --force
 ```
@@ -70,7 +70,7 @@ A deploy that brings a new migration stops before it changes the database, and t
 
 ## 7. fileinfo
 
-The deploy loads PHP's fileinfo by hand for Composer. Mukesh's server spec asks for it to be turned on in GoDaddy's PHP settings instead (decision LW-D8). Once fileinfo is on for chro.flexee.org, for the website and the command line, tell Claude, and Claude will take the by-hand load out of the workflow.
+fileinfo is on in GoDaddy's PHP settings for chro.flexee.org (decision LW-D8, Mukesh, 28 Nov 2026). The deploy checks for it with `php -m` and stops if it's missing.
 
 ## 8. Turning it off
 
