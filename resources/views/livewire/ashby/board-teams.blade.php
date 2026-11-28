@@ -1,0 +1,95 @@
+@php
+    $F = $words['faculty'];
+    $year = $this->year;
+    $t = fn (string $text, array $vars = []): string => strtr($text, collect($vars)->mapWithKeys(fn ($v, $k) => ['{'.$k.'}' => (string) $v])->all());
+    $money = fn (float $x): string => ($x < 0 ? '−$' : '$').number_format(abs($x) / 1e6, 1).'M';
+    $threadName = fn (string $id): array => collect($F['threads']['list'])->firstWhere('id', $id) ?? [];
+@endphp
+<div wire:poll.15s>
+    <h2 class="mt-7 mb-2 text-xl font-bold">{{ $t($F['teams']['title'], ['year' => $year]) }}</h2>
+    <div class="overflow-x-auto">
+        <table class="play-table">
+            <thead><tr>@foreach ($F['teams']['columns'] as $i => $c)<th @class(['n' => $i > 1])>{{ $c }}</th>@endforeach</tr></thead>
+            @foreach ($teams as $row)
+                @php
+                    $status = $row['status'] === 'confirmed'
+                        ? ($row['closed_by_staff'] ? $F['teams']['closed_by_you'] : $t($F['teams']['confirmed'], ['seat' => $row['confirmed_by'] ?? '']))
+                        : $F['teams'][$row['status']];
+                @endphp
+                <tbody x-data="{ open: false }" wire:key="team-{{ $row['id'] }}">
+                    <tr>
+                        <td><button type="button" class="btn" x-on:click="open = ! open" x-bind:aria-expanded="open">{{ $row['name'] }}</button></td>
+                        <td>{{ $status }}</td>
+                        <td class="n">{{ $row['minutes'] }}</td>
+                        <td class="n">{{ $row['checks'] }}</td>
+                        <td class="n">{{ $row['figures'] ? $money((float) $row['figures']['profit']) : '' }}</td>
+                        <td class="n">{{ $row['figures'] ? round((float) $row['figures']['trust']) : '' }}</td>
+                        <td class="n">{{ $row['figures'] ? round((float) $row['figures']['strain']) : '' }}</td>
+                    </tr>
+                    <tr x-show="open" x-cloak>
+                        <td colspan="7" class="text-[13px]">
+                            <p class="mb-1"><b>{{ $F['teams']['members'] }}:</b> {{ collect($row['members'])->map(fn ($m) => $m['name'].' ('.$m['seat'].')')->join(', ') ?: '—' }}</p>
+                            <p class="mb-1"><b>{{ $F['teams']['moment'] }}:</b> {{ $row['moment'] ?: $F['teams']['none'] }}</p>
+                            <p class="mb-1"><b>{{ $F['teams']['paragraph'] }}:</b> {{ $row['paragraph'] ?: $F['teams']['none'] }}</p>
+                            @if ($row['feedback'])
+                                <p class="mb-1"><b>{{ $F['ai']['feedback'] }}:</b> {{ $row['feedback'] }}</p>
+                            @elseif ($row['feedback_note'])
+                                <p class="soft mb-1">{{ $F['ai']['feedback'] }}: {{ $t($F['ai']['dropped'], ['note' => $row['feedback_note']]) }}</p>
+                            @endif
+                            @if (count($row['ai_notes']))
+                                <p class="mb-1"><b>{{ $F['ai']['table_notes'] }}:</b></p>
+                                <ul class="mb-2 list-disc pl-5">
+                                    @foreach ($row['ai_notes'] as $n)
+                                        <li>{{ $n['person'] }}: "{{ $n['question'] }}" · {{ $n['note'] }}</li>
+                                    @endforeach
+                                </ul>
+                            @endif
+                            <div class="my-2 flex flex-wrap gap-2">
+                                @if ($row['status'] !== 'not_started')
+                                    <a href="{{ $base }}/teams/{{ $row['id'] }}/years/{{ $year }}" class="btn">{{ $F['teams']['details'] }}</a>
+                                @endif
+                                @if ($row['can_reopen'])
+                                    <form method="POST" action="{{ $base }}/teams/{{ $row['id'] }}/years/{{ $year }}/reopen">
+                                        @csrf
+                                        <button class="btn" title="{{ $t($F['teams']['reopen_note'], ['year' => $year]) }}">{{ $t($F['teams']['reopen'], ['year' => $year]) }}</button>
+                                    </form>
+                                @endif
+                            </div>
+                            @if (count($row['threads']))
+                                <h3 class="mt-3 mb-1 font-bold">{{ $F['threads']['title'] }}</h3>
+                                <table class="play-table">
+                                    <thead><tr>@foreach ($F['threads']['columns'] as $c)<th>{{ $c }}</th>@endforeach</tr></thead>
+                                    <tbody>
+                                        @foreach ($row['threads'] as $th)
+                                            <tr>
+                                                <td>{{ $threadName($th['id'])['choice'] ?? '' }} ({{ $th['from'] }})</td>
+                                                <td>{{ $th['value'] }}</td>
+                                                <td>{{ $threadName($th['id'])['comes_back'] ?? '' }}</td>
+                                                <td>{{ $th['returns'] }}</td>
+                                                <td>{{ $th['seen'] ?? $F['threads']['not_yet'] }}</td>
+                                            </tr>
+                                        @endforeach
+                                    </tbody>
+                                </table>
+                            @endif
+                        </td>
+                    </tr>
+                </tbody>
+            @endforeach
+        </table>
+    </div>
+
+    <h2 class="mt-7 mb-2 text-xl font-bold">{{ $t($F['panel']['title'], ['year' => $year]) }}</h2>
+    <p class="soft mb-2 text-[13px]">{{ $F['panel']['lead'] }}</p>
+    <div class="card">
+        <p class="mb-1"><b>{{ $F['panel']['intake'] }}:</b> {{ collect($panel['intake'])->map(fn ($x) => $x.'%')->join(', ') ?: '—' }}</p>
+        <p class="mb-1"><b>{{ $F['panel']['modes'] }}:</b> @foreach ($panel['modes'] as $m => $n){{ $F['panel']['mode_names'][$m] }} {{ $n }} · @endforeach</p>
+        <p class="mb-1"><b>{{ $F['panel']['alone'] }}:</b> {{ $panel['alone'] }} / {{ $panel['confirmed'] }}</p>
+        @if ($year === 2032)
+            <p class="mb-1"><b>{{ $F['panel']['ruth'] }}:</b> @foreach ($panel['ruth'] as $k => $n){{ $F['panel']['ruth_names'][$k] }} {{ $n }} · @endforeach</p>
+        @endif
+        @if ($year === 2027)
+            <p class="mb-1"><b>{{ $F['panel']['checked'] }}:</b> {{ $panel['checked'] }} / {{ $panel['confirmed'] }}</p>
+        @endif
+    </div>
+</div>

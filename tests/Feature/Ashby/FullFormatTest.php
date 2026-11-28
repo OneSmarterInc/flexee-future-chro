@@ -13,7 +13,6 @@ use App\Models\User;
 use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Testing\Fluent\AssertableJson;
-use Inertia\Testing\AssertableInertia as Assert;
 use Tests\TestCase;
 use Tests\Unit\Ashby\EngineFixtureTest;
 
@@ -112,7 +111,7 @@ class FullFormatTest extends TestCase
         $section = Section::query()->firstOrFail();
         $this->assertSame('full', $section->length);
 
-        $this->actingAs($lead)->get("/faculty/{$section->id}")->assertInertia(fn (Assert $p) => $p->has('years', 8)->where('years.7.year', 2034)->where('lastYear', 2034));
+        $this->actingAs($lead)->get("/faculty/{$section->id}")->assertPage(fn (AssertableJson $p) => $p->has('years', 8)->where('years.7.year', 2034)->where('lastYear', 2034));
         $this->post("/faculty/{$section->id}/future", ['future' => 'rapid']);
         $this->post("/faculty/{$section->id}/years/2027/open")->assertSessionHasNoErrors();
         $this->post("/faculty/{$section->id}/years/2029/open")->assertSessionHasErrors('board');
@@ -125,7 +124,7 @@ class FullFormatTest extends TestCase
         $this->assertSame(['Mon 09:00', 'Mon 09:55', 'Mon 10:50', 'Mon 11:45', 'Tue 09:00', 'Tue 09:55', 'Tue 10:50', 'Tue 11:45'], array_values($local));
         $this->assertSame('09:45', $plan[2027]['closes_at']->format('H:i'));
         $this->post("/faculty/{$section->id}/calendar/fill", ['first' => '2027-03-01T09:00'])->assertSessionHasNoErrors();
-        $this->get("/faculty/{$section->id}")->assertInertia(fn (Assert $p) => $p->where('calendar.2031.opens_at', '2027-03-02T09:00'));
+        $this->get("/faculty/{$section->id}")->assertPage(fn (AssertableJson $p) => $p->where('calendar.2031.opens_at', '2027-03-02T09:00'));
     }
 
     public function test_the_full_format_briefs_say_one_year_has_passed(): void
