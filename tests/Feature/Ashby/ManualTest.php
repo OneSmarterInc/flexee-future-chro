@@ -7,7 +7,7 @@ use App\Ashby\Engine\AshbyEngine;
 use App\Ashby\Help\Manual;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Inertia\Testing\AssertableInertia as Assert;
+use Illuminate\Testing\Fluent\AssertableJson;
 use Tests\TestCase;
 
 /**
@@ -97,9 +97,9 @@ class ManualTest extends TestCase
     public function test_the_welcome_tour_shows_once(): void
     {
         ['seats' => $seats] = $this->makeClass();
-        $this->actingAs($seats['talent'])->get('/play/2027')->assertInertia(fn (Assert $p) => $p->has('tour', 5)->where('yearMinutes', 45));
+        $this->actingAs($seats['talent'])->get('/play/2027')->assertPage(fn (AssertableJson $p) => $p->has('tour', 5)->where('yearMinutes', 45));
         $this->post('/help/tours/participant/done')->assertRedirect();
-        $this->get('/play/2027')->assertInertia(fn (Assert $p) => $p->where('tour', null));
+        $this->get('/play/2027')->assertPage(fn (AssertableJson $p) => $p->where('tour', null));
         $this->post('/help/tours/nonsense/done')->assertNotFound();
         $instructor = User::factory()->create(['role' => User::ROLE_FACULTY]);
         $this->actingAs($instructor)->post('/help/tours/instructor/done');

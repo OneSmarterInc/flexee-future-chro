@@ -67,7 +67,7 @@ class PlayController extends Controller
         return to_route('play.replay');
     }
 
-    public function show(Request $request, int $year): Response|RedirectResponse
+    public function show(Request $request, int $year): View
     {
         [$team, $row] = $this->playable($request, $year);
 
@@ -76,7 +76,16 @@ class PlayController extends Controller
         $props['tour'] = $user instanceof User && $user->needsTour('participant') ? $this->manual->tour('participant') : null;
         $props['tourWords'] = $this->manual->words();
 
-        return Inertia::render('ashby/Play', $props);
+        return view('ashby.play', $props + ['step' => self::step($request, (bool) $props['confirmed']), 'teamId' => $team->id]);
+    }
+
+    /** The step a page opens on: the one asked for, or the results once the year is confirmed. */
+    public static function step(Request $request, bool $confirmed): int
+    {
+        $step = $request->integer('step', $confirmed ? 4 : 0);
+        $step = max(0, min(4, $step));
+
+        return $step === 4 && ! $confirmed ? 3 : $step;
     }
 
     /**
@@ -159,13 +168,27 @@ class PlayController extends Controller
         abort_unless(isset($people[$data['person']]), 404);
         $user = $request->user();
         abort_unless($user instanceof User, 403);
+        $error = $this->askAtTable($team, $row, $user, (string) $data['person'], (string) $data['question']);
+
+        return $error === null ? back() : back()->withErrors(['question' => $error]);
+    }
+
+    /** One question at the table. Returns the reason when it can't be asked. */
+    public function askAtTable(Team $team, TeamYear $row, User $user, string $person, string $question): ?string
+    {
         try {
-            $this->voices->ask($team, $row, $user, (string) $data['person'], (string) $data['question']);
+            $this->voices->ask($team, $row, $user, $person, $question);
         } catch (RuntimeException) {
-            return back()->withErrors(['question' => $this->line('common', 'table', 'no_time')]);
+            return $this->line('common', 'table', 'no_time');
         }
 
-        return back();
+        return null;
+    }
+
+    /** Whether a person sits at the table in a year. */
+    public function seated(int $year, string $person): bool
+    {
+        return isset($this->person($this->content->file('years'), $year)[$person]);
     }
 
     /** Asks Daniel for his reply to the team's paragraph (AI3). */
@@ -186,29 +209,43 @@ class PlayController extends Controller
     {
         [, $row] = $this->playable($request, $year, open: true);
         $data = $request->validate(['check' => ['required', 'string']]);
+        $error = $this->applyCheck($row, $year, (string) $data['check']);
+        abort_if($error === false, 404);
+
+        return is_string($error) ? back()->withErrors(['check' => $error]) : back();
+    }
+
+    /**
+     * Spends checking minutes on one check of the AI-written plan.
+     * Returns null when done (or already done), the reason when there's no time, false for an unknown check.
+     */
+    public function applyCheck(TeamYear $row, int $year, string $id): string|false|null
+    {
         $plan = $this->content->file('years')['plans'][(string) $year];
         $check = null;
         foreach ((array) ($plan['checks'] ?? []) as $candidate) {
-            if (is_array($candidate) && ($candidate['id'] ?? null) === $data['check']) {
+            if (is_array($candidate) && ($candidate['id'] ?? null) === $id) {
                 $check = $candidate;
             }
         }
-        abort_unless(is_array($check), 404);
+        if (! is_array($check)) {
+            return false;
+        }
         $done = $row->checks ?? [];
         if (in_array($check['id'], $done, true)) {
-            return back();
+            return null;
         }
         $minutes = (int) $check['minutes'];
         [$total, $checking] = TableTalk::time($this->content->file('years'), $year);
         if ($row->checking_used + $minutes > $checking || $row->minutes_used + $minutes > $total) {
-            return back()->withErrors(['check' => $this->line('common', 'table', 'no_time')]);
+            return $this->line('common', 'table', 'no_time');
         }
         $row->checks = array_merge($done, [$check['id']]);
         $row->checking_used += $minutes;
         $row->minutes_used += $minutes;
         $row->save();
 
-        return back();
+        return null;
     }
 
     public function moment(Request $request, int $year): RedirectResponse
@@ -237,7 +274,7 @@ class PlayController extends Controller
         $row->moment = $data['text'] ?? null;
         $row->save();
 
-        return back();
+        return $this->onwards($request, $year);
     }
 
     public function cards(Request $request, int $year): RedirectResponse
@@ -247,6 +284,16 @@ class PlayController extends Controller
         $data = $request->validate(Cards::rules());
         $row->cards = array_merge(Cards::defaults(), $data);
         $row->save();
+
+        return $this->onwards($request, $year);
+    }
+
+    /** After a save: the step the participant moved to, or back where they were. */
+    private function onwards(Request $request, int $year): RedirectResponse
+    {
+        if ($request->filled('to_step')) {
+            return to_route('play.year', ['year' => $year, 'step' => max(0, min(4, $request->integer('to_step')))]);
+        }
 
         return back();
     }
@@ -280,6 +327,25 @@ class PlayController extends Controller
         }
         $row->paragraph = $data['paragraph'] ?? null;
         $row->save();
+        if ($request->filled('to_step')) {
+            return $this->onwards($request, $year);
+        }
+
+        // The results page saves the paragraph on the way to Daniel's reply or to the next year.
+        if ($request->input('after') === 'feedback') {
+            try {
+                $this->replies->paragraph($team, $row);
+            } catch (RuntimeException) {
+                return back()->withErrors(['feedback' => $this->line('common', 'feedback', 'unavailable')]);
+            }
+
+            return back();
+        }
+        if ($request->input('after') === 'next') {
+            $next = collect($this->state->years($team))->first(fn (array $y): bool => $y['year'] > $year);
+
+            return is_array($next) ? to_route('play.year', ['year' => $next['year']]) : to_route('play.replay');
+        }
 
         return back();
     }
@@ -309,8 +375,21 @@ class PlayController extends Controller
      */
     private function playable(Request $request, int $year, bool $open = false): array
     {
-        $team = $this->team($request);
-        abort_if($team === null || $this->paused($request, $team), 403);
+        $user = $request->user();
+        abort_unless($user instanceof User, 403);
+
+        return $this->playableFor($user, $year, $open);
+    }
+
+    /**
+     * The same check for a signed-in user, for the table on the play page.
+     *
+     * @return array{0: Team, 1: TeamYear}
+     */
+    public function playableFor(User $user, int $year, bool $open = false): array
+    {
+        $team = $user->teams()->with('section')->orderBy('teams.id')->first();
+        abort_if($team === null || $this->pausedUser($user, $team), 403);
         $entry = collect($this->state->years($team))->firstWhere('year', $year);
         abort_unless(is_array($entry) && $entry['open'], 404);
         $row = $this->state->yearFor($team, $year);
@@ -322,7 +401,14 @@ class PlayController extends Controller
     /** A paused participant sees a plain page; their team plays on. */
     private function paused(Request $request, Team $team): bool
     {
-        return Enrolment::query()->where('section_id', $team->section_id)->where('user_id', $request->user()?->id)->where('status', Enrolment::PAUSED)->exists();
+        $user = $request->user();
+
+        return $user instanceof User && $this->pausedUser($user, $team);
+    }
+
+    private function pausedUser(User $user, Team $team): bool
+    {
+        return Enrolment::query()->where('section_id', $team->section_id)->where('user_id', $user->id)->where('status', Enrolment::PAUSED)->exists();
     }
 
     private function team(Request $request): ?Team

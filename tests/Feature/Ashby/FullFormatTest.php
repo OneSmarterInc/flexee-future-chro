@@ -12,6 +12,7 @@ use App\Models\Team;
 use App\Models\User;
 use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Testing\Fluent\AssertableJson;
 use Inertia\Testing\AssertableInertia as Assert;
 use Tests\TestCase;
 use Tests\Unit\Ashby\EngineFixtureTest;
@@ -46,8 +47,8 @@ class FullFormatTest extends TestCase
                     $this->assertSame($row['notes'], $rows[$i]['notes'], "{$name} {$future} {$row['year']} notes.");
                 }
             }
-            $this->get('/play/2028')->assertInertia(fn (Assert $p) => $p->has('results.years', 1)->where('results.years.0.year', 2028));
-            $this->get('/play/2034')->assertInertia(fn (Assert $p) => $p->has('results.years', 2)->where('results.years.1.year', 2035));
+            $this->get('/play/2028')->assertPage(fn (AssertableJson $p) => $p->has('results.years', 1)->where('results.years.0.year', 2028));
+            $this->get('/play/2034')->assertPage(fn (AssertableJson $p) => $p->has('results.years', 2)->where('results.years.1.year', 2035));
             $this->get('/play')->assertRedirect('/play/replay');
             $this->get('/play/replay')->assertInertia(fn (Assert $p) => $p->where('replay.judgment', fn ($j) => abs((float) $j - (float) $fixture['judgment']) < 1e-6));
         }
@@ -57,7 +58,7 @@ class FullFormatTest extends TestCase
     {
         ['seats' => $seats] = $this->makeClass('complement', 2028, 'full');
         $this->actingAs($seats['chro'])->post('/play/2027/confirm', ReferenceTeams::cards('builder')[2027])->assertRedirect();
-        $this->get('/play/2028')->assertInertia(fn (Assert $p) => $p
+        $this->get('/play/2028')->assertPage(fn (AssertableJson $p) => $p
             ->where('minutesLeft', 12)
             ->where('checkingMinutes', 8)
             ->has('people', 3)
@@ -68,7 +69,7 @@ class FullFormatTest extends TestCase
         $this->post('/play/2028/check', ['check' => 'c8'])->assertSessionHasNoErrors();
         $this->post('/play/2028/check', ['check' => 'c9'])->assertSessionHasNoErrors();
         $this->post('/play/2028/ask', ['person' => 'claire', 'question' => 'Where did the rest of the savings go?'])->assertSessionHasNoErrors();
-        $this->get('/play/2028')->assertInertia(fn (Assert $p) => $p->where('checkingUsed', 8)->where('minutesLeft', 3)->where('people.0.messages.0.new', true));
+        $this->get('/play/2028')->assertPage(fn (AssertableJson $p) => $p->where('checkingUsed', 8)->where('minutesLeft', 3)->where('people.0.messages.0.new', true));
     }
 
     public function test_ruth_s_terms_are_set_in_the_2032_moment_and_change_the_numbers(): void
@@ -79,10 +80,10 @@ class FullFormatTest extends TestCase
         foreach ([2027, 2028, 2029, 2030, 2031] as $year) {
             $this->post("/play/{$year}/confirm", $cards[$year])->assertRedirect();
         }
-        $this->get('/play/2032')->assertInertia(fn (Assert $p) => $p->where('words.moment.sets', 'ruth')->has('words.moment.choices', 3));
+        $this->get('/play/2032')->assertPage(fn (AssertableJson $p) => $p->where('words.moment.sets', 'ruth')->has('words.moment.choices', 3));
         $this->post('/play/2032/moment', ['text' => 'Stay and teach.', 'ruth' => 'nope'])->assertSessionHasErrors('ruth');
         $this->post('/play/2032/moment', ['text' => 'Stay and teach.', 'ruth' => 'stay'])->assertSessionHasNoErrors();
-        $this->get('/play/2032')->assertInertia(fn (Assert $p) => $p->where('cards.ruth', 'stay'));
+        $this->get('/play/2032')->assertPage(fn (AssertableJson $p) => $p->where('cards.ruth', 'stay'));
         $this->post('/play/2032/confirm', array_merge($cards[2032], ['ruth' => 'stay']))->assertRedirect();
 
         $rows = app(PlayState::class)->rows(Team::query()->findOrFail($team->id), 2035);
@@ -134,6 +135,6 @@ class FullFormatTest extends TestCase
         foreach ([2027, 2028] as $year) {
             $this->post("/play/{$year}/confirm", ReferenceTeams::cards('builder', PlayState::FULL_YEARS)[$year])->assertRedirect();
         }
-        $this->get('/play/2029')->assertInertia(fn (Assert $p) => $p->where('words.brief.paragraphs.0', fn ($t) => str_starts_with((string) $t, 'Two years in.')));
+        $this->get('/play/2029')->assertPage(fn (AssertableJson $p) => $p->where('words.brief.paragraphs.0', fn ($t) => str_starts_with((string) $t, 'Two years in.')));
     }
 }

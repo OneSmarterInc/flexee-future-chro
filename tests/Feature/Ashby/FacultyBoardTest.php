@@ -10,6 +10,7 @@ use App\Models\Team;
 use App\Models\TeamYear;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Testing\Fluent\AssertableJson;
 use Inertia\Testing\AssertableInertia as Assert;
 use Tests\TestCase;
 use Tests\Unit\Ashby\EngineFixtureTest;
@@ -156,8 +157,7 @@ class FacultyBoardTest extends TestCase
             ->has('replay.teams', 4)
             ->where('replay.teams.2.judgment', fn ($j) => abs((float) $j - (float) EngineFixtureTest::fixture('cutter')['judgment']) < 1e-6));
         $team = Team::query()->where('section_id', $section->id)->firstOrFail();
-        $this->get("/faculty/{$section->id}/teams/{$team->id}/years/2029")->assertOk()->assertInertia(fn (Assert $p) => $p
-            ->component('ashby/Play')
+        $this->get("/faculty/{$section->id}/teams/{$team->id}/years/2029")->assertOk()->assertViewIs('ashby.play')->assertPage(fn (AssertableJson $p) => $p
             ->where('viewOnly', true)
             ->where('confirmed', true)
             ->has('results.years', 2));

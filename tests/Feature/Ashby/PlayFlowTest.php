@@ -6,7 +6,7 @@ use App\Models\TableMessage;
 use App\Models\TeamYear;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Inertia\Testing\AssertableInertia as Assert;
+use Illuminate\Testing\Fluent\AssertableJson;
 use Tests\TestCase;
 
 class PlayFlowTest extends TestCase
@@ -40,8 +40,7 @@ class PlayFlowTest extends TestCase
     {
         ['seats' => $seats] = $this->makeClass();
         $this->actingAs($seats['talent'])->get('/play')->assertRedirect('/play/2027');
-        $this->get('/play/2027')->assertOk()->assertInertia(fn (Assert $page) => $page
-            ->component('ashby/Play')
+        $this->get('/play/2027')->assertOk()->assertPage(fn (AssertableJson $page) => $page
             ->where('year', 2027)
             ->where('team.seat', 'talent')
             ->where('minutesLeft', 15)
@@ -74,7 +73,7 @@ class PlayFlowTest extends TestCase
         $row = TeamYear::query()->where('team_id', $team->id)->firstOrFail();
         $this->assertSame(4, $row->checking_used);
         $this->assertSame(['c2'], $row->checks);
-        $this->get('/play/2027')->assertInertia(fn (Assert $page) => $page
+        $this->get('/play/2027')->assertPage(fn (AssertableJson $page) => $page
             ->where('checkingUsed', 4)
             ->where('plan.checks.1.id', 'c2')
             ->whereType('plan.checks.1.found', 'string')
@@ -100,13 +99,13 @@ class PlayFlowTest extends TestCase
         $this->post('/play/2027/ask', ['person' => 'daniel', 'question' => 'Too late?'])->assertStatus(409);
         $this->post('/play/2027/paragraph', ['paragraph' => 'Next we watch the reviewers.'])->assertSessionHasNoErrors();
 
-        $this->get('/play/2027')->assertInertia(fn (Assert $page) => $page
+        $this->get('/play/2027')->assertPage(fn (AssertableJson $page) => $page
             ->where('confirmed', true)
             ->has('results.years', 2)
             ->where('results.years.0.year', 2027)
             ->where('results.years.1.year', 2028));
         $this->get('/play')->assertRedirect('/play/2029');
-        $this->get('/play/2029')->assertInertia(fn (Assert $page) => $page
+        $this->get('/play/2029')->assertPage(fn (AssertableJson $page) => $page
             ->where('cards.tutor', 60)
             ->where('standing.year', 2028));
     }

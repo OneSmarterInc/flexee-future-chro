@@ -235,3 +235,154 @@
 [x-cloak] {
     display: none !important;
 }
+
+/* The play page. */
+@layer components {
+    .play {
+        @apply mx-auto max-w-[1100px] text-base leading-relaxed;
+    }
+    .play h1 {
+        @apply mb-3 text-[clamp(28px,4vw,42px)] leading-tight font-extrabold;
+    }
+    .play h2 {
+        @apply mt-7 mb-2.5 text-[22px] font-bold;
+    }
+    .play p {
+        @apply mb-3 max-w-[70ch];
+    }
+    .play textarea {
+        @apply min-h-[120px] w-full rounded-lg border border-[#e3e6ea] p-2.5;
+    }
+    .play textarea.tall {
+        @apply min-h-[260px];
+    }
+    .play select,
+    .play input[type='number'],
+    .play-ask input {
+        @apply min-h-11 w-full rounded-lg border border-[#e3e6ea] bg-white p-2.5;
+    }
+    .play fieldset {
+        @apply m-0 border-0 p-0;
+    }
+    .play-steps {
+        @apply flex basis-full gap-1 overflow-x-auto pb-1;
+    }
+    .play-step {
+        @apply flex-none rounded-full border border-[#e3e6ea] bg-white px-3 py-1.5 text-sm font-semibold text-[#5b6470];
+    }
+    .play-step.on {
+        @apply bg-[#101418] text-white;
+    }
+    .play-step.disabled {
+        @apply opacity-45;
+    }
+    .play-two {
+        @apply grid [grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))] items-start gap-4;
+    }
+    .play-panel {
+        @apply bg-[#f6f7f8];
+    }
+    .play-who {
+        @apply mb-2.5 flex flex-wrap gap-2;
+    }
+    .play-who button {
+        @apply min-h-11 cursor-pointer rounded-lg border border-[#e3e6ea] bg-white px-3.5 py-2.5 text-left font-semibold;
+    }
+    .play-who button.on {
+        @apply border-[#101418] bg-[#101418] text-white;
+    }
+    .play-chat {
+        @apply h-[340px] overflow-y-auto rounded-[10px] border border-[#e3e6ea] bg-[#f6f7f8] p-3;
+    }
+    .play .play-msg {
+        @apply mb-2.5 max-w-[85%] rounded-[10px] border border-[#e3e6ea] bg-white px-3 py-2;
+    }
+    .play .play-msg.me {
+        @apply ml-auto bg-[#101418] text-white;
+    }
+    .play .play-msg.new {
+        @apply shadow-[inset_0_0_0_2px_#ffd84a];
+    }
+    .play-src {
+        @apply mt-1 block text-xs text-[#5b6470];
+    }
+    .play-ask {
+        @apply mt-2 flex gap-2;
+    }
+    .play-sugg {
+        @apply mt-2 flex flex-wrap gap-1.5;
+    }
+    .play-sugg .btn {
+        @apply min-h-9 px-2.5 py-1.5 text-[13px];
+    }
+    .play-note {
+        @apply text-[13px] text-[#5b6470];
+    }
+    .play-slab {
+        @apply rounded bg-[#ffd84a] px-2 py-0.5 font-extrabold text-[#101418];
+    }
+    .play-found {
+        @apply my-2 rounded-lg border border-l-4 border-[#e3e6ea] border-l-[#ffd84a] bg-white px-3 py-2.5;
+    }
+    .play-quote {
+        @apply my-2.5 border-l-4 border-[#ffd84a] px-3 py-1;
+    }
+    .play-row {
+        @apply my-3.5 flex flex-wrap items-center gap-2.5;
+    }
+    .play-label {
+        @apply flex-[1_1_260px];
+    }
+    .play-short {
+        @apply max-w-[220px];
+    }
+    .play-seg {
+        @apply flex flex-wrap gap-1.5;
+    }
+    .play-seg input {
+        @apply sr-only;
+    }
+    .play-seg span {
+        @apply inline-flex min-h-10 cursor-pointer items-center rounded-lg border border-[#e3e6ea] bg-white px-3 py-2 text-sm font-semibold;
+    }
+    .play-seg input:checked + span {
+        @apply border-[#101418] bg-[#101418] text-white;
+    }
+    .play-seg input:focus-visible + span {
+        @apply outline-2 outline-offset-1 outline-[#ffd84a];
+    }
+    .play fieldset:disabled .play-seg span {
+        @apply cursor-default opacity-70;
+    }
+    .play-table {
+        @apply w-full border-collapse;
+    }
+    .play-table th,
+    .play-table td {
+        @apply border-b border-[#e3e6ea] px-1.5 py-2 text-left align-top;
+    }
+    .play-table .n {
+        @apply text-right whitespace-nowrap;
+    }
+    .play-kpis {
+        @apply my-4 grid [grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr))] gap-3;
+    }
+    .play-kpi {
+        @apply rounded-[10px] border border-[#e3e6ea] p-3.5;
+    }
+    .play-kpi b {
+        @apply block text-[clamp(20px,2.4vw,26px)] whitespace-nowrap;
+    }
+    .play-kpi span {
+        @apply text-[13px] text-[#5b6470];
+    }
+    .play-big {
+        @apply text-[clamp(34px,5vw,52px)] leading-tight font-extrabold;
+    }
+    .play-foot {
+        @apply mt-7 flex flex-wrap justify-between gap-2.5;
+    }
+    .play-tour {
+        @apply fixed right-[max(3vw,12px)] bottom-[max(3vw,12px)] z-50 w-[min(380px,calc(100vw-24px))] rounded-[10px] border border-t-4 border-[#e3e6ea] border-t-[#ffd84a] bg-white p-4 shadow-[0_10px_30px_rgba(16,20,24,0.18)];
+    }
+}

@@ -22,12 +22,14 @@
                 <div class="soft text-[13px]">{{ $sub }}</div>
             @endif
         </div>
+        {{ $bar ?? '' }}
         @auth
-            <form method="POST" action="{{ route('logout') }}" class="ml-auto">
+            <form method="POST" action="{{ route('logout') }}" @class(['ml-auto' => ! isset($bar)])>
                 @csrf
                 <button class="soft cursor-pointer text-sm">{{ $common['sign_out'] }}</button>
             </form>
         @endauth
+        {{ $nav ?? '' }}
     </header>
     <main class="{{ $narrow ? 'site-narrow' : 'site-main' }}">
         {{ $slot }}
