@@ -1,0 +1,331 @@
+@php
+    $C = $words['common'];
+    $K = $words['cards'];
+    $R = $words['results'];
+    $M = $words['moment'];
+    $locked = $confirmed || $viewOnly;
+    $t = fn (string $text, array $vars = []): string => strtr($text, collect($vars)->mapWithKeys(fn ($v, $k) => ['{'.$k.'}' => (string) $v])->all());
+    $money = fn (float $x): string => ($x < 0 ? '−$' : '$').number_format(abs($x) / 1e6, 1).'M';
+    $kpis = fn (array $f): array => [
+        [$money((float) $f['profit']), $R['figures']['profit']],
+        [$money((float) $f['revenue']), $R['figures']['revenue']],
+        [number_format(round((float) $f['headcount'])), $R['figures']['headcount']],
+        [(string) round((float) $f['trust']), $R['figures']['trust']],
+        [(string) round((float) $f['strain']), $R['figures']['strain']],
+        [number_format((float) $f['incidents'], 1), $R['figures']['incidents']],
+        [number_format((float) $f['bench'], 2), $R['figures']['bench']],
+    ];
+    $stepUrl = fn (int $i): string => request()->fullUrlWithQuery(['step' => $i, 'person' => null]);
+    // Steps 3 and 4 hold a form; moving off them saves it first, as the old page did.
+    $formStep = ! $locked && in_array($step, [2, 3], true);
+    $action = $step === 2 ? url("/play/{$year}/moment") : url("/play/{$year}/cards");
+    $sets = $M['sets'] ?? null;
+    $choice = $sets ? (string) ($cards[$sets] ?? ($M['choices'][0][0] ?? '')) : '';
+    $nextDecision = collect($years)->first(fn ($y) => $y['year'] > $year)['year'] ?? null;
+    $lastYear = collect($years)->last()['year'] ?? $year;
+    $handover = $year === $lastYear && count($years) > 3;
+    $yesNo = $K['chro']['yes_no'];
+@endphp
+<x-site :title="(string) $year" :sub="$C['company'].' · '.$year">
+    <x-slot:bar>
+        <div class="soft ml-auto text-sm">
+            {{ $team['name'] }}@if ($team['seat']) · <b>{{ $C['seats'][$team['seat']] }}</b>@endif
+        </div>
+        <div class="pill" x-data="{ m: {{ $minutesLeft }} }" x-on:minutes-left.window="m = $event.detail.minutes"
+            x-text="@js($C['table_time']).replace('{minutes}', m)">{{ $t($C['table_time'], ['minutes' => $minutesLeft]) }}</div>
+        @unless ($viewOnly)
+            <a href="/help" class="soft text-sm">{{ $C['help'] }}</a>
+        @endunless
+    </x-slot:bar>
+    <x-slot:nav>
+        <nav class="play-steps" aria-label="Steps">
+            @foreach ($C['steps'] as $i => $s)
+                @if ($i === 4 && ! $confirmed)
+                    <span class="play-step disabled" aria-disabled="true">{{ $i + 1 }}. {{ $s }}</span>
+                @elseif ($formStep)
+                    <button form="step-form" name="to_step" value="{{ $i }}" @class(['play-step', 'on' => $i === $step])>{{ $i + 1 }}. {{ $s }}</button>
+                @else
+                    <a href="{{ $stepUrl($i) }}" @class(['play-step', 'on' => $i === $step])>{{ $i + 1 }}. {{ $s }}</a>
+                @endif
+            @endforeach
+        </nav>
+    </x-slot:nav>
+
+    <div class="play">
+        @if ($step === 0)
+            {{-- 1. The year in brief --}}
+            <h1>{{ $words['brief']['title'] }}</h1>
+            @if ($yearMinutes)
+                <p class="soft">{{ $t($C['brief_time'], ['minutes' => $yearMinutes]) }}</p>
+            @endif
+            @foreach ($words['brief']['paragraphs'] as $p)
+                <p>{{ $p }}</p>
+            @endforeach
+            @if (! empty($words['brief']['figures']))
+                <div class="play-kpis">
+                    @foreach ($words['brief']['figures'] as $f)
+                        <div class="play-kpi"><b>{{ $f[0] }}</b><span>{{ $f[1] }}</span></div>
+                    @endforeach
+                </div>
+            @endif
+            @if ($standing)
+                <p class="soft">{{ $t($R['stand'], ['year' => $standing['year']]) }}</p>
+                <div class="play-kpis">
+                    @foreach ($kpis($standing) as $k)
+                        <div class="play-kpi"><b>{{ $k[0] }}</b><span>{{ $k[1] }}</span></div>
+                    @endforeach
+                </div>
+            @endif
+            <h2>{{ $words['signals_title'] }}</h2>
+            <ol class="list-decimal pl-6">
+                @foreach ($words['signals'] as $s)
+                    <li>{{ $s }}</li>
+                @endforeach
+            </ol>
+            @if (! empty($words['brief']['team']))
+                <h2>{{ $words['brief']['team_title'] }}</h2>
+                <p>{{ $words['brief']['team'] }}</p>
+            @endif
+            <div class="play-foot">
+                <span></span>
+                <a href="{{ $stepUrl(1) }}" class="btn btn-main">{{ $C['go_to_table'] }}</a>
+            </div>
+        @elseif ($step === 1)
+            {{-- 2. The table --}}
+            <h1>{{ $C['table']['title'] }}</h1>
+            <p>{{ $t($C['table']['lead'], ['count' => count($people) > 3 ? $C['table']['five'] : $C['table']['three']]) }}</p>
+            <livewire:ashby.table :team-id="$teamId" :year="$year" :view-only="$viewOnly" :person="(string) request('person', '')" />
+            <div class="play-foot">
+                <a href="{{ $stepUrl(0) }}" class="btn">{{ $C['back'] }}</a>
+                <a href="{{ $stepUrl(2) }}" class="btn btn-main">{{ $C['next_moment'] }}</a>
+            </div>
+        @elseif ($step === 2)
+            {{-- 3. One moment --}}
+            <form id="step-form" method="POST" action="{{ $action }}">
+                @csrf
+                <h1>{{ $M['title'] }}</h1>
+                <div class="play-quote"><p><b>{{ $M['who'] }}:</b> "{{ $M['says'] }}"</p></div>
+                @if (! empty($M['context']) && $standing)
+                    <p>{{ $t($M['context'], ['offers' => round((float) ($cards['offers'] ?? 230)), 'seniors' => round((float) $standing['delivery_levels'][1]), 'managers' => round((float) $standing['delivery_levels'][2])]) }}</p>
+                @endif
+                <fieldset @disabled($locked)>
+                    @if ($year === 2027)
+                        <div class="play-row">
+                            <label for="offers"><b>{{ $M['number_label'] }}</b> <span class="soft">{{ $M['number_hint'] }}</span></label>
+                            <input id="offers" name="offers" type="number" min="0" max="230" step="5" class="play-short" value="{{ old('offers', $cards['offers'] ?? 230) }}">
+                        </div>
+                        @error('offers') <p class="error">{{ $message }}</p> @enderror
+                    @endif
+                    @if (! empty($M['choices']))
+                        <div class="play-row">
+                            <div class="play-label"><b>{{ $M['choice_label'] }}</b><br><small class="soft">{{ $M['choice_hint'] }}</small></div>
+                            <div class="play-seg">
+                                @foreach ($M['choices'] as $c)
+                                    <label><input type="radio" name="{{ $sets }}" value="{{ $c[0] }}" @checked(old($sets, $choice) === $c[0])><span>{{ $c[1] }}</span></label>
+                                @endforeach
+                            </div>
+                        </div>
+                        @error($sets) <p class="error">{{ $message }}</p> @enderror
+                    @endif
+                    <label for="moment" class="mt-3 block"><b>{{ $M['text_label'] }}</b></label>
+                    <textarea id="moment" name="text" placeholder="{{ $M['text_placeholder'] }}">{{ old('text', $moment) }}</textarea>
+                </fieldset>
+                <div class="play-foot">
+                    @if ($locked)
+                        <a href="{{ $stepUrl(1) }}" class="btn">{{ $C['back'] }}</a>
+                        <a href="{{ $stepUrl(3) }}" class="btn btn-main">{{ $C['next_decide'] }}</a>
+                    @else
+                        <button name="to_step" value="1" class="btn">{{ $C['back'] }}</button>
+                        <button name="to_step" value="3" class="btn btn-main">{{ $C['next_decide'] }}</button>
+                    @endif
+                </div>
+            </form>
+        @elseif ($step === 3)
+            {{-- 4. Decide --}}
+            @php $shown = []; @endphp
+            <form id="step-form" method="POST" action="{{ $action }}">
+                @csrf
+                <h1>{{ $t($K['title'], ['year' => $year]) }}</h1>
+                <p>{{ $year === 2027 ? $K['lead_first'] : $K['lead_later'] }}</p>
+                <fieldset @disabled($locked)>
+                    <h2>{{ $K['governance']['title'] }}</h2>
+                    <p class="soft">{{ $K['governance']['hint'] }}</p>
+                    <div class="overflow-x-auto">
+                        <table class="play-table">
+                            <thead><tr>@foreach ($K['governance']['columns'] as $c)<th>{{ $c }}</th>@endforeach</tr></thead>
+                            <tbody>
+                                @foreach ($K['governance']['workflows'] as $w)
+                                    <tr>
+                                        <td><b>{{ $w[1] }}</b><br><small class="soft">{{ $w[2] }}</small></td>
+                                        <td>{{ $w[3] }}</td>
+                                        <td>
+                                            <select name="workflows[{{ $w[0] }}]" aria-label="{{ $w[1] }}">
+                                                @foreach ($K['governance']['modes'] as $m)
+                                                    <option value="{{ $m[0] }}" @selected(($cards['workflows'][$w[0]] ?? 'people') === $m[0])>{{ $m[1] }}</option>
+                                                @endforeach
+                                            </select>
+                                        </td>
+                                    </tr>
+                                @endforeach
+                            </tbody>
+                        </table>
+                    </div>
+                    @php $shown[] = 'workflows'; @endphp
+                    @include('ashby.play-seg', ['name' => 'oversight', 'label' => $K['governance']['oversight_label'], 'hint' => $K['governance']['oversight_hint'], 'options' => $K['governance']['oversight']])
+                    @php $shown[] = 'oversight'; @endphp
+                    @if ($year >= 2029)
+                        @include('ashby.play-seg', ['name' => 'checking', 'label' => $K['governance']['checking_label'], 'hint' => $K['governance']['checking_hint'], 'options' => $yesNo])
+                        @php $shown[] = 'checking'; @endphp
+                    @endif
+
+                    <h2>{{ $K['learning']['title'] }}</h2>
+                    @include('ashby.play-range', ['name' => 'tutor', 'label' => $K['learning']['tutor_label'], 'hint' => $K['learning']['tutor_hint'], 'step' => 10])
+                    @php $shown[] = 'tutor'; @endphp
+                    @include('ashby.play-seg', ['name' => 'mentoring', 'label' => $K['learning']['mentoring_label'], 'hint' => null, 'options' => $K['learning']['mentoring']])
+                    @php $shown[] = 'mentoring'; @endphp
+                    @if ($year >= 2029)
+                        @include('ashby.play-seg', ['name' => 'knowledge', 'label' => $K['learning']['knowledge_label'], 'hint' => $K['learning']['knowledge_hint'], 'options' => $K['learning']['knowledge']])
+                        @php $shown[] = 'knowledge'; @endphp
+                    @endif
+
+                    <h2>{{ $K['talent']['title'] }}</h2>
+                    @if ($year === 2027)
+                        <p>{{ $t($K['talent']['offers_line'], ['offers' => $cards['offers'] ?? 230]) }}</p>
+                    @else
+                        @include('ashby.play-range', ['name' => 'delivery_intake', 'label' => $K['talent']['delivery_label'], 'hint' => $K['talent']['delivery_hint'], 'step' => 5])
+                        @php $shown[] = 'delivery_intake'; @endphp
+                    @endif
+                    @include('ashby.play-range', ['name' => 'ops_intake', 'label' => $K['talent']['ops_label'], 'hint' => $K['talent']['ops_hint'], 'step' => 5])
+                    @php $shown[] = 'ops_intake'; @endphp
+                    @include('ashby.play-seg', ['name' => 'lateral', 'label' => $K['talent']['lateral_label'], 'hint' => $K['talent']['lateral_hint'], 'options' => $K['talent']['lateral']])
+                    @include('ashby.play-seg', ['name' => 'lay_delivery', 'label' => $K['talent']['lay_delivery_label'], 'hint' => $K['talent']['lay_hint'], 'options' => $K['talent']['lay']])
+                    @include('ashby.play-seg', ['name' => 'lay_ops', 'label' => $K['talent']['lay_ops_label'], 'hint' => null, 'options' => $K['talent']['lay']])
+                    @php array_push($shown, 'lateral', 'lay_delivery', 'lay_ops'); @endphp
+                    <h2>{{ $K['chro']['title'] }}</h2>
+                    @include('ashby.play-seg', ['name' => 'transparency', 'label' => $K['chro']['transparency_label'], 'hint' => null, 'options' => $yesNo])
+                    @include('ashby.play-seg', ['name' => 'share_gains', 'label' => $K['chro']['gains_label'], 'hint' => $K['chro']['gains_hint'], 'options' => $yesNo])
+                    @php array_push($shown, 'transparency', 'share_gains'); @endphp
+                    @if ($year >= 2029)
+                        <p>{{ $t($K['chro']['planning_line'], ['planning' => $K['chro']['planning_names'][$cards['planning'] ?? 'hr']]) }}</p>
+                        @include('ashby.play-seg', ['name' => 'board_report', 'label' => $K['chro']['board_label'], 'hint' => $K['chro']['board_hint'], 'options' => $yesNo])
+                        @php $shown[] = 'board_report'; @endphp
+                    @endif
+
+                    {{-- Cards the page doesn't show this year keep their saved values. --}}
+                    @foreach ($cards as $key => $value)
+                        @if (! in_array($key, $shown, true) && ! is_array($value))
+                            <input type="hidden" name="{{ $key }}" value="{{ is_bool($value) ? (int) $value : $value }}">
+                        @endif
+                    @endforeach
+                </fieldset>
+                @error('confirm') <p class="error">{{ $message }}</p> @enderror
+                @if ($errors->any() && ! $errors->has('confirm'))
+                    <p class="error">{{ $errors->first() }}</p>
+                @endif
+                <div class="play-foot">
+                    @if ($locked)
+                        <a href="{{ $stepUrl(2) }}" class="btn">{{ $C['back'] }}</a>
+                    @else
+                        <button name="to_step" value="2" class="btn">{{ $C['back'] }}</button>
+                        <button formaction="{{ url("/play/{$year}/confirm") }}" class="btn btn-main">{{ $t($K['confirm'], ['year' => $year]) }}</button>
+                    @endif
+                </div>
+            </form>
+        @elseif ($step === 4 && $results)
+            {{-- 5. Results --}}
+            @php
+                $ran = $results['years'];
+                $last = end($ran);
+                $b = $R['bands'];
+                $p = (float) $last['profit'];
+                $band = $p >= $b[0] ? 0 : ($p >= $b[1] ? 1 : ($p >= $b[2] ? 2 : 3));
+                $notes = [];
+                foreach ($ran as $y) {
+                    foreach ($y['notes'] as $n) {
+                        preg_match('/(\d+)/', $n, $m);
+                        $notes[] = $t(str_starts_with($n, 'Outage') ? $R['outage'] : $R['vendor'], ['year' => $y['year'], 'amount' => $m[1] ?? '']);
+                    }
+                }
+                $start = ['delivery' => [520, 360, 210, 90], 'operations' => [364, 252, 147, 63]];
+            @endphp
+            <h1>{{ $t($R['title'], ['years' => collect($ran)->pluck('year')->join(' and ')]) }}</h1>
+            <div class="play-two">
+                <div>
+                    <p class="soft">{{ $t($R['profit_in'], ['year' => $last['year']]) }}</p>
+                    <div class="play-big"><span class="play-slab">{{ $money($p) }}</span></div>
+                    <p class="soft">{{ collect($ran)->map(fn ($y) => $y['year'].': '.$money((float) $y['profit']))->join(' · ') }}</p>
+                </div>
+                <div class="card play-panel">
+                    <p>{{ $R['stories'][$band] }}</p>
+                    @foreach ($notes as $n)
+                        <p>{{ $n }}</p>
+                    @endforeach
+                </div>
+            </div>
+            <div class="play-kpis">
+                @foreach ($kpis($last) as $k)
+                    <div class="play-kpi"><b>{{ $k[0] }}</b><span>{{ $k[1] }}</span></div>
+                @endforeach
+            </div>
+            <h2>{{ $t($R['levels_title'], ['year' => $last['year']]) }}</h2>
+            <div class="overflow-x-auto">
+                <table class="play-table">
+                    <thead><tr>@foreach ($R['levels_columns'] as $i => $c)<th @class(['n' => $i > 0])>{{ $c }}</th>@endforeach</tr></thead>
+                    <tbody>
+                        @foreach ($R['levels'] as $i => $l)
+                            <tr>
+                                <td>{{ $l }}</td>
+                                <td class="n">{{ round((float) $last['delivery_levels'][$i]) }}</td>
+                                <td class="n soft">{{ $start['delivery'][$i] }}</td>
+                                <td class="n">{{ round((float) $last['operations_levels'][$i]) }}</td>
+                                <td class="n soft">{{ $start['operations'][$i] }}</td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+            <h2>{{ $R['people_title'] }}</h2>
+            @foreach ($R['quotes'][$band] as $q)
+                <div class="play-quote"><b>{{ $q[0] }}:</b> "{{ $q[1] }}"</div>
+            @endforeach
+
+            <form method="POST" action="{{ url("/play/{$year}/paragraph") }}" x-data="{ text: @js(old('paragraph', $paragraph ?? '')) }">
+                @csrf
+                <h2>{{ $handover ? $R['handover_title'] : $R['ahead_title'] }}</h2>
+                <p>{{ $handover ? $R['handover_question'] : $t($R['ahead_question'], ['when' => $nextDecision ? $t($R['ahead_when_next'], ['year' => $nextDecision]) : $R['ahead_when_last']]) }}</p>
+                <textarea name="paragraph" x-model="text" @class(['tall' => $handover]) placeholder="{{ $handover ? $R['handover_placeholder'] : $R['ahead_placeholder'] }}" @disabled($viewOnly)></textarea>
+                @if ($handover)
+                    <p class="play-note" x-bind:class="{ 'error': text.trim().split(/\s+/).filter(w => w !== '').length > 300 }"
+                        x-text="@js($R['words_left']).replace('{count}', text.trim().split(/\s+/).filter(w => w !== '').length) + ' / 300'"></p>
+                @endif
+                @error('paragraph') <p class="error">{{ $message }}</p> @enderror
+                @if ($feedback['on'] && ! $viewOnly)
+                    <div class="card play-panel mt-3">
+                        <h3 class="mb-1.5 font-bold">{{ $C['feedback']['title'] }}</h3>
+                        @if ($feedback['text'])
+                            <p>{{ $feedback['text'] }}</p>
+                        @elseif ($feedback['tried'])
+                            <p class="soft">{{ $C['feedback']['unavailable'] }}</p>
+                        @else
+                            <p class="soft">{{ $C['feedback']['note'] }}</p>
+                            <button name="after" value="feedback" class="btn" x-bind:disabled="text.trim() === ''">{{ $C['feedback']['button'] }}</button>
+                        @endif
+                        @error('feedback') <p class="error">{{ $message }}</p> @enderror
+                    </div>
+                @endif
+                <div class="play-foot">
+                    @if ($viewOnly)
+                        <a href="{{ $stepUrl(3) }}" class="btn">{{ $C['back'] }}</a>
+                    @else
+                        <button name="to_step" value="3" class="btn">{{ $C['back'] }}</button>
+                        <button name="after" value="next" class="btn btn-main">{{ $nextDecision ? $t($R['next_year'], ['year' => $nextDecision]) : $R['to_replay'] }}</button>
+                    @endif
+                </div>
+            </form>
+        @endif
+    </div>
+
+    @if (! $viewOnly && ! empty($tour))
+        @include('ashby.tour', ['name' => 'participant', 'steps' => $tour, 'words' => $tourWords])
+    @endif
+</x-site>

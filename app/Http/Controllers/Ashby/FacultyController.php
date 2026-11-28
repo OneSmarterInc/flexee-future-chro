@@ -19,6 +19,7 @@ use App\Models\TeamYear;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\View\View;
 use Inertia\Inertia;
 use Inertia\Response;
 use RuntimeException;
@@ -184,14 +185,15 @@ class FacultyController extends Controller
     }
 
     /** The participant's screen for one team and year, view only. */
-    public function asTeam(Request $request, Section $section, Team $team, int $year, PlayController $play): Response
+    public function asTeam(Request $request, Section $section, Team $team, int $year, PlayController $play): View
     {
         $this->staff($request, $section);
         abort_unless($team->section_id === $section->id, 404);
         $row = TeamYear::query()->where('team_id', $team->id)->where('year', $year)->first();
         abort_if($row === null, 404);
+        $props = $play->playProps($team, $row, $year, '', viewOnly: true);
 
-        return Inertia::render('ashby/Play', $play->playProps($team, $row, $year, '', viewOnly: true));
+        return view('ashby.play', $props + ['step' => PlayController::step($request, (bool) $props['confirmed']), 'teamId' => $team->id, 'tour' => null, 'tourWords' => []]);
     }
 
     private function attempt(callable $action, ?Section $section = null, ?int $year = null): RedirectResponse

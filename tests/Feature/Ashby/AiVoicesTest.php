@@ -11,6 +11,7 @@ use App\Models\TableMessage;
 use App\Models\TeamYear;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Testing\Fluent\AssertableJson;
 use Inertia\Testing\AssertableInertia as Assert;
 use Tests\TestCase;
 
@@ -59,7 +60,7 @@ class AiVoicesTest extends TestCase
         $this->assertSame('ai', $m->source);
         $this->assertNull($m->dropped_reason);
         $this->assertStringStartsWith('I brought the plan', $m->answer);
-        $this->get('/play/2027')->assertInertia(fn (Assert $p) => $p->where('people.1.messages.0.ai', true));
+        $this->get('/play/2027')->assertPage(fn (AssertableJson $p) => $p->where('people.1.messages.0.ai', true));
         $this->assertStringContainsString('Claire Whitman, CFO of Ashby Calder', $this->stub->calls[0]['system']);
     }
 
@@ -96,7 +97,7 @@ class AiVoicesTest extends TestCase
         $this->assertStringContainsString('$8.4 million', $m->answer);
         $this->assertSame('It left out the figure it had to give ($8.4 million).', $m->dropped_reason);
         $this->actingAs($instructor)->get("/faculty/{$section->id}/2027")->assertInertia(fn (Assert $p) => $p->where('teams.0.ai_notes.0.note', $m->dropped_reason));
-        $this->actingAs($seats['talent'])->get('/play/2027')->assertInertia(fn (Assert $p) => $p->missing('people.1.messages.0.dropped_reason'));
+        $this->actingAs($seats['talent'])->get('/play/2027')->assertPage(fn (AssertableJson $p) => $p->missing('people.1.messages.0.dropped_reason'));
     }
 
     public function test_each_guardrail_drops_a_bad_answer_and_the_team_gets_the_fixed_reply(): void
@@ -160,7 +161,7 @@ class AiVoicesTest extends TestCase
         $this->assertStringContainsString('In 2028: profit $', $this->stub->calls[0]['system']);
         $this->post('/play/2027/feedback')->assertSessionHasErrors('feedback');
         $this->assertCount(1, $this->stub->calls, 'Once per year.');
-        $this->get('/play/2027')->assertInertia(fn (Assert $p) => $p->where('feedback.text', $row->feedback)->where('feedback.tried', true));
+        $this->get('/play/2027')->assertPage(fn (AssertableJson $p) => $p->where('feedback.text', $row->feedback)->where('feedback.tried', true));
     }
 
     public function test_the_class_reading_and_debrief_are_for_the_instructor_once_every_team_is_in(): void
