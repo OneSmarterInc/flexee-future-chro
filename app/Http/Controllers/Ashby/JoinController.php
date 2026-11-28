@@ -12,8 +12,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rules\Password;
 use Illuminate\Validation\ValidationException;
-use Inertia\Inertia;
-use Inertia\Response;
+use Illuminate\View\View;
 use RuntimeException;
 
 /**
@@ -23,7 +22,7 @@ class JoinController extends Controller
 {
     public function __construct(private readonly ContentPack $content, private readonly Roster $roster) {}
 
-    public function show(Request $request, string $code): Response
+    public function show(Request $request, string $code): View
     {
         $section = $this->section($code);
         $common = $this->content->file('common');
@@ -37,7 +36,7 @@ class JoinController extends Controller
             $blocked = $words['full'];
         }
 
-        return Inertia::render('ashby/Join', [
+        return view('ashby.join', [
             'code' => $code,
             'title' => $this->fill((string) $words['title'], $vars),
             'intro' => $this->fill((string) $words['intro'], $vars),

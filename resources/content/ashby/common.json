@@ -124,5 +124,12 @@
         "delete_title": "Delete your account",
         "delete_lead": "This removes your login for good. Type your password to confirm.",
         "delete": "Delete my account"
+    },
+    "welcome": {
+        "tagline": "Ashby Calder, 2027 to 2035",
+        "headline": "Lead the people of a 2,000-person firm through nine years of AI.",
+        "lead": "You're the people leadership team of Ashby Calder, an audit, tax and advisory firm. You decide how work is split between people and AI, how the firm keeps growing experts and leaders, and how AI is checked. Nobody knows how fast AI will move. At the end, you see your plan replayed in three possible futures.",
+        "go_on": "Go on",
+        "sign_in": "Sign in"
     }
 }

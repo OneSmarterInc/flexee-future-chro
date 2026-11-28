@@ -137,7 +137,7 @@ class RosterTest extends TestCase
         $this->assertSame([], $this->seats($a));
 
         $this->post("/faculty/{$section->id}/roster/people/{$one->id}/pause", ['paused' => true]);
-        $this->actingAs($one)->get('/play')->assertInertia(fn (Assert $p) => $p->component('ashby/NoTeam')->where('message', 'Your place in this class is paused. Ask your instructor.'));
+        $this->actingAs($one)->get('/play')->assertViewIs('ashby.message')->assertViewHas('message', 'Your place in this class is paused. Ask your instructor.');
         $this->get('/play/2027')->assertForbidden();
         $this->actingAs($instructor)->post("/faculty/{$section->id}/roster/people/{$one->id}/pause", ['paused' => false]);
         $this->actingAs($one)->get('/play')->assertRedirect('/play/2027');
@@ -147,7 +147,7 @@ class RosterTest extends TestCase
 
         $this->post("/faculty/{$section->id}/roster/people/{$one->id}/remove");
         $this->assertSame(0, Enrolment::query()->count());
-        $this->actingAs($one)->get('/play')->assertInertia(fn (Assert $p) => $p->component('ashby/NoTeam'));
+        $this->actingAs($one)->get('/play')->assertViewIs('ashby.message');
     }
 
     public function test_teams_can_be_added_renamed_and_deleted_only_when_empty_and_unplayed(): void
@@ -173,14 +173,14 @@ class RosterTest extends TestCase
         $this->assertSame(10, strlen($code));
         auth()->logout();
 
-        $this->get("/join/{$code}")->assertOk()->assertInertia(fn (Assert $p) => $p->component('ashby/Join')->where('title', 'Join Workshop')->where('blocked', null));
+        $this->get("/join/{$code}")->assertOk()->assertViewIs('ashby.join')->assertViewHas('title', 'Join Workshop')->assertViewHas('blocked', null)->assertSee('Join Workshop');
         $this->post("/join/{$code}", ['name' => 'Jo', 'email' => 'jo@example.edu', 'password' => 'Long-pass-123', 'password_confirmation' => 'nope'])->assertSessionHasErrors('password');
         $this->post("/join/{$code}", ['name' => 'Jo', 'email' => 'jo@example.edu', 'password' => 'Long-pass-123', 'password_confirmation' => 'Long-pass-123'])->assertRedirect('/play');
         $this->assertAuthenticated();
         $jo = User::query()->where('email', 'jo@example.edu')->firstOrFail();
         $this->assertTrue($jo->isStudent());
         $this->assertTrue(Enrolment::query()->where('section_id', $section->id)->where('user_id', $jo->id)->exists());
-        $this->get('/play')->assertInertia(fn (Assert $p) => $p->component('ashby/NoTeam')->where('message', "You're not on a team yet. Your instructor will place you on one."));
+        $this->get('/play')->assertViewIs('ashby.message')->assertViewHas('message', "You're not on a team yet. Your instructor will place you on one.");
 
         // A participant who already has a sign-in joins with one click; an instructor is turned away.
         $other = User::factory()->create();
@@ -201,7 +201,7 @@ class RosterTest extends TestCase
         $this->post("/faculty/{$section->id}/roster/join-code");
         $code = (string) $section->fresh()?->join_code;
         auth()->logout();
-        $this->get("/join/{$code}")->assertInertia(fn (Assert $p) => $p->where('blocked', 'This class is full. Ask your instructor.'));
+        $this->get("/join/{$code}")->assertViewHas('blocked', 'This class is full. Ask your instructor.')->assertSee('This class is full. Ask your instructor.');
         $this->post("/join/{$code}", ['name' => 'Late', 'email' => 'late@example.edu', 'password' => 'Long-pass-123', 'password_confirmation' => 'Long-pass-123'])->assertSessionHasErrors('join');
         $this->assertSame(1, Enrolment::query()->count());
     }

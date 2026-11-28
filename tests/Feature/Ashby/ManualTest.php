@@ -81,16 +81,17 @@ class ManualTest extends TestCase
     public function test_participants_read_their_manual_and_staff_read_both(): void
     {
         ['seats' => $seats] = $this->makeClass();
-        $this->actingAs($seats['talent'])->get('/help')->assertOk()->assertInertia(fn (Assert $p) => $p
-            ->component('ashby/Help')
-            ->where('audience', 'participant')
-            ->where('sections', fn ($s) => collect($s)->every(fn ($x) => $x['for'] === 'participant'))
-            ->where('sections.1.body.0', fn ($t) => str_contains((string) $t, 'You have 15 minutes at the table'))
-            ->has('changes'));
+        $this->actingAs($seats['talent'])->get('/help')->assertOk()
+            ->assertViewIs('ashby.help')
+            ->assertViewHas('audience', 'participant')
+            ->assertViewHas('sections', fn ($s) => collect($s)->every(fn ($x) => $x['for'] === 'participant'))
+            ->assertViewHas('sections', fn ($s) => str_contains((string) $s[1]['body'][0], 'You have 15 minutes at the table'))
+            ->assertViewHas('changes')
+            ->assertSee('You have 15 minutes at the table');
         $this->get('/faculty/help')->assertForbidden();
-        $this->actingAs(User::factory()->create(['role' => User::ROLE_FACULTY]))->get('/faculty/help')->assertOk()->assertInertia(fn (Assert $p) => $p
-            ->where('audience', 'instructor')
-            ->where('sections', fn ($s) => collect($s)->contains(fn ($x) => $x['id'] === 'teach-2032')));
+        $this->actingAs(User::factory()->create(['role' => User::ROLE_FACULTY]))->get('/faculty/help')->assertOk()
+            ->assertViewHas('audience', 'instructor')
+            ->assertViewHas('sections', fn ($s) => collect($s)->contains(fn ($x) => $x['id'] === 'teach-2032'));
     }
 
     public function test_the_welcome_tour_shows_once(): void
