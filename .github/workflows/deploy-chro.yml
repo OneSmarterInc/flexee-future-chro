@@ -145,8 +145,6 @@ jobs:
           APP_DIR="$HOME/public_html/chro.flexee.org"
           STAGING_DIR="$HOME/tmp/chro/$RELEASE_SHA"
 
-          FILEINFO="/opt/alt/php84/usr/lib64/php/modules/fileinfo.so"
-
           BUILD_TMP="$APP_DIR/public/build.deploy-$RELEASE_SHA"
           BUILD_PREVIOUS="$APP_DIR/public/build.previous-$RELEASE_SHA"
 
@@ -154,7 +152,8 @@ jobs:
 
           test -f .env
           test -f "$STAGING_DIR/public-build.tar.gz"
-          test -f "$FILEINFO"
+          # fileinfo is on in GoDaddy's PHP settings (LW-D8); stop if it ever goes off.
+          php -m | grep -qi '^fileinfo$'
 
           # The commit that is live now, so a failed deployment can go back to it.
           PREVIOUS_SHA="$(git rev-parse HEAD)"
@@ -177,7 +176,7 @@ jobs:
             # Migrations that already ran are not undone: send the log to Claude.
             if [ "$DEPLOY_DONE" != "1" ] && [ "$(git rev-parse HEAD)" != "$PREVIOUS_SHA" ]; then
               git checkout --force "$PREVIOUS_SHA" || true
-              php -d extension="$FILEINFO" /usr/local/lib/composer/composer.phar install \
+              php /usr/local/lib/composer/composer.phar install \
                 --no-dev --prefer-dist --no-interaction --optimize-autoloader || true
               php artisan optimize:clear || true
               echo "Deployment failed. Code is back on $PREVIOUS_SHA."
@@ -195,8 +194,8 @@ jobs:
           git cat-file -e "${RELEASE_SHA}^{commit}"
           git checkout --force "$RELEASE_SHA"
 
-          # Install production dependencies using PHP 8.4 fileinfo.
-          php -d extension="$FILEINFO" \
+          # Install production dependencies.
+          php \
             /usr/local/lib/composer/composer.phar \
             install \
             --no-dev \
