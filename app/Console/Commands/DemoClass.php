@@ -18,20 +18,22 @@ use Illuminate\Support\Str;
  */
 class DemoClass extends Command
 {
+    use ReadsOptions;
+
     protected $signature = 'ashby:demo-class {--future=complement : rapid, complement or constrained} {--teams=4 : how many teams of four seats} {--length=slice : slice (2027, 2029, 2031) or full (every year to 2034)} {--domain=example.test : the e-mail domain for the four logins}';
 
     protected $description = 'Make a practice class with an instructor and teams of four seats, and print a random password for each login';
 
     public function handle(): int
     {
-        $future = (string) $this->option('future');
+        $future = $this->textOption('future');
         if (! in_array($future, ModelData::FUTURES, true)) {
             $this->error('The future must be one of: '.implode(', ', ModelData::FUTURES).'.');
 
             return self::FAILURE;
         }
-        $teams = max(1, min(12, (int) $this->option('teams')));
-        $length = (string) $this->option('length') === 'full' ? 'full' : 'slice';
+        $teams = max(1, min(12, (int) $this->textOption('teams', '4')));
+        $length = $this->textOption('length') === 'full' ? 'full' : 'slice';
         $tag = Str::lower(Str::random(6));
         $logins = [];
 
@@ -60,7 +62,7 @@ class DemoClass extends Command
         $password = Str::password(16, symbols: false);
         $user = User::query()->create([
             'name' => $name,
-            'email' => $local.'@'.$this->option('domain'),
+            'email' => $local.'@'.$this->textOption('domain', 'example.test'),
             'password' => Hash::make($password),
             'role' => $role,
         ]);

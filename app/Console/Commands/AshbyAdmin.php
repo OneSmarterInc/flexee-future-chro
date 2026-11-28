@@ -14,20 +14,22 @@ use RuntimeException;
  */
 class AshbyAdmin extends Command
 {
+    use ReadsOptions;
+
     protected $signature = 'ashby:admin {--email= : The administrator\'s own email address} {--name=Administrator : The administrator\'s name}';
 
     protected $description = 'Create an administrator login (random password, shown once)';
 
     public function handle(ClassFactory $factory): int
     {
-        $email = Str::lower(trim((string) $this->option('email')));
+        $email = Str::lower(trim($this->textOption('email')));
         if (filter_var($email, FILTER_VALIDATE_EMAIL) === false) {
             $this->error('Give the email with --email=name@example.edu');
 
             return self::FAILURE;
         }
         try {
-            $made = $factory->login((string) $this->option('name'), $email, User::ROLE_ADMIN);
+            $made = $factory->login($this->textOption('name'), $email, User::ROLE_ADMIN);
         } catch (RuntimeException) {
             $this->error('That email already has a login.');
 
