@@ -18,14 +18,14 @@ class PlayFlowTest extends TestCase
     {
         $this->actingAs(User::factory()->create())->get('/play')
             ->assertOk()
-            ->assertInertia(fn (Assert $page) => $page->component('ashby/NoTeam'));
+            ->assertViewIs('ashby.message');
     }
 
     public function test_a_team_waits_until_its_instructor_opens_2027(): void
     {
         ['seats' => $seats] = $this->makeClass(openThrough: 2026);
         $this->actingAs($seats['chro'])->get('/play')->assertOk()
-            ->assertInertia(fn (Assert $page) => $page->component('ashby/NoTeam')->where('message', "Your instructor hasn't opened 2027 yet."));
+            ->assertViewIs('ashby.message')->assertViewHas('message', "Your instructor hasn't opened 2027 yet.");
         $this->get('/play/2027')->assertNotFound();
     }
 

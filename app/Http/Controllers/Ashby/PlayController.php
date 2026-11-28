@@ -19,6 +19,7 @@ use App\Models\TeamYear;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\View\View;
 use Inertia\Inertia;
 use Inertia\Response;
 use RuntimeException;
@@ -38,17 +39,17 @@ class PlayController extends Controller
     ) {}
 
     /** Sends a participant to the first year they still have to play, or to the replay. */
-    public function home(Request $request): RedirectResponse|Response
+    public function home(Request $request): RedirectResponse|View
     {
         $team = $this->team($request);
         if ($team === null) {
             $words = $this->content->file('common');
 
-            return Inertia::render('ashby/NoTeam', ['words' => $words, 'message' => (string) $words['no_team']]);
+            return view('ashby.message', ['message' => (string) $words['no_team']]);
         }
         $words = $this->content->file('common');
         if ($this->paused($request, $team)) {
-            return Inertia::render('ashby/NoTeam', ['words' => $words, 'message' => (string) $words['paused']]);
+            return view('ashby.message', ['message' => (string) $words['paused']]);
         }
         foreach ($this->state->years($team) as $year) {
             if (! $year['confirmed']) {
@@ -56,7 +57,7 @@ class PlayController extends Controller
                     $at = Calendar::opensLabel($team->section, $year['year']);
                     $text = $at === null ? (string) $words['waiting'] : (string) $words['waiting_at'];
 
-                    return Inertia::render('ashby/NoTeam', ['words' => $words, 'message' => str_replace(['{year}', '{time}'], [(string) $year['year'], (string) $at], $text)]);
+                    return view('ashby.message', ['message' => str_replace(['{year}', '{time}'], [(string) $year['year'], (string) $at], $text)]);
                 }
 
                 return to_route('play.year', ['year' => $year['year']]);

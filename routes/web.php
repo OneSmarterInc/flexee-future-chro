@@ -8,9 +8,8 @@ use App\Http\Controllers\Ashby\PlayController;
 use App\Http\Controllers\Ashby\RosterController;
 use App\Http\Controllers\Reporting\ReportingConsentController;
 use Illuminate\Support\Facades\Route;
-use Inertia\Inertia;
 
-Route::get('/', fn () => Inertia::render('Welcome'))->name('home');
+Route::view('/', 'welcome')->name('home');
 
 // Connecting the reporting connector in Claude. Only administrators can approve.
 Route::middleware(['auth', 'reporting.enabled'])->group(function () {

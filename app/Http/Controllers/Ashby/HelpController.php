@@ -8,8 +8,7 @@ use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Inertia\Inertia;
-use Inertia\Response;
+use Illuminate\View\View;
 
 /**
  * Help (H1): the participant manual for everyone, the instructor manual for staff, questions and what changed.
@@ -20,12 +19,12 @@ class HelpController extends Controller
 
     public function __construct(private readonly Manual $manual, private readonly ContentPack $content) {}
 
-    public function participant(Request $request): Response
+    public function participant(Request $request): View
     {
         return $this->page($request, 'participant');
     }
 
-    public function instructor(Request $request): Response
+    public function instructor(Request $request): View
     {
         $user = $request->user();
         abort_unless($user instanceof User && ($user->isFaculty() || $user->isAdmin()), 403);
@@ -44,11 +43,11 @@ class HelpController extends Controller
         return back();
     }
 
-    private function page(Request $request, string $audience): Response
+    private function page(Request $request, string $audience): View
     {
         $user = $request->user();
 
-        return Inertia::render('ashby/Help', [
+        return view('ashby.help', [
             'audience' => $audience,
             'sections' => $this->manual->sections($audience),
             'questions' => $this->manual->questions($audience),
