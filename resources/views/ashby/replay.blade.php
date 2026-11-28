@@ -1,0 +1,55 @@
+@php
+    $C = $words['common'];
+    $W = $words['replay'];
+    $t = fn (string $text, array $vars = []): string => strtr($text, collect($vars)->mapWithKeys(fn ($v, $k) => ['{'.$k.'}' => (string) $v])->all());
+    $money = fn (float $m): string => ($m < 0 ? '−$' : '$').number_format(abs($m), 1).'M';
+    $bars = collect($replay['reference'])->put('you', $replay['judgment'])->sortDesc();
+    $copyText = collect($paragraphs)->map(fn ($p, $y) => $y.': '.($p ?? ''))->join("\n\n");
+@endphp
+<x-site :title="$W['title']" :sub="$C['company'].' · '.$team['name']">
+    <div class="play">
+        <h1>{{ $W['title'] }}</h1>
+        <p>{{ $t($W['happened'], ['future' => $W['futures'][$future]]) }}</p>
+        <div class="overflow-x-auto">
+            <table class="play-table">
+                <thead><tr>@foreach ($W['columns'] as $i => $c)<th @class(['n' => $i > 0])>{{ $c }}</th>@endforeach</tr></thead>
+                <tbody>
+                    @foreach ($replay['futures'] as $f => $x)
+                        <tr>
+                            <td>{{ $W['futures'][$f] }} @if ($f === $future)<small class="soft">{{ $W['happened_tag'] }}</small>@endif</td>
+                            <td class="n">{{ $money((float) $x['cum_profit_m']) }}</td>
+                            <td class="n">{{ number_format((float) $x['end_bench'], 2) }}</td>
+                            <td class="n">{{ round((float) $x['end_trust']) }}</td>
+                            <td class="n"><b>{{ number_format((float) $x['overall'], 1) }}</b></td>
+                        </tr>
+                    @endforeach
+                </tbody>
+            </table>
+        </div>
+        <p class="soft mt-2">{{ $W['overall_note'] }}</p>
+        <h2>{{ $t($W['judgment_title'], ['value' => number_format((float) $replay['judgment'], 1)]) }}</h2>
+        <p>{{ $W['judgment_body'] }}</p>
+        <div class="card">
+            @foreach ($bars as $k => $v)
+                <div class="my-1.5 flex items-center gap-2.5">
+                    <span @class(['flex-[0_0_120px]', 'font-extrabold' => $k === 'you'])>{{ $W['teams'][$k] }}</span>
+                    <span class="relative h-[22px] flex-1 rounded bg-[#f6f7f8]">
+                        <span @class(['absolute inset-y-0 left-0 rounded', 'bg-[#ffd84a]' => $k === 'you', 'bg-[#e3e6ea]' => $k !== 'you'])
+                            style="width: {{ max(2, ((float) $v / 80) * 100) }}%"></span>
+                    </span>
+                    <b class="flex-[0_0_48px] text-right">{{ number_format((float) $v, 1) }}</b>
+                </div>
+            @endforeach
+            <p class="soft text-[13px]">{{ $W['teams_note'] }}</p>
+        </div>
+        <h2>{{ $W['paragraphs_title'] }}</h2>
+        @foreach ($paragraphs as $y => $p)
+            <p><b>{{ $y }}:</b> {{ $p ?: $W['none_written'] }}</p>
+        @endforeach
+        <div x-data="{ said: '' }" class="flex items-center gap-2.5">
+            <button type="button" class="btn btn-main"
+                x-on:click="navigator.clipboard.writeText(@js($copyText)).then(() => said = @js($W['copied']), () => said = @js($W['copy_failed']))">{{ $W['copy'] }}</button>
+            <span class="soft text-[13px]" x-text="said"></span>
+        </div>
+    </div>
+</x-site>
