@@ -12,7 +12,6 @@ use App\Models\TeamYear;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Testing\Fluent\AssertableJson;
-use Inertia\Testing\AssertableInertia as Assert;
 use Tests\TestCase;
 
 /**
@@ -96,7 +95,7 @@ class AiVoicesTest extends TestCase
         $this->assertSame('fixed', $m->source);
         $this->assertStringContainsString('$8.4 million', $m->answer);
         $this->assertSame('It left out the figure it had to give ($8.4 million).', $m->dropped_reason);
-        $this->actingAs($instructor)->get("/faculty/{$section->id}/2027")->assertInertia(fn (Assert $p) => $p->where('teams.0.ai_notes.0.note', $m->dropped_reason));
+        $this->actingAs($instructor)->get("/faculty/{$section->id}/2027")->assertPage(fn (AssertableJson $p) => $p->where('teams.0.ai_notes.0.note', $m->dropped_reason));
         $this->actingAs($seats['talent'])->get('/play/2027')->assertPage(fn (AssertableJson $p) => $p->missing('people.1.messages.0.dropped_reason'));
     }
 
@@ -138,7 +137,7 @@ class AiVoicesTest extends TestCase
         $section->staff()->attach($instructor->id, ['role' => 'owner']);
         $this->actingAs($seats['chro'])->post("/faculty/{$section->id}/ai", ['feature' => 'table', 'on' => false])->assertForbidden();
         $this->actingAs($instructor)->post("/faculty/{$section->id}/ai", ['feature' => 'table', 'on' => false])->assertSessionHasNoErrors();
-        $this->get("/faculty/{$section->id}")->assertInertia(fn (Assert $p) => $p->where('ai.available', true)->where('ai.features.0.id', 'table')->where('ai.features.0.on', false)->where('ai.features.1.on', true));
+        $this->get("/faculty/{$section->id}")->assertPage(fn (AssertableJson $p) => $p->where('ai.available', true)->where('ai.features.0.id', 'table')->where('ai.features.0.on', false)->where('ai.features.1.on', true));
         $this->actingAs($seats['talent']);
         $m = $this->ask('claire', 'Why this plan?');
         $this->assertSame('fixed', $m->source);
@@ -187,7 +186,7 @@ class AiVoicesTest extends TestCase
         $this->post("/faculty/{$section->id}/debrief")->assertSessionHasNoErrors();
         $this->assertSame(trim($debrief), $section->fresh()?->debrief);
         $this->assertStringContainsString('class ran in the rapid future', $this->stub->calls[1]['system']);
-        $this->get("/faculty/{$section->id}/2031")->assertInertia(fn (Assert $p) => $p->where('ai.debrief.text', trim($debrief)));
+        $this->get("/faculty/{$section->id}/2031")->assertPage(fn (AssertableJson $p) => $p->where('ai.debrief.text', trim($debrief)));
     }
 
     public function test_the_live_check_runs_one_question_through_the_checks(): void

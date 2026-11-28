@@ -5,13 +5,14 @@ namespace Tests\Feature\Ashby;
 use App\Ashby\Engine\AshbyEngine;
 use App\Ashby\Engine\ModelData;
 use App\Ashby\Game\ReferenceTeams;
+use App\Livewire\Ashby\BoardTeams;
 use App\Models\Section;
 use App\Models\Team;
 use App\Models\TeamYear;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Testing\Fluent\AssertableJson;
-use Inertia\Testing\AssertableInertia as Assert;
+use Livewire\Livewire;
 use Tests\TestCase;
 use Tests\Unit\Ashby\EngineFixtureTest;
 
@@ -49,8 +50,8 @@ class FacultyBoardTest extends TestCase
         $board = "/faculty/{$section->id}";
 
         $this->actingAs($instructor)->get('/dashboard')->assertRedirect('/faculty');
-        $this->get('/faculty')->assertOk()->assertInertia(fn (Assert $p) => $p->component('ashby/faculty/Home')->has('sections', 1));
-        $this->get($board)->assertOk()->assertInertia(fn (Assert $p) => $p->component('ashby/faculty/Board')->where('year', 2027)->where('years.0.state', 'not_open')->has('teams', 4));
+        $this->get('/faculty')->assertOk()->assertPage(fn (AssertableJson $p) => $p->has('sections', 1));
+        $this->get($board)->assertOk()->assertPage(fn (AssertableJson $p) => $p->where('year', 2027)->where('years.0.state', 'not_open')->has('teams', 4));
 
         // 2027 needs a future first.
         $this->post("{$board}/years/2027/open")->assertSessionHasErrors('board');
@@ -71,14 +72,14 @@ class FacultyBoardTest extends TestCase
                 $this->actingAs($teams[$name]['chro'])->post("/play/{$year}/confirm", ReferenceTeams::cards($name)[$year])->assertRedirect("/play/{$year}?step=4");
             }
             $this->actingAs($teams['waiter']['chro'])->get("/play/{$year}")->assertOk();
-            $this->actingAs($instructor)->get("{$board}/{$year}")->assertInertia(fn (Assert $p) => $p
+            $this->actingAs($instructor)->get("{$board}/{$year}")->assertPage(fn (AssertableJson $p) => $p
                 ->where('years.'.array_search($year, [2027, 2029, 2031], true).'.state', 'open')
                 ->where('teams.0.status', 'confirmed')
                 ->where('teams.0.confirmed_by', 'Chief HR Officer')
                 ->where('teams.3.status', 'at_table')
                 ->where('panel.confirmed', 3));
             $this->post("{$board}/years/{$year}/close")->assertRedirect("{$board}/{$year}");
-            $this->get("{$board}/{$year}")->assertInertia(fn (Assert $p) => $p
+            $this->get("{$board}/{$year}")->assertPage(fn (AssertableJson $p) => $p
                 ->where('teams.3.status', 'confirmed')
                 ->where('teams.3.closed_by_staff', true)
                 ->where('panel.confirmed', 4));
@@ -89,7 +90,7 @@ class FacultyBoardTest extends TestCase
 
         // The replay on the board gives each team the reference team's judgment.
         $engine = new AshbyEngine(new ModelData);
-        $this->get("{$board}/2031")->assertInertia(function (Assert $p) use ($engine) {
+        $this->get("{$board}/2031")->assertPage(function (AssertableJson $p) use ($engine) {
             $p->has('replay.teams', 4)->has('replay.reference', 4);
             foreach (ReferenceTeams::NAMES as $i => $name) {
                 $expected = EngineFixtureTest::fixture($name)['judgment'];
@@ -109,7 +110,7 @@ class FacultyBoardTest extends TestCase
         ['section' => $section, 'instructor' => $instructor, 'teams' => $teams] = $this->classOfFour();
         $section->update(['future' => 'rapid', 'open_through' => 2027]);
         $this->actingAs($teams['cutter']['chro'])->post('/play/2027/confirm', ReferenceTeams::cards('cutter')[2027])->assertRedirect();
-        $this->actingAs($instructor)->get("/faculty/{$section->id}/2027")->assertInertia(fn (Assert $p) => $p
+        $this->actingAs($instructor)->get("/faculty/{$section->id}/2027")->assertPage(fn (AssertableJson $p) => $p
             ->where('teams.2.threads.0.id', 'offers')
             ->where('teams.2.threads.0.value', '81 offers to graduates')
             ->where('teams.2.threads.0.seen', null)
@@ -150,7 +151,7 @@ class FacultyBoardTest extends TestCase
         $response = $this->actingAs($instructor)->post('/faculty/sample', ['future' => 'constrained']);
         $section = Section::query()->firstOrFail();
         $response->assertRedirect("/faculty/{$section->id}/2031");
-        $this->get("/faculty/{$section->id}/2031")->assertInertia(fn (Assert $p) => $p
+        $this->get("/faculty/{$section->id}/2031")->assertPage(fn (AssertableJson $p) => $p
             ->where('section.future', 'constrained')
             ->has('teams', 4)
             ->where('teams.0.name', 'Builder')
@@ -161,5 +162,20 @@ class FacultyBoardTest extends TestCase
             ->where('viewOnly', true)
             ->where('confirmed', true)
             ->has('results.years', 2));
+    }
+
+    public function test_the_live_teams_table_is_for_staff_and_follows_the_teams(): void
+    {
+        ['section' => $section, 'instructor' => $instructor, 'teams' => $teams] = $this->classOfFour();
+        $section->update(['future' => 'rapid', 'open_through' => 2027]);
+
+        $this->actingAs($teams['builder']['chro']);
+        Livewire::test(BoardTeams::class, ['sectionId' => $section->id, 'year' => 2027])->assertForbidden();
+
+        $this->post('/play/2027/confirm', ReferenceTeams::cards('builder')[2027])->assertRedirect();
+        $this->actingAs($instructor);
+        Livewire::test(BoardTeams::class, ['sectionId' => $section->id, 'year' => 2027])
+            ->assertSee('Confirmed by Chief HR Officer')
+            ->assertSee('0 / 1');
     }
 }

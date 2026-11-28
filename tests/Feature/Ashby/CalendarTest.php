@@ -10,7 +10,7 @@ use App\Models\User;
 use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Artisan;
-use Inertia\Testing\AssertableInertia as Assert;
+use Illuminate\Testing\Fluent\AssertableJson;
 use Tests\TestCase;
 
 class CalendarTest extends TestCase
@@ -43,7 +43,7 @@ class CalendarTest extends TestCase
         $team->members()->attach($chro->id, ['seat' => 'chro']);
 
         $this->actingAs($instructor)->post("/faculty/{$section->id}/calendar/fill", ['first' => '2027-01-11T18:30'])->assertSessionHasNoErrors();
-        $this->get("/faculty/{$section->id}")->assertInertia(fn (Assert $p) => $p
+        $this->get("/faculty/{$section->id}")->assertPage(fn (AssertableJson $p) => $p
             ->where('calendar.2027.opens_at', '2027-01-11T18:30')
             ->where('calendar.2029.opens_at', '2027-01-18T18:30')
             ->where('calendar.2031.closes_at', '2027-01-31T18:30'));

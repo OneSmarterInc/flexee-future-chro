@@ -20,8 +20,6 @@ use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
-use Inertia\Inertia;
-use Inertia\Response;
 use RuntimeException;
 
 /**
@@ -42,12 +40,12 @@ class FacultyController extends Controller
         private readonly Manual $manual,
     ) {}
 
-    public function home(Request $request): Response
+    public function home(Request $request): View
     {
         $user = $this->staffUser($request);
         $sections = $user->isAdmin() ? Section::query()->withCount('teams')->orderByDesc('id')->get() : $user->sections()->withCount('teams')->orderByDesc('sections.id')->get();
 
-        return Inertia::render('ashby/faculty/Home', [
+        return view('ashby.faculty.home', [
             'sections' => $sections->map(fn (Section $s): array => ['id' => $s->id, 'name' => $s->name, 'teams' => (int) $s->getAttribute('teams_count')])->values()->all(),
             'futures' => ModelData::FUTURES,
             'words' => $this->words(),
@@ -63,7 +61,7 @@ class FacultyController extends Controller
         return to_route('faculty.board', ['section' => $section->id, 'year' => $section->lastYear()]);
     }
 
-    public function show(Request $request, Section $section, ?int $year = null): Response
+    public function show(Request $request, Section $section, ?int $year = null): View
     {
         $this->staff($request, $section);
         $year ??= $this->currentYear($section);
@@ -74,7 +72,7 @@ class FacultyController extends Controller
         $user = $this->staffUser($request);
         $classes = $user->isAdmin() ? Section::query()->orderByDesc('id')->get(['id', 'name']) : $user->sections()->orderByDesc('sections.id')->get(['sections.id', 'sections.name']);
 
-        return Inertia::render('ashby/faculty/Board', [
+        return view('ashby.faculty.board', [
             'section' => [
                 'id' => $section->id, 'name' => $section->name, 'future' => $section->future, 'future_drawn' => $section->future_drawn,
                 'future_locked' => $this->board->anyConfirmed($section), 'format' => $section->format, 'timezone' => $section->timezone,
