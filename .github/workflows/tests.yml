@@ -42,14 +42,8 @@ jobs:
       - name: Install frontend dependencies
         run: npm ci
 
-      - name: Generate Wayfinder routes
-        run: php artisan wayfinder:generate --with-form
-
       - name: Check frontend code
         run: npm run check
-
-      - name: Check TypeScript types
-        run: npm run types:check
 
       - name: Build frontend assets
         run: npm run build
@@ -137,14 +131,8 @@ jobs:
       - name: Install frontend dependencies
         run: npm ci
 
-      - name: Generate Wayfinder routes
-        run: php artisan wayfinder:generate --with-form
-
       - name: Check frontend code
         run: npm run check
-
-      - name: Check TypeScript types
-        run: npm run types:check
 
       - name: Build frontend assets
         run: npm run build
@@ -215,14 +203,8 @@ jobs:
       - name: Install frontend dependencies
         run: npm ci
 
-      - name: Generate Wayfinder routes
-        run: php artisan wayfinder:generate --with-form
-
       - name: Check frontend code
         run: npm run check
-
-      - name: Check TypeScript types
-        run: npm run types:check
 
       - name: Build frontend assets
         run: npm run build

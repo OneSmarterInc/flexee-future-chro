@@ -48,3 +48,15 @@ Each PR keeps the words and the layout the same as now. Each one passes the full
 3. The reference teams play through the new pages and reach the same judgments: builder 67.9, waiter 59.8, middle 53.1, cutter 21.9.
 4. A look at each new page on the live site after the deploy, at desktop width and at 390 px.
 5. After PR 7: `ashby:verify --database` on the server, then a full rehearsal.
+
+## As built (28 Nov 2026)
+
+All seven PRs merged and deployed: #18 (sign-in, settings, deploy waits for migration review), #20 (welcome, join, messages, help), #21 (play page; the table is a Livewire component), #22 (replay), #23 (faculty home and board; the teams table is a Livewire component), #24 (admin and roster), and PR 7, which removed Vue, Inertia, TypeScript, Wayfinder and the starter-kit components. fileinfo comes from GoDaddy's PHP settings (#19).
+
+What we learned, for the next sim:
+
+- Keep the POST routes and change only what the page renders. The reference teams play through the same routes, so the engine checks never moved.
+- `assertPage` (in `tests/TestCase.php`) checks a Blade page's data with the same dot paths the Inertia tests used, so page tests moved one for one.
+- In Blade, don't mix the one-line `@php(...)` with a later `@php ... @endphp` block in the same file: the compiler pairs them wrongly. Use the block form.
+- Livewire polling suits a table that changes on its own (teammates' questions, the board's team rows), but not a form someone is typing into; those stay plain forms.
+- The local workspace runs PHP 8.3, so two tests that assert a 409 fail there only; CI on PHP 8.4 is the judge.
