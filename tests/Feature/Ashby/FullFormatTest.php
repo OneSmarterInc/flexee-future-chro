@@ -50,7 +50,7 @@ class FullFormatTest extends TestCase
             $this->get('/play/2028')->assertPage(fn (AssertableJson $p) => $p->has('results.years', 1)->where('results.years.0.year', 2028));
             $this->get('/play/2034')->assertPage(fn (AssertableJson $p) => $p->has('results.years', 2)->where('results.years.1.year', 2035));
             $this->get('/play')->assertRedirect('/play/replay');
-            $this->get('/play/replay')->assertInertia(fn (Assert $p) => $p->where('replay.judgment', fn ($j) => abs((float) $j - (float) $fixture['judgment']) < 1e-6));
+            $this->get('/play/replay')->assertViewIs('ashby.replay')->assertPage(fn (AssertableJson $p) => $p->where('replay.judgment', fn ($j) => abs((float) $j - (float) $fixture['judgment']) < 1e-6));
         }
     }
 

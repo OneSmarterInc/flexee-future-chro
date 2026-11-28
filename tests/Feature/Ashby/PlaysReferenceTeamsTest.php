@@ -8,7 +8,7 @@ use App\Ashby\Game\PlayState;
 use App\Ashby\Game\ReferenceTeams;
 use App\Models\Team;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Inertia\Testing\AssertableInertia as Assert;
+use Illuminate\Testing\Fluent\AssertableJson;
 use Tests\TestCase;
 use Tests\Unit\Ashby\EngineFixtureTest;
 
@@ -53,8 +53,7 @@ class PlaysReferenceTeamsTest extends TestCase
             }
 
             $this->get('/play')->assertRedirect('/play/replay');
-            $this->get('/play/replay')->assertOk()->assertInertia(fn (Assert $page) => $page
-                ->component('ashby/Replay')
+            $this->get('/play/replay')->assertOk()->assertViewIs('ashby.replay')->assertPage(fn (AssertableJson $page) => $page
                 ->where('future', 'rapid')
                 ->where('replay.judgment', fn ($j) => abs((float) $j - (float) $fixture['judgment']) < 1e-6)
                 ->has('replay.futures', 3)

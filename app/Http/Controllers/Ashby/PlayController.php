@@ -20,8 +20,6 @@ use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
-use Inertia\Inertia;
-use Inertia\Response;
 use RuntimeException;
 
 /**
@@ -350,7 +348,7 @@ class PlayController extends Controller
         return back();
     }
 
-    public function replay(Request $request): Response|RedirectResponse
+    public function replay(Request $request): View|RedirectResponse
     {
         $team = $this->team($request);
         abort_if($team === null || $this->paused($request, $team), 403);
@@ -359,7 +357,7 @@ class PlayController extends Controller
         }
         $paragraphs = TeamYear::query()->where('team_id', $team->id)->orderBy('year')->pluck('paragraph', 'year')->all();
 
-        return Inertia::render('ashby/Replay', [
+        return view('ashby.replay', [
             'team' => ['name' => $team->name],
             'future' => $team->section->future,
             'replay' => $this->state->replay($team),
