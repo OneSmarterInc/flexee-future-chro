@@ -6,7 +6,7 @@ use App\Models\Section;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
-use Inertia\Testing\AssertableInertia as Assert;
+use Illuminate\Testing\Fluent\AssertableJson;
 use Tests\TestCase;
 
 class AdminTest extends TestCase
@@ -20,7 +20,7 @@ class AdminTest extends TestCase
 
     public function test_only_an_administrator_opens_the_admin_page(): void
     {
-        $this->actingAs($this->admin())->get('/admin')->assertOk()->assertInertia(fn (Assert $p) => $p->component('ashby/faculty/Admin'));
+        $this->actingAs($this->admin())->get('/admin')->assertOk()->assertViewIs('ashby.faculty.admin');
         $this->actingAs(User::factory()->create(['role' => User::ROLE_FACULTY]))->get('/admin')->assertForbidden();
         $this->actingAs(User::factory()->create())->get('/admin')->assertForbidden();
     }
@@ -42,14 +42,14 @@ class AdminTest extends TestCase
     public function test_a_new_instructor_login_shows_its_password_once_and_stores_only_the_hash(): void
     {
         $this->actingAs($this->admin())->post('/admin/logins', ['name' => 'Pat Lee', 'email' => 'Pat@Example.edu'])->assertSessionHasNoErrors();
-        $this->get('/admin')->assertInertia(function (Assert $p) {
+        $this->get('/admin')->assertPage(function (AssertableJson $p) {
             $p->has('passwords', 1)->where('passwords.0.email', 'pat@example.edu')->where('passwords.0.note', 'new');
 
             return $p;
         });
         $user = User::query()->where('email', 'pat@example.edu')->firstOrFail();
         $this->assertTrue($user->isFaculty());
-        $this->get('/admin')->assertInertia(fn (Assert $p) => $p->where('passwords', null));
+        $this->get('/admin')->assertPage(fn (AssertableJson $p) => $p->where('passwords', null));
         $this->post('/admin/logins', ['name' => 'Again', 'email' => 'pat@example.edu'])->assertSessionHasErrors('admin');
     }
 

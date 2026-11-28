@@ -17,8 +17,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
-use Inertia\Inertia;
-use Inertia\Response;
+use Illuminate\View\View;
 use RuntimeException;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
@@ -34,7 +33,7 @@ class RosterController extends Controller
         private readonly ResultsExport $export,
     ) {}
 
-    public function show(Request $request, Section $section): Response
+    public function show(Request $request, Section $section): View
     {
         $user = $this->authorizeFor($request, $section);
         $words = $this->content->file('faculty');
@@ -69,7 +68,7 @@ class RosterController extends Controller
         $instructors = $section->staff()->orderBy('section_staff.id')->get()
             ->map(fn (User $u): array => ['name' => $u->name, 'email' => $u->email, 'lead' => $u->pivot?->getAttribute('role') === 'owner'])->all();
 
-        return Inertia::render('ashby/faculty/Roster', [
+        return view('ashby.faculty.roster', [
             'section' => ['id' => $section->id, 'name' => $section->name, 'capacity' => $section->capacity],
             'isAdmin' => $user->isAdmin(),
             'teams' => $teams,

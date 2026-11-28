@@ -9,6 +9,7 @@ use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Testing\Fluent\AssertableJson;
 use Tests\TestCase;
 
 class MailTest extends TestCase
@@ -31,7 +32,7 @@ class MailTest extends TestCase
         ['section' => $section, 'instructor' => $instructor] = $this->classWithInstructor();
         $this->actingAs($instructor)->post("/faculty/{$section->id}/roster/add", ['list' => 'new@example.edu']);
         Mail::assertNothingSent();
-        $this->get("/faculty/{$section->id}/roster")->assertInertia(fn ($p) => $p->where('mail', false)->where('passwords.0.note', 'new'));
+        $this->get("/faculty/{$section->id}/roster")->assertPage(fn (AssertableJson $p) => $p->where('mail', false)->where('passwords.0.note', 'new'));
     }
 
     public function test_a_new_participant_gets_their_sign_in_by_email(): void
@@ -47,7 +48,7 @@ class MailTest extends TestCase
             && str_contains(implode(' ', $m->lines), 'this password: '));
         Mail::assertSent(AshbyMail::class, fn (AshbyMail $m) => $m->hasTo('old@example.edu') && $m->subjectLine === "You've been added to Spring workshop");
         Mail::assertNotSent(AshbyMail::class, fn (AshbyMail $m) => $m->hasTo('practice@school.test'));
-        $this->get("/faculty/{$section->id}/roster")->assertInertia(fn ($p) => $p->where('mail', true)->where('passwords.0.note', 'new_mailed'));
+        $this->get("/faculty/{$section->id}/roster")->assertPage(fn (AssertableJson $p) => $p->where('mail', true)->where('passwords.0.note', 'new_mailed'));
     }
 
     public function test_reminders_go_once_to_teams_that_have_not_confirmed(): void

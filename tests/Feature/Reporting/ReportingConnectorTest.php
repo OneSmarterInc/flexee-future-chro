@@ -14,8 +14,8 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Str;
+use Illuminate\Testing\Fluent\AssertableJson;
 use Illuminate\Testing\TestResponse;
-use Inertia\Testing\AssertableInertia;
 use Tests\Feature\Ashby\MakesAClass;
 use Tests\TestCase;
 
@@ -205,7 +205,7 @@ class ReportingConnectorTest extends TestCase
         $this->travelBack();
 
         $connection = ReportingConnection::query()->firstOrFail();
-        $this->actingAs($this->admin)->get(route('admin'))->assertInertia(fn (AssertableInertia $page) => $page
+        $this->actingAs($this->admin)->get(route('admin'))->assertPage(fn (AssertableJson $page) => $page
             ->where('reporting.url', url('/mcp/reporting'))
             ->where('reporting.connections.0.active', true));
         $this->actingAs($this->faculty)->post(route('admin.reporting.revoke', ['connection' => $connection->id]))->assertForbidden();
@@ -233,7 +233,7 @@ class ReportingConnectorTest extends TestCase
 
     public function test_the_admin_page_shows_what_claude_would_get_and_calls_are_rate_limited(): void
     {
-        $this->actingAs($this->admin)->get(route('admin'))->assertInertia(fn (AssertableInertia $page) => $page
+        $this->actingAs($this->admin)->get(route('admin'))->assertPage(fn (AssertableJson $page) => $page
             ->where('reporting.enabled', true)
             ->where('reporting.connections', [])
             ->where('reporting.url', url('/mcp/reporting'))

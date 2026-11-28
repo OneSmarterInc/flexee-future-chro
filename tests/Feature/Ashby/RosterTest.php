@@ -11,7 +11,7 @@ use App\Models\Team;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
-use Inertia\Testing\AssertableInertia as Assert;
+use Illuminate\Testing\Fluent\AssertableJson;
 use Tests\TestCase;
 
 class RosterTest extends TestCase
@@ -55,8 +55,7 @@ class RosterTest extends TestCase
         ['section' => $section, 'instructor' => $instructor] = $this->classWithInstructor();
         $existing = User::factory()->create(['email' => 'old@example.edu']);
         $this->actingAs($instructor)->post("/faculty/{$section->id}/roster/add", ['list' => "new@example.edu\nold@example.edu"])->assertSessionHasNoErrors();
-        $this->get("/faculty/{$section->id}/roster")->assertInertia(fn (Assert $p) => $p
-            ->component('ashby/faculty/Roster')
+        $this->get("/faculty/{$section->id}/roster")->assertPage(fn (AssertableJson $p) => $p
             ->where('passwords.0.note', 'new')
             ->whereType('passwords.0.password', 'string')
             ->where('passwords.1.note', 'existing')
@@ -76,7 +75,7 @@ class RosterTest extends TestCase
         ['section' => $section, 'instructor' => $instructor] = $this->classWithInstructor(capacity: 3);
         $this->actingAs($instructor)->post("/faculty/{$section->id}/roster/add", ['list' => $this->list(5)]);
         $this->assertSame(3, Enrolment::query()->count());
-        $this->get("/faculty/{$section->id}/roster")->assertInertia(fn (Assert $p) => $p->where('passwords.3.note', 'full')->where('passwords.4.note', 'full'));
+        $this->get("/faculty/{$section->id}/roster")->assertPage(fn (AssertableJson $p) => $p->where('passwords.3.note', 'full')->where('passwords.4.note', 'full'));
     }
 
     public function test_everyone_is_placed_in_teams_of_three_to_five_with_one_chro_each(): void
@@ -143,7 +142,7 @@ class RosterTest extends TestCase
         $this->actingAs($one)->get('/play')->assertRedirect('/play/2027');
 
         $this->actingAs($instructor)->post("/faculty/{$section->id}/roster/people/{$one->id}/reset");
-        $this->get("/faculty/{$section->id}/roster")->assertInertia(fn (Assert $p) => $p->where('passwords.0.note', 'reset')->whereType('passwords.0.password', 'string'));
+        $this->get("/faculty/{$section->id}/roster")->assertPage(fn (AssertableJson $p) => $p->where('passwords.0.note', 'reset')->whereType('passwords.0.password', 'string'));
 
         $this->post("/faculty/{$section->id}/roster/people/{$one->id}/remove");
         $this->assertSame(0, Enrolment::query()->count());
