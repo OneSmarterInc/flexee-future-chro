@@ -62,7 +62,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('admin/classes/{section}/delete', [AdminController::class, 'destroy'])->whereNumber('section')->name('admin.classes.delete');
 
     Route::prefix('faculty/{section}')->whereNumber(['section', 'team', 'year'])->group(function () {
-        Route::get('{year?}', [FacultyController::class, 'show'])->name('faculty.board');
+        Route::get('', [FacultyController::class, 'start'])->name('faculty.start');
+        Route::get('setup', [FacultyController::class, 'setup'])->name('faculty.setup');
+        Route::get('after/{year?}', [FacultyController::class, 'after'])->name('faculty.after');
+        Route::get('replay', [FacultyController::class, 'replay'])->name('faculty.replay');
+        Route::get('{year}', [FacultyController::class, 'show'])->name('faculty.board');
         Route::post('future', [FacultyController::class, 'future'])->name('faculty.future');
         Route::post('years/{year}/open', [FacultyController::class, 'open'])->name('faculty.open');
         Route::post('years/{year}/close', [FacultyController::class, 'close'])->name('faculty.close');

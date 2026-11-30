@@ -3,7 +3,7 @@
     $t = fn (string $text, array $vars = []): string => strtr($text, collect($vars)->mapWithKeys(fn ($v, $k) => ['{'.$k.'}' => (string) $v])->all());
 @endphp
 <x-site :title="$A['title']" :sub="$A['title']">
-    @include('ashby.staff-nav', ['sectionId' => null, 'here' => 'admin', 'isAdmin' => true])
+    <x-staff :section-id="null" here="admin">
     <h1 class="mb-2 text-3xl font-extrabold">{{ $A['title'] }}</h1>
     <p class="soft mb-3">{{ $A['lead'] }}</p>
     @foreach ($errors->all() as $e)
@@ -141,4 +141,5 @@
     @if (! empty($tour))
         @include('ashby.tour', ['name' => 'admin', 'steps' => $tour, 'words' => $tourWords])
     @endif
+    </x-staff>
 </x-site>

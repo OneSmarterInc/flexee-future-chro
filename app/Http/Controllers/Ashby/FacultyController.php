@@ -61,10 +61,40 @@ class FacultyController extends Controller
         return to_route('faculty.board', ['section' => $section->id, 'year' => $section->lastYear()]);
     }
 
+    /** Start here: the checklist and what needs the instructor now. */
+    public function start(Request $request, Section $section): View
+    {
+        return $this->render($request, $section, 'start', null);
+    }
+
+    /** Set up: the future, the calendar and the AI switches. */
+    public function setup(Request $request, Section $section): View
+    {
+        return $this->render($request, $section, 'setup', null);
+    }
+
+    /** Run the year: the year strip, open and close, and the live team rows. */
     public function show(Request $request, Section $section, ?int $year = null): View
     {
+        return $this->render($request, $section, 'run', $year);
+    }
+
+    /** After the year: across the class, the class reading and the threads. */
+    public function after(Request $request, Section $section, ?int $year = null): View
+    {
+        return $this->render($request, $section, 'after', $year ?? ($section->closed_through >= 2027 ? $section->closed_through : $section->currentYear()));
+    }
+
+    /** Replay: each team in all three futures, and the debrief note. */
+    public function replay(Request $request, Section $section): View
+    {
+        return $this->render($request, $section, 'replay', $section->lastYear());
+    }
+
+    private function render(Request $request, Section $section, string $page, ?int $year): View
+    {
         $this->staff($request, $section);
-        $year ??= $this->currentYear($section);
+        $year ??= $section->currentYear();
         if (! in_array($year, $section->years(), true)) {
             abort(404);
         }
@@ -72,13 +102,18 @@ class FacultyController extends Controller
         $user = $this->staffUser($request);
         $classes = $user->isAdmin() ? Section::query()->orderByDesc('id')->get(['id', 'name']) : $user->sections()->orderByDesc('sections.id')->get(['sections.id', 'sections.name']);
 
+        $states = array_map(fn (int $y): array => ['year' => $y, 'state' => $this->board->state($section, $y)], $section->years());
+        $calendar = $this->calendar->localTimes($section);
+
         return view('ashby.faculty.board', [
+            'page' => $page,
+            'start' => $page === 'start' ? $this->startData($section, $states, $calendar) : null,
             'section' => [
                 'id' => $section->id, 'name' => $section->name, 'future' => $section->future, 'future_drawn' => $section->future_drawn,
                 'future_locked' => $this->board->anyConfirmed($section), 'format' => $section->format, 'timezone' => $section->timezone,
                 'auto_run' => $section->auto_run,
             ],
-            'calendar' => $this->calendar->localTimes($section),
+            'calendar' => $calendar,
             'ai' => [
                 'available' => $this->writer->available(),
                 'features' => array_map(fn (string $f): array => ['id' => $f, 'on' => $section->aiOn($f)], self::AI_FEATURES),
@@ -88,10 +123,10 @@ class FacultyController extends Controller
             'isAdmin' => $user->isAdmin(),
             'classes' => $classes->map(fn (Section $s): array => ['id' => $s->id, 'name' => $s->name])->values()->all(),
             'year' => $year,
-            'years' => array_map(fn (int $y): array => ['year' => $y, 'state' => $this->board->state($section, $y)], $section->years()),
+            'years' => $states,
             'teams' => $teams,
             'panel' => $this->view->panel($teams, $year),
-            'replay' => $year === $section->lastYear() ? $this->view->replay($section) : null,
+            'replay' => $year === $section->lastYear() || $page === 'replay' ? $this->view->replay($section) : null,
             'lastYear' => $section->lastYear(),
             'tour' => $user->needsTour('instructor') ? $this->manual->tour('instructor') : null,
             'tourWords' => $this->manual->words(),
@@ -105,14 +140,14 @@ class FacultyController extends Controller
         $this->staff($request, $section);
         $data = $request->validate(['future' => ['required', 'in:draw,'.implode(',', ModelData::FUTURES)]]);
 
-        return $this->attempt(fn () => $this->board->setFuture($section, (string) $data['future']));
+        return $this->attempt(fn () => $this->board->setFuture($section, (string) $data['future']), notice: 'future_set');
     }
 
     public function open(Request $request, Section $section, int $year): RedirectResponse
     {
         $this->staff($request, $section);
 
-        return $this->attempt(fn () => $this->board->open($section, $year), $section, $year);
+        return $this->attempt(fn () => $this->board->open($section, $year), $section, $year, 'year_opened');
     }
 
     public function close(Request $request, Section $section, int $year): RedirectResponse
@@ -120,7 +155,7 @@ class FacultyController extends Controller
         $this->staff($request, $section);
         $user = $this->staffUser($request);
 
-        return $this->attempt(fn () => $this->board->close($section, $year, $user), $section, $year);
+        return $this->attempt(fn () => $this->board->close($section, $year, $user), $section, $year, 'year_closed');
     }
 
     public function reopen(Request $request, Section $section, Team $team, int $year): RedirectResponse
@@ -128,7 +163,7 @@ class FacultyController extends Controller
         $this->staff($request, $section);
         abort_unless($team->section_id === $section->id, 404);
 
-        return $this->attempt(fn () => $this->board->reopen($team, $year), $section, $year);
+        return $this->attempt(fn () => $this->board->reopen($team, $year), $section, $year, 'year_reopened');
     }
 
     public function saveCalendar(Request $request, Section $section): RedirectResponse
@@ -143,7 +178,7 @@ class FacultyController extends Controller
         /** @var array<int|string, array{opens_at?: string|null, closes_at?: string|null}> $years */
         $years = (array) ($data['years'] ?? []);
 
-        return $this->attempt(fn () => $this->calendar->save($section, $years, (bool) $data['auto_run']));
+        return $this->attempt(fn () => $this->calendar->save($section, $years, (bool) $data['auto_run']), notice: 'calendar_saved');
     }
 
     public function fillCalendar(Request $request, Section $section): RedirectResponse
@@ -151,7 +186,7 @@ class FacultyController extends Controller
         $this->staff($request, $section);
         $data = $request->validate(['first' => ['required', 'date_format:Y-m-d\TH:i']]);
 
-        return $this->attempt(fn () => $this->calendar->fill($section, (string) $data['first']));
+        return $this->attempt(fn () => $this->calendar->fill($section, (string) $data['first']), notice: 'calendar_saved');
     }
 
     /** Turns one AI feature on or off for this class. */
@@ -165,21 +200,21 @@ class FacultyController extends Controller
         }
         $section->update(['ai_off' => $off]);
 
-        return back();
+        return back()->with('notice', 'ai_saved');
     }
 
     public function reading(Request $request, Section $section, int $year): RedirectResponse
     {
         $this->staff($request, $section);
 
-        return $this->attempt(fn () => $this->replies->reading($section, $year));
+        return $this->attempt(fn () => $this->replies->reading($section, $year), notice: 'reading_made');
     }
 
     public function debrief(Request $request, Section $section): RedirectResponse
     {
         $this->staff($request, $section);
 
-        return $this->attempt(fn () => $this->replies->debrief($section));
+        return $this->attempt(fn () => $this->replies->debrief($section), notice: 'debrief_made');
     }
 
     /** The participant's screen for one team and year, view only. */
@@ -194,7 +229,7 @@ class FacultyController extends Controller
         return view('ashby.play', $props + ['step' => PlayController::step($request, (bool) $props['confirmed']), 'teamId' => $team->id, 'tour' => null, 'tourWords' => []]);
     }
 
-    private function attempt(callable $action, ?Section $section = null, ?int $year = null): RedirectResponse
+    private function attempt(callable $action, ?Section $section = null, ?int $year = null, ?string $notice = null): RedirectResponse
     {
         try {
             $action();
@@ -204,18 +239,51 @@ class FacultyController extends Controller
             return back()->withErrors(['board' => (string) ($errors[$e->getMessage()] ?? $e->getMessage())]);
         }
 
-        return $section !== null && $year !== null ? to_route('faculty.board', ['section' => $section->id, 'year' => $year]) : back();
+        $back = $section !== null && $year !== null ? to_route('faculty.board', ['section' => $section->id, 'year' => $year]) : back();
+
+        return $notice === null ? $back : $back->with('notice', $notice);
     }
 
-    private function currentYear(Section $section): int
+    /**
+     * The checklist and the one thing that needs the instructor now.
+     *
+     * @param  list<array{year: int, state: string}>  $states
+     * @param  array<int, array{opens_at: string|null, closes_at: string|null}>  $calendar
+     * @return array{steps: list<array{key: string, done: bool, href: string}>, now: array{key: string, vars: array<string, int|string>, href: string}}
+     */
+    private function startData(Section $section, array $states, array $calendar): array
     {
-        foreach ($section->years() as $y) {
-            if ($y > $section->closed_through) {
-                return $y;
-            }
+        $base = '/faculty/'.$section->id;
+        $first = $section->years()[0];
+        $teamCount = $section->teams()->count();
+        $current = $section->currentYear();
+        $state = collect($states)->firstWhere('year', $current)['state'] ?? 'not_open';
+        $steps = [
+            ['key' => 'future', 'done' => $section->future !== null, 'href' => $base.'/setup'],
+            ['key' => 'calendar', 'done' => collect($calendar)->contains(fn ($c): bool => ! empty($c['opens_at'])), 'href' => $base.'/setup'],
+            ['key' => 'teams', 'done' => $teamCount > 0, 'href' => $base.'/roster'],
+            ['key' => 'open', 'done' => $section->open_through >= $first, 'href' => $base.'/'.$first],
+        ];
+        $run = $base.'/'.$current;
+        if ($section->future === null) {
+            $now = ['key' => 'no_future', 'vars' => [], 'href' => $base.'/setup'];
+        } elseif ($teamCount === 0) {
+            $now = ['key' => 'no_teams', 'vars' => [], 'href' => $base.'/roster'];
+        } elseif ($section->closed_through >= $section->lastYear()) {
+            $now = ['key' => 'finished', 'vars' => [], 'href' => $base.'/replay'];
+        } elseif ($state === 'open') {
+            $rows = $this->view->teams($section, $current);
+            $done = count(array_filter($rows, fn (array $r): bool => $r['status'] === 'confirmed'));
+            $now = $done === count($rows)
+                ? ['key' => 'all_confirmed', 'vars' => ['year' => $current], 'href' => $run]
+                : ['key' => 'waiting', 'vars' => ['year' => $current, 'done' => $done, 'total' => count($rows)], 'href' => $run];
+        } elseif ($section->closed_through >= $first) {
+            $now = ['key' => 'between', 'vars' => ['year' => $section->closed_through, 'next' => $current], 'href' => $run];
+        } else {
+            $now = ['key' => 'ready', 'vars' => ['year' => $current], 'href' => $run];
         }
 
-        return $section->lastYear();
+        return ['steps' => $steps, 'now' => $now];
     }
 
     private function staffUser(Request $request): User

@@ -3,7 +3,7 @@
     $t = fn (string $text, array $vars = []): string => strtr($text, collect($vars)->mapWithKeys(fn ($v, $k) => ['{'.$k.'}' => (string) $v])->all());
 @endphp
 <x-site :title="$F['title']" :sub="$words['common']['company']">
-    @include('ashby.staff-nav', ['sectionId' => null, 'here' => 'classes', 'isAdmin' => auth()->user()?->isAdmin() ?? false])
+    <x-staff :section-id="null" here="classes">
     <h1 class="mb-2 text-3xl font-extrabold">{{ $F['title'] }}</h1>
     <p class="soft mb-4">{{ $F['lead'] }}</p>
     @if (count($sections) === 0)
@@ -28,4 +28,5 @@
         </label>
         <button class="btn btn-main">{{ $F['sample_button'] }}</button>
     </form>
+    </x-staff>
 </x-site>
