@@ -176,6 +176,9 @@ class FacultyBoardTest extends TestCase
         $this->actingAs($instructor);
         Livewire::test(BoardTeams::class, ['sectionId' => $section->id, 'year' => 2027])
             ->assertSee('Confirmed by Chief HR Officer')
-            ->assertSee('0 / 1');
+            ->assertDontSee('0 / 1');
+        Livewire::test(BoardTeams::class, ['sectionId' => $section->id, 'year' => 2027, 'show' => 'panel'])
+            ->assertSee('0 / 1')
+            ->assertDontSee('Confirmed by Chief HR Officer');
     }
 }
