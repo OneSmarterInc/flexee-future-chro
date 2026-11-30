@@ -22,12 +22,16 @@ class BoardTeams extends Component
     #[Locked]
     public int $year;
 
-    public function mount(int $sectionId, int $year): void
+    #[Locked]
+    public string $show = 'teams';
+
+    public function mount(int $sectionId, int $year, string $show = 'teams'): void
     {
         $user = auth()->user();
         abort_unless($user instanceof User && Section::query()->findOrFail($sectionId)->isStaff($user), 403);
         $this->sectionId = $sectionId;
         $this->year = $year;
+        $this->show = $show === 'panel' ? 'panel' : 'teams';
     }
 
     public function render(BoardView $view, ContentPack $content): View
@@ -38,6 +42,7 @@ class BoardTeams extends Component
         return view('livewire.ashby.board-teams', [
             'teams' => $teams,
             'panel' => $view->panel($teams, $this->year),
+            'show' => $this->show,
             'base' => '/faculty/'.$section->id,
             'words' => ['faculty' => $content->file('faculty'), 'common' => $content->file('common')],
         ]);

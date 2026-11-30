@@ -60,6 +60,18 @@ class Section extends Model
         return $years[count($years) - 1];
     }
 
+    /** The year a class is on: the first one not yet closed, or the last year when all are closed. */
+    public function currentYear(): int
+    {
+        foreach ($this->years() as $y) {
+            if ($y > $this->closed_through) {
+                return $y;
+            }
+        }
+
+        return $this->lastYear();
+    }
+
     /** @return HasMany<Enrolment, $this> */
     public function enrolments(): HasMany
     {

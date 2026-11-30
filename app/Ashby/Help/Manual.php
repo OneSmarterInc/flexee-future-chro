@@ -25,7 +25,7 @@ final class Manual
     public const STEPS = ['brief', 'table', 'moment', 'cards', 'results'];
 
     /** Instructor pages and the route each must still have. */
-    private const PAGES = ['board' => 'faculty.board', 'roster' => 'roster.show', 'admin' => 'admin', 'results-csv' => 'roster.export', 'gradebook-csv' => 'roster.export', 'sample' => 'faculty.sample'];
+    private const PAGES = ['start' => 'faculty.start', 'setup' => 'faculty.setup', 'run' => 'faculty.board', 'after' => 'faculty.after', 'replay' => 'faculty.replay', 'roster' => 'roster.show', 'admin' => 'admin', 'results-csv' => 'roster.export', 'gradebook-csv' => 'roster.export', 'sample' => 'faculty.sample'];
 
     /** Board buttons and their routes. */
     private const BUTTONS = ['future' => 'faculty.future', 'open' => 'faculty.open', 'close' => 'faculty.close', 'reopen' => 'faculty.reopen'];

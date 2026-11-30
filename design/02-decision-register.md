@@ -103,6 +103,18 @@ Vikram decides; Claude recommends. Each decision has lettered options and Claude
 - **LW-D8 (a).** Mukesh turns on fileinfo for chro.flexee.org in GoDaddy's PHP settings; then the workflow stops loading `fileinfo.so` by hand.
 - **LW-D9 (a).** After Future CHRO, each Vue sim gets its own move plan, done between terms.
 
+## Answered 28 to 30 Nov 2026 (rehearsal on chro.flexee.org; items in `16-rehearsal-changes.md`, gaps in `18-standard-gap-check.md`)
+
+- **RW-D1 (a).** Keep decision years, not quarters. Options were (a) keep years, **Claude's pick**, or (b) call each period a quarter on screen. The long-run effects (graduate intake, the senior bench, trust, strain) take years to show.
+- **RW-D2 (a).** An administrator can open any class; faculty see only their own. Options were (a) keep, **Claude's pick**, or (b) administrators get admin pages only.
+- **RW-D3 (a).** Instructor pages get a left menu, as in Corporate Finance, and the long board splits into five pages: Start here, Set up, Run the year, After the year, Replay, with a year strip. Options were (a) the five-page left menu, **Claude's pick**, or (b) top tabs. Vikram: "Your pick".
+- **RW-D4 (a).** The "Graduate intake" line shows one number per team with the team name. Options were (a) one per team, **Claude's pick**, or (b) the spread.
+- **RW-D5.** Vikram's own wording: the step now called "the table" becomes "the annual HR strategy meeting", said in full once and then "the strategy meeting". "Table" joins the banned words for text people read.
+- **RW-D6.** Vikram's own rule: one team member can hold more than one seat, any seat can be empty, and when someone drops another member takes their seats. The instructor and the team's CHRO can both move seats. A team of one holds all four.
+- **RW-D7 (a).** An instructor rehearsal team, left out of results, the gradebook, the replay and reports. Vikram: "Yes".
+- **RW-D8 (a).** Close every gap in the standard gap check (`18-standard-gap-check.md`) before the next walk-through; Ask Claude (F13) goes last. Options were (a) close all, **Claude's pick**, (b) all but F13, (c) only the student-facing ones.
+
 ## Open
 
-None.
+The correct Flexee logo file (change 1). The other sim's gap list, to merge with ours.
+

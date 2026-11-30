@@ -7,7 +7,7 @@
     $box = 'rounded-lg border border-[#c9ced4] p-2';
 @endphp
 <x-site :title="$R['title']" :sub="$R['title'].' · '.$section['name']">
-    @include('ashby.staff-nav', ['sectionId' => $section['id'], 'here' => 'roster', 'isAdmin' => $isAdmin])
+    <x-staff :section-id="$section['id']" here="roster">
     <h1 class="mb-2 text-3xl font-extrabold">{{ $R['title'] }}</h1>
     <p class="soft mb-2">{{ $R['lead'] }}</p>
     <p class="mb-2">{{ $t($R['counts'], ['participants' => $counts['participants'], 'placed' => $counts['placed'], 'teams' => $counts['teams']]) }}</p>
@@ -153,4 +153,5 @@
             <li>{{ $i['name'] }} · {{ $i['email'] }}@if ($i['lead']) ({{ $R['lead_label'] }})@endif</li>
         @endforeach
     </ul>
+    </x-staff>
 </x-site>

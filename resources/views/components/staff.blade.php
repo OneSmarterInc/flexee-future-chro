@@ -1,0 +1,56 @@
+@php
+    $id = $sectionId;
+    $pages = $id === null ? [] : [
+        ['start', '/faculty/'.$id],
+        ['setup', '/faculty/'.$id.'/setup'],
+        ['run', '/faculty/'.$id.'/'.$runYear],
+        ['after', '/faculty/'.$id.'/after'],
+        ['replay', '/faculty/'.$id.'/replay'],
+    ];
+    $item = 'block rounded-lg px-3 py-2 text-[15px] no-underline hover:bg-[#f6f7f8]';
+    $on = 'bg-[#101418] font-semibold text-white hover:bg-[#101418]';
+    $noticeKey = session('notice');
+@endphp
+<div class="grid gap-6 md:grid-cols-[220px_minmax(0,1fr)]" x-data="{ menu: false }">
+    <div class="md:hidden">
+        <button type="button" class="btn" x-on:click="menu = ! menu" x-bind:aria-expanded="menu">{{ $N['menu'] }}</button>
+    </div>
+    <aside class="md:sticky md:top-20 md:self-start" x-bind:class="menu ? '' : 'max-md:hidden'" aria-label="{{ $N['menu'] }}">
+        @if ($id !== null && count($classes) > 1)
+            <label class="field mb-3">{{ $N['class'] }}
+                <select x-on:change="window.location = '/faculty/' + $event.target.value">
+                    @foreach ($classes as $c)
+                        <option value="{{ $c['id'] }}" @selected($c['id'] === $id)>{{ $c['name'] }}</option>
+                    @endforeach
+                </select>
+            </label>
+        @endif
+        <nav class="flex flex-col gap-1" aria-label="{{ $N['menu'] }}">
+            @foreach ($pages as [$key, $href])
+                <a href="{{ $href }}" @class([$item, $on => $here === $key]) @if ($here === $key) aria-current="page" @endif>{{ $N[$key] }}</a>
+            @endforeach
+            @if ($id !== null)
+                <hr class="my-2">
+                <a href="/faculty/{{ $id }}/roster" @class([$item, $on => $here === 'roster']) @if ($here === 'roster') aria-current="page" @endif>{{ $N['roster'] }}</a>
+                <p class="soft mt-2 px-3 text-[13px] font-semibold">{{ $N['files'] }}</p>
+                <a href="/faculty/{{ $id }}/export/results.csv" class="{{ $item }}">{{ $N['results'] }}</a>
+                <a href="/faculty/{{ $id }}/export/gradebook.csv" class="{{ $item }}">{{ $N['gradebook'] }}</a>
+                <hr class="my-2">
+            @endif
+            <a href="/faculty" @class([$item, $on => $here === 'classes']) @if ($here === 'classes') aria-current="page" @endif>{{ $N['classes'] }}</a>
+            <a href="/faculty/help" @class([$item, $on => $here === 'help']) @if ($here === 'help') aria-current="page" @endif>{{ $N['help'] }}</a>
+            @if ($isAdmin)
+                <a href="/admin" @class([$item, $on => $here === 'admin']) @if ($here === 'admin') aria-current="page" @endif>{{ $N['admin'] }}</a>
+            @endif
+        </nav>
+    </aside>
+    <div class="min-w-0">
+        @if ($noticeKey && isset($notices[$noticeKey]))
+            <div class="notice flex items-center justify-between gap-3" role="status" x-data="{ shown: true }" x-init="setTimeout(() => shown = false, 4000)" x-show="shown" x-transition.opacity.duration.500ms>
+                <span>{{ $notices[$noticeKey] }}</span>
+                <button type="button" class="soft cursor-pointer text-sm" x-on:click="shown = false" aria-label="{{ $notices['dismiss'] }}">×</button>
+            </div>
+        @endif
+        {{ $slot }}
+    </div>
+</div>

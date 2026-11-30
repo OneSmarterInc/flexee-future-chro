@@ -6,6 +6,7 @@
     $threadName = fn (string $id): array => collect($F['threads']['list'])->firstWhere('id', $id) ?? [];
 @endphp
 <div wire:poll.15s>
+    @if ($show === 'teams')
     <h2 class="mt-7 mb-2 text-xl font-bold">{{ $t($F['teams']['title'], ['year' => $year]) }}</h2>
     <div class="overflow-x-auto">
         <table class="play-table">
@@ -79,7 +80,8 @@
         </table>
     </div>
 
-    <h2 class="mt-7 mb-2 text-xl font-bold">{{ $t($F['panel']['title'], ['year' => $year]) }}</h2>
+    @else
+    <h2 class="mt-2 mb-2 text-xl font-bold">{{ $t($F['panel']['title'], ['year' => $year]) }}</h2>
     <p class="soft mb-2 text-[13px]">{{ $F['panel']['lead'] }}</p>
     <div class="card">
         <p class="mb-1"><b>{{ $F['panel']['intake'] }}:</b> {{ collect($panel['intake'])->map(fn ($x) => $x.'%')->join(', ') ?: '—' }}</p>
@@ -92,4 +94,5 @@
             <p class="mb-1"><b>{{ $F['panel']['checked'] }}:</b> {{ $panel['checked'] }} / {{ $panel['confirmed'] }}</p>
         @endif
     </div>
+    @endif
 </div>

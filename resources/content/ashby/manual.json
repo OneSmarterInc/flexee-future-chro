@@ -148,27 +148,32 @@
         },
         {
             "id": "board",
-            "title": "The board",
+            "title": "Your class, page by page",
             "for": "instructor",
             "covers": [
-                "page:board",
+                "page:start",
+                "page:setup",
+                "page:run",
+                "page:after",
+                "page:replay",
                 "button:future",
                 "button:open",
                 "button:close",
                 "button:reopen"
             ],
             "body": [
-                "The board runs a class one year at a time. Each year has a tab.",
+                "The menu on the left runs a class in five pages. Start here shows a checklist and the one thing that needs you now.",
                 {
-                    "title": "What you do on it",
+                    "title": "What each page does",
                     "list": [
-                        "Choose the future, or draw one at random, before 2027 opens. It's fixed once a team confirms a year.",
-                        "{label_open}: teams move into the year as soon as their CHRO confirms the year before.",
-                        "{label_close}: confirms every team that hasn't, with the cards it has saved, so a slow team never holds up the room.",
-                        "{label_reopen}: clears one team's latest confirm so its CHRO can change it."
+                        "Start here: the checklist, and a button to the page that needs you.",
+                        "Set up: choose the future, or draw one at random, before the first year opens. It's fixed once a team confirms a year. The calendar and the AI switches are here too.",
+                        "Run the year: {label_open}. Teams move into the year as soon as their CHRO confirms the year before. {label_close} confirms every team that hasn't, with the cards it has saved, so a slow team never holds up the class. {label_reopen} clears one team's latest confirm so its CHRO can change it.",
+                        "After the year: how the class chose, the class reading and the threads coming back.",
+                        "Replay: every team's result in all three futures, and the debrief note."
                     ]
                 },
-                "Each team's row shows where it is, its table minutes and checks, its figures, its moment and paragraph, and the threads coming back. The panel shows the spread of choices across the class."
+                "Each team's row shows where it is, its minutes at the strategy meeting and checks, its figures, its moment and paragraph, and the threads coming back."
             ]
         },
         {
@@ -229,7 +234,7 @@
                 "switch:debrief"
             ],
             "body": [
-                "Four switches on the board turn each AI feature off for your class: the voices at the table, Daniel's reply to each paragraph, the class reading after each year and the debrief note after the replay.",
+                "Four switches on the Set up page turn each AI feature off for your class: the voices at the table, Daniel's reply to each paragraph, the class reading after each year and the debrief note after the replay.",
                 "A held-back fact reaches the AI writer only when a team's question meets its trigger. Every AI text is checked before anyone sees it. If an answer at the table fails, the team gets the fixed reply, and you see why on the board."
             ]
         },
@@ -417,12 +422,12 @@
         ],
         "instructor": [
             {
-                "title": "Your board",
-                "text": "Each year has a tab. Choose the future first, then open 2027."
+                "title": "Your menu",
+                "text": "The menu on the left has five pages. Start here shows what needs you. Set up the future first, then open the first year."
             },
             {
                 "title": "Teams",
-                "text": "Open a team's row to see its cards, its moment and paragraph, and the threads coming back."
+                "text": "On Run the year, open a team's row to see its cards, its moment and paragraph, and the threads coming back."
             },
             {
                 "title": "Closing a year",
