@@ -38,3 +38,7 @@ Left menu, five pages. A year strip (2027 to 2034, coloured by state) sits acros
 5. **Replay.** The replay table and the debrief note. Locked until the last year closes.
 
 People and teams, Files (results, gradebook) and Admin stay as they are in the Corporate Finance menu.
+
+## Built
+
+- 30 Nov, Layer 1 (PR 27, merged): change 2 (left menu and the five-page board: Start here, Set up, Run the year, After the year, Replay) and the instructor part of change 13 (fading notices after future, calendar, AI, open, close, reopen, reading and debrief). Class made and login made notices wait for the admin page (next layer with the students' changes).
