@@ -275,7 +275,7 @@ class RosterTest extends TestCase
         $this->assertStringContainsString('Outage', $results);
 
         $grades = $this->get("/faculty/{$section->id}/export/gradebook.csv")->assertOk()->streamedContent();
-        $this->assertStringContainsString('"Chi Ro",chro@example.edu,Builders,"Chief HR Officer",active,yes,3,3,', $grades);
+        $this->assertStringContainsString('"Chi Ro",chro@example.edu,Builders,"Chief HR Officer, Head of Learning, Head of AI and Workforce Governance",active,yes,3,3,', $grades);
         $this->assertStringContainsString('"Tal Ent",talent@example.edu,Builders,"Head of Talent",active,no,3,3,', $grades);
     }
 

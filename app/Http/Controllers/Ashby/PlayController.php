@@ -142,6 +142,7 @@ class PlayController extends Controller
     /**
      * Everything the play screen needs for one team and year. Staff see the same screen with viewOnly set.
      *
+     * @param  list<string>  $seats  The seats the viewer holds.
      * @return array<string, mixed>
      */
     public function playProps(Team $team, TeamYear $row, int $year, array $seats, bool $viewOnly = false): array

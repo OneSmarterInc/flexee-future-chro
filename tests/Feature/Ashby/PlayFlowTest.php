@@ -42,7 +42,7 @@ class PlayFlowTest extends TestCase
         $this->actingAs($seats['talent'])->get('/play')->assertRedirect('/play/2027');
         $this->get('/play/2027')->assertOk()->assertPage(fn (AssertableJson $page) => $page
             ->where('year', 2027)
-            ->where('team.seat', 'talent')
+            ->where('team.seats', ['talent'])
             ->where('minutesLeft', 15)
             ->where('confirmed', false)
             ->where('results', null)
