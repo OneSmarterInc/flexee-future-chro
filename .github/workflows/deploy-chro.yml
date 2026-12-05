@@ -1,7 +1,8 @@
 name: deploy-chro-development
 
 # Deploys to chro.flexee.org after the tests workflow passes on main.
-# Written by Mukesh for GoDaddy shared hosting (native SSH and rsync).
+# Written for GoDaddy shared hosting (native SSH and rsync).
+# A release that adds a migration pauses for a click on "Review deployments" (RW-D27).
 # It runs only while the repository variable DEPLOY_ENABLED is 'true' (decision D24).
 # The first setup of the server is by hand: see docs/GO-LIVE.md.
 
@@ -22,13 +23,87 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  deploy:
-    name: Deploy Future CHRO development
+  # Finds the migrations this release adds to what is live now, and lists them on the run page (RW-D27).
+  check:
+    name: Look for new migrations
     if: >
       github.event.workflow_run.conclusion == 'success' &&
       github.event.workflow_run.event == 'push' &&
       github.event.workflow_run.head_branch == 'main' &&
       vars.DEPLOY_ENABLED == 'true'
+    runs-on: ubuntu-24.04
+    outputs:
+      pending: ${{ steps.find.outputs.pending }}
+    steps:
+      - name: List new migrations
+        id: find
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RELEASE_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          set -euo pipefail
+
+          # What is live now: the last release that finished. A failed deploy puts the code back, so it does not count.
+          BASE="$(gh api "repos/$REPO/actions/workflows/deploy-chro.yml/runs?status=success&per_page=1" --jq '.workflow_runs[0].head_sha // empty')"
+          if [ -z "$BASE" ]; then
+            BASE="$(gh api "repos/$REPO/commits/$RELEASE_SHA" --jq '.parents[0].sha')"
+          fi
+
+          FILES="$(gh api --paginate "repos/$REPO/compare/$BASE...$RELEASE_SHA" \
+            --jq '.files[] | select(.status == "added" and (.filename | startswith("database/migrations/"))) | .filename')"
+
+          if [ -z "$FILES" ]; then
+            echo "pending=false" >> "$GITHUB_OUTPUT"
+            echo "No new migrations since $BASE." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          echo "pending=true" >> "$GITHUB_OUTPUT"
+          {
+            echo "## New migrations in this release"
+            echo
+            echo "Live now: \`$BASE\`. Releasing: \`$RELEASE_SHA\`. Read each one, then approve the deployment."
+            for f in $FILES; do
+              echo
+              echo "### \`$f\`"
+              echo '```php'
+              gh api "repos/$REPO/contents/$f?ref=$RELEASE_SHA" --jq '.content' | base64 -d
+              echo '```'
+            done
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  # The pause. The "migrations" environment has a required reviewer, so this job waits for a click on
+  # "Review deployments". It checks that someone really approved, so an environment with no reviewer cannot pass.
+  approve:
+    name: Approve the new migrations
+    needs: check
+    if: needs.check.outputs.pending == 'true'
+    runs-on: ubuntu-24.04
+    environment: migrations
+    steps:
+      - name: Confirm a reviewer approved this run
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+
+          APPROVED="$(gh api "repos/$REPO/actions/runs/$GITHUB_RUN_ID/approvals" \
+            --jq '[.[] | select(.state == "approved" and any(.environments[]; .name == "migrations")) | .user.login] | join(", ")')"
+
+          if [ -z "$APPROVED" ]; then
+            echo "No reviewer approved the migrations environment for this run. Stopping."
+            exit 1
+          fi
+
+          echo "Migrations approved by: $APPROVED"
+          echo "Migrations approved by: $APPROVED" >> "$GITHUB_STEP_SUMMARY"
+
+  deploy:
+    name: Deploy Future CHRO development
+    needs: [check, approve]
+    if: ${{ !cancelled() && needs.check.result == 'success' && (needs.approve.result == 'success' || needs.approve.result == 'skipped') }}
 
     runs-on: ubuntu-24.04
     environment: development
@@ -131,7 +206,8 @@ jobs:
       - name: Deploy Laravel application
         env:
           CHRO_HEALTH_URL: ${{ secrets.CHRO_HEALTH_URL }}
-          MIGRATIONS_APPROVED: ${{ vars.MIGRATIONS_APPROVED }}
+          # Approved by the reviewer on this run, or, as before, by the repository variable naming this commit.
+          MIGRATIONS_APPROVED: ${{ needs.approve.result == 'success' && github.event.workflow_run.head_sha || vars.MIGRATIONS_APPROVED }}
         run: |
           set -euo pipefail
 
@@ -221,10 +297,12 @@ jobs:
 
           mv "$BUILD_TMP" "$APP_DIR/public/build"
 
-          # New migrations wait for Mukesh's review (LW-D7). The deploy stops here and
-          # prints each new migration and the SQL it would run; the site goes back to
-          # the previous code. Mukesh reviews it, sets the repository variable
-          # MIGRATIONS_APPROVED to this commit, and reruns the deploy.
+          # New migrations wait for review (LW-D7, RW-D22, RW-D27). The approve job above
+          # normally pauses for the reviewer before this step. If it did not run, because
+          # an earlier deploy failed after the check, this stops, prints each new migration
+          # and the SQL it would run, and the site goes back to the previous code. Setting
+          # the repository variable MIGRATIONS_APPROVED to this commit and rerunning
+          # still works.
           NEW_MIGRATIONS="$(git diff --name-only --diff-filter=A "$PREVIOUS_SHA" "$RELEASE_SHA" -- database/migrations)"
           if [ -n "$NEW_MIGRATIONS" ] && [ "${MIGRATIONS_APPROVED:-}" != "$RELEASE_SHA" ]; then
             echo "New migrations wait for review before this deploy can finish:"

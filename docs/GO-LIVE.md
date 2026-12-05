@@ -60,13 +60,18 @@ The reporting connector is at `https://chro.flexee.org/mcp/reporting`. An admini
 
 After every release, run `php artisan ashby:verify --database` and send the output to Claude (`docs/VERIFY.md`).
 
-## 6. When a deploy stops for a new migration
+## 6. When a release brings a new migration
 
-A deploy that brings a new migration stops before it changes the database, and the site stays on the previous code (decision LW-D7). The deploy log on GitHub shows each new migration and the SQL it would run. To let it through:
+A release that adds a migration pauses before it touches the server, and the site stays on the previous code (decisions LW-D7, RW-D22 and RW-D27). The run page on GitHub lists each new migration with its code. To let it through:
 
-1. Read the migration and the SQL in the failed deploy's log.
-2. In GitHub, open Settings, Secrets and variables, Actions, Variables. Set `MIGRATIONS_APPROVED` to the commit the log names.
-3. Rerun the failed deploy. It runs the migration and finishes.
+1. Open the run in the Actions tab. The "Look for new migrations" summary lists each migration. Read them.
+2. Click "Review deployments", tick the `migrations` environment and click "Approve and deploy". The same run carries on and runs the migration.
+
+Nothing else is needed: no variable and no rerun. A release with no new migration deploys without a pause.
+
+One-time setup: in Settings, then Environments, make an environment named `migrations` and add the person who approves as a required reviewer. Without a reviewer the approval job stops the run by itself, so a missing setting can never let a migration through.
+
+If an earlier deploy failed after the check, the server's own gate can still stop the run. Then set the repository variable `MIGRATIONS_APPROVED` to the commit the log names and rerun, as before.
 
 ## 7. fileinfo
 
