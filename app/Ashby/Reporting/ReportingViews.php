@@ -173,7 +173,7 @@ class ReportingViews
         $courses = $this->realCourses()->keyBy('id');
         $out = [];
         $rows = TeamYear::query()->whereNotNull('confirmed_at')->where('confirmed_at', '>=', now()->subDays((int) config('ashby.reporting.closes_days')))
-            ->join('teams', 'teams.id', '=', 'team_years.team_id')->whereIn('teams.section_id', $courses->keys())
+            ->join('teams', 'teams.id', '=', 'team_years.team_id')->whereIn('teams.section_id', $courses->keys())->where('teams.rehearsal', false)
             ->orderBy('team_years.id')->get(['team_years.*', 'teams.section_id']);
         foreach ($rows as $r) {
             $s = $courses->get((int) $r->getAttribute('section_id'));
@@ -195,7 +195,7 @@ class ReportingViews
         $outPrice = (float) config('ashby.ai.usd_per_million_output') / 1e6;
         $out = [];
         $messages = TableMessage::query()->where('table_messages.created_at', '>=', $since)->where(fn ($q) => $q->where('source', 'ai')->orWhereNotNull('dropped_reason'))
-            ->join('teams', 'teams.id', '=', 'table_messages.team_id')->whereIn('teams.section_id', $courses->keys())
+            ->join('teams', 'teams.id', '=', 'table_messages.team_id')->whereIn('teams.section_id', $courses->keys())->where('teams.rehearsal', false)
             ->get(['table_messages.*', 'teams.section_id']);
         foreach ($messages->groupBy(fn (TableMessage $m): string => $m->getAttribute('section_id').'|'.$m->created_at?->format('Y-m')) as $key => $group) {
             [$sectionId, $month] = explode('|', (string) $key);
@@ -207,7 +207,7 @@ class ReportingViews
                 'failures' => $dropped, 'sentences_dropped' => $dropped, 'input_tokens' => $tin, 'output_tokens' => $tout, 'cost_usd' => round($tin * $in + $tout * $outPrice, 2)];
         }
         $paragraphs = TeamYear::query()->where('team_years.updated_at', '>=', $since)->where(fn ($q) => $q->whereNotNull('feedback')->orWhereNotNull('feedback_note'))
-            ->join('teams', 'teams.id', '=', 'team_years.team_id')->whereIn('teams.section_id', $courses->keys())->get(['team_years.*', 'teams.section_id']);
+            ->join('teams', 'teams.id', '=', 'team_years.team_id')->whereIn('teams.section_id', $courses->keys())->where('teams.rehearsal', false)->get(['team_years.*', 'teams.section_id']);
         foreach ($paragraphs->groupBy(fn (TeamYear $r): string => $r->getAttribute('section_id').'|'.$r->updated_at?->format('Y-m')) as $key => $group) {
             [$sectionId, $month] = explode('|', (string) $key);
             $s = $courses->get((int) $sectionId);

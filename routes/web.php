@@ -68,6 +68,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('replay', [FacultyController::class, 'replay'])->name('faculty.replay');
         Route::get('{year}', [FacultyController::class, 'show'])->name('faculty.board');
         Route::post('future', [FacultyController::class, 'future'])->name('faculty.future');
+        Route::post('rehearsal', [FacultyController::class, 'rehearse'])->name('faculty.rehearsal');
+        Route::post('rehearsal/again', [FacultyController::class, 'rehearseAgain'])->name('faculty.rehearsal.again');
         Route::post('years/{year}/open', [FacultyController::class, 'open'])->name('faculty.open');
         Route::post('years/{year}/close', [FacultyController::class, 'close'])->name('faculty.close');
         Route::post('teams/{team}/years/{year}/reopen', [FacultyController::class, 'reopen'])->name('faculty.reopen');

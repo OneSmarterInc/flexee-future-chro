@@ -241,6 +241,16 @@
             ]
         },
         {
+            "id": "rehearsal",
+            "title": "Your own rehearsal",
+            "for": "instructor",
+            "covers": [],
+            "body": [
+                "Try it yourself, on the Start here page, opens a team of one for you in your own login. You hold the Chief HR Officer seat, which sets every card and confirms, and every year is open to you once the class has a future.",
+                "Your rehearsal is left out of results, the gradebook, the replay and the reports. Start my rehearsal over clears everything it has saved."
+            ]
+        },
+        {
             "id": "admin",
             "title": "Classes and logins",
             "for": "instructor",

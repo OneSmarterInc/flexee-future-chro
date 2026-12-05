@@ -30,6 +30,7 @@
     <x-slot:bar>
         <div class="soft ml-auto text-sm">
             @if ($person['name'] !== '') {{ $person['name'] }} · @endif{{ $person['class'] }} · {{ $team['name'] }}@if ($team['seat']) · <b>{{ $C['seats'][$team['seat']] }}</b>@endif
+            @if ($team['rehearsal']) · <a href="{{ $team['rehearsal'] }}">{{ $C['rehearsal']['back'] }}</a> · <span class="pill">{{ $C['rehearsal']['note'] }}</span>@endif
         </div>
         <div class="pill" x-data="{ m: {{ $minutesLeft }} }" x-on:minutes-left.window="m = $event.detail.minutes"
             x-text="@js($C['table_time']).replace('{minutes}', m)">{{ $t($C['table_time'], ['minutes' => $minutesLeft]) }}</div>

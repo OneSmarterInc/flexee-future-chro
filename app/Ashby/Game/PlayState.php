@@ -114,7 +114,7 @@ final class PlayState
         $out = [];
         $previousDone = true;
         foreach ($team->section->years() as $year) {
-            $open = $previousDone && $team->section->future !== null && $year <= $team->section->open_through;
+            $open = $previousDone && $team->section->future !== null && ($team->rehearsal || $year <= $team->section->open_through);
             $done = in_array($year, $confirmed, true);
             $out[] = ['year' => $year, 'open' => $open, 'confirmed' => $done];
             $previousDone = $done;

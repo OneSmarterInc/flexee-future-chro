@@ -181,6 +181,14 @@
         "reference": "Reference teams",
         "waiting": "The replay shows once every team has confirmed 2031."
     },
+    "rehearsal": {
+        "title": "Try it yourself",
+        "lead": "Play the whole sim as a team of one, in your own login. Every year is open to you once the class has a future. Your rehearsal is left out of results, the gradebook, the replay and reports.",
+        "open": "Open my rehearsal",
+        "again": "Start my rehearsal over",
+        "again_note": "Starting over clears everything your rehearsal has saved.",
+        "need_future": "Choose the future for the class first, on the Set up page."
+    },
     "reference_names": {
         "builder": "Builder",
         "middle": "Middle path",
@@ -188,6 +196,7 @@
         "waiter": "Waiter"
     },
     "errors": {
+        "rehearsal_need_future": "Choose the future first.",
         "future_locked": "A team has confirmed a year, so the future can't change.",
         "not_next": "Years open and close in order.",
         "need_future": "Choose the future before you open 2027.",

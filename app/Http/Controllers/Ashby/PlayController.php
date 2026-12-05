@@ -178,7 +178,7 @@ class PlayController extends Controller
         return [
             'year' => $year,
             'years' => $this->state->years($team),
-            'team' => ['name' => $team->name, 'seat' => $seat],
+            'team' => ['name' => $team->name, 'seat' => $seat, 'rehearsal' => $team->rehearsal ? '/faculty/'.$team->section_id : null],
             'viewOnly' => $viewOnly,
             'person' => ['name' => (string) auth()->user()?->name, 'class' => $team->section->name],
             'seen' => self::saved($row),
@@ -437,7 +437,7 @@ class PlayController extends Controller
      */
     public function playableFor(User $user, int $year, bool $open = false): array
     {
-        $team = $user->teams()->with('section')->orderBy('teams.id')->first();
+        $team = $this->teamOf($user);
         abort_if($team === null || $this->pausedUser($user, $team), 403);
         $entry = collect($this->state->years($team))->firstWhere('year', $year);
         abort_unless(is_array($entry) && $entry['open'], 404);
@@ -465,6 +465,23 @@ class PlayController extends Controller
         $user = $request->user();
         if (! $user instanceof User) {
             return null;
+        }
+
+        return $this->teamOf($user);
+    }
+
+    /**
+     * The team a signed-in person plays on. An instructor who has just opened a rehearsal plays that one, even if they
+     * have rehearsed in another class; everyone else has one team.
+     */
+    private function teamOf(User $user): ?Team
+    {
+        $picked = session('rehearsal_team');
+        if (is_int($picked)) {
+            $team = $user->teams()->with('section')->where('teams.id', $picked)->first();
+            if ($team !== null) {
+                return $team;
+            }
         }
 
         return $user->teams()->with('section')->orderBy('teams.id')->first();

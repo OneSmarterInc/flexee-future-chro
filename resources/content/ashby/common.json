@@ -36,6 +36,10 @@
         "limit": "You've asked {name} all your questions this year.",
         "source": "From {name}'s notes for {year}"
     },
+    "rehearsal": {
+        "back": "Back to your class",
+        "note": "Rehearsal: this doesn't count toward results"
+    },
     "no_team": "You're not on a team yet. Your instructor will place you on one.",
     "waiting": "Your instructor hasn't opened {year} yet.",
     "waiting_at": "Your instructor opens {year} at {time}.",

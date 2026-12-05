@@ -14,11 +14,18 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property int $id
  * @property int $section_id
  * @property string $name
+ * @property bool $rehearsal An instructor's rehearsal team: left out of every list of the class's teams (RW-D26).
  * @property-read Section $section
  */
-#[Fillable(['section_id', 'name'])]
+#[Fillable(['section_id', 'name', 'rehearsal'])]
 class Team extends Model
 {
+    /** @return array<string, string> */
+    protected function casts(): array
+    {
+        return ['rehearsal' => 'boolean'];
+    }
+
     /** @return BelongsTo<Section, $this> */
     public function section(): BelongsTo
     {
