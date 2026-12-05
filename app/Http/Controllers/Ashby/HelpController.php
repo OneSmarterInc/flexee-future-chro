@@ -58,7 +58,7 @@ class HelpController extends Controller
                 $names[] = 'admin';
             }
         }
-        $labels = (array) $this->manual->words()['tour_names'];
+        $labels = (array) ($this->manual->words()['tour_names'] ?? []);
 
         return array_map(fn (string $n): array => ['name' => $n, 'label' => (string) $labels[$n], 'steps' => $this->manual->tour($n)], $names);
     }

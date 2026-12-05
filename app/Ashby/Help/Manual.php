@@ -129,10 +129,10 @@ final class Manual
         return $out;
     }
 
-    /** @return array<string, string> */
+    /** @return array<string, string|array<string, string>> */
     public function words(): array
     {
-        /** @var array<string, string> $words */
+        /** @var array<string, string|array<string, string>> $words */
         $words = $this->notes()['words'];
 
         return $words;
@@ -411,10 +411,10 @@ final class Manual
         return true;
     }
 
-    /** @return array{words: array<string, string>, sections: list<array<string, mixed>>, faq: list<array<string, mixed>>, tours: array<string, mixed>} */
+    /** @return array{words: array<string, string|array<string, string>>, sections: list<array<string, mixed>>, faq: list<array<string, mixed>>, tours: array<string, mixed>} */
     private function notes(): array
     {
-        /** @var array{words: array<string, string>, sections: list<array<string, mixed>>, faq: list<array<string, mixed>>, tours: array<string, mixed>} $notes */
+        /** @var array{words: array<string, string|array<string, string>>, sections: list<array<string, mixed>>, faq: list<array<string, mixed>>, tours: array<string, mixed>} $notes */
         $notes = $this->content->file('manual');
 
         return $notes;
