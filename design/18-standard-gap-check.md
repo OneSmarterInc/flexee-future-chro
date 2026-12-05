@@ -39,7 +39,7 @@ Key: **Have** = built and works the way the standard says. **Partly** = built, w
 | F12 | Class reading per closed year | Have | Wrong figures and raw words to fix (changes 8 to 10). |
 | F13 | Ask Claude on every instructor page | Have | Built in Layer 5 (RW-D21), the same as the marketing strategy and Corporate Finance sims. |
 | F14 | What students see, with a teaching note beside each page | Have | Built in Layer 3 (RW-D16). |
-| F15 | Per-class AI switches | Have | Five switches on the Set up page (the fifth is draft marks, RW-D13). |
+| F15 | Per-class AI switches | Have | Six switches on the Set up page (the fifth is draft marks, RW-D13; the sixth is Ask Claude, RW-D21). |
 | F16 | Instructor manual | Have | Teaching note for each year. |
 | F17 | Choose the future, or draw it | Have | Proposed for the standard. |
 | F18 | Threads view, for each team | Have | Layer 1 made the page; Layer 3 added a fold for each team (RW-D17). |
