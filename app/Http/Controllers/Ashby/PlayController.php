@@ -9,6 +9,7 @@ use App\Ashby\Ai\TableVoices;
 use App\Ashby\Ai\Writer;
 use App\Ashby\Content\ContentPack;
 use App\Ashby\Game\Cards;
+use App\Ashby\Game\Decisions;
 use App\Ashby\Game\PlayState;
 use App\Ashby\Game\Seats;
 use App\Ashby\Game\TableTalk;
@@ -413,13 +414,19 @@ class PlayController extends Controller
             return to_route('play');
         }
         $paragraphs = TeamYear::query()->where('team_id', $team->id)->orderBy('year')->pluck('paragraph', 'year')->all();
+        $replayWords = $this->content->file('replay');
+        $decisions = [];
+        foreach (TeamYear::query()->where('team_id', $team->id)->whereNotNull('confirmed_at')->orderBy('year')->get() as $row) {
+            $decisions[$row->year] = Decisions::lines((array) $row->cards, $this->content->file('cards'), (array) $replayWords['decisions']);
+        }
 
         return view('ashby.replay', [
+            'decisions' => $decisions,
             'team' => ['name' => $team->name],
             'future' => $team->section->future,
             'replay' => $this->state->replay($team),
             'paragraphs' => $paragraphs,
-            'words' => ['common' => $this->content->file('common'), 'replay' => $this->content->file('replay')],
+            'words' => ['common' => $this->content->file('common'), 'replay' => $replayWords],
         ]);
     }
 

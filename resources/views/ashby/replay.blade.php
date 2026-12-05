@@ -42,6 +42,17 @@
             @endforeach
             <p class="soft text-[13px]">{{ $W['teams_note'] }}</p>
         </div>
+        <h2>{{ $W['decisions_title'] }}</h2>
+        <div data-test="replay-decisions">
+            @foreach ($decisions as $y => $lines)
+                <details class="card mb-2" @if ($loop->first) open @endif>
+                    <summary class="cursor-pointer font-bold">{{ $y }}</summary>
+                    <ul class="mt-2 list-disc pl-5 text-[14px]">
+                        @foreach ($lines as $line)<li>{{ $line }}</li>@endforeach
+                    </ul>
+                </details>
+            @endforeach
+        </div>
         <h2>{{ $W['paragraphs_title'] }}</h2>
         @foreach ($paragraphs as $y => $p)
             <p><b>{{ $y }}:</b> {{ $p ?: $W['none_written'] }}</p>
