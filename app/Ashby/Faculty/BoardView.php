@@ -42,8 +42,7 @@ final class BoardView
             }
             $figures = null;
             if ($row?->confirmed_at !== null) {
-                $rows = $this->state->rows($team, PlayState::shownThrough($section, $year));
-                $last = $rows[count($rows) - 1];
+                $last = $this->state->shownRow($team, $year);
                 $figures = ['profit' => $last['profit'], 'trust' => $last['trust'], 'strain' => $last['strain'], 'year' => $last['year']];
             }
             $out[] = [
