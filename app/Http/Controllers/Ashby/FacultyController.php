@@ -28,7 +28,7 @@ use RuntimeException;
 class FacultyController extends Controller
 {
     /** The AI features an instructor can switch off for a class (AI2). */
-    public const AI_FEATURES = ['table', 'paragraph', 'marking', 'reading', 'debrief'];
+    public const AI_FEATURES = ['table', 'paragraph', 'marking', 'reading', 'debrief', 'ask'];
 
     public function __construct(
         private readonly Board $board,

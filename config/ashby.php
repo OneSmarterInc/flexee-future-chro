@@ -16,6 +16,18 @@ return [
     ],
 
     /*
+    | Ask Claude on the instructor pages (RW-D21, as in the marketing strategy sim). Questions a class may ask in a month
+    | (0 = no count), the most Claude may look up for one question, the site's monthly spending ceiling in dollars, and
+    | how many days each question's log is kept.
+    */
+    'ask' => [
+        'per_class_month' => (int) env('ASHBY_ASK_PER_CLASS_MONTH', 0),
+        'lookups' => 6,
+        'site_ceiling_usd' => (float) env('ASHBY_ASK_SITE_CEILING_USD', 50.0),
+        'keep_days' => 90,
+    ],
+
+    /*
     | Whether the site sends email: a participant's sign-in when an instructor adds them, a note when they're added
     | with a sign-in they already have, and reminders before a year closes. Off until the server's mail lines are set
     | (MAIL_MAILER other than log); the screens say so.

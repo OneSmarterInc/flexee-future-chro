@@ -368,7 +368,8 @@
             "paragraph": "Daniel's reply to each team's paragraph",
             "reading": "The class reading after each year",
             "debrief": "The debrief note after the replay",
-            "marking": "Draft marks for each paragraph"
+            "marking": "Draft marks for each paragraph",
+            "ask": "Ask Claude on the instructor pages"
         },
         "on": "On",
         "off": "Off",
@@ -501,6 +502,60 @@
             "moment": "One conversation that tests what the team says it values. Ask them to say aloud why they answered as they did.",
             "cards": "The decisions the firm will live with. Teams can change them until they confirm.",
             "results": "What the firm's record shows after the year. Ask what surprised them before you say what you saw."
+        }
+    },
+    "ask": {
+        "button": "Ask Claude",
+        "title": "Ask Claude about this class",
+        "close": "Close",
+        "label": "Your question",
+        "placeholder": "For example: which team has had the hardest year, and why?",
+        "send": "Ask",
+        "loading": "Looking it up…",
+        "off": "Ask Claude is off for this class.",
+        "note": "Claude can look at this class's choices and results. It cannot change anything. People are never named; a person is the seat they hold.",
+        "looked": "Looked at:",
+        "checked": "{n} figure(s) checked against what was looked at.",
+        "none": "No answer was shown.",
+        "notices": {
+            "off": "Ask Claude is off for this class.",
+            "slow": "That is a lot of questions in a short time. Wait a few minutes.",
+            "ceiling": "This month's spending limit for Ask Claude has been reached.",
+            "month": "This class has used its questions for the month.",
+            "refused": "Type a question of up to 500 characters.",
+            "nothing": "Claude did not give an answer that passed the checks, so none is shown. Try the question another way."
+        },
+        "starters": {
+            "start": [
+                "How is the class doing so far?",
+                "Which teams have not started the open year?",
+                "What should I check before I open the next year?"
+            ],
+            "setup": [
+                "What does each switch on this page change?",
+                "Is the class ready to start?",
+                "Which teams have not joined yet?"
+            ],
+            "run": [
+                "Which teams have not confirmed the open year?",
+                "Which team is using the most checking time?",
+                "How did the teams set their workflow cards?"
+            ],
+            "after": [
+                "What separates the teams that confirmed this year?",
+                "Which paragraphs are still waiting for a mark?",
+                "What is worth raising with the whole class?"
+            ],
+            "replay": [
+                "Which team's judgment is the strongest, and why?",
+                "Which team did worst under one future and best under another?",
+                "How do the teams compare with the reference teams?"
+            ],
+            "team": [
+                "What did this team choose, and how did it turn out?",
+                "Where did this team's profit and trust come from?",
+                "What should I ask this team?"
+            ]
         }
     }
 }

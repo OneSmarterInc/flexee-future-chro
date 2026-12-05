@@ -1,6 +1,7 @@
 <?php
 
 use App\Ashby\Reporting\ReportingViews;
+use App\Models\FacultyQuestion;
 use App\Models\ReportingCall;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
@@ -26,7 +27,8 @@ Artisan::command('ashby:reporting-tidy', function () {
     $this->info($expires ? 'Certificate expires '.date('Y-m-d', $expires).'.' : 'Certificate not checked (APP_URL isn\'t https, or the site didn\'t answer).');
     $codes = DB::table('reporting_codes')->where('expires_at', '<', now()->subDay())->delete();
     $calls = ReportingCall::query()->where('created_at', '<', now()->subDays(90))->delete();
-    $this->info("Removed {$codes} old sign-in codes and {$calls} call logs over 90 days old.");
+    $questions = FacultyQuestion::query()->where('created_at', '<', now()->subDays((int) config('ashby.ask.keep_days')))->delete();
+    $this->info("Removed {$codes} old sign-in codes, {$calls} call logs over 90 days old and {$questions} Ask Claude logs over ".config('ashby.ask.keep_days').' days old.');
 })->purpose('Check the site certificate and tidy the reporting connector\'s logs');
 
 Schedule::command('ashby:reporting-tidy')->dailyAt('04:10');

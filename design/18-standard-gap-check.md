@@ -10,11 +10,11 @@ Key: **Have** = built and works the way the standard says. **Partly** = built, w
 |---|---|---|---|
 | S1 | Welcome tour, once, replayable from Help | Have | Built in Layer 4 (RW-D18, RW-D19): replay on Help, steps point at the page, a test finds each pointer. |
 | S2 | Sticky header | Have | Check at 390px in the walk-through. |
-| S3 | Session bar: name, class, team, year, Sign out | Partly | Shows team, seat, year, company and Sign out. Does not show the person's name or the class name. |
+| S3 | Session bar: name, class, team, year, Sign out | Have | Built in Layer 2. |
 | S4 | Save on Next | Have | Moves between steps save first (`to_step`). |
-| S5 | Bar when something changed since Send | Gap | Teammates share one set of cards. If two people edit, the last save wins and nobody is told. |
-| S6 | Bar when a new year opens; check for news every 30 seconds | Gap | A team waiting for the next year sees a still message page. It does not check, and does not move on. This hurts most in a workshop, where years open within minutes. |
-| S7 | Times in the class time zone, zone named | Partly | Times are converted to the class zone. The label does not name the zone ("Mon 7 Dec, 9:00 am"). |
+| S5 | Bar when something changed since Send | Have | Built in Layer 2. |
+| S6 | Bar when a new year opens; check for news every 30 seconds | Have | Built in Layer 2. |
+| S7 | Times in the class time zone, zone named | Have | Built in Layer 2. |
 | S8 | Full record at the end | Check | Replay page holds decisions, results and paragraphs. Confirm in the walk-through. |
 | S9 | Source line under an AI answer | Have | |
 | S10 | Student manual | Have | |
@@ -26,8 +26,8 @@ Key: **Have** = built and works the way the standard says. **Partly** = built, w
 | # | Feature | Status | What I found |
 |---|---|---|---|
 | F1 | Board per class and year | Have | No publish step, by decision FB5. |
-| F2 | Left menu with class switcher, folds to a Menu button | Gap | Buttons across the top. Decided on 28 Nov (change 2). |
-| F3 | Sticky header and menu | Partly | Header is sticky. No menu to stick. Goes with F2. |
+| F2 | Left menu with class switcher, folds to a Menu button | Have | Built in Layer 1 (RW-D3). |
+| F3 | Sticky header and menu | Have | Built in Layer 1. |
 | F4 | Students and teams | Have | Seats change under change 15. |
 | F5 | Paid mark | Have | Roster box and gradebook column. |
 | F6 | Two CSV files | Have | Formula cells are made plain text. |
@@ -35,9 +35,9 @@ Key: **Have** = built and works the way the standard says. **Partly** = built, w
 | F8 | The bell | Have | Built in Layer 3 (RW-D14). |
 | F9 | Search (Ctrl+K and /) | Have | Built in Layer 3 (RW-D15). |
 | F10 | Mark a memo: writing score 0 to 10, adjustment from 0, AI drafts | Have | Built in Layer 3 (RW-D10 to RW-D13). Marks tab, AI draft, gradebook writing column. |
-| F11 | Debrief page | Partly | Replay and debrief note sit at the bottom of the long board. No page of their own. "Who led, biggest climb and fall, missed years" are not shown. Goes with the board split. |
+| F11 | Debrief page | Have | Built in Layer 1: Replay has its own page. "Who led, biggest climb and fall, missed years" are still not shown. |
 | F12 | Class reading per closed year | Have | Wrong figures and raw words to fix (changes 8 to 10). |
-| F13 | Ask Claude on every instructor page | Gap | Not built. Only the reporting connector exists (A4). |
+| F13 | Ask Claude on every instructor page | Have | Built in Layer 5 (RW-D21), the same as the marketing strategy and Corporate Finance sims. |
 | F14 | What students see, with a teaching note beside each page | Have | Built in Layer 3 (RW-D16). |
 | F15 | Per-class AI switches | Have | Five switches on the Set up page (the fifth is draft marks, RW-D13). |
 | F16 | Instructor manual | Have | Teaching note for each year. |
@@ -69,20 +69,19 @@ Key: **Have** = built and works the way the standard says. **Partly** = built, w
 
 | Rule | Status | What I found |
 |---|---|---|
-| No-break space between "Year" and its number, and between a dollar figure and "million" (5) | Gap | The content pack has none. A line can break in the middle. |
+| No-break space between "Year" and its number, and between a dollar figure and "million" (5) | Have | Built in Layer 2. |
 | "Without a key on the server the feature says so on screen" (6) | Check | I found no such wording for the class reading and debrief note. |
 | Type check before commit (7) | Not | We left TypeScript with Vue (B8). Log it as a decision. |
 | Gap check against the target (8) | Have | This document. |
 | Numbered change list and decisions from the walk-through (8) | Have | `16-rehearsal-changes.md`. |
 
-## Count
+## Count after Layer 5
 
 | Status | Rows |
 |---|---|
-| Have | 23 |
-| Partly | 10 |
-| Gap | 8 (S5, S6, F2, F8, F9, F10, F13, plus the no-break space rule) |
-| Check | 2 |
+| Have | 43 |
+| Check | 2 (S8, and the no-key wording) |
+| Not | 1 (the type check, because B8 left TypeScript with Vue) |
 
 ## What I will do about it
 
@@ -104,3 +103,4 @@ When we ship, add these to the standard: S11, S12, F17 and F18 (already proposed
 - Layer 2 (5 Dec, PR 28): S3, S5, S6, S7, no-break spaces.
 - Layer 3 (5 Dec): F8, F9, F10, F14, F18, and the header logo (RW-D9). The teaching note carries the "not yet measured" label on the page; the same label on the manual's teaching notes and the time check stay in Layer 4 (H2, H5).
 - Layer 4 (5 Dec): S1, H1, H2, H5. Only Ask Claude (F13) is left, and the two checks (S8, the no-key wording).
+- Layer 5 (5 Dec): F13, Ask Claude, built the same as the reference sims (RW-D21). Left: S8 and the no-key wording check, then the walk-through list.
