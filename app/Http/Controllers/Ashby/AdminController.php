@@ -96,7 +96,7 @@ class AdminController extends Controller
         $data = $request->validate(['name' => ['required', 'string', 'max:120'], 'email' => ['required', 'email:rfc', 'max:190']]);
         $made = $this->attempt(fn () => $this->factory->login((string) $data['name'], (string) $data['email'], User::ROLE_FACULTY));
 
-        return back()->with('one_time_passwords', [['email' => $made['user']->email, 'name' => $made['user']->name, 'password' => $made['password'], 'note' => 'new']]);
+        return back()->with('one_time_passwords', [['email' => $made['user']->email, 'name' => $made['user']->name, 'password' => $made['password'], 'note' => 'new']])->with('notice', 'login_made');
     }
 
     public function storeClass(Request $request): RedirectResponse
@@ -116,7 +116,7 @@ class AdminController extends Controller
             (int) ($data['teams'] ?? 0), isset($data['capacity']) ? (int) $data['capacity'] : null, (string) ($data['timezone'] ?? 'America/New_York'), (string) ($data['length'] ?? 'slice'),
         ));
 
-        return back();
+        return back()->with('notice', 'class_made');
     }
 
     public function assign(Request $request, Section $section): RedirectResponse

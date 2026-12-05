@@ -41,8 +41,8 @@ class AdminTest extends TestCase
 
     public function test_a_new_instructor_login_shows_its_password_once_and_stores_only_the_hash(): void
     {
-        $this->actingAs($this->admin())->post('/admin/logins', ['name' => 'Pat Lee', 'email' => 'Pat@Example.edu'])->assertSessionHasNoErrors();
-        $this->get('/admin')->assertPage(function (AssertableJson $p) {
+        $this->actingAs($this->admin())->post('/admin/logins', ['name' => 'Pat Lee', 'email' => 'Pat@Example.edu'])->assertSessionHasNoErrors()->assertSessionHas('notice', 'login_made');
+        $this->get('/admin')->assertSee('Login made.')->assertSee('Passwords, shown once')->assertPage(function (AssertableJson $p) {
             $p->has('passwords', 1)->where('passwords.0.email', 'pat@example.edu')->where('passwords.0.note', 'new');
 
             return $p;
@@ -56,7 +56,7 @@ class AdminTest extends TestCase
     public function test_a_class_is_made_with_its_lead_and_teams(): void
     {
         $lead = User::factory()->create(['role' => User::ROLE_FACULTY]);
-        $this->actingAs($this->admin())->post('/admin/classes', ['name' => 'EMBA spring', 'format' => 'term', 'instructor_id' => $lead->id, 'teams' => 5, 'capacity' => 24, 'timezone' => 'Europe/London'])->assertSessionHasNoErrors();
+        $this->actingAs($this->admin())->post('/admin/classes', ['name' => 'EMBA spring', 'format' => 'term', 'instructor_id' => $lead->id, 'teams' => 5, 'capacity' => 24, 'timezone' => 'Europe/London'])->assertSessionHasNoErrors()->assertSessionHas('notice', 'class_made');
         $section = Section::query()->firstOrFail();
         $this->assertSame('term', $section->format);
         $this->assertTrue($section->auto_run);
