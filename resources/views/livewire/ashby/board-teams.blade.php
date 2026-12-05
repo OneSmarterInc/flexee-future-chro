@@ -78,6 +78,10 @@
                 </tbody>
             @endforeach
         </table>
+    @php($through = collect($teams)->pluck('figures.year')->filter()->first())
+    @if ($through)
+        <p class="soft mt-1 text-[13px]" data-test="results-note">{{ $t($F['teams']['results_note'], ['through' => $through]) }}</p>
+    @endif
     </div>
 
     @else

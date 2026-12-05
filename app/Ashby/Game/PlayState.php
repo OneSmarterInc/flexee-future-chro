@@ -49,6 +49,19 @@ final class PlayState
         return self::LAST_YEAR;
     }
 
+    /**
+     * The one row of figures the board table and the class reading both use for a decision year: the last year the team
+     * sees after deciding it. One source, so a figure in the reading is always the figure in the table.
+     *
+     * @return array<string, mixed>
+     */
+    public function shownRow(Team $team, int $year): array
+    {
+        $rows = $this->rows($team, self::shownThrough($team->section, $year));
+
+        return $rows[count($rows) - 1];
+    }
+
     /** The last year a team sees on its results page after deciding $year: the decision's years, at most two. */
     public static function shownThrough(Section $section, int $year): int
     {

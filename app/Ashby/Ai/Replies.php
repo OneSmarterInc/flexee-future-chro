@@ -125,13 +125,13 @@ final class Replies
         foreach ($teams as $t) {
             $team = Team::query()->whereKey($t['id'])->firstOrFail();
             $row = TeamYear::query()->where('team_id', $team->id)->where('year', $year)->firstOrFail();
-            $rows = array_values(array_filter($this->state->rows($team, PlayState::shownThrough($section, $year)), fn (array $r): bool => $r['year'] >= $year));
-            $lines[] = $t['name'].': '.$this->decisions($row).' '.implode(' ', array_map(fn (array $r): string => Writer::figures($r), $rows));
+            $lines[] = $t['name'].': '.$this->decisions($row).' '.Writer::figures($this->state->shownRow($team, $year));
         }
+        $modeNames = (array) $this->content->file('faculty')['panel']['mode_names'];
         $system = Writer::fill((string) $spec['system'], [
             'year' => $year,
-            'panel' => 'Graduate intake in client work (% of usual): '.implode(', ', $panel['intake']).'. Workflows by way of working: '
-                .implode(', ', array_map(fn ($k, $v) => "{$k} {$v}", array_keys($panel['modes']), $panel['modes'])).'. Teams with a workflow on AI alone: '.$panel['alone'].' of '.$panel['confirmed'].'.',
+            'panel' => 'Workflows by way of working, counted across every team: '
+                .implode(', ', array_map(fn ($k, $v) => ($modeNames[$k] ?? $k)." {$v}", array_keys($panel['modes']), $panel['modes'])).'. Teams with a workflow on AI alone: '.$panel['alone'].' of '.$panel['confirmed'].'.',
             'teams' => implode("\n", $lines),
         ]);
         $result = $this->writer->write($system, [['role' => 'user', 'content' => "Write the reading for {$year}."]], (int) $spec['max_tokens'], [], [], (int) $spec['words_min'], (int) $spec['words_max'], ReplyCheck::STAFF_NEVER, noAdvice: false);

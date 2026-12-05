@@ -5,6 +5,8 @@ namespace Tests\Feature\Ashby;
 use App\Ashby\Ai\LlmClient;
 use App\Ashby\Ai\ReplyCheck;
 use App\Ashby\Ai\StubClient;
+use App\Ashby\Ai\Writer;
+use App\Ashby\Faculty\BoardView;
 use App\Ashby\Game\ReferenceTeams;
 use App\Models\SectionYear;
 use App\Models\TableMessage;
@@ -180,6 +182,15 @@ class AiVoicesTest extends TestCase
         $this->actingAs($instructor)->post("/faculty/{$section->id}/years/2027/reading")->assertSessionHasNoErrors();
         $this->assertSame($reading, SectionYear::query()->where('section_id', $section->id)->where('year', 2027)->value('reading'));
         $this->assertStringNotContainsString('rapid', $this->stub->calls[0]['system'], 'The reading does not name the future.');
+        // Walk-through changes 8 to 10: the reading quotes the one row the board table shows, with no raw code words.
+        $figures = app(BoardView::class)->teams($section, 2027)[0]['figures'];
+        $system = $this->stub->calls[0]['system'];
+        $this->assertSame(2028, $figures['year']);
+        $this->assertStringContainsString('In 2028: profit '.Writer::money((float) $figures['profit']), $system);
+        $this->assertStringNotContainsString('In 2027: profit', $system, 'Only the year the table shows.');
+        $this->assertDoesNotMatchRegularExpression('/\b[a-z]+_[a-z]+\b/', $system, 'No snake_case value reaches the writer.');
+        $this->assertStringContainsString('Name the team beside every figure', $system);
+        $this->actingAs($instructor)->get("/faculty/{$section->id}/2027")->assertOk()->assertSee('Profit, trust and strain are for 2028, the last year the teams see after this decision.');
 
         $debrief = str_repeat('The replay shows that the team which drafted with AI and kept people checking held up across all three futures, while its gains were largest in the rapid one. ', 5);
         $this->stub->queue($debrief);

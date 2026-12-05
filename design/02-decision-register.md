@@ -140,6 +140,10 @@ Vikram decides; Claude recommends. Each decision has lettered options and Claude
 
 - **RW-D22.** Vikram, 5 Dec 2026: Vikram approves migrations and Mukesh has no part in releases for now. Where LW-D7 says Mukesh reviews a new migration, Vikram reviews it instead: Claude lists each new migration and what it does, Vikram says "approve", and Vikram sets the repository variable `MIGRATIONS_APPROVED` to the commit being released and reruns the deploy (Claude cannot reach Actions variables). LW-D7 is not edited; this replaces who acts on it. Claude still never sets `DEPLOY_ENABLED` and holds no server key. First use: Layers 3 and 5 went live at 4a6e224 with `add_ashby_writing_marks` and `create_faculty_questions`; the deploy log showed both DONE and the site live.
 
+## Answered 5 Dec 2026 (Layer 6: the class reading; walk-through changes 8 to 10, Claude's picks under RW-D8)
+
+- **RW-D23 (a).** The class reading and the board table use one source for a team's figures: the last year the team sees after the decision (for a 2031 decision, 2032). Before, the reading quoted both years and the table only the later one, so the numbers looked wrong although each was right for its year. The table now says which year its figures are for. The reading is told each team's decisions for the year, then those figures, with a plain name for each way of working and no raw code word. It must name the team beside every figure, never write "respectively", and write two or three short paragraphs. A test holds the reading's figure to the table's and fails on any snake_case value in the writer's input. Options were (a) one shared row, labelled, **Claude's pick**, (b) show both years in the table and the reading, or (c) the decision year only, which would hide what happened after it.
+
 ## Open
 
 Nothing open.
