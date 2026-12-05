@@ -94,7 +94,7 @@ class AiVoicesTest extends TestCase
         $m = $this->ask('claire', 'What does the plan leave out?');
         $this->assertSame('fixed', $m->source);
         $this->assertStringContainsString("\$8.4\u{00A0}million", $m->answer);
-        $this->assertSame("It left out the figure it had to give (\$8.4\u{00A0}million).", $m->dropped_reason);
+        $this->assertSame('It left out the figure it had to give ($8.4 million).', $m->dropped_reason);
         $this->actingAs($instructor)->get("/faculty/{$section->id}/2027")->assertPage(fn (AssertableJson $p) => $p->where('teams.0.ai_notes.0.note', $m->dropped_reason));
         $this->actingAs($seats['talent'])->get('/play/2027')->assertPage(fn (AssertableJson $p) => $p->missing('people.1.messages.0.dropped_reason'));
     }
