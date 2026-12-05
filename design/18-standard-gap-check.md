@@ -15,7 +15,7 @@ Key: **Have** = built and works the way the standard says. **Partly** = built, w
 | S5 | Bar when something changed since Send | Have | Built in Layer 2. |
 | S6 | Bar when a new year opens; check for news every 30 seconds | Have | Built in Layer 2. |
 | S7 | Times in the class time zone, zone named | Have | Built in Layer 2. |
-| S8 | Full record at the end | Check | Replay page holds decisions, results and paragraphs. Confirm in the walk-through. |
+| S8 | Full record at the end | Have | The replay page holds the team's decisions year by year, the results in all three futures and its paragraphs (RW-D30). |
 | S9 | Source line under an AI answer | Have | |
 | S10 | Student manual | Have | |
 | S11 | Meeting time shared between talking and checking | Have | Proposed for the standard. |
@@ -70,17 +70,16 @@ Key: **Have** = built and works the way the standard says. **Partly** = built, w
 | Rule | Status | What I found |
 |---|---|---|
 | No-break space between "Year" and its number, and between a dollar figure and "million" (5) | Have | Built in Layer 2. |
-| "Without a key on the server the feature says so on screen" (6) | Check | I found no such wording for the class reading and debrief note. |
+| "Without a key on the server the feature says so on screen" (6) | Have | The Set up page says "AI is off on this server" and people in the meeting give their fixed replies; the reading, debrief and draft-mark controls are hidden. |
 | Type check before commit (7) | Not | We left TypeScript with Vue (B8). Log it as a decision. |
 | Gap check against the target (8) | Have | This document. |
 | Numbered change list and decisions from the walk-through (8) | Have | `16-rehearsal-changes.md`. |
 
-## Count after Layer 5
+## Count after Layer 10
 
 | Status | Rows |
 |---|---|
-| Have | 43 |
-| Check | 2 (S8, and the no-key wording) |
+| Have | 45 |
 | Not | 1 (the type check, because B8 left TypeScript with Vue) |
 
 ## What I will do about it
@@ -97,6 +96,14 @@ Close every Gap and Partly before the walk-through, in the order below, unless V
 
 When we ship, add these to the standard: S11, S12, F17 and F18 (already proposed); a team of any size with one person in several seats (change 15); an instructor rehearsal team (change 14); a note that a sim on Livewire follows B8 where the standard names Vue.
 
+Text to add to the standard, ready to paste (section 12):
+
+- S11. The meeting time is shared between talking and checking.
+- S12 and F17, F18 as already proposed.
+- A team of any size, with one person holding several seats, any seat empty, and a team of one holding all of them (change 15, RW-D29).
+- An instructor rehearsal team, kept out of every list, result and report of the class (change 14, RW-D26).
+- A sim built on Livewire follows B8 where the standard names Vue, so its type check is the PHPStan level 7 check.
+
 ## Closed
 
 - Layer 1 (30 Nov, PR 27): F2, F3, F11 (page), F18 (page for threads comes in Layer 3).
@@ -104,3 +111,4 @@ When we ship, add these to the standard: S11, S12, F17 and F18 (already proposed
 - Layer 3 (5 Dec): F8, F9, F10, F14, F18, and the header logo (RW-D9). The teaching note carries the "not yet measured" label on the page; the same label on the manual's teaching notes and the time check stay in Layer 4 (H2, H5).
 - Layer 4 (5 Dec): S1, H1, H2, H5. Only Ask Claude (F13) is left, and the two checks (S8, the no-key wording).
 - Layer 5 (5 Dec): F13, Ask Claude, built the same as the reference sims (RW-D21). Left: S8 and the no-key wording check, then the walk-through list.
+- Layer 10 (5 Dec): change 15, teams with more than one seat (RW-D29); the admin notices "Class made" and "Login made", which fade while the one-time password card stays; S8, the replay's decisions (RW-D30). The favicon and touch icon are in the page head and the files exist. The no-key wording is there: the Set up page says AI is off on this server and people in the meeting give their fixed replies, and the marks and reading controls are hidden. Nothing is left from the gap check except the walk-through list.
