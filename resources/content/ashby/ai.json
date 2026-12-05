@@ -1,11 +1,5 @@
 {
-    "features": [
-        "table",
-        "paragraph",
-        "reading",
-        "debrief",
-        "marking"
-    ],
+    "features": ["table", "paragraph", "reading", "debrief", "marking"],
     "voices": {
         "words_min": 12,
         "words_max": 110,

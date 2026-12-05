@@ -170,13 +170,7 @@
     "replay": {
         "title": "The replay",
         "lead": "Each team's decisions held to 2035 in all three futures. Judgment is the worst overall result.",
-        "columns": [
-            "Team",
-            "Rapid",
-            "Complement",
-            "Constrained",
-            "Judgment"
-        ],
+        "columns": ["Team", "Rapid", "Complement", "Constrained", "Judgment"],
         "reference": "Reference teams",
         "waiting": "The replay shows once every team has confirmed 2031."
     },
@@ -242,11 +236,7 @@
         "save": "Save the calendar",
         "auto_run": "Open and close each year on its own at these times",
         "auto_note": "If no future is chosen when 2027 is due, one is drawn.",
-        "columns": [
-            "Year",
-            "Opens",
-            "Closes"
-        ]
+        "columns": ["Year", "Opens", "Closes"]
     },
     "roster": {
         "title": "People and teams",
@@ -281,15 +271,7 @@
         },
         "people": {
             "title": "Everyone in the class",
-            "columns": [
-                "Name",
-                "Email",
-                "Team",
-                "Seat",
-                "Access",
-                "Paid",
-                ""
-            ],
+            "columns": ["Name", "Email", "Team", "Seat", "Access", "Paid", ""],
             "paused": "Paused",
             "active": "Active",
             "pause": "Pause",
@@ -356,12 +338,7 @@
             "off": "The connector is switched off on this server.",
             "none": "No one has connected yet.",
             "never": "never",
-            "columns": [
-                "Connected app",
-                "Approved by",
-                "Last used",
-                ""
-            ],
+            "columns": ["Connected app", "Approved by", "Last used", ""],
             "active": "Active",
             "ended": "Ended",
             "revoke": "End this connection"
@@ -370,12 +347,7 @@
     "passwords": {
         "title": "Passwords, shown once",
         "lead": "Copy these now. They won't show again, and only a scrambled copy is kept.",
-        "columns": [
-            "Name",
-            "Email",
-            "Password",
-            "Note"
-        ],
+        "columns": ["Name", "Email", "Password", "Note"],
         "notes": {
             "new": "New login",
             "already": "Already in the class",
