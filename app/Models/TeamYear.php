@@ -22,16 +22,27 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property string|null $paragraph
  * @property string|null $feedback
  * @property string|null $feedback_note
+ * @property int|null $writing_score
+ * @property int $writing_adjustment
+ * @property string|null $writing_note
+ * @property array{score: int, reason: string}|null $writing_draft
+ * @property string|null $writing_draft_note
  * @property CarbonImmutable|null $confirmed_at
  * @property int|null $confirmed_by
  */
-#[Fillable(['team_id', 'year', 'cards', 'minutes_used', 'checking_used', 'checks', 'revealed', 'moment', 'paragraph', 'feedback', 'feedback_note', 'confirmed_at', 'confirmed_by'])]
+#[Fillable(['team_id', 'year', 'cards', 'minutes_used', 'checking_used', 'checks', 'revealed', 'moment', 'paragraph', 'feedback', 'feedback_note', 'writing_score', 'writing_adjustment', 'writing_note', 'writing_draft', 'writing_draft_note', 'confirmed_at', 'confirmed_by'])]
 class TeamYear extends Model
 {
     /** @return BelongsTo<Team, $this> */
     public function team(): BelongsTo
     {
         return $this->belongsTo(Team::class);
+    }
+
+    /** The mark out of 10 once the adjustment is added, kept between 0 and 10. Null until the instructor has given a score. */
+    public function writingMark(): ?int
+    {
+        return $this->writing_score === null ? null : max(0, min(10, $this->writing_score + $this->writing_adjustment));
     }
 
     protected function casts(): array
@@ -43,6 +54,9 @@ class TeamYear extends Model
             'checking_used' => 'integer',
             'checks' => 'array',
             'revealed' => 'array',
+            'writing_score' => 'integer',
+            'writing_adjustment' => 'integer',
+            'writing_draft' => 'array',
             'confirmed_at' => 'immutable_datetime',
         ];
     }

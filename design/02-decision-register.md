@@ -114,7 +114,18 @@ Vikram decides; Claude recommends. Each decision has lettered options and Claude
 - **RW-D7 (a).** An instructor rehearsal team, left out of results, the gradebook, the replay and reports. Vikram: "Yes".
 - **RW-D8 (a).** Close every gap in the standard gap check (`18-standard-gap-check.md`) before the next walk-through; Ask Claude (F13) goes last. Options were (a) close all, **Claude's pick**, (b) all but F13, (c) only the student-facing ones.
 
+## Answered 5 Dec 2026 (Layer 3: instructor tools; Claude's picks under RW-D8, checked against the marketing strategy sim and Corporate Finance)
+
+- **RW-D9 (a).** The header shows the Flexee mark in a white square, as in the marketing strategy sim. Options were (a) the same mark and square, **Claude's pick**, or (b) our own badge. Vikram: "It is the same everywhere."
+- **RW-D10 (a).** The mark for a paragraph sits on the After the year page, in a Marks tab with one form for each team and year. Options were (a) the Marks tab, **Claude's pick**, (b) inside the team row on Run the year, or (c) a page of its own. The team row refreshes every 15 seconds, which would wipe what the instructor is typing.
+- **RW-D11 (a).** A mark is a score from 0 to 10, an adjustment from −10 to 10 that starts at 0 and is added once, and a note of up to 1,000 characters. The mark is kept between 0 and 10, sits beside the results and never changes them, as in the marketing strategy sim. Options were (a) score, adjustment and note, **Claude's pick**, or (b) score only.
+- **RW-D12 (a).** The gradebook gets two columns: paragraphs marked, and the writing mark, which is the average of the marks the instructor has given. Options were (a) average, **Claude's pick**, (b) sum, or (c) latest year only.
+- **RW-D13 (a).** The AI drafts a mark: a fifth per-class switch (draft marks, on by default), a score and the reasons, checked by the same rules as every AI text (figures only from its inputs, whole-word banned words). The draft is never saved as the mark, and a draft that fails is dropped with its reason for the instructor. Options were (a) draft with a switch, **Claude's pick**, or (b) no draft. A separate mismatch check is not built: the instructor reads the paragraph and the reasons side by side.
+- **RW-D14 (a).** The bell and the search are in the header of every instructor page, built in Livewire. The bell looks at the instructor's five newest classes and says: teams that haven't confirmed the open year, every team confirmed, a year closing within 24 hours, a year opening within 7 days, and paragraphs waiting for a mark. There is no "results to publish" item, because there is no publish step (FB5). Options were (a) as described, **Claude's pick**, or (b) a page of alerts.
+- **RW-D15 (a).** The search opens with Ctrl+K or /, finds pages, classes, people and teams in the instructor's own classes, and manual sections and questions, with at most 20 hits. Participants have neither the bell nor the search. Options were (a) as described, **Claude's pick**, or (b) manual only.
+- **RW-D16 (a).** Opening a team's page, or the sample class, shows a teaching note beside the page: what the step is for, then the year's question to ask, what to watch for, and the time, labelled "Our expectation, not yet measured". Options were (a) a note beside each page, **Claude's pick**, or (b) the manual only.
+- **RW-D17 (a).** Threads show for each team: the Threads tab keeps the class list and adds a fold for every team with its own thread table. Options were (a) a fold for each team, **Claude's pick**, or (b) a team picker.
+
 ## Open
 
-The correct Flexee logo file (change 1).
-
+Nothing open.

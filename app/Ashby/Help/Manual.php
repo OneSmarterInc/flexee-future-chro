@@ -7,6 +7,7 @@ use App\Ashby\Admin\Roster;
 use App\Ashby\Ai\Writer;
 use App\Ashby\Content\ContentPack;
 use App\Ashby\Engine\AshbyEngine;
+use App\Ashby\Faculty\StaffBar;
 use App\Ashby\Game\PlayState;
 use App\Ashby\Game\ReferenceTeams;
 use App\Ashby\Game\TableTalk;
@@ -68,6 +69,7 @@ final class Manual
             'team_size' => $this->word(Roster::TEAM_SIZE),
             'team_min' => $this->word(Roster::SMALLEST_TEAM),
             'team_max' => $this->word(Roster::LARGEST_TEAM),
+            'bell_classes' => $this->word(StaffBar::BELL_CLASSES),
             'label_open' => str_replace('{year}', 'a year', (string) $board['open_button']),
             'label_close' => str_replace('{year}', 'a year', (string) $board['close_button']),
             'label_reopen' => str_replace('{year}', 'a year', (string) $teams['reopen']),

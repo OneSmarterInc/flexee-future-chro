@@ -13,7 +13,7 @@ use Illuminate\Support\Facades\DB;
 use RuntimeException;
 
 /**
- * The three AI texts besides the table: Daniel's reply to a team's paragraph (AI3), the class reading for a
+ * The AI texts besides the table: Daniel's reply to a team's paragraph (AI3), a draft mark for it (F10), the class reading for a
  * closed year (AI4), and the debrief note after the replay (AI5). Each is checked by Writer before it is kept.
  */
 final class Replies
@@ -62,6 +62,51 @@ final class Replies
         $row->update(['feedback' => $result['text'], 'feedback_note' => $result['note']]);
 
         return $row;
+    }
+
+    /**
+     * A draft mark for a team's paragraph (F10). It is a draft: the instructor sees it beside the form and decides.
+     * Written for the instructor alone, so it may say class and team; a draft that fails is dropped with its reason.
+     */
+    public function markDraft(Team $team, TeamYear $row): TeamYear
+    {
+        if (! $this->writer->on($team->section, 'marking')) {
+            throw new RuntimeException('ai_off');
+        }
+        $paragraph = trim((string) $row->paragraph);
+        if ($paragraph === '' || $row->confirmed_at === null) {
+            throw new RuntimeException('no_paragraph');
+        }
+        $spec = (array) $this->content->file('ai')['marking'];
+        $rows = array_values(array_filter($this->state->rows($team, PlayState::shownThrough($team->section, $row->year)), fn (array $r): bool => $r['year'] >= $row->year));
+        $system = Writer::fill((string) $spec['system'], [
+            'year' => $row->year,
+            'decisions' => $this->decisions($row),
+            'figures' => implode("\n", array_map(fn (array $r): string => Writer::figures($r), $rows)),
+        ]);
+        $result = $this->writer->write(
+            $system, [['role' => 'user', 'content' => $paragraph]], (int) $spec['max_tokens'], [], [$paragraph],
+            (int) $spec['words_min'], (int) $spec['words_max'], ReplyCheck::STAFF_NEVER, noAdvice: false,
+            extra: fn (string $text): ?string => self::draftScore($text) === null ? 'The draft did not start with a score from 0 to 10.' : null,
+        );
+        $draft = null;
+        if ($result['text'] !== null) {
+            $score = (int) self::draftScore($result['text']);
+            $draft = ['score' => $score, 'reason' => trim((string) preg_replace('/^\s*Score:\s*\d+\s*/i', '', $result['text']))];
+        }
+        $row->update(['writing_draft' => $draft, 'writing_draft_note' => $result['note']]);
+
+        return $row;
+    }
+
+    /** The whole number after "Score:" on the draft's first line, when it is from 0 to 10. */
+    public static function draftScore(string $text): ?int
+    {
+        if (preg_match('/^\s*Score:\s*(\d{1,2})\b/i', $text, $m) !== 1) {
+            return null;
+        }
+
+        return (int) $m[1] <= 10 ? (int) $m[1] : null;
     }
 
     /** The class reading for a year every team has confirmed. The instructor can ask again. */

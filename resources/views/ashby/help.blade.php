@@ -41,7 +41,7 @@
         @endforeach
         <h2 class="mt-8 mb-2 text-xl font-bold">{{ $W['faq'] }}</h2>
         @foreach ($questions as $x)
-            <details class="card" data-text="{{ mb_strtolower($x['q'].' '.$x['a']) }}" x-show="q.trim() === '' || $el.dataset.text.includes(q.trim().toLowerCase())">
+            <details id="faq-{{ $loop->iteration }}" class="card" data-text="{{ mb_strtolower($x['q'].' '.$x['a']) }}" x-show="q.trim() === '' || $el.dataset.text.includes(q.trim().toLowerCase())">
                 <summary class="cursor-pointer font-semibold">{{ $x['q'] }}</summary>
                 <p class="mt-2">{{ $x['a'] }}</p>
             </details>

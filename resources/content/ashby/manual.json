@@ -169,7 +169,7 @@
                         "Start here: the checklist, and a button to the page that needs you.",
                         "Set up: choose the future, or draw one at random, before the first year opens. It's fixed once a team confirms a year. The calendar and the AI switches are here too.",
                         "Run the year: {label_open}. Teams move into the year as soon as their CHRO confirms the year before. {label_close} confirms every team that hasn't, with the cards it has saved, so a slow team never holds up the class. {label_reopen} clears one team's latest confirm so its CHRO can change it.",
-                        "After the year: how the class chose, the class reading and the threads coming back.",
+                        "After the year: how the class chose, the class reading, your marks for the paragraphs and the threads coming back, for each team.",
                         "Replay: every team's result in all three futures, and the debrief note."
                     ]
                 },
@@ -206,12 +206,32 @@
             ]
         },
         {
+            "id": "marks",
+            "title": "Marking the paragraphs",
+            "for": "instructor",
+            "covers": [],
+            "body": [
+                "The Marks tab on the After the year page shows each team's paragraph with a score out of ten, an adjustment and your note. The adjustment starts at zero and is added once, and the mark is kept between zero and ten. Marks sit beside the results and never change them.",
+                "With the draft switch on, Draft a mark suggests a score and gives its reasons. It is only a draft, and you decide the mark. The gradebook has a writing column: the average of your marks, one for each paragraph you marked."
+            ]
+        },
+        {
+            "id": "bell-search",
+            "title": "The bell and the search",
+            "for": "instructor",
+            "covers": [],
+            "body": [
+                "The bell in the header shows what needs you across your {bell_classes} newest classes: teams that haven't confirmed the open year, a year about to open or close, and paragraphs waiting for a mark.",
+                "Press / or Ctrl+K to search pages, classes, people, teams and this manual. Only you can find people. Participants never see the bell or the search."
+            ]
+        },
+        {
             "id": "sample",
             "title": "What participants see",
             "for": "instructor",
             "covers": ["page:sample"],
             "body": [
-                "Make a sample class in any future. The four reference teams play it, so you can open any team's screen, view only, and see the replay before you run a class."
+                "Make a sample class in any future. The four reference teams play it, so you can open any team's screen, view only, and see the replay before you run a class. A teaching note sits beside each page: what the step is for, the question to ask and what to watch for. The time it gives is our expectation and has not yet been measured."
             ]
         },
         {
@@ -230,11 +250,12 @@
             "covers": [
                 "switch:table",
                 "switch:paragraph",
+                "switch:marking",
                 "switch:reading",
                 "switch:debrief"
             ],
             "body": [
-                "Four switches on the Set up page turn each AI feature off for your class: the voices at the table, Daniel's reply to each paragraph, the class reading after each year and the debrief note after the replay.",
+                "Five switches on the Set up page turn each AI feature off for your class: the voices at the table, Daniel's reply to each paragraph, the draft marks for each paragraph, the class reading after each year and the debrief note after the replay.",
                 "A held-back fact reaches the AI writer only when a team's question meets its trigger. Every AI text is checked before anyone sees it. If an answer at the table fails, the team gets the fixed reply, and you see why on the board."
             ]
         },

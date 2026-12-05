@@ -32,8 +32,8 @@
         "changed": "2026-11-26"
     },
     "board": {
-        "hash": "85f3d1c2b350b93e2834b77823adf099",
-        "changed": "2026-11-30"
+        "hash": "56a7cf18549c4fb9459b7604fc5997fa",
+        "changed": "2026-12-05"
     },
     "calendar": {
         "hash": "5512c03e8a6c6586bbc522b1be0922f3",
@@ -47,17 +47,25 @@
         "hash": "3334c4376f84b75d19943c5ec2d1840f",
         "changed": "2026-11-26"
     },
+    "marks": {
+        "hash": "a5af0abf8a01a834805df5a43781cedb",
+        "changed": "2026-12-05"
+    },
+    "bell-search": {
+        "hash": "ab14013878b6e4bab793e3a4e572a00b",
+        "changed": "2026-12-05"
+    },
     "sample": {
-        "hash": "750b48cb1d5ee76d120b5d1015de6af1",
-        "changed": "2026-11-26"
+        "hash": "e66558b43d6ac14bec15c5cea9d2f3af",
+        "changed": "2026-12-05"
     },
     "admin": {
         "hash": "809a63c9c5cee70aaad6525ec2d39388",
         "changed": "2026-11-26"
     },
     "ai": {
-        "hash": "b414763f56d3aba00824c8f11e98c5e3",
-        "changed": "2026-11-30"
+        "hash": "54f3c406ffa83dea2181316bd18bf18b",
+        "changed": "2026-12-05"
     },
     "reference": {
         "hash": "05f5d772a2d8fac7b6c1141aa22e6ed8",

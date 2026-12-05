@@ -32,17 +32,17 @@ Key: **Have** = built and works the way the standard says. **Partly** = built, w
 | F5 | Paid mark | Have | Roster box and gradebook column. |
 | F6 | Two CSV files | Have | Formula cells are made plain text. |
 | F7 | Class calendar | Have | |
-| F8 | The bell | Gap | Not built. The reminder command sends mail only. |
-| F9 | Search (Ctrl+K and /) | Gap | Search exists only inside the manual. |
-| F10 | Mark a memo: writing score 0 to 10, adjustment from 0, AI drafts | Gap | A team's yearly paragraph gets Daniel's reply. The instructor cannot mark it, and the gradebook has no writing column. |
+| F8 | The bell | Have | Built in Layer 3 (RW-D14). |
+| F9 | Search (Ctrl+K and /) | Have | Built in Layer 3 (RW-D15). |
+| F10 | Mark a memo: writing score 0 to 10, adjustment from 0, AI drafts | Have | Built in Layer 3 (RW-D10 to RW-D13). Marks tab, AI draft, gradebook writing column. |
 | F11 | Debrief page | Partly | Replay and debrief note sit at the bottom of the long board. No page of their own. "Who led, biggest climb and fall, missed years" are not shown. Goes with the board split. |
 | F12 | Class reading per closed year | Have | Wrong figures and raw words to fix (changes 8 to 10). |
 | F13 | Ask Claude on every instructor page | Gap | Not built. Only the reporting connector exists (A4). |
-| F14 | What students see, with a teaching note beside each page | Partly | The sample class and each team's pages open read-only. No teaching note beside the page. |
+| F14 | What students see, with a teaching note beside each page | Have | Built in Layer 3 (RW-D16). |
 | F15 | Per-class AI switches | Have | Four switches on the board. |
 | F16 | Instructor manual | Have | Teaching note for each year. |
 | F17 | Choose the future, or draw it | Have | Proposed for the standard. |
-| F18 | Threads view, for each team | Partly | The board lists threads for the whole class, not for each team. |
+| F18 | Threads view, for each team | Have | Layer 1 made the page; Layer 3 added a fold for each team (RW-D17). |
 
 ## Administrators
 
@@ -102,3 +102,4 @@ When we ship, add these to the standard: S11, S12, F17 and F18 (already proposed
 
 - Layer 1 (30 Nov, PR 27): F2, F3, F11 (page), F18 (page for threads comes in Layer 3).
 - Layer 2 (5 Dec, PR 28): S3, S5, S6, S7, no-break spaces.
+- Layer 3 (5 Dec): F8, F9, F10, F14, F18, and the header logo (RW-D9). The teaching note carries the "not yet measured" label on the page; the same label on the manual's teaching notes and the time check stay in Layer 4 (H2, H5).

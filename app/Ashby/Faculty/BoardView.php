@@ -61,6 +61,10 @@ final class BoardView
                 'paragraph' => $row?->paragraph,
                 'feedback' => $row?->feedback,
                 'feedback_note' => $row?->feedback_note,
+                'writing' => [
+                    'score' => $row?->writing_score, 'adjustment' => $row->writing_adjustment ?? 0, 'note' => $row?->writing_note,
+                    'mark' => $row?->writingMark(), 'draft' => $row?->writing_draft, 'draft_note' => $row?->writing_draft_note,
+                ],
                 'ai_notes' => TableMessage::query()->where('team_id', $team->id)->where('year', $year)->whereNotNull('dropped_reason')->orderBy('id')->get()
                     ->map(fn (TableMessage $m): array => ['person' => $m->person, 'question' => $m->question, 'note' => (string) $m->dropped_reason])->values()->all(),
                 'figures' => $figures,

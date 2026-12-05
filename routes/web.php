@@ -72,6 +72,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::post('years/{year}/close', [FacultyController::class, 'close'])->name('faculty.close');
         Route::post('teams/{team}/years/{year}/reopen', [FacultyController::class, 'reopen'])->name('faculty.reopen');
         Route::get('teams/{team}/years/{year}', [FacultyController::class, 'asTeam'])->name('faculty.team');
+        Route::post('teams/{team}/years/{year}/mark', [FacultyController::class, 'mark'])->name('faculty.mark');
+        Route::post('teams/{team}/years/{year}/mark/draft', [FacultyController::class, 'markDraft'])->middleware('throttle:12,1')->name('faculty.mark.draft');
         Route::post('calendar', [FacultyController::class, 'saveCalendar'])->name('faculty.calendar');
         Route::post('calendar/fill', [FacultyController::class, 'fillCalendar'])->name('faculty.calendar.fill');
         Route::post('ai', [FacultyController::class, 'switchAi'])->name('faculty.ai');

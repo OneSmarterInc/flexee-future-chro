@@ -64,6 +64,17 @@
                 </div>
             </div>
         @endunless
+        @if ($viewOnly && ! empty($teaching))
+            @php $TN = $teaching['words']; @endphp
+            <aside class="card md:float-right md:ml-4 md:w-72" data-test="teaching-note" aria-label="{{ $TN['title'] }}">
+                <h2 class="mb-1 text-base font-bold">{{ $TN['title'] }}</h2>
+                <p class="soft mb-2 text-[13px]">{{ $TN['lead'] }}</p>
+                <p class="mb-2 text-[14px]">{{ $teaching['step'] }}</p>
+                @foreach ($teaching['lines'] as $line)<p class="mb-1 text-[14px]">{{ $line }}</p>@endforeach
+                @if ($teaching['time'])<p class="mb-1 text-[14px]">{{ $teaching['time'] }} <span class="soft text-[12px]">{{ $TN['expectation'] }}</span></p>@endif
+                <a href="{{ $teaching['back'] }}" class="text-[13px] underline">{{ $TN['back'] }}</a>
+            </aside>
+        @endif
         @if ($step === 0)
             {{-- 1. The year in brief --}}
             <h1>{{ $words['brief']['title'] }}</h1>

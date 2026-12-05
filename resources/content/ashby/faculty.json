@@ -163,12 +163,20 @@
             },
             "yes": "yes",
             "no": "no"
-        }
+        },
+        "by_team": "Threads for each team",
+        "team_none": "Nothing has started for this team yet."
     },
     "replay": {
         "title": "The replay",
         "lead": "Each team's decisions held to 2035 in all three futures. Judgment is the worst overall result.",
-        "columns": ["Team", "Rapid", "Complement", "Constrained", "Judgment"],
+        "columns": [
+            "Team",
+            "Rapid",
+            "Complement",
+            "Constrained",
+            "Judgment"
+        ],
         "reference": "Reference teams",
         "waiting": "The replay shows once every team has confirmed 2031."
     },
@@ -234,7 +242,11 @@
         "save": "Save the calendar",
         "auto_run": "Open and close each year on its own at these times",
         "auto_note": "If no future is chosen when 2027 is due, one is drawn.",
-        "columns": ["Year", "Opens", "Closes"]
+        "columns": [
+            "Year",
+            "Opens",
+            "Closes"
+        ]
     },
     "roster": {
         "title": "People and teams",
@@ -269,7 +281,15 @@
         },
         "people": {
             "title": "Everyone in the class",
-            "columns": ["Name", "Email", "Team", "Seat", "Access", "Paid", ""],
+            "columns": [
+                "Name",
+                "Email",
+                "Team",
+                "Seat",
+                "Access",
+                "Paid",
+                ""
+            ],
             "paused": "Paused",
             "active": "Active",
             "pause": "Pause",
@@ -336,7 +356,12 @@
             "off": "The connector is switched off on this server.",
             "none": "No one has connected yet.",
             "never": "never",
-            "columns": ["Connected app", "Approved by", "Last used", ""],
+            "columns": [
+                "Connected app",
+                "Approved by",
+                "Last used",
+                ""
+            ],
             "active": "Active",
             "ended": "Ended",
             "revoke": "End this connection"
@@ -345,7 +370,12 @@
     "passwords": {
         "title": "Passwords, shown once",
         "lead": "Copy these now. They won't show again, and only a scrambled copy is kept.",
-        "columns": ["Name", "Email", "Password", "Note"],
+        "columns": [
+            "Name",
+            "Email",
+            "Password",
+            "Note"
+        ],
         "notes": {
             "new": "New login",
             "already": "Already in the class",
@@ -365,7 +395,8 @@
             "table": "Voices at the table",
             "paragraph": "Daniel's reply to each team's paragraph",
             "reading": "The class reading after each year",
-            "debrief": "The debrief note after the replay"
+            "debrief": "The debrief note after the replay",
+            "marking": "Draft marks for each paragraph"
         },
         "on": "On",
         "off": "Off",
@@ -418,10 +449,11 @@
         },
         "after": {
             "title": "After the year",
-            "lead": "What the class chose, what the reading says and what comes back later.",
+            "lead": "What the class chose, what the reading says, your marks for the paragraphs and what comes back later.",
             "tabs": {
                 "class": "Across the class",
                 "reading": "Class reading",
+                "marks": "Marks",
                 "threads": "Threads"
             }
         },
@@ -441,6 +473,63 @@
         "debrief_made": "Debrief note written.",
         "class_made": "Class made.",
         "login_made": "Login made.",
-        "dismiss": "Close"
+        "dismiss": "Close",
+        "mark_saved": "Mark saved.",
+        "draft_made": "Draft written. It is a draft only."
+    },
+    "marks": {
+        "title": "Your marks for {year}",
+        "lead": "Each team's paragraph with a mark out of 10. The adjustment starts at 0 and is added once. Marks sit beside the results and never change them.",
+        "empty": "No team has written its paragraph for {year} yet.",
+        "paragraph": "Their paragraph",
+        "reply": "Daniel's reply",
+        "score": "Score (0 to 10)",
+        "adjustment": "Adjustment (−10 to 10)",
+        "note": "Your note",
+        "save": "Save the mark",
+        "mark_line": "Mark: {mark} out of 10",
+        "unmarked": "Not marked yet",
+        "draft_title": "AI draft. You decide.",
+        "draft_line": "Draft score {score}.",
+        "draft_button": "Draft a mark",
+        "draft_again": "Draft it again",
+        "use_draft": "Use this draft",
+        "draft_off": "Drafts are off for this class. You can still mark by hand."
+    },
+    "bar": {
+        "bell": {
+            "label": "Bell",
+            "empty": "Nothing needs you right now.",
+            "waiting": "{class}: {n} of {of} teams haven't confirmed {year}.",
+            "all_confirmed": "{class}: every team has confirmed {year}. You can close it.",
+            "closes": "{class}: {year} closes {when}.",
+            "opens": "{class}: {year} opens {when}.",
+            "unmarked": "{class}: {n} paragraphs wait for a mark.",
+            "unmarked_one": "{class}: 1 paragraph waits for a mark."
+        },
+        "search": {
+            "label": "Search",
+            "hint": "/ or Ctrl+K",
+            "placeholder": "Pages, classes, people, teams and the manual",
+            "none": "Nothing found.",
+            "pages": "Pages",
+            "classes": "Classes",
+            "people": "People",
+            "teams": "Teams",
+            "manual": "Manual"
+        }
+    },
+    "teaching": {
+        "title": "Teaching note",
+        "lead": "Only you see this. The team sees the page without it.",
+        "expectation": "Our expectation, not yet measured.",
+        "back": "Back to the board",
+        "steps": {
+            "brief": "Sets the scene for the year and shows where the firm stands. Give teams a minute to read it before they start the strategy meeting.",
+            "table": "Teams question the firm's people in the strategy meeting. Their minutes are shared between talking and checking, so how they split them is a decision.",
+            "moment": "One conversation that tests what the team says it values. Ask them to say aloud why they answered as they did.",
+            "cards": "The decisions the firm will live with. Teams can change them until they confirm.",
+            "results": "What the firm's record shows after the year. Ask what surprised them before you say what you saw."
+        }
     }
 }
