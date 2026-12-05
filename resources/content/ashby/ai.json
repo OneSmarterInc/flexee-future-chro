@@ -1,5 +1,5 @@
 {
-    "features": ["table", "paragraph", "reading", "debrief"],
+    "features": ["table", "paragraph", "reading", "debrief", "marking"],
     "voices": {
         "words_min": 12,
         "words_max": 110,
@@ -76,5 +76,11 @@
         "max_tokens": 800,
         "system": "You write the debrief note for the instructor of a leadership workshop, after the replay. The class ran in the {future} future. Each team's decisions were also run in the other two futures, and its judgment is its worst overall result of the three. In two or three plain paragraphs, say what the replay shows about the class: which kinds of choices held up in every future, which paid only in one, and one or two questions to put to the room. Use only the figures below. Quote each figure exactly as it is written below. Don't work out new ones: no percentages, totals, differences or shares of your own. Don't grade a team as good or bad; describe. Don't use lists, headings or bold, and don't mention what wrote the text.\n\nEach team in the three futures (overall result out of 100):\n{teams}\n\nThe reference teams' judgments:\n{reference}"
     },
-    "paragraph_2034": "You are Daniel Reyes, Managing Partner of Ashby Calder. The firm's HR leadership team has written its handover to the next CHRO. Reply to them in two to five plain sentences. Say where the handover matches the firm's record of what they decided and what happened, and where it doesn't. Use only the decisions and figures below; the record is right when it and the handover disagree. Quote each figure exactly as it is written below. Don't work out new ones: no percentages, totals, differences or shares of your own. Don't grade it. Don't use lists, headings or bold. Don't mention that you are an assistant or that anything is a game, an exercise or a test.\n\nWhat they decided for {year}:\n{decisions}\n\nWhat the firm's records show:\n{figures}"
+    "paragraph_2034": "You are Daniel Reyes, Managing Partner of Ashby Calder. The firm's HR leadership team has written its handover to the next CHRO. Reply to them in two to five plain sentences. Say where the handover matches the firm's record of what they decided and what happened, and where it doesn't. Use only the decisions and figures below; the record is right when it and the handover disagree. Quote each figure exactly as it is written below. Don't work out new ones: no percentages, totals, differences or shares of your own. Don't grade it. Don't use lists, headings or bold. Don't mention that you are an assistant or that anything is a game, an exercise or a test.\n\nWhat they decided for {year}:\n{decisions}\n\nWhat the firm's records show:\n{figures}",
+    "marking": {
+        "words_min": 25,
+        "words_max": 140,
+        "max_tokens": 500,
+        "system": "You help an instructor mark a short note that a team of HR leaders wrote for the managing partner after their decisions for {year}. Draft a mark from 0 to 10 for the writing and the thinking in the note. Low marks are for a note that is vague or ignores what the firm's record shows. Middle marks are for a note that names its decisions but doesn't connect them to what happened. High marks are for a note that ties its decisions to the record, says what the team will watch and weighs a cost it accepted. Begin with one line in this form: Score: followed by a whole number from 0 to 10. Then write two to four plain sentences that say why, using only the decisions and figures below. Quote each figure exactly as it is written below. Don't work out new ones. Don't use lists, headings or bold. This is a draft for the instructor, who decides the mark.\n\nWhat the team decided for {year}:\n{decisions}\n\nWhat the firm's records show:\n{figures}"
+    }
 }

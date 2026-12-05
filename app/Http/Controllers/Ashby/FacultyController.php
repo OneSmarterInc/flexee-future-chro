@@ -28,7 +28,7 @@ use RuntimeException;
 class FacultyController extends Controller
 {
     /** The AI features an instructor can switch off for a class (AI2). */
-    public const AI_FEATURES = ['table', 'paragraph', 'reading', 'debrief'];
+    public const AI_FEATURES = ['table', 'paragraph', 'marking', 'reading', 'debrief'];
 
     public function __construct(
         private readonly Board $board,
@@ -203,6 +203,82 @@ class FacultyController extends Controller
         return back()->with('notice', 'ai_saved');
     }
 
+    /** The instructor's mark for a team's paragraph (F10). It sits beside the result and never feeds it. */
+    public function mark(Request $request, Section $section, Team $team, int $year): RedirectResponse
+    {
+        $this->staff($request, $section);
+        $row = $this->paragraphRow($section, $team, $year);
+        $data = $request->validate([
+            'score' => ['nullable', 'integer', 'between:0,10'],
+            'adjustment' => ['nullable', 'integer', 'between:-10,10'],
+            'note' => ['nullable', 'string', 'max:1000'],
+        ], [], ['score' => 'score', 'adjustment' => 'adjustment', 'note' => 'note']);
+        $note = trim((string) ($data['note'] ?? ''));
+        $row->update([
+            'writing_score' => ($data['score'] ?? null) === null ? null : (int) $data['score'],
+            'writing_adjustment' => (int) ($data['adjustment'] ?? 0),
+            'writing_note' => $note === '' ? null : $note,
+        ]);
+
+        return to_route('faculty.after', ['section' => $section->id, 'year' => $year])->with('notice', 'mark_saved')->with('tab', 'marks');
+    }
+
+    /** Asks for a draft mark. The instructor still decides. */
+    public function markDraft(Request $request, Section $section, Team $team, int $year): RedirectResponse
+    {
+        $this->staff($request, $section);
+        $row = $this->paragraphRow($section, $team, $year);
+        try {
+            $this->replies->markDraft($team, $row);
+        } catch (RuntimeException $e) {
+            $errors = (array) $this->content->file('faculty')['errors'];
+
+            return to_route('faculty.after', ['section' => $section->id, 'year' => $year])->with('tab', 'marks')->withErrors(['board' => (string) ($errors[$e->getMessage()] ?? $e->getMessage())]);
+        }
+
+        return to_route('faculty.after', ['section' => $section->id, 'year' => $year])->with('notice', 'draft_made')->with('tab', 'marks');
+    }
+
+    /**
+     * The teaching note shown beside a page when you open it as a team (F14): what the step is for, then the year's
+     * question to ask, what to watch for and the time it takes, which is our expectation and not yet measured (H5).
+     *
+     * @return array{step: string, lines: list<string>, time: string|null, back: string, words: array<string, mixed>}
+     */
+    private function teachingNote(Section $section, int $year, int $step): array
+    {
+        $words = (array) $this->content->file('faculty')['teaching'];
+        $key = Manual::STEPS[$step] ?? Manual::STEPS[0];
+        $lines = [];
+        $time = null;
+        foreach ($this->manual->sections('instructor') as $note) {
+            if ($note['id'] !== 'teach-'.$year) {
+                continue;
+            }
+            foreach ($note['body'] as $item) {
+                if (! is_string($item)) {
+                    continue;
+                }
+                if (str_starts_with($item, 'Time:')) {
+                    $time = $item;
+                } elseif (str_starts_with($item, 'Ask:') || str_starts_with($item, 'Watch for:')) {
+                    $lines[] = $item;
+                }
+            }
+        }
+
+        return ['step' => (string) ((array) $words['steps'])[$key], 'lines' => $lines, 'time' => $time, 'back' => '/faculty/'.$section->id.'/'.$year, 'words' => $words];
+    }
+
+    private function paragraphRow(Section $section, Team $team, int $year): TeamYear
+    {
+        abort_unless($team->section_id === $section->id, 404);
+        $row = TeamYear::query()->where('team_id', $team->id)->where('year', $year)->first();
+        abort_if($row === null || trim((string) $row->paragraph) === '', 404);
+
+        return $row;
+    }
+
     public function reading(Request $request, Section $section, int $year): RedirectResponse
     {
         $this->staff($request, $section);
@@ -226,7 +302,9 @@ class FacultyController extends Controller
         abort_if($row === null, 404);
         $props = $play->playProps($team, $row, $year, '', viewOnly: true);
 
-        return view('ashby.play', $props + ['step' => PlayController::step($request, (bool) $props['confirmed']), 'teamId' => $team->id, 'tour' => null, 'tourWords' => []]);
+        $step = PlayController::step($request, (bool) $props['confirmed']);
+
+        return view('ashby.play', $props + ['step' => $step, 'teamId' => $team->id, 'tour' => null, 'tourWords' => [], 'teaching' => $this->teachingNote($section, $year, $step)]);
     }
 
     private function attempt(callable $action, ?Section $section = null, ?int $year = null, ?string $notice = null): RedirectResponse

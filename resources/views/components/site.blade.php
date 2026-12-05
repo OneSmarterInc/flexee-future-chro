@@ -1,5 +1,8 @@
 @props(['title', 'sub' => null, 'narrow' => false])
 @php($common = app(\App\Ashby\Content\ContentPack::class)->file('common'))
+@php($staffBar = (bool) (auth()->user()?->isFaculty() || auth()->user()?->isAdmin()))
+@php($barSection = request()->route('section'))
+@php($barSection = $barSection instanceof \App\Models\Section ? $barSection->id : (is_numeric($barSection) ? (int) $barSection : null))
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -15,7 +18,7 @@
 </head>
 <body class="site font-sans antialiased">
     <header class="site-header">
-        <a href="/" class="site-badge" aria-label="{{ $common['product'] }}">F</a>
+        <a href="/" class="site-badge" aria-label="{{ $common['product'] }}"><img src="/flexee-logo.svg" alt="" class="size-7"></a>
         <div>
             <div class="font-extrabold">{{ $common['product'] }}</div>
             @if ($sub)
@@ -23,8 +26,11 @@
             @endif
         </div>
         {{ $bar ?? '' }}
+        @if ($staffBar)
+            <div class="ml-auto"><livewire:ashby.staff-bar :section-id="$barSection" /></div>
+        @endif
         @auth
-            <form method="POST" action="{{ route('logout') }}" @class(['ml-auto' => ! isset($bar)])>
+            <form method="POST" action="{{ route('logout') }}" @class(['ml-auto' => ! isset($bar) && ! $staffBar])>
                 @csrf
                 <button class="soft cursor-pointer text-sm">{{ $common['sign_out'] }}</button>
             </form>
