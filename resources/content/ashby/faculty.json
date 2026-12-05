@@ -12,14 +12,14 @@
         "lead": "Participants don't see it until the replay. Choose one, or let the class draw one. It's fixed once a team confirms a year.",
         "choose": "Use this future",
         "draw": "Draw one at random",
-        "chosen": "This class runs in the {future} future.",
-        "drawn": "This class runs in the {future} future, drawn at random.",
+        "chosen": "This class runs in the future where {future}.",
+        "drawn": "This class runs in the future where {future}, drawn at random.",
         "locked": "A team has confirmed a year, so the future is fixed.",
         "none": "Choose the future before you open 2027.",
         "names": {
-            "rapid": "rapid",
-            "complement": "complement",
-            "constrained": "constrained"
+            "rapid": "AI moved fast",
+            "complement": "AI helped people",
+            "constrained": "AI was held back"
         },
         "notes": {
             "rapid": "AI can do 60% of entry-level work by 2029; fees fall 7%. The verification wall comes in 2032 to 2033.",
@@ -84,7 +84,7 @@
     },
     "threads": {
         "title": "Threads coming back",
-        "lead": "Each earlier choice and when it returns. The figure shows once the engine has run that year.",
+        "lead": "Each earlier choice and when it returns. The figure shows once the year has closed.",
         "columns": [
             "Choice",
             "This team",
@@ -134,7 +134,7 @@
                 "from": 2029,
                 "returns": 2032,
                 "choice": "AI drafts and people check, and checking capacity",
-                "comes_back": "The verification wall, in the rapid future"
+                "comes_back": "The verification wall, in the future where AI moved fast"
             }
         ],
         "values": {
@@ -171,7 +171,13 @@
     "replay": {
         "title": "The replay",
         "lead": "Each team's decisions held to 2035 in all three futures. Judgment is the worst overall result.",
-        "columns": ["Team", "Rapid", "Complement", "Constrained", "Judgment"],
+        "columns": [
+            "Team",
+            "AI moved fast",
+            "AI helped people",
+            "AI was held back",
+            "Judgment"
+        ],
         "reference": "Reference teams",
         "waiting": "The replay shows once every team has confirmed 2031."
     },

@@ -26,7 +26,7 @@
                 </table>
             </div>
             <p class="soft mt-2 text-[13px]">{{ $F['replay']['reference'] }}:
-                @foreach ($replay['reference'] as $k => $v){{ $F['reference_names'][$k] }} {{ number_format((float) $v, 1) }} · @endforeach</p>
+                {{ collect($replay['reference'])->map(fn ($v, $k) => $F['reference_names'][$k].' '.number_format((float) $v, 1))->join(' · ') }}</p>
         @else
             <p class="soft">{{ $F['replay']['waiting'] }}</p>
         @endif

@@ -196,7 +196,11 @@ class AiVoicesTest extends TestCase
         $this->stub->queue($debrief);
         $this->post("/faculty/{$section->id}/debrief")->assertSessionHasNoErrors();
         $this->assertSame(trim($debrief), $section->fresh()?->debrief);
-        $this->assertStringContainsString('class ran in the rapid future', $this->stub->calls[1]['system']);
+        $system = $this->stub->calls[1]['system'];
+        $this->assertStringContainsString('class ran in the future where AI moved fast', $system);
+        $this->assertStringContainsString('AI helped people ', $system, 'The futures keep their plain names.');
+        $this->assertDoesNotMatchRegularExpression('/\b(rapid|complement|constrained)\b/', $system);
+        $this->assertDoesNotMatchRegularExpression('/\b(room|commit)\b/i', $system);
         $this->get("/faculty/{$section->id}/2031")->assertPage(fn (AssertableJson $p) => $p->where('ai.debrief.text', trim($debrief)));
     }
 

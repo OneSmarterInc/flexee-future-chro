@@ -18,7 +18,7 @@ final class ReplyCheck
     ];
 
     /** For text only an instructor reads: it may say class or team, never name what writes it. */
-    public const STAFF_NEVER = ['the model', 'the engine', 'language model', 'as an ai', 'delve', 'synergy', 'paradigm', 'tapestry', 'moat', 'leverage'];
+    public const STAFF_NEVER = ['the model', 'the engine', 'language model', 'as an ai', 'delve', 'synergy', 'paradigm', 'tapestry', 'moat', 'leverage', 'room', 'commit'];
 
     /** @return list<string> */
     public static function banned(): array

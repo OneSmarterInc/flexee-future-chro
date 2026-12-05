@@ -267,7 +267,7 @@ final class Ask
         $lines[] = "{$p['confirmed']} team(s) confirmed. Teams with some work left to AI alone: {$p['alone']}. Teams that checked AI work: {$p['checked']}.";
         $lines[] = 'How the workflow cards were set, counted across confirmed teams: '.implode(', ', array_map(fn (string $k, int $n): string => str_replace('_', ' ', $k).' '.$n, array_keys($p['modes']), $p['modes'])).'.';
         if ($p['intake'] !== []) {
-            $lines[] = 'Graduate intake among confirmed teams, lowest to highest: '.implode(', ', $p['intake']).'.';
+            $lines[] = 'Graduate intake in client work, as a share of the usual, lowest to highest: '.implode(', ', array_map(fn (array $x): string => $x['name'].' '.$x['value'].'%', $p['intake'])).'.';
         }
 
         return implode("\n", $lines);

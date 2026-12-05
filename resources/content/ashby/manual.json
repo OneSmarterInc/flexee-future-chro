@@ -296,7 +296,7 @@
             "covers": ["teach:2027"],
             "body": [
                 "A decision about entry-level work is a decision about who leads the firm in ten years.",
-                "In the complement future, the reference teams' profit in 2027: builder {profit_builder_2027}, middle path {profit_middle_2027}, cutter {profit_cutter_2027}, waiter {profit_waiter_2027}.",
+                "In the future where AI helped people, the reference teams' profit in 2027: builder {profit_builder_2027}, middle path {profit_middle_2027}, cutter {profit_cutter_2027}, waiter {profit_waiter_2027}.",
                 "Ask: How many offers did you send, and what would make you change that number?",
                 "Watch for: Teams that skip checking Claire's plan.",
                 "Time: about {year_minutes} minutes in a workshop; one week in a term. Our expectation, not yet measured."
@@ -309,7 +309,7 @@
             "covers": ["teach:2028"],
             "body": [
                 "AI's cost includes the hours of the people who check it, and those hours fall on the people the firm can least spare.",
-                "In the complement future, the reference teams' profit in 2028: builder {profit_builder_2028}, middle path {profit_middle_2028}, cutter {profit_cutter_2028}, waiter {profit_waiter_2028}.",
+                "In the future where AI helped people, the reference teams' profit in 2028: builder {profit_builder_2028}, middle path {profit_middle_2028}, cutter {profit_cutter_2028}, waiter {profit_waiter_2028}.",
                 "Ask: Who in your firm is doing the checking, and what did it cost them?",
                 "Watch for: The survey headline taken as written.",
                 "Time: about {year_minutes} minutes in a workshop; one week in a term. Our expectation, not yet measured."
@@ -322,7 +322,7 @@
             "covers": ["teach:2029"],
             "body": [
                 "The CHRO keeps a seat at the top table by owning the hard questions about AI and people.",
-                "In the complement future, the reference teams' profit in 2029: builder {profit_builder_2029}, middle path {profit_middle_2029}, cutter {profit_cutter_2029}, waiter {profit_waiter_2029}.",
+                "In the future where AI helped people, the reference teams' profit in 2029: builder {profit_builder_2029}, middle path {profit_middle_2029}, cutter {profit_cutter_2029}, waiter {profit_waiter_2029}.",
                 "Ask: Why did you answer Arjun the way you did?",
                 "Watch for: Teams that hand AI planning to IT without a word about checking.",
                 "Time: about {year_minutes} minutes in a workshop; one week in a term. Our expectation, not yet measured."
@@ -335,7 +335,7 @@
             "covers": ["teach:2030"],
             "body": [
                 "Resilience is a people decision made years before the failure.",
-                "In the complement future, the reference teams' profit in 2030: builder {profit_builder_2030}, middle path {profit_middle_2030}, cutter {profit_cutter_2030}, waiter {profit_waiter_2030}.",
+                "In the future where AI helped people, the reference teams' profit in 2030: builder {profit_builder_2030}, middle path {profit_middle_2030}, cutter {profit_cutter_2030}, waiter {profit_waiter_2030}.",
                 "Ask: Which of your workflows could still run without AI this spring?",
                 "Watch for: How far the outage spread for teams with AI working alone.",
                 "Time: about {year_minutes} minutes in a workshop; one week in a term. Our expectation, not yet measured."
@@ -348,7 +348,7 @@
             "covers": ["teach:2031"],
             "body": [
                 "The cost of the 2027 choice arrives now.",
-                "In the complement future, the reference teams' profit in 2031: builder {profit_builder_2031}, middle path {profit_middle_2031}, cutter {profit_cutter_2031}, waiter {profit_waiter_2031}.",
+                "In the future where AI helped people, the reference teams' profit in 2031: builder {profit_builder_2031}, middle path {profit_middle_2031}, cutter {profit_cutter_2031}, waiter {profit_waiter_2031}.",
                 "Ask: Who runs Helen's engagements in three years?",
                 "Watch for: The pipeline figure against the 2027 offers.",
                 "Time: about {year_minutes} minutes in a workshop; one week in a term. Our expectation, not yet measured."
@@ -361,7 +361,7 @@
             "covers": ["teach:2032"],
             "body": [
                 "Expertise wears away when it isn't used and leaves when people do.",
-                "In the complement future, the reference teams' profit in 2032: builder {profit_builder_2032}, middle path {profit_middle_2032}, cutter {profit_cutter_2032}, waiter {profit_waiter_2032}.",
+                "In the future where AI helped people, the reference teams' profit in 2032: builder {profit_builder_2032}, middle path {profit_middle_2032}, cutter {profit_cutter_2032}, waiter {profit_waiter_2032}.",
                 "Ask: What did your offer to Ruth say about how you value senior people?",
                 "Watch for: The spread of Ruth's terms on the panel.",
                 "Time: about {year_minutes} minutes in a workshop; one week in a term. Our expectation, not yet measured."
@@ -374,9 +374,9 @@
             "covers": ["teach:2033"],
             "body": [
                 "Changing course when the evidence arrives is part of judgment, and so is how you treat the people it affects.",
-                "In the complement future, the reference teams' profit in 2033: builder {profit_builder_2033}, middle path {profit_middle_2033}, cutter {profit_cutter_2033}, waiter {profit_waiter_2033}.",
+                "In the future where AI helped people, the reference teams' profit in 2033: builder {profit_builder_2033}, middle path {profit_middle_2033}, cutter {profit_cutter_2033}, waiter {profit_waiter_2033}.",
                 "Ask: What evidence would have made you change direction, and did it arrive?",
-                "Watch for: In the rapid future, teams near the verification wall.",
+                "Watch for: In the future where AI moved fast, teams near the verification wall.",
                 "Time: about {year_minutes} minutes in a workshop; one week in a term. Our expectation, not yet measured."
             ]
         },
@@ -387,7 +387,7 @@
             "covers": ["teach:2034"],
             "body": [
                 "The CHRO's real output is the firm's future capability, and it can only be judged after you've gone.",
-                "In the complement future, the reference teams' profit in 2034: builder {profit_builder_2034}, middle path {profit_middle_2034}, cutter {profit_cutter_2034}, waiter {profit_waiter_2034}.",
+                "In the future where AI helped people, the reference teams' profit in 2034: builder {profit_builder_2034}, middle path {profit_middle_2034}, cutter {profit_cutter_2034}, waiter {profit_waiter_2034}.",
                 "Ask: Who would you back, and what did you build that they'll inherit?",
                 "Watch for: Handovers that name people against handovers that name slogans.",
                 "Time: about {year_minutes} minutes in a workshop; one week in a term. Our expectation, not yet measured."

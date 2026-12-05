@@ -78,7 +78,7 @@ final class BoardView
      * The spread of choices among teams that have confirmed the year.
      *
      * @param  list<array<string, mixed>>  $teams
-     * @return array{confirmed: int, intake: list<int>, modes: array<string, int>, alone: int, checked: int, ruth: array<string, int>}
+     * @return array{confirmed: int, intake: list<array{name: string, value: int}>, modes: array<string, int>, alone: int, checked: int, ruth: array<string, int>}
      */
     public function panel(array $teams, int $year): array
     {
@@ -94,7 +94,7 @@ final class BoardView
             }
             $confirmed++;
             $cards = $team['cards'];
-            $intake[] = (int) round($year === 2027 ? (float) $cards['offers'] / 2.3 : (float) $cards['delivery_intake']);
+            $intake[] = ['name' => (string) $team['name'], 'value' => (int) round($year === 2027 ? (float) $cards['offers'] / 2.3 : (float) $cards['delivery_intake'])];
             $any = false;
             foreach ((array) $cards['workflows'] as $mode) {
                 $modes[(string) $mode] = ($modes[(string) $mode] ?? 0) + 1;
@@ -107,7 +107,7 @@ final class BoardView
                 $ruth[$terms] = ($ruth[$terms] ?? 0) + 1;
             }
         }
-        sort($intake);
+        usort($intake, fn (array $a, array $b): int => [$a['value'], $a['name']] <=> [$b['value'], $b['name']]);
 
         return ['confirmed' => $confirmed, 'intake' => $intake, 'modes' => $modes, 'alone' => $alone, 'checked' => $checked, 'ruth' => $ruth];
     }
