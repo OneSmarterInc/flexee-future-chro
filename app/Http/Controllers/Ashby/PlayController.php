@@ -169,7 +169,7 @@ class PlayController extends Controller
             'years' => $this->state->years($team),
             'team' => ['name' => $team->name, 'seat' => $seat],
             'viewOnly' => $viewOnly,
-            'person' => ['name' => (string) (auth()->user()?->name ?? ''), 'class' => $team->section->name],
+            'person' => ['name' => (string) auth()->user()?->name, 'class' => $team->section->name],
             'seen' => self::saved($row),
             'words' => [
                 'common' => $this->content->file('common'),
