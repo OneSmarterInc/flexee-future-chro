@@ -66,7 +66,7 @@ class PlayPageTest extends TestCase
     public function test_the_meeting_has_its_full_name_once_and_short_names_after(): void
     {
         ['seats' => $seats] = $this->makeClass();
-        $this->actingAs($seats['chro'])->get('/play/2027?step=2')->assertOk()
+        $this->actingAs($seats['chro'])->get('/play/2027?step=1')->assertOk()
             ->assertSee('The annual HR strategy meeting')
             ->assertSee('Meeting time')
             ->assertSee('The strategy meeting')
