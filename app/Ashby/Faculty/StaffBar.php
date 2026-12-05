@@ -141,7 +141,7 @@ final class StaffBar
                 $hits[] = ['group' => (string) $w['people'], 'label' => $enrolment->user->name.' · '.$enrolment->section->name, 'href' => '/faculty/'.$enrolment->section_id.'/roster'];
             }
         }
-        foreach (Team::query()->whereIn('section_id', $ids)->with('section')->get() as $team) {
+        foreach (Team::query()->whereIn('section_id', $ids)->where('rehearsal', false)->with('section')->get() as $team) {
             if ($has($team->name)) {
                 $hits[] = ['group' => (string) $w['teams'], 'label' => $team->name.' · '.$team->section->name, 'href' => '/faculty/'.$team->section_id.'/roster'];
             }

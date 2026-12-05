@@ -88,7 +88,7 @@ final class ClassFactory
             throw new RuntimeException('started');
         }
         DB::transaction(function () use ($section): void {
-            foreach ($section->teams as $team) {
+            foreach (Team::query()->where('section_id', $section->id)->get() as $team) {
                 $team->members()->detach();
                 $team->years()->delete();
                 $team->messages()->delete();

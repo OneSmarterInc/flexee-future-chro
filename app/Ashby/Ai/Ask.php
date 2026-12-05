@@ -275,7 +275,7 @@ final class Ask
 
     private function teamYear(Section $section, string $teamName, int $year): string
     {
-        $team = Team::query()->where('section_id', $section->id)->where('name', $teamName)->first();
+        $team = Team::query()->where('section_id', $section->id)->where('rehearsal', false)->where('name', $teamName)->first();
         if ($team === null) {
             return 'No team with that name.';
         }

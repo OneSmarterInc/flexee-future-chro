@@ -9,6 +9,7 @@ use App\Ashby\Content\ContentPack;
 use App\Ashby\Engine\ModelData;
 use App\Ashby\Faculty\Board;
 use App\Ashby\Faculty\BoardView;
+use App\Ashby\Faculty\Rehearsal;
 use App\Ashby\Faculty\SampleClass;
 use App\Ashby\Help\Manual;
 use App\Http\Controllers\Controller;
@@ -141,6 +142,35 @@ class FacultyController extends Controller
         $data = $request->validate(['future' => ['required', 'in:draw,'.implode(',', ModelData::FUTURES)]]);
 
         return $this->attempt(fn () => $this->board->setFuture($section, (string) $data['future']), notice: 'future_set');
+    }
+
+    /** Opens the instructor's own rehearsal team and goes to the play page (RW-D26). */
+    public function rehearse(Request $request, Section $section, Rehearsal $rehearsal): RedirectResponse
+    {
+        $this->staff($request, $section);
+        $user = $this->staffUser($request);
+        try {
+            $team = $rehearsal->start($section, $user);
+        } catch (RuntimeException $e) {
+            return $this->failed($e);
+        }
+        $request->session()->put('rehearsal_team', $team->id);
+
+        return to_route('play');
+    }
+
+    /** Throws the rehearsal away and starts a new one. */
+    public function rehearseAgain(Request $request, Section $section, Rehearsal $rehearsal): RedirectResponse
+    {
+        $this->staff($request, $section);
+        try {
+            $team = $rehearsal->again($section, $this->staffUser($request));
+        } catch (RuntimeException $e) {
+            return $this->failed($e);
+        }
+        $request->session()->put('rehearsal_team', $team->id);
+
+        return to_route('play');
     }
 
     public function open(Request $request, Section $section, int $year): RedirectResponse
@@ -370,6 +400,13 @@ class FacultyController extends Controller
         abort_unless($user instanceof User && ($user->isFaculty() || $user->isAdmin()), 403);
 
         return $user;
+    }
+
+    private function failed(RuntimeException $e): RedirectResponse
+    {
+        $errors = (array) $this->content->file('faculty')['errors'];
+
+        return back()->withErrors(['board' => (string) ($errors[$e->getMessage()] ?? $e->getMessage())]);
     }
 
     private function staff(Request $request, Section $section): void

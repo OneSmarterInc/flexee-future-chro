@@ -19,3 +19,21 @@
         </li>
     @endforeach
 </ol>
+@php $R = $F['rehearsal']; @endphp
+<div class="card">
+    <h2 class="mb-1 text-xl font-bold">{{ $R['title'] }}</h2>
+    <p class="soft mb-3">{{ $R['lead'] }}</p>
+    @if ($section['future'])
+        <form method="POST" action="/faculty/{{ $section['id'] }}/rehearsal" class="mb-2 inline">
+            @csrf
+            <button class="btn btn-main">{{ $R['open'] }}</button>
+        </form>
+        <form method="POST" action="/faculty/{{ $section['id'] }}/rehearsal/again" class="inline">
+            @csrf
+            <button class="btn">{{ $R['again'] }}</button>
+        </form>
+        <p class="soft mt-2 text-[13px]">{{ $R['again_note'] }}</p>
+    @else
+        <p class="error">{{ $R['need_future'] }}</p>
+    @endif
+</div>
