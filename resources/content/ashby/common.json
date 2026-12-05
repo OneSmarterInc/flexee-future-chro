@@ -131,5 +131,14 @@
         "lead": "You're the people leadership team of Ashby Calder, an audit, tax and advisory firm. You decide how work is split between people and AI, how the firm keeps growing experts and leaders, and how AI is checked. Nobody knows how fast AI will move. At the end, you see your plan replayed in three possible futures.",
         "go_on": "Go on",
         "sign_in": "Sign in"
+    },
+    "news": {
+        "checking": "This page checks for news every 30 seconds.",
+        "year_open": "{year} is open for your team.",
+        "go_year": "Go to {year}",
+        "replay_ready": "Your replay is ready.",
+        "go_replay": "See the replay",
+        "changed": "Someone on your team has saved changes since you opened this page. Reload to see them. If you save without reloading, you replace theirs.",
+        "reload": "Reload"
     }
 }

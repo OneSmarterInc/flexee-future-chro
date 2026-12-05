@@ -153,7 +153,7 @@ final class Calendar
     {
         $row = $section->calendar()->where('year', $year)->first();
 
-        return $row?->opens_at?->setTimezone($section->timezone)->format('D j M, g:i a');
+        return $row?->opens_at?->setTimezone($section->timezone)->format('D j M, g:i a T');
     }
 
     private function local(Section $section, ?string $value): ?CarbonImmutable

@@ -29,7 +29,7 @@
 <x-site :title="(string) $year" :sub="$C['company'].' · '.$year">
     <x-slot:bar>
         <div class="soft ml-auto text-sm">
-            {{ $team['name'] }}@if ($team['seat']) · <b>{{ $C['seats'][$team['seat']] }}</b>@endif
+            @if ($person['name'] !== '') {{ $person['name'] }} · @endif{{ $person['class'] }} · {{ $team['name'] }}@if ($team['seat']) · <b>{{ $C['seats'][$team['seat']] }}</b>@endif
         </div>
         <div class="pill" x-data="{ m: {{ $minutesLeft }} }" x-on:minutes-left.window="m = $event.detail.minutes"
             x-text="@js($C['table_time']).replace('{minutes}', m)">{{ $t($C['table_time'], ['minutes' => $minutesLeft]) }}</div>
@@ -52,6 +52,18 @@
     </x-slot:nav>
 
     <div class="play">
+        @unless ($viewOnly)
+            <div x-data="{ go: null, year: null, changed: false }" x-init="setInterval(async () => { try { const r = await fetch('/play/status?year={{ $year }}&seen={{ $seen }}', { headers: { Accept: 'application/json' } }); const d = await r.json(); go = d.go && d.go !== window.location.pathname ? d.go : null; year = d.year; changed = d.changed; } catch (e) {} }, 30000)">
+                <div class="notice flex flex-wrap items-center justify-between gap-3" role="status" x-show="go" x-cloak>
+                    <span x-text="year ? @js($C['news']['year_open']).replace('{year}', year) : @js($C['news']['replay_ready'])"></span>
+                    <a x-bind:href="go" class="btn btn-main" x-text="year ? @js($C['news']['go_year']).replace('{year}', year) : @js($C['news']['go_replay'])"></a>
+                </div>
+                <div class="notice flex flex-wrap items-center justify-between gap-3" role="status" x-show="changed" x-cloak>
+                    <span>{{ $C['news']['changed'] }}</span>
+                    <a href="{{ request()->fullUrl() }}" class="btn">{{ $C['news']['reload'] }}</a>
+                </div>
+            </div>
+        @endunless
         @if ($step === 0)
             {{-- 1. The year in brief --}}
             <h1>{{ $words['brief']['title'] }}</h1>

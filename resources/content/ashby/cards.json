@@ -63,7 +63,7 @@
             ["light", "Samples only"]
         ],
         "checking_label": "Spend on checking capacity",
-        "checking_hint": "Reviewer training and checking tools: $2.5 million a year, cutting checking time by up to 30% over two years."
+        "checking_hint": "Reviewer training and checking tools: $2.5\u00a0million a year, cutting checking time by up to 30% over two years."
     },
     "learning": {
         "title": "Head of Learning: how people learn alongside AI",
@@ -76,7 +76,7 @@
             [10, "10%"]
         ],
         "knowledge_label": "Where the firm's knowledge is kept",
-        "knowledge_hint": "Firm-owned system $3 million a year; the AI vendor's tools $1 million a year.",
+        "knowledge_hint": "Firm-owned system $3\u00a0million a year; the AI vendor's tools $1\u00a0million a year.",
         "knowledge": [
             ["people", "In people's heads"],
             ["firm", "Our own system"],
@@ -122,7 +122,7 @@
             "joint": "both together"
         },
         "board_label": "Send the board a yearly people and skills report",
-        "board_hint": "($0.5 million a year)"
+        "board_hint": "($0.5\u00a0million a year)"
     },
     "confirm": "CHRO: confirm all four cards and close {year}",
     "confirm_only_chro": "Only the Chief HR Officer can confirm the cards. Your seat is {seat}.",

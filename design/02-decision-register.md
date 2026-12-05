@@ -116,5 +116,5 @@ Vikram decides; Claude recommends. Each decision has lettered options and Claude
 
 ## Open
 
-The correct Flexee logo file (change 1). The other sim's gap list, to merge with ours.
+The correct Flexee logo file (change 1).
 
