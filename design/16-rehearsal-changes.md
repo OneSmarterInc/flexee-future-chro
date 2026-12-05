@@ -42,3 +42,4 @@ People and teams, Files (results, gradebook) and Admin stay as they are in the C
 ## Built
 
 - 30 Nov, Layer 1 (PR 27, merged): change 2 (left menu and the five-page board: Start here, Set up, Run the year, After the year, Replay) and the instructor part of change 13 (fading notices after future, calendar, AI, open, close, reopen, reading and debrief). Class made and login made notices wait for the admin page (next layer with the students' changes).
+- 5 Dec, Layer 2 (PR 28, merged): standard rows S3 (name and class in the session bar), S5 (bar when a teammate has saved since the page was opened), S6 (waiting and play pages check every 30 seconds and say when a year opens or the replay is ready), S7 (times name the class zone) and the no-break space before million.

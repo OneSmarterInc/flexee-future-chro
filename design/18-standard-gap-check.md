@@ -97,3 +97,8 @@ Close every Gap and Partly before the walk-through, in the order below, unless V
 ## Back into the standard (section 12)
 
 When we ship, add these to the standard: S11, S12, F17 and F18 (already proposed); a team of any size with one person in several seats (change 15); an instructor rehearsal team (change 14); a note that a sim on Livewire follows B8 where the standard names Vue.
+
+## Closed
+
+- Layer 1 (30 Nov, PR 27): F2, F3, F11 (page), F18 (page for threads comes in Layer 3).
+- Layer 2 (5 Dec, PR 28): S3, S5, S6, S7, no-break spaces.
