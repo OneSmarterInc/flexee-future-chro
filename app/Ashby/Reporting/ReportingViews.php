@@ -62,7 +62,7 @@ class ReportingViews
             ]],
             'report_ai_use' => ['title' => 'AI use', 'description' => 'One row per class, month and AI feature in the last 12 months: calls, failures, answers the checks dropped, tokens and an estimated cost.', 'columns' => [
                 'sim' => 'Which sim the row comes from.', 'course_id' => 'The class\'s id.', 'course' => 'The class\'s name.', 'month' => 'The month, as YYYY-MM.',
-                'feature' => 'table (voices at the table), paragraph (Daniel\'s replies), reading (class readings) or debrief (debrief notes).',
+                'feature' => 'table (voices in the meeting), paragraph (Daniel\'s replies), reading (class readings) or debrief (debrief notes).',
                 'calls' => 'Calls to Claude. The sim never retries.', 'failures' => 'Calls whose answer was not shown.', 'sentences_dropped' => 'Answers the checks dropped.',
                 'input_tokens' => 'Input tokens (table answers only).', 'output_tokens' => 'Output tokens (table answers only).', 'cost_usd' => 'Estimated cost in US dollars, from the token prices set on the server.',
             ]],

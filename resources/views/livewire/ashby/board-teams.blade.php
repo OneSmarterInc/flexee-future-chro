@@ -88,11 +88,11 @@
     <h2 class="mt-2 mb-2 text-xl font-bold">{{ $t($F['panel']['title'], ['year' => $year]) }}</h2>
     <p class="soft mb-2 text-[13px]">{{ $F['panel']['lead'] }}</p>
     <div class="card">
-        <p class="mb-1"><b>{{ $F['panel']['intake'] }}:</b> {{ collect($panel['intake'])->map(fn ($x) => $x.'%')->join(', ') ?: '—' }}</p>
-        <p class="mb-1"><b>{{ $F['panel']['modes'] }}:</b> @foreach ($panel['modes'] as $m => $n){{ $F['panel']['mode_names'][$m] }} {{ $n }} · @endforeach</p>
+        <p class="mb-1"><b>{{ $F['panel']['intake'] }}:</b> {{ collect($panel['intake'])->map(fn ($x) => $x['name'].' '.$x['value'].'%')->join(' · ') ?: '—' }}</p>
+        <p class="mb-1"><b>{{ $F['panel']['modes'] }}:</b> {{ collect($panel['modes'])->map(fn ($n, $m) => $F['panel']['mode_names'][$m].' '.$n)->join(' · ') }}</p>
         <p class="mb-1"><b>{{ $F['panel']['alone'] }}:</b> {{ $panel['alone'] }} / {{ $panel['confirmed'] }}</p>
         @if ($year === 2032)
-            <p class="mb-1"><b>{{ $F['panel']['ruth'] }}:</b> @foreach ($panel['ruth'] as $k => $n){{ $F['panel']['ruth_names'][$k] }} {{ $n }} · @endforeach</p>
+            <p class="mb-1"><b>{{ $F['panel']['ruth'] }}:</b> {{ collect($panel['ruth'])->map(fn ($n, $k) => $F['panel']['ruth_names'][$k].' '.$n)->join(' · ') }}</p>
         @endif
         @if ($year === 2027)
             <p class="mb-1"><b>{{ $F['panel']['checked'] }}:</b> {{ $panel['checked'] }} / {{ $panel['confirmed'] }}</p>

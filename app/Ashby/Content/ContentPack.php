@@ -10,7 +10,7 @@ use RuntimeException;
 final class ContentPack
 {
     /** Words that may not appear on any screen a team sees. Checked as whole words by ContentWordsTest. */
-    public const BANNED = ['room', 'war room', 'lever', 'tier', 'converge', 'commit', 'segment', 'cohort', 'runtime', 'round'];
+    public const BANNED = ['room', 'war room', 'lever', 'tier', 'converge', 'commit', 'segment', 'cohort', 'runtime', 'round', 'table'];
 
     /** The files in the pack. */
     public const FILES = ['common', 'years', 'cards', 'results', 'replay', 'faculty', 'mail'];

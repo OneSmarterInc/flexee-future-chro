@@ -181,4 +181,53 @@ class FacultyBoardTest extends TestCase
             ->assertSee('0 / 1')
             ->assertDontSee('Confirmed by Chief HR Officer');
     }
+
+    public function test_the_board_uses_plain_future_names_and_joins_lists_without_stray_dots(): void
+    {
+        ['section' => $section, 'instructor' => $instructor, 'teams' => $teams] = $this->classOfFour();
+        $section->update(['future' => 'rapid', 'open_through' => 2027]);
+        $this->actingAs($instructor);
+
+        $this->get("/faculty/{$section->id}/setup")->assertOk()
+            ->assertSee('This class runs in the future where AI moved fast.')
+            ->assertSee('AI helped people')
+            ->assertSee('AI was held back')
+            ->assertDontSee('the rapid future');
+        $this->get('/faculty')->assertOk()->assertSee('AI moved fast')->assertSee('AI helped people')->assertSee('AI was held back');
+
+        // Two teams confirm: each gets its own intake figure beside its name, and no list ends on a dot.
+        foreach (['builder', 'cutter'] as $name) {
+            $this->actingAs($teams[$name]['chro'])->post('/play/2027/confirm', ReferenceTeams::cards($name)[2027])->assertRedirect();
+        }
+        $this->actingAs($instructor);
+        $panel = Livewire::test(BoardTeams::class, ['sectionId' => $section->id, 'year' => 2027, 'show' => 'panel']);
+        $panel->assertSee('Team 1 ', false)->assertSee('Team 3 ', false);
+        $this->assertMatchesRegularExpression('/Team 1 \d+% · Team 3 \d+%|Team 3 \d+% · Team 1 \d+%/', preg_replace('/\s+/', ' ', strip_tags($panel->html())) ?? '');
+        $panel->assertDontSee('· </p>', false)->assertDontSee('·</p>', false);
+        $this->assertDoesNotMatchRegularExpression('/·\s*<\/p>/', $panel->html());
+    }
+
+    public function test_the_open_note_shows_only_for_a_later_year_that_is_not_open_yet(): void
+    {
+        ['section' => $section, 'instructor' => $instructor] = $this->classOfFour();
+        $section->update(['future' => 'rapid', 'open_through' => 2027]);
+        $this->actingAs($instructor);
+        $note = 'as soon as their CHRO confirms the year before';
+
+        $this->get("/faculty/{$section->id}/2029")->assertOk()->assertSee($note);
+        $this->get("/faculty/{$section->id}/2027")->assertOk()->assertDontSee($note);
+
+        $section->update(['open_through' => 2026]);
+        $this->get("/faculty/{$section->id}/2027")->assertOk()->assertDontSee($note);
+        $this->get("/faculty/{$section->id}/2029")->assertOk()->assertSee($note);
+    }
+
+    public function test_the_threads_lead_uses_plain_words(): void
+    {
+        ['section' => $section, 'instructor' => $instructor] = $this->classOfFour();
+        $section->update(['future' => 'rapid', 'open_through' => 2031]);
+        $this->actingAs($instructor)->get("/faculty/{$section->id}/after/2031")->assertOk()
+            ->assertSee('once the year has closed')
+            ->assertDontSee('the engine');
+    }
 }

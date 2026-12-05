@@ -63,6 +63,17 @@ class PlayPageTest extends TestCase
         $this->post('/play/2027/paragraph', ['paragraph' => 'Changed.', 'to_step' => 3])->assertRedirect('/play/2027?step=3');
     }
 
+    public function test_the_meeting_has_its_full_name_once_and_short_names_after(): void
+    {
+        ['seats' => $seats] = $this->makeClass();
+        $this->actingAs($seats['chro'])->get('/play/2027?step=1')->assertOk()
+            ->assertSee('The annual HR strategy meeting')
+            ->assertSee('Meeting time')
+            ->assertSee('The strategy meeting')
+            ->assertDontSee('Table time')
+            ->assertDontSee('The table');
+    }
+
     public function test_the_table_asks_and_checks_for_the_team(): void
     {
         ['team' => $team, 'seats' => $seats] = $this->makeClass();

@@ -69,7 +69,7 @@ td.n,th.n{text-align:right;white-space:nowrap}
     <div class="badge" aria-hidden="true">F</div>
     <div class="brand">The Future CHRO<small id="sub">Ashby Calder · January 2027</small></div>
     <div class="team">Team 3 · <b>North Partners</b></div>
-    <div class="clock" id="clock">Table time: 15 min left</div>
+    <div class="clock" id="clock">Meeting time: 15 min left</div>
   </div>
   <nav id="tabs" aria-label="Steps"></nav>
 </header>
@@ -357,12 +357,12 @@ const SIGNALS = {
   2029: ["Most staff across the industry say AI makes them faster, but few firms see it in their profit.", "A regulator says people can't watch every agent decision as it happens, so checking has to be aimed where the risk is.", "A competitor that cut its graduate intake by half is now hiring experienced auditors from outside, at a premium."],
   2031: ["A rival firm says its AI now drafts most first-year work with very few errors.", "Two of the largest firms say they're rebuilding their graduate intake after a shortage of seniors.", "A new state law requires firms to tell clients when AI drafted work they're paying for."] };
 
-const STEP_NAMES = ["The year in brief", "The table", "One moment", "Decide", "Results"];
+const STEP_NAMES = ["The year in brief", "The strategy meeting", "One moment", "Decide", "Results"];
 function people() { return Object.keys(TALK[year()]); }
 function chat(p) { const k = year() + p; return S.chats[k] || (S.chats[k] = []); }
 
 function spend(n) { if (S.minutes < n) return false; S.minutes -= n; clock(); return true; }
-function clock() { $("#clock").textContent = S.yi < 3 ? "Table time: " + S.minutes + " min left" : "Replay"; }
+function clock() { $("#clock").textContent = S.yi < 3 ? "Meeting time: " + S.minutes + " min left" : "Replay"; }
 function tabs() {
   const done = !!S.rows && S.rows[S.rows.length - 1].year >= year();
   $("#sub").textContent = "Ashby Calder · " + (S.yi < 3 ? "January " + year() : "Replay");
@@ -397,7 +397,7 @@ function kpis(r) {
 function table() {
   const y = year(); if (!people().includes(S.person)) S.person = "daniel";
   const T = TALK[y][S.person], c = chat(S.person), left = 8 - c.filter(m => m.me).length, plan = PLANS[y];
-  return `<h1>The table</h1>
+  return `<h1>The annual HR strategy meeting</h1>
 <p>${y === 2027 ? "Three people" : "Five people"} want time with you this year. Each one remembers what you tell them. You have 15 minutes. Each question takes a minute, and checking the planning tool's work takes longer. You can spend up to 10 minutes checking.</p>
 <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))">
 <div><div class="who">${people().map(k => `<button data-person="${k}" class="${k === S.person ? "on" : ""}">${P[k].name}<br><small>${P[k].role}</small></button>`).join("")}</div>

@@ -4,16 +4,16 @@
     "sign_out": "Sign out",
     "steps": [
         "The year in brief",
-        "The table",
+        "The strategy meeting",
         "One moment",
         "Decide",
         "Results"
     ],
     "replay_tab": "The replay",
-    "table_time": "Table time: {minutes} min left",
+    "table_time": "Meeting time: {minutes} min left",
     "next": "Next",
     "back": "Back",
-    "go_to_table": "Go to the table",
+    "go_to_table": "Go to the strategy meeting",
     "next_moment": "Next: one moment",
     "next_decide": "Next: decide",
     "seats": {
@@ -23,8 +23,8 @@
         "governance": "Head of AI and Workforce Governance"
     },
     "table": {
-        "title": "The table",
-        "lead": "{count} people want time with you this year. Each one remembers what you tell them. You have 15 minutes. Each question takes a minute, and checking the planning tool's work takes longer. You can spend up to 10 minutes checking.",
+        "title": "The annual HR strategy meeting",
+        "lead": "{count} people in the meeting want time with you this year. Each one remembers what you tell them. You have 15 minutes. Each question takes a minute, and checking the planning tool's work takes longer. You can spend up to 10 minutes checking.",
         "three": "Three",
         "five": "Five",
         "ask_placeholder": "Ask {name} anything",
@@ -32,7 +32,7 @@
         "left": "{count} questions left for {name} this year.",
         "checking_used": "Checking time used: {used} of 10 minutes.",
         "check_button": "{label} ({minutes} min)",
-        "no_time": "You've used your time at the table this year.",
+        "no_time": "You've used your time in the meeting this year.",
         "limit": "You've asked {name} all your questions this year.",
         "source": "From {name}'s notes for {year}"
     },

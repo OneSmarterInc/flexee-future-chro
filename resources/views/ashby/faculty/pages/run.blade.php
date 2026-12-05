@@ -20,7 +20,11 @@
                 <button class="btn btn-main">{{ $t($F['year']['close_button'], ['year' => $year]) }}</button>
             </form>
         @endif
-        <span class="soft text-[13px]">{{ $state === 'open' ? $F['year']['close_note'] : $t($F['year']['open_note'], ['year' => $year]) }}</span>
+        @if ($state === 'open')
+            <span class="soft text-[13px]">{{ $F['year']['close_note'] }}</span>
+        @elseif ($state === 'not_open' && $year !== (int) collect($years)->first()['year'])
+            <span class="soft text-[13px]">{{ $t($F['year']['open_note'], ['year' => $year]) }}</span>
+        @endif
     </div>
 
     <livewire:ashby.board-teams :section-id="$section['id']" :year="$year" show="teams" />
