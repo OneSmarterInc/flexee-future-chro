@@ -30,7 +30,11 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 #[Fillable(['name', 'format', 'length', 'future', 'future_drawn', 'timezone', 'join_code', 'capacity', 'auto_run', 'ai_off', 'debrief', 'debrief_note', 'open_through', 'closed_through'])]
 class Section extends Model
 {
-    /** The class's teams. An instructor's rehearsal team is not one of them (RW-D26). @return HasMany<Team, $this> */
+    /**
+     * The class's teams. An instructor's rehearsal team is not one of them (RW-D26).
+     *
+     * @return HasMany<Team, $this>
+     */
     public function teams(): HasMany
     {
         return $this->hasMany(Team::class)->where('teams.rehearsal', false);
