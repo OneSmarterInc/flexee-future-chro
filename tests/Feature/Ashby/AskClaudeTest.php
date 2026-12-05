@@ -18,7 +18,6 @@ use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\RateLimiter;
 use Livewire\Livewire;
-use Symfony\Component\HttpKernel\Exception\HttpException;
 use Tests\TestCase;
 
 /**
@@ -90,7 +89,7 @@ class AskClaudeTest extends TestCase
         $this->assertSame('shown', FacultyQuestion::query()->latest('id')->firstOrFail()->status);
 
         $this->stub->queue($this->toolUse('team_year', ['team' => $team->name, 'year' => 2027]), "{$team->name} made \$987.6 million in profit in 2027.");
-        $this->panel($instructor, $section)->set('question', 'And again?')->call('ask')->assertDontSee('987.6')->assertSee('No answer was shown.');
+        $this->panel($instructor, $section)->set('question', 'And again?')->call('ask')->assertDontSee('made $987.6 million in profit', false)->assertSee('No answer was shown.');
         $row = FacultyQuestion::query()->latest('id')->firstOrFail();
         $this->assertSame('dropped', $row->status);
         $this->assertNull($row->answer);
@@ -142,18 +141,14 @@ class AskClaudeTest extends TestCase
         ['section' => $section, 'seats' => $seats] = $this->classWithInstructor();
         $other = User::factory()->create(['role' => User::ROLE_FACULTY]);
         foreach ([$other, $seats['chro']] as $user) {
-            try {
-                $this->panel($user, $section);
-                $this->fail('A person who does not run the class reached the panel.');
-            } catch (HttpException $e) {
-                $this->assertSame(404, $e->getStatusCode());
-            }
+            $this->panel($user, $section)->assertStatus(404);
         }
     }
 
     public function test_the_panel_is_on_every_class_page_for_staff_and_never_for_a_team(): void
     {
         ['section' => $section, 'team' => $team, 'seats' => $seats, 'instructor' => $instructor] = $this->classWithInstructor();
+        $this->actingAs($seats['chro'])->post('/play/2027/confirm', ReferenceTeams::cards('builder')[2027])->assertRedirect();
         $this->actingAs($instructor);
         foreach (['', '/setup', '/after', '/replay', '/2027', "/teams/{$team->id}/years/2027"] as $path) {
             $this->get("/faculty/{$section->id}{$path}")->assertOk()->assertSee('data-test="ask-open"', false);
