@@ -55,7 +55,7 @@ class CalendarTest extends TestCase
         ], 'auto_run' => false])->assertSessionHasNoErrors();
         $this->assertFalse($section->fresh()?->auto_run);
 
-        $this->actingAs($chro)->get('/play')->assertViewIs('ashby.message')->assertViewHas('message', 'Your instructor opens 2027 at Tue 12 Jan, 10:00 am.');
+        $this->actingAs($chro)->get('/play')->assertViewIs('ashby.message')->assertViewHas('message', 'Your instructor opens 2027 at Tue 12 Jan, 10:00 am CST.');
     }
 
     public function test_the_calendar_opens_draws_a_future_if_needed_and_closes_on_its_own(): void

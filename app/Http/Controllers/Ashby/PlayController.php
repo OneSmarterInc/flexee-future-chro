@@ -17,6 +17,7 @@ use App\Models\TableMessage;
 use App\Models\Team;
 use App\Models\TeamYear;
 use App\Models\User;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -55,7 +56,7 @@ class PlayController extends Controller
                     $at = Calendar::opensLabel($team->section, $year['year']);
                     $text = $at === null ? (string) $words['waiting'] : (string) $words['waiting_at'];
 
-                    return view('ashby.message', ['message' => str_replace(['{year}', '{time}'], [(string) $year['year'], (string) $at], $text)]);
+                    return view('ashby.message', ['poll' => true, 'message' => str_replace(['{year}', '{time}'], [(string) $year['year'], (string) $at], $text)]);
                 }
 
                 return to_route('play.year', ['year' => $year['year']]);
@@ -63,6 +64,54 @@ class PlayController extends Controller
         }
 
         return to_route('play.replay');
+    }
+
+    /**
+     * What the waiting page and the play page ask every 30 seconds (S6, S5): where this team should be now, and whether
+     * a teammate has saved this year since the page was opened.
+     */
+    public function status(Request $request): JsonResponse
+    {
+        $team = $this->team($request);
+        $none = ['go' => null, 'year' => null, 'changed' => false];
+        if ($team === null || $this->paused($request, $team)) {
+            return response()->json($none);
+        }
+        $go = null;
+        $at = null;
+        foreach ($this->state->years($team) as $y) {
+            if (! $y['confirmed']) {
+                $go = $y['open'] ? '/play/'.$y['year'] : null;
+                $at = $y['open'] ? $y['year'] : null;
+                break;
+            }
+            $go = '/play/replay';
+        }
+        $changed = false;
+        $year = $request->integer('year');
+        if ($year > 0) {
+            $row = TeamYear::query()->where('team_id', $team->id)->where('year', $year)->first();
+            $changed = $row !== null && self::saved($row) !== $request->string('seen')->toString();
+        }
+
+        return response()->json(['go' => $go, 'year' => $at, 'changed' => $changed]);
+    }
+
+    /** A short stamp of what a team has saved for a year (cards, moment, paragraph, confirm). The meeting is left out, since asking changes it for one person. */
+    public static function saved(TeamYear $row): string
+    {
+        // MySQL keeps JSON keys in its own order, so the cards are sorted before they are stamped.
+        $sort = function (mixed $value) use (&$sort): mixed {
+            if (! is_array($value)) {
+                return $value;
+            }
+            $value = array_map($sort, $value);
+            ksort($value);
+
+            return $value;
+        };
+
+        return md5((string) json_encode([$sort($row->cards), $row->moment, $row->paragraph, $row->confirmed_at?->getTimestamp()]));
     }
 
     public function show(Request $request, int $year): View
@@ -131,6 +180,8 @@ class PlayController extends Controller
             'years' => $this->state->years($team),
             'team' => ['name' => $team->name, 'seat' => $seat],
             'viewOnly' => $viewOnly,
+            'person' => ['name' => (string) auth()->user()?->name, 'class' => $team->section->name],
+            'seen' => self::saved($row),
             'words' => [
                 'common' => $this->content->file('common'),
                 'brief' => $team->section->length === 'full' && isset($years['briefs_full'][(string) $year]) ? $years['briefs_full'][(string) $year] : $years['briefs'][(string) $year],

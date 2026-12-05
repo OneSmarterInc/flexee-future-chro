@@ -70,7 +70,7 @@ class AiVoicesTest extends TestCase
         $this->stub->queue('The plan is the tool\'s work and I have not been through it line by line yet. Ask me what you need and I will tell you what I can.');
         $this->ask('claire', 'Is the plan any good?');
         $first = $this->stub->calls[0]['system'];
-        $this->assertStringNotContainsString('8.4 million', $first);
+        $this->assertStringNotContainsString("8.4\u{00A0}million", $first);
         $this->assertStringNotContainsString('eight analyst-hours', $first);
 
         $this->stub->queue('It counts salaries only. The tools themselves cost about $8.4 million a year, so before any checking we are nearer $10 million in savings.');
@@ -79,7 +79,7 @@ class AiVoicesTest extends TestCase
         $this->assertSame('ai', $m->source);
         $second = $this->stub->calls[1]['system'];
         $this->assertStringContainsString('you must tell them this', $second);
-        $this->assertStringContainsString('$8.4 million', $second);
+        $this->assertStringContainsString("\$8.4\u{00A0}million", $second);
         $this->assertStringNotContainsString('eight analyst-hours', $second, 'Only the fact whose trigger was met.');
         $this->assertSame([['role' => 'user', 'content' => 'Is the plan any good?'], ['role' => 'assistant', 'content' => TableMessage::query()->orderBy('id')->firstOrFail()->answer], ['role' => 'user', 'content' => 'What does the plan leave out?']], $this->stub->calls[1]['messages']);
     }
@@ -93,7 +93,7 @@ class AiVoicesTest extends TestCase
         $this->stub->queue('It counts salaries only, and the tools cost money on top of that, which the plan does not show anywhere at all.');
         $m = $this->ask('claire', 'What does the plan leave out?');
         $this->assertSame('fixed', $m->source);
-        $this->assertStringContainsString('$8.4 million', $m->answer);
+        $this->assertStringContainsString("\$8.4\u{00A0}million", $m->answer);
         $this->assertSame('It left out the figure it had to give ($8.4 million).', $m->dropped_reason);
         $this->actingAs($instructor)->get("/faculty/{$section->id}/2027")->assertPage(fn (AssertableJson $p) => $p->where('teams.0.ai_notes.0.note', $m->dropped_reason));
         $this->actingAs($seats['talent'])->get('/play/2027')->assertPage(fn (AssertableJson $p) => $p->missing('people.1.messages.0.dropped_reason'));

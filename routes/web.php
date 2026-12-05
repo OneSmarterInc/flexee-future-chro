@@ -80,6 +80,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     });
 
     Route::get('play', [PlayController::class, 'home'])->name('play');
+    Route::get('play/status', [PlayController::class, 'status'])->middleware('throttle:60,1')->name('play.status');
     Route::get('play/replay', [PlayController::class, 'replay'])->name('play.replay');
     Route::get('play/{year}', [PlayController::class, 'show'])->whereNumber('year')->name('play.year');
     Route::post('play/{year}/ask', [PlayController::class, 'ask'])->whereNumber('year')->middleware('throttle:60,1')->name('play.ask');
