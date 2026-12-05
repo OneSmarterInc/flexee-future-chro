@@ -4,9 +4,11 @@ namespace Tests\Feature\Ashby;
 
 use App\Ashby\Game\PlayState;
 use App\Ashby\Game\ReferenceTeams;
+use App\Ashby\Game\Seats;
 use App\Livewire\Ashby\Table;
 use App\Models\TableMessage;
 use App\Models\TeamYear;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Livewire\Livewire;
 use Tests\TestCase;
@@ -109,5 +111,26 @@ class PlayPageTest extends TestCase
         $this->post('/play/2027/confirm', $this->cards())->assertRedirect();
         Livewire::test(Table::class, ['teamId' => $team->id, 'year' => 2027])->call('ask', 'Too late?')->assertStatus(409);
         $this->assertSame(0, TableMessage::query()->count());
+    }
+
+    public function test_the_chro_gives_seats_to_teammates_and_the_chro_seat_never_goes_empty(): void
+    {
+        ['team' => $team, 'seats' => $seats] = $this->makeClass();
+        $this->actingAs($seats['chro'])->get('/play/2027')->assertOk()->assertSee('Who holds which seat');
+        $this->actingAs($seats['talent'])->get('/play/2027')->assertOk()->assertDontSee('Who holds which seat');
+
+        $this->actingAs($seats['talent'])->post('/play/2027/seats', ['person' => $seats['talent']->id, 'seats' => ['chro']])->assertForbidden();
+
+        $this->actingAs($seats['chro'])->post('/play/2027/seats', ['person' => $seats['talent']->id, 'seats' => ['talent', 'learning']])->assertSessionHasNoErrors();
+        $held = fn (User $u): array => Seats::held($team->members()->where('users.id', $u->id)->first()?->pivot);
+        $this->assertSame(['talent', 'learning'], $held($seats['talent']));
+        $this->assertSame([], $held($seats['learning']));
+
+        $this->post('/play/2027/seats', ['person' => $seats['chro']->id])->assertSessionHasErrors('seats');
+        $this->assertSame(['chro'], $held($seats['chro']), 'The CHRO seat stays held.');
+
+        $this->post('/play/2027/seats', ['person' => $seats['talent']->id, 'seats' => ['chro', 'talent']])->assertSessionHasNoErrors();
+        $this->post('/play/2027/confirm', $this->cards())->assertSessionHasErrors('confirm');
+        $this->actingAs($seats['talent'])->post('/play/2027/confirm', $this->cards())->assertSessionHasNoErrors();
     }
 }

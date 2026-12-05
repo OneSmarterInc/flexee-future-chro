@@ -3,12 +3,14 @@
 namespace App\Http\Controllers\Ashby;
 
 use App\Ashby\Admin\Calendar;
+use App\Ashby\Admin\Roster;
 use App\Ashby\Ai\Replies;
 use App\Ashby\Ai\TableVoices;
 use App\Ashby\Ai\Writer;
 use App\Ashby\Content\ContentPack;
 use App\Ashby\Game\Cards;
 use App\Ashby\Game\PlayState;
+use App\Ashby\Game\Seats;
 use App\Ashby\Game\TableTalk;
 use App\Ashby\Help\Manual;
 use App\Http\Controllers\Controller;
@@ -20,6 +22,7 @@ use App\Models\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 use RuntimeException;
 
@@ -35,6 +38,7 @@ class PlayController extends Controller
         private readonly Replies $replies,
         private readonly Writer $writer,
         private readonly Manual $manual,
+        private readonly Roster $roster,
     ) {}
 
     /** Sends a participant to the first year they still have to play, or to the replay. */
@@ -119,7 +123,7 @@ class PlayController extends Controller
         [$team, $row] = $this->playable($request, $year);
 
         $user = $request->user();
-        $props = $this->playProps($team, $row, $year, $this->seat($request, $team));
+        $props = $this->playProps($team, $row, $year, $this->seats($request, $team));
         $props['tour'] = $user instanceof User && $user->needsTour('participant') ? $this->manual->tour('participant') : null;
         $props['tourWords'] = $this->manual->words();
 
@@ -140,7 +144,7 @@ class PlayController extends Controller
      *
      * @return array<string, mixed>
      */
-    public function playProps(Team $team, TeamYear $row, int $year, string $seat, bool $viewOnly = false): array
+    public function playProps(Team $team, TeamYear $row, int $year, array $seats, bool $viewOnly = false): array
     {
         $years = $this->content->file('years');
         $table = TableTalk::time($years, $year);
@@ -178,7 +182,8 @@ class PlayController extends Controller
         return [
             'year' => $year,
             'years' => $this->state->years($team),
-            'team' => ['name' => $team->name, 'seat' => $seat, 'rehearsal' => $team->rehearsal ? '/faculty/'.$team->section_id : null],
+            'team' => ['name' => $team->name, 'seats' => $seats, 'rehearsal' => $team->rehearsal ? '/faculty/'.$team->section_id : null],
+            'seatSet' => $this->seatSet($team, $seats, $viewOnly),
             'viewOnly' => $viewOnly,
             'person' => ['name' => (string) auth()->user()?->name, 'class' => $team->section->name],
             'seen' => self::saved($row),
@@ -350,11 +355,11 @@ class PlayController extends Controller
     public function confirm(Request $request, int $year): RedirectResponse
     {
         [$team, $row] = $this->playable($request, $year, open: true);
-        $seat = $this->seat($request, $team);
-        if ($seat !== 'chro') {
-            $seats = $this->content->file('common')['seats'];
+        $held = $this->seats($request, $team);
+        if (! in_array('chro', $held, true)) {
+            $common = $this->content->file('common');
 
-            return back()->withErrors(['confirm' => str_replace('{seat}', (string) ($seats[$seat] ?? $seat), $this->line('cards', 'confirm_only_chro'))]);
+            return back()->withErrors(['confirm' => str_replace('{seat}', Seats::label($held, (array) $common['seats'], (string) $common['seats_all'], (string) $common['seats_none']), $this->line('cards', 'confirm_only_chro'))]);
         }
         /** @var array<string, mixed> $data */
         $data = $request->validate(Cards::rules());
@@ -487,11 +492,52 @@ class PlayController extends Controller
         return $user->teams()->with('section')->orderBy('teams.id')->first();
     }
 
-    private function seat(Request $request, Team $team): string
+    /**
+     * The seats the signed-in member holds on their team.
+     *
+     * @return list<string>
+     */
+    private function seats(Request $request, Team $team): array
     {
-        $member = $team->members()->where('users.id', $request->user()?->id)->first();
+        return Seats::held($team->members()->where('users.id', $request->user()?->id)->first()?->pivot);
+    }
 
-        return (string) ($member?->pivot?->getAttribute('seat') ?? '');
+    /**
+     * The form a team's CHRO uses to give seats to teammates (RW-D29), or null when it does not apply: not the CHRO,
+     * a team of one, a rehearsal, or someone only looking.
+     *
+     * @param  list<string>  $seats
+     * @return array<string, mixed>|null
+     */
+    private function seatSet(Team $team, array $seats, bool $viewOnly): ?array
+    {
+        if ($viewOnly || $team->rehearsal || ! in_array('chro', $seats, true)) {
+            return null;
+        }
+        $people = [];
+        foreach ($team->members()->orderBy('team_members.id')->get() as $member) {
+            $people[] = ['id' => $member->id, 'name' => $member->name, 'seats' => Seats::held($member->pivot)];
+        }
+
+        return count($people) < 2 ? null : ['people' => $people];
+    }
+
+    /** The team's CHRO gives seats to a teammate. Only the CHRO seat can do this, and it stays held. */
+    public function giveSeats(Request $request, int $year): RedirectResponse
+    {
+        [$team] = $this->playable($request, $year);
+        abort_unless(in_array('chro', $this->seats($request, $team), true), 403);
+        $data = $request->validate(['person' => ['required', 'integer'], 'seats' => ['nullable', 'array'], 'seats.*' => ['string', Rule::in(Seats::ALL)]]);
+        $person = User::query()->whereKey((int) $data['person'])->whereIn('id', $team->members()->select('users.id'))->first();
+        abort_if($person === null, 404);
+        $words = (array) $this->content->file('common')['seats_set'];
+        try {
+            $this->roster->setSeats($team->section, $person, array_values((array) ($data['seats'] ?? [])), keepChro: true);
+        } catch (RuntimeException) {
+            return back()->withErrors(['seats' => (string) $words['keep_chro']]);
+        }
+
+        return back()->with('seats_saved', (string) $words['saved']);
     }
 
     /**

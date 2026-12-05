@@ -2,6 +2,7 @@
 
 namespace App\Ashby\Faculty;
 
+use App\Ashby\Game\Seats;
 use App\Models\Section;
 use App\Models\Team;
 use App\Models\User;
@@ -16,8 +17,6 @@ use RuntimeException;
  */
 final class Rehearsal
 {
-    public const SEAT = 'chro';
-
     /** The instructor's rehearsal team in this class, made on first use. */
     public function start(Section $section, User $user): Team
     {
@@ -31,7 +30,7 @@ final class Rehearsal
 
         return DB::transaction(function () use ($section, $user): Team {
             $team = Team::query()->create(['section_id' => $section->id, 'name' => 'Rehearsal: '.$user->name, 'rehearsal' => true]);
-            $team->members()->attach($user->id, ['seat' => self::SEAT]);
+            $team->members()->attach($user->id, Seats::columns(Seats::ALL));
 
             return $team;
         });

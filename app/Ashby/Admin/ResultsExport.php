@@ -4,6 +4,7 @@ namespace App\Ashby\Admin;
 
 use App\Ashby\Content\ContentPack;
 use App\Ashby\Game\PlayState;
+use App\Ashby\Game\Seats;
 use App\Models\Enrolment;
 use App\Models\Section;
 use App\Models\Team;
@@ -65,9 +66,9 @@ final class ResultsExport
                 $replay = $replays[$team->id] ??= $this->state->replay($team);
             }
             $marks = $team === null ? collect() : TeamYear::query()->where('team_id', $team->id)->whereNotNull('writing_score')->get()->map(fn (TeamYear $y): ?int => $y->writingMark())->filter(fn ($m): bool => $m !== null);
-            $seat = $team === null ? '' : (string) $team->members()->where('users.id', $enrolment->user_id)->first()?->pivot?->getAttribute('seat');
+            $held = $team === null ? [] : Seats::held($team->members()->where('users.id', $enrolment->user_id)->first()?->pivot);
             $rows[] = [
-                $enrolment->user->name, $enrolment->user->email, $team->name ?? '', (string) ($seats[$seat] ?? ''), $enrolment->status,
+                $enrolment->user->name, $enrolment->user->email, $team->name ?? '', $held === [] ? '' : Seats::label($held, $seats, 'All four seats', ''), $enrolment->status,
                 $enrolment->paid_at === null ? 'no' : 'yes', count($confirmed),
                 $team === null ? 0 : TeamYear::query()->where('team_id', $team->id)->whereNotNull('paragraph')->where('paragraph', '!=', '')->count(),
                 $marks->count(), $marks->isEmpty() ? '' : round((float) $marks->avg(), 1),
@@ -102,8 +103,10 @@ final class ResultsExport
     private function seatOf(Team $team, ?int $userId, array $seats): string
     {
         $member = $team->members->firstWhere('id', $userId);
-        $seat = $member === null ? '' : (string) $member->pivot?->getAttribute('seat');
+        if ($member === null) {
+            return 'Closed by the instructor';
+        }
 
-        return $seat === '' ? 'Closed by the instructor' : (string) ($seats[$seat] ?? $seat);
+        return Seats::confirmer(Seats::held($member->pivot), $seats, 'All four seats', 'No seat');
     }
 }

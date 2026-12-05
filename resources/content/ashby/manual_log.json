@@ -40,8 +40,8 @@
         "changed": "2026-11-26"
     },
     "roster": {
-        "hash": "7f6092a2db7ecd00923e2743e0d8b8cc",
-        "changed": "2026-11-26"
+        "hash": "102280498f19e2347939bf97e6f49d4c",
+        "changed": "2026-12-05"
     },
     "files": {
         "hash": "3334c4376f84b75d19943c5ec2d1840f",
@@ -126,5 +126,9 @@
     "faq-5": {
         "hash": "ed39adcc28494080e33bbd3d73cd7bf0",
         "changed": "2026-11-26"
+    },
+    "faq-6": {
+        "hash": "0f44583058a18dd1d86b0ea1327f9421",
+        "changed": "2026-12-05"
     }
 }

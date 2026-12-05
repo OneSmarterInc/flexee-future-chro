@@ -29,7 +29,7 @@
 <x-site :title="(string) $year" :sub="$C['company'].' · '.$year">
     <x-slot:bar>
         <div class="soft ml-auto text-sm">
-            @if ($person['name'] !== '') {{ $person['name'] }} · @endif{{ $person['class'] }} · {{ $team['name'] }}@if ($team['seat']) · <b>{{ $C['seats'][$team['seat']] }}</b>@endif
+            @if ($person['name'] !== '') {{ $person['name'] }} · @endif{{ $person['class'] }} · {{ $team['name'] }}@if ($team['seats'] !== []) · <b>{{ \App\Ashby\Game\Seats::label($team['seats'], $C['seats'], $C['seats_all'], $C['seats_none']) }}</b>@endif
             @if ($team['rehearsal']) · <a href="{{ $team['rehearsal'] }}">{{ $C['rehearsal']['back'] }}</a> · <span class="pill">{{ $C['rehearsal']['note'] }}</span>@endif
         </div>
         <div class="pill" x-data="{ m: {{ $minutesLeft }} }" x-on:minutes-left.window="m = $event.detail.minutes"
@@ -65,6 +65,29 @@
                 </div>
             </div>
         @endunless
+        @if (! empty($seatSet))
+            @php $SS = $C['seats_set']; @endphp
+            <details class="card mb-3" data-test="seat-set" @if ($errors->has('seats') || session('seats_saved')) open @endif>
+                <summary class="cursor-pointer font-bold">{{ $SS['title'] }}</summary>
+                <p class="soft mb-2 mt-2 text-[13px]">{{ $SS['lead'] }}</p>
+                @error('seats')<p class="error mb-2 text-[13px]" role="alert">{{ $message }}</p>@enderror
+                @if (session('seats_saved'))<p class="mb-2 text-[13px]" role="status">{{ session('seats_saved') }}</p>@endif
+                @foreach ($seatSet['people'] as $member)
+                    <form method="POST" action="/play/{{ $year }}/seats" class="mb-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[14px]">
+                        @csrf
+                        <input type="hidden" name="person" value="{{ $member['id'] }}">
+                        <span>{{ $member['name'] }} ·</span>
+                        @foreach (\App\Ashby\Game\Seats::ALL as $s)
+                            <label class="flex items-center gap-1">
+                                <input type="checkbox" name="seats[]" value="{{ $s }}" @checked(in_array($s, $member['seats'], true))>
+                                {{ $C['seats'][$s] }}
+                            </label>
+                        @endforeach
+                        <button class="btn">{{ $SS['save'] }}</button>
+                    </form>
+                @endforeach
+            </details>
+        @endif
         @if ($viewOnly && ! empty($teaching))
             @php $TN = $teaching['words']; @endphp
             <aside class="card md:float-right md:ml-4 md:w-72" data-test="teaching-note" aria-label="{{ $TN['title'] }}">

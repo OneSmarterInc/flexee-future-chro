@@ -6,6 +6,7 @@ use App\Ashby\Content\ContentPack;
 use App\Ashby\Engine\AshbyEngine;
 use App\Ashby\Game\PlayState;
 use App\Ashby\Game\ReferenceTeams;
+use App\Ashby\Game\Seats;
 use App\Models\Section;
 use App\Models\TableMessage;
 use App\Models\Team;
@@ -27,7 +28,8 @@ final class BoardView
     /** @return list<array<string, mixed>> */
     public function teams(Section $section, int $year): array
     {
-        $seats = $this->content->file('common')['seats'];
+        $common = $this->content->file('common');
+        $seats = (array) $common['seats'];
         $out = [];
         foreach ($section->teams()->with('members')->orderBy('id')->get() as $team) {
             /** @var TeamYear|null $row */
@@ -36,9 +38,8 @@ final class BoardView
             $closedByStaff = false;
             if ($row?->confirmed_at !== null) {
                 $member = $team->members->firstWhere('id', $row->confirmed_by);
-                $seat = $member instanceof User ? (string) $member->pivot?->getAttribute('seat') : '';
-                $closedByStaff = $seat === '';
-                $confirmedBy = $seat === '' ? null : ($seats[$seat] ?? $seat);
+                $closedByStaff = ! $member instanceof User;
+                $confirmedBy = $member instanceof User ? Seats::confirmer(Seats::held($member->pivot), $seats, (string) $common['seats_all'], (string) $common['seats_none']) : null;
             }
             $figures = null;
             if ($row?->confirmed_at !== null) {
@@ -48,7 +49,7 @@ final class BoardView
             $out[] = [
                 'id' => $team->id,
                 'name' => $team->name,
-                'members' => $team->members->map(fn (User $u): array => ['name' => $u->name, 'seat' => $seats[(string) $u->pivot?->getAttribute('seat')] ?? ''])->values()->all(),
+                'members' => $team->members->map(fn (User $u): array => ['name' => $u->name, 'seat' => Seats::label(Seats::held($u->pivot), $seats, (string) $common['seats_all'], (string) $common['seats_none'])])->values()->all(),
                 'status' => $row === null ? 'not_started' : ($row->confirmed_at === null ? 'at_table' : 'confirmed'),
                 'confirmed_by' => $confirmedBy,
                 'closed_by_staff' => $closedByStaff,

@@ -3,6 +3,7 @@
 namespace Tests\Feature\Ashby;
 
 use App\Ashby\Game\ReferenceTeams;
+use App\Ashby\Game\Seats;
 use App\Ashby\Reporting\ReportingViews;
 use App\Models\Section;
 use App\Models\Team;
@@ -43,6 +44,7 @@ class RehearsalTest extends TestCase
         $team = Team::query()->where('rehearsal', true)->firstOrFail();
         $this->assertSame($section->id, $team->section_id);
         $this->assertSame('chro', $team->members()->where('users.id', $instructor->id)->first()?->pivot?->getAttribute('seat'));
+        $this->assertSame(['chro', 'talent', 'learning', 'governance'], Seats::held($team->members()->where('users.id', $instructor->id)->first()?->pivot));
 
         // Opening it again goes to the same team.
         $this->post("/faculty/{$section->id}/rehearsal")->assertRedirect('/play');

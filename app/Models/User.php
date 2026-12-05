@@ -71,7 +71,7 @@ class User extends Authenticatable implements PasskeyUser
     /** @return BelongsToMany<Team, $this> */
     public function teams(): BelongsToMany
     {
-        return $this->belongsToMany(Team::class, 'team_members')->withPivot('seat')->withTimestamps();
+        return $this->belongsToMany(Team::class, 'team_members')->withPivot('seat', 'seats')->withTimestamps();
     }
 
     /** @return BelongsToMany<Section, $this> */
