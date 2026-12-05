@@ -2,7 +2,7 @@ name: deploy-chro-development
 
 # Deploys to chro.flexee.org after the tests workflow passes on main.
 # Written for GoDaddy shared hosting (native SSH and rsync).
-# A release that adds a migration pauses for a click on "Review deployments" (RW-D27).
+# Migrations that only add run with the deploy; one that could lose data pauses for a click on "Review deployments" (RW-D27, RW-D28).
 # It runs only while the repository variable DEPLOY_ENABLED is 'true' (decision D24).
 # The first setup of the server is by hand: see docs/GO-LIVE.md.
 
@@ -23,7 +23,8 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # Finds the migrations this release adds to what is live now, and lists them on the run page (RW-D27).
+  # Finds the migrations this release adds to what is live now, lists them on the run page, and says whether any
+  # of them needs a reviewer (RW-D27, RW-D28).
   check:
     name: Look for new migrations
     if: >
@@ -59,19 +60,40 @@ jobs:
             exit 0
           fi
 
-          echo "pending=true" >> "$GITHUB_OUTPUT"
+          # A migration that only adds (a table, a column, an index) runs by itself. One whose up() drops, renames,
+          # changes, empties or rewrites something, or runs raw SQL, waits for a reviewer, because its first run on
+          # live data cannot be undone by a later release (RW-D28). Only up() is read: down() may drop what up() made.
+          PAUSE=""
           {
             echo "## New migrations in this release"
             echo
-            echo "Live now: \`$BASE\`. Releasing: \`$RELEASE_SHA\`. Read each one, then approve the deployment."
-            for f in $FILES; do
+            echo "Live now: \`$BASE\`. Releasing: \`$RELEASE_SHA\`."
+          } >> "$GITHUB_STEP_SUMMARY"
+          for f in $FILES; do
+            BODY="$(gh api "repos/$REPO/contents/$f?ref=$RELEASE_SHA" --jq '.content' | base64 -d)"
+            UP="$(printf '%s\n' "$BODY" | sed -n '/function up/,/function down/p')"
+            if [ -z "$UP" ]; then UP="$BODY"; fi
+            if printf '%s\n' "$UP" | grep -Eiq '(drop[A-Za-z]*\(|rename[A-Za-z]*\(|->change\(|truncate|->delete\(|->update\(|DB::(statement|unprepared))'; then
+              PAUSE="$PAUSE $f"
+              VERDICT="Waits for a reviewer: its up() drops, renames, changes, empties or rewrites something, or runs raw SQL."
+            else
+              VERDICT="Adds only. Runs with the deploy."
+            fi
+            {
               echo
               echo "### \`$f\`"
+              echo "$VERDICT"
               echo '```php'
-              gh api "repos/$REPO/contents/$f?ref=$RELEASE_SHA" --jq '.content' | base64 -d
+              printf '%s\n' "$BODY"
               echo '```'
-            done
-          } >> "$GITHUB_STEP_SUMMARY"
+            } >> "$GITHUB_STEP_SUMMARY"
+          done
+
+          if [ -n "$PAUSE" ]; then
+            echo "pending=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "pending=false" >> "$GITHUB_OUTPUT"
+          fi
 
   # The pause. The "migrations" environment has a required reviewer, so this job waits for a click on
   # "Review deployments". It checks that someone really approved, so an environment with no reviewer cannot pass.
@@ -206,8 +228,9 @@ jobs:
       - name: Deploy Laravel application
         env:
           CHRO_HEALTH_URL: ${{ secrets.CHRO_HEALTH_URL }}
-          # Approved by the reviewer on this run, or, as before, by the repository variable naming this commit.
-          MIGRATIONS_APPROVED: ${{ needs.approve.result == 'success' && github.event.workflow_run.head_sha || vars.MIGRATIONS_APPROVED }}
+          # Cleared when every new migration only adds, or when the reviewer approved this run; otherwise the
+          # repository variable naming this commit still works for a rerun.
+          MIGRATIONS_APPROVED: ${{ (needs.check.outputs.pending != 'true' || needs.approve.result == 'success') && github.event.workflow_run.head_sha || vars.MIGRATIONS_APPROVED }}
         run: |
           set -euo pipefail
 
@@ -297,9 +320,9 @@ jobs:
 
           mv "$BUILD_TMP" "$APP_DIR/public/build"
 
-          # New migrations wait for review (LW-D7, RW-D22, RW-D27). The approve job above
-          # normally pauses for the reviewer before this step. If it did not run, because
-          # an earlier deploy failed after the check, this stops, prints each new migration
+          # A migration that could lose data waits for review (LW-D7, RW-D22, RW-D27, RW-D28).
+          # The approve job above pauses for the reviewer before this step. If it did not run,
+          # because an earlier deploy failed after the check, this stops, prints each new migration
           # and the SQL it would run, and the site goes back to the previous code. Setting
           # the repository variable MIGRATIONS_APPROVED to this commit and rerunning
           # still works.

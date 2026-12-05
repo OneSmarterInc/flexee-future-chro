@@ -60,16 +60,16 @@ The reporting connector is at `https://chro.flexee.org/mcp/reporting`. An admini
 
 After every release, run `php artisan ashby:verify --database` and send the output to Claude (`docs/VERIFY.md`).
 
-## 6. When a release brings a new migration
+## 6. Migrations in a release
 
-A release that adds a migration pauses before it touches the server, and the site stays on the previous code (decisions LW-D7, RW-D22 and RW-D27). The run page on GitHub lists each new migration with its code. To let it through:
+A migration that only adds (a new table, a new column, an index) runs by itself as part of the deploy (decision RW-D28). The run page on GitHub lists every new migration with its code, so it can be read afterwards.
 
-1. Open the run in the Actions tab. The "Look for new migrations" summary lists each migration. Read them.
+A migration whose `up()` drops, renames, changes, empties or rewrites something, or runs raw SQL, waits for a reviewer, because its first run on live data cannot be undone by a later release. To let it through:
+
+1. Open the run in the Actions tab. The "Look for new migrations" summary says which migration is waiting and why. Read it.
 2. Click "Review deployments", tick the `migrations` environment and click "Approve and deploy". The same run carries on and runs the migration.
 
-Nothing else is needed: no variable and no rerun. A release with no new migration deploys without a pause.
-
-One-time setup: in Settings, then Environments, make an environment named `migrations` and add the person who approves as a required reviewer. Without a reviewer the approval job stops the run by itself, so a missing setting can never let a migration through.
+One-time setup for those rare cases: in Settings, then Environments, the `migrations` environment needs the person who approves as a required reviewer. Without one the approval job stops the run by itself, so a missing setting can never let a migration through.
 
 If an earlier deploy failed after the check, the server's own gate can still stop the run. Then set the repository variable `MIGRATIONS_APPROVED` to the commit the log names and rerun, as before.
 
