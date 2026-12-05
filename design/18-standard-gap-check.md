@@ -70,7 +70,7 @@ Key: **Have** = built and works the way the standard says. **Partly** = built, w
 | Rule | Status | What I found |
 |---|---|---|
 | No-break space between "Year" and its number, and between a dollar figure and "million" (5) | Have | Built in Layer 2. |
-| "Without a key on the server the feature says so on screen" (6) | Check | I found no such wording for the class reading and debrief note. |
+| "Without a key on the server the feature says so on screen" (6) | Have | The Set up page says "AI is off on this server" and people in the meeting give their fixed replies; the reading, debrief and draft-mark controls are hidden. |
 | Type check before commit (7) | Not | We left TypeScript with Vue (B8). Log it as a decision. |
 | Gap check against the target (8) | Have | This document. |
 | Numbered change list and decisions from the walk-through (8) | Have | `16-rehearsal-changes.md`. |
