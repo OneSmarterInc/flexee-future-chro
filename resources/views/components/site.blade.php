@@ -15,7 +15,7 @@
 </head>
 <body class="site font-sans antialiased">
     <header class="site-header">
-        <a href="/" class="site-badge" aria-label="{{ $common['product'] }}">F</a>
+        <a href="/" class="site-badge" aria-label="{{ $common['product'] }}"><img src="/flexee-logo.svg" alt="" class="size-7"></a>
         <div>
             <div class="font-extrabold">{{ $common['product'] }}</div>
             @if ($sub)
