@@ -1,11 +1,11 @@
 {
     "start": {
-        "hash": "30c6eab3452111eed4db22b401523b15",
-        "changed": "2026-11-26"
+        "hash": "eda8551fe44cb53c84d0fec2f652fb7e",
+        "changed": "2026-12-05"
     },
     "table": {
-        "hash": "b49dd354758117e5373d98f0845c3cbe",
-        "changed": "2026-11-26"
+        "hash": "0cf082aee4a35aea69a542ecac6676fd",
+        "changed": "2026-12-05"
     },
     "moment": {
         "hash": "1a0d3e2e158602bed4d56c5471add6b7",
@@ -64,7 +64,7 @@
         "changed": "2026-11-26"
     },
     "ai": {
-        "hash": "1c04ac0634f88a1f906c0aeb34eb9cf9",
+        "hash": "045be8127972f81e1132a0b13be9b664",
         "changed": "2026-12-05"
     },
     "reference": {
@@ -80,7 +80,7 @@
         "changed": "2026-12-05"
     },
     "teach-2029": {
-        "hash": "c2fac7e995fa8b45056601e41ec4ff0b",
+        "hash": "9a41457a2621a6d6104a460b21a9002c",
         "changed": "2026-12-05"
     },
     "teach-2030": {
@@ -112,8 +112,8 @@
         "changed": "2026-11-26"
     },
     "faq-3": {
-        "hash": "52d887d540206d9932ee2079272aa8de",
-        "changed": "2026-11-26"
+        "hash": "5212fea09a36ce66a576b1044a82a590",
+        "changed": "2026-12-05"
     },
     "faq-4": {
         "hash": "248af2b7e55aa4b12459496ed2c938ae",

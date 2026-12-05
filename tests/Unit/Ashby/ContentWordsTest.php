@@ -2,6 +2,7 @@
 
 namespace Tests\Unit\Ashby;
 
+use App\Ashby\Ai\ReplyCheck;
 use App\Ashby\Content\ContentPack;
 use PHPUnit\Framework\TestCase;
 
@@ -34,5 +35,13 @@ class ContentWordsTest extends TestCase
         foreach (ContentPack::FILES as $file) {
             $this->assertNotEmpty($pack->file($file), "{$file}.json is empty.");
         }
+    }
+
+    public function test_table_is_a_banned_word_for_text_people_read(): void
+    {
+        $this->assertContains('table', ContentPack::BANNED);
+        $text = 'We can put the graduate plan on the table at the next meeting and talk it through together then.';
+        $this->assertNotNull(ReplyCheck::failure($text, [], [], 5, 60), 'An AI answer that says table is dropped.');
+        $this->assertNull(ReplyCheck::failure(str_replace('the table', 'the agenda', $text), [], [], 5, 60));
     }
 }

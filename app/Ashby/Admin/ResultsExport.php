@@ -20,7 +20,7 @@ final class ResultsExport
     /** @return list<list<string|int|float>> */
     public function results(Section $section): array
     {
-        $rows = [['Team', 'Year', 'Decision year', 'Confirmed by', 'Table minutes', 'Plan checks', 'Revenue $M', 'Profit $M', 'People',
+        $rows = [['Team', 'Year', 'Decision year', 'Confirmed by', 'Meeting minutes', 'Plan checks', 'Revenue $M', 'Profit $M', 'People',
             'Trust', 'Strain', 'Errors reaching clients', 'Senior bench', 'Paragraph words', 'Events']];
         $seats = (array) $this->content->file('common')['seats'];
         foreach ($section->teams()->with('members')->orderBy('id')->get() as $team) {

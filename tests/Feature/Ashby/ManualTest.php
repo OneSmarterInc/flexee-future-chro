@@ -62,7 +62,7 @@ class ManualTest extends TestCase
 
     public function test_a_number_typed_into_a_note_is_found(): void
     {
-        $problems = $this->broken(fn (array $m): array => $this->editSection($m, 'table', fn (array $s): array => [...$s, 'body' => ['You have 15 minutes at the table.']]))->problems();
+        $problems = $this->broken(fn (array $m): array => $this->editSection($m, 'table', fn (array $s): array => [...$s, 'body' => ['You have 15 minutes in the meeting.']]))->problems();
         $this->assertNotEmpty(array_filter($problems, fn (string $p): bool => str_contains($p, 'has a number that is not a token')));
     }
 
@@ -149,9 +149,9 @@ class ManualTest extends TestCase
             ->assertViewIs('ashby.help')
             ->assertViewHas('audience', 'participant')
             ->assertViewHas('sections', fn ($s) => collect($s)->every(fn ($x) => $x['for'] === 'participant'))
-            ->assertViewHas('sections', fn ($s) => str_contains((string) $s[1]['body'][0], 'You have 15 minutes at the table'))
+            ->assertViewHas('sections', fn ($s) => str_contains((string) $s[1]['body'][0], 'You have 15 minutes in the meeting'))
             ->assertViewHas('changes')
-            ->assertSee('You have 15 minutes at the table');
+            ->assertSee('You have 15 minutes in the meeting');
         $this->get('/faculty/help')->assertForbidden();
         $this->actingAs(User::factory()->create(['role' => User::ROLE_FACULTY]))->get('/faculty/help')->assertOk()
             ->assertViewHas('audience', 'instructor')

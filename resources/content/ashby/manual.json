@@ -38,7 +38,7 @@
                     "title": "The five steps",
                     "list": [
                         "The year in brief: what has happened, where the firm stands and three signals about what's coming.",
-                        "The table: talk with the people around you and check the plan the firm's AI tool wrote.",
+                        "The strategy meeting: talk with the people around you and check the plan the firm's AI tool wrote.",
                         "One moment: someone needs an answer from you, in writing.",
                         "Decide: set the four cards, one for each seat. Only the CHRO confirms them.",
                         "Results: what your decisions did, and a paragraph on what you expect next."
@@ -49,11 +49,11 @@
         },
         {
             "id": "table",
-            "title": "The table",
+            "title": "The annual HR strategy meeting",
             "for": "participant",
             "covers": ["step:table"],
             "body": [
-                "You have {table_minutes} minutes at the table in the longer years and {short_table} in the others. Each question costs a minute, and each person answers at most {questions} questions a year.",
+                "You have {table_minutes} minutes in the meeting in the longer years and {short_table} in the others. Each question costs a minute, and each person answers at most {questions} questions a year.",
                 "People say some things freely. Other things they say only when you ask the right question, so ask what you'd ask in a real meeting.",
                 "Up to {checking_minutes} of your minutes ({short_checking} in the shorter years) can go on checking the plan the firm's AI tool wrote. Each plan has one thing wrong with it. Checking takes time from talking, so your team chooses."
             ]
@@ -262,9 +262,9 @@
                 "switch:ask"
             ],
             "body": [
-                "Six switches on the Set up page turn each AI feature off for your class: the voices at the table, Daniel's reply to each paragraph, the draft marks for each paragraph, the class reading after each year, the debrief note after the replay and Ask Claude.",
+                "Six switches on the Set up page turn each AI feature off for your class: the voices in the meeting, Daniel's reply to each paragraph, the draft marks for each paragraph, the class reading after each year, the debrief note after the replay and Ask Claude.",
                 "Ask Claude is the button at the bottom right of every class page. It opens a panel where you type a question about your class, or pick one of three to start from. Claude looks things up in the class's choices and results, and it can't change anything. Nobody is named: a person shows as the seat they hold. Each answer says what Claude looked at and how many figures it checked. An answer with a figure that isn't in what Claude looked at is dropped, and the panel says so. The site has a monthly spending limit for Ask Claude, and each question is kept for {ask_days} days.",
-                "A held-back fact reaches the AI writer only when a team's question meets its trigger. Every AI text is checked before anyone sees it. If an answer at the table fails, the team gets the fixed reply, and you see why on the board."
+                "A held-back fact reaches the AI writer only when a team's question meets its trigger. Every AI text is checked before anyone sees it. If an answer in the meeting fails, the team gets the fixed reply, and you see why on the board."
             ]
         },
         {
@@ -321,7 +321,7 @@
             "for": "instructor",
             "covers": ["teach:2029"],
             "body": [
-                "The CHRO keeps a seat at the top table by owning the hard questions about AI and people.",
+                "The CHRO keeps a seat among the firm's top leaders by owning the hard questions about AI and people.",
                 "In the future where AI helped people, the reference teams' profit in 2029: builder {profit_builder_2029}, middle path {profit_middle_2029}, cutter {profit_cutter_2029}, waiter {profit_waiter_2029}.",
                 "Ask: Why did you answer Arjun the way you did?",
                 "Watch for: Teams that hand AI planning to IT without a word about checking.",
@@ -408,7 +408,7 @@
             "covers": ["calendar"]
         },
         {
-            "q": "Do the people at the table remember what we asked?",
+            "q": "Do the people in the meeting remember what we asked?",
             "a": "Yes, for the whole year. What they told you stays told.",
             "for": "participant",
             "covers": ["step:table"]
@@ -440,7 +440,7 @@
             },
             {
                 "title": "Talk and check",
-                "text": "At the table, each question costs a minute. Some facts come out only when you ask the right question, and the AI-written plan has one thing wrong with it.",
+                "text": "In the meeting, each question costs a minute. Some facts come out only when you ask the right question, and the AI-written plan has one thing wrong with it.",
                 "anchor": "steps"
             },
             {

@@ -42,7 +42,7 @@
         "columns": [
             "Team",
             "Where they are",
-            "Table minutes",
+            "Meeting minutes",
             "Plan checks",
             "Profit",
             "Trust",
@@ -368,10 +368,10 @@
     },
     "ai": {
         "title": "AI help in this class",
-        "lead": "Each switch turns one feature off for this class. With a switch off, people at the table give their fixed replies.",
-        "server_off": "AI is off on this server, so people at the table give their fixed replies.",
+        "lead": "Each switch turns one feature off for this class. With a switch off, people in the meeting give their fixed replies.",
+        "server_off": "AI is off on this server, so people in the meeting give their fixed replies.",
         "features": {
-            "table": "Voices at the table",
+            "table": "Voices in the meeting",
             "paragraph": "Daniel's reply to each team's paragraph",
             "reading": "The class reading after each year",
             "debrief": "The debrief note after the replay",
