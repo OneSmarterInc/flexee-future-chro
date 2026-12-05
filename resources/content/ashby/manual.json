@@ -258,10 +258,12 @@
                 "switch:paragraph",
                 "switch:marking",
                 "switch:reading",
-                "switch:debrief"
+                "switch:debrief",
+                "switch:ask"
             ],
             "body": [
-                "Five switches on the Set up page turn each AI feature off for your class: the voices at the table, Daniel's reply to each paragraph, the draft marks for each paragraph, the class reading after each year and the debrief note after the replay.",
+                "Six switches on the Set up page turn each AI feature off for your class: the voices at the table, Daniel's reply to each paragraph, the draft marks for each paragraph, the class reading after each year, the debrief note after the replay and Ask Claude.",
+                "Ask Claude is the button at the bottom right of every class page. It opens a panel where you type a question about your class, or pick one of three to start from. Claude looks things up in the class's choices and results, and it can't change anything. Nobody is named: a person shows as the seat they hold. Each answer says what Claude looked at and how many figures it checked. An answer with a figure that isn't in what Claude looked at is dropped, and the panel says so. The site has a monthly spending limit for Ask Claude, and each question is kept for {ask_days} days.",
                 "A held-back fact reaches the AI writer only when a team's question meets its trigger. Every AI text is checked before anyone sees it. If an answer at the table fails, the team gets the fixed reply, and you see why on the board."
             ]
         },

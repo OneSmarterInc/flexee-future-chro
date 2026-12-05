@@ -76,6 +76,7 @@ final class Manual
             'team_min' => $this->word(Roster::SMALLEST_TEAM),
             'team_max' => $this->word(Roster::LARGEST_TEAM),
             'bell_classes' => $this->word(StaffBar::BELL_CLASSES),
+            'ask_days' => (string) config('ashby.ask.keep_days'),
             'label_open' => str_replace('{year}', 'a year', (string) $board['open_button']),
             'label_close' => str_replace('{year}', 'a year', (string) $board['close_button']),
             'label_reopen' => str_replace('{year}', 'a year', (string) $teams['reopen']),

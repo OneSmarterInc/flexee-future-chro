@@ -40,6 +40,11 @@
     <main class="{{ $narrow ? 'site-narrow' : 'site-main' }}">
         {{ $slot }}
     </main>
+    @if ($staffBar && $barSection)
+        @php($askRoute = request()->route()?->getName())
+        @php($askTeam = request()->route('team'))
+        <livewire:ashby.ask-panel :section-id="$barSection" :page="match ($askRoute) { 'faculty.setup' => 'setup', 'faculty.board' => 'run', 'faculty.after' => 'after', 'faculty.replay' => 'replay', 'faculty.team' => 'team', default => 'start' }" :team-id="$askTeam instanceof \App\Models\Team ? $askTeam->id : null" />
+    @endif
     @livewireScripts
 </body>
 </html>
