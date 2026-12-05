@@ -62,7 +62,7 @@ class RehearsalTest extends TestCase
 
     public function test_the_rehearsal_is_left_out_of_everything_the_class_is_judged_on(): void
     {
-        ['section' => $section, 'instructor' => $instructor, 'teams' => $teams] = $this->classOfFour();
+        ['section' => $section, 'instructor' => $instructor] = $this->classOfFour();
         $section->update(['open_through' => 2027]);
         $this->actingAs($instructor)->post("/faculty/{$section->id}/rehearsal")->assertRedirect('/play');
         $this->post('/play/2027/confirm', ReferenceTeams::cards('builder')[2027])->assertRedirect();
@@ -70,8 +70,11 @@ class RehearsalTest extends TestCase
         $this->assertSame(4, $section->teams()->count());
         $this->assertSame(1, $section->rehearsalTeams()->count());
         $this->get("/faculty/{$section->id}/2027")->assertPage(fn (AssertableJson $p) => $p->has('teams', 4)->where('panel.confirmed', 0));
-        $this->get("/faculty/{$section->id}/export/results.csv")->assertOk()->assertDontSee('Rehearsal:')->assertSee($teams[0]->name);
-        $this->get("/faculty/{$section->id}/export/gradebook.csv")->assertOk()->assertDontSee('Rehearsal:');
+        $results = $this->get("/faculty/{$section->id}/export/results.csv")->assertOk()->streamedContent();
+        $this->assertStringContainsString('Meeting minutes', $results);
+        $this->assertStringNotContainsString('Rehearsal:', $results);
+        $grades = $this->get("/faculty/{$section->id}/export/gradebook.csv")->assertOk()->streamedContent();
+        $this->assertStringNotContainsString('Rehearsal:', $grades);
         $this->get('/faculty')->assertOk()->assertPage(fn (AssertableJson $p) => $p->where('sections.0.teams', 4));
         $this->assertSame([], app(ReportingViews::class)->closes(), 'Reports never count a rehearsal close.');
 
