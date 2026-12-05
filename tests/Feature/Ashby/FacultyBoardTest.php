@@ -217,7 +217,7 @@ class FacultyBoardTest extends TestCase
         $this->get("/faculty/{$section->id}/2029")->assertOk()->assertSee($note);
         $this->get("/faculty/{$section->id}/2027")->assertOk()->assertDontSee($note);
 
-        $section->update(['open_through' => null]);
+        $section->update(['open_through' => 2026]);
         $this->get("/faculty/{$section->id}/2027")->assertOk()->assertDontSee($note);
         $this->get("/faculty/{$section->id}/2029")->assertOk()->assertSee($note);
     }
@@ -226,7 +226,7 @@ class FacultyBoardTest extends TestCase
     {
         ['section' => $section, 'instructor' => $instructor] = $this->classOfFour();
         $section->update(['future' => 'rapid', 'open_through' => 2031]);
-        $this->actingAs($instructor)->get("/faculty/{$section->id}/2031")->assertOk()
+        $this->actingAs($instructor)->get("/faculty/{$section->id}/after/2031")->assertOk()
             ->assertSee('once the year has closed')
             ->assertDontSee('the engine');
     }
