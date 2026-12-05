@@ -100,7 +100,18 @@ class PlayController extends Controller
     /** A short stamp of what a team has saved for a year (cards, moment, paragraph, confirm). The meeting is left out, since asking changes it for one person. */
     public static function saved(TeamYear $row): string
     {
-        return md5((string) json_encode([$row->cards, $row->moment, $row->paragraph, $row->confirmed_at?->getTimestamp()]));
+        // MySQL keeps JSON keys in its own order, so the cards are sorted before they are stamped.
+        $sort = function (mixed $value) use (&$sort): mixed {
+            if (! is_array($value)) {
+                return $value;
+            }
+            $value = array_map($sort, $value);
+            ksort($value);
+
+            return $value;
+        };
+
+        return md5((string) json_encode([$sort($row->cards), $row->moment, $row->paragraph, $row->confirmed_at?->getTimestamp()]));
     }
 
     public function show(Request $request, int $year): View
