@@ -232,6 +232,13 @@
     }
 }
 
+/* The part of the page a tour step is about. */
+@layer components {
+    .tour-on {
+        @apply rounded-lg outline outline-4 outline-offset-4 outline-[#ffd84a];
+    }
+}
+
 /* Forms on the staff pages: a label above each box, in a grid. */
 @layer components {
     .fields {

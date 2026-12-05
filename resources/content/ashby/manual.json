@@ -12,7 +12,13 @@
         "tour_next": "Next",
         "tour_back": "Back",
         "tour_done": "Done",
-        "tour_skip": "Skip"
+        "tour_skip": "Skip",
+        "tour_replay": "Replay the tour",
+        "tour_names": {
+            "participant": "Participant tour",
+            "instructor": "Instructor tour",
+            "admin": "Administrator tour"
+        }
     },
     "sections": [
         {
@@ -291,7 +297,7 @@
                 "In the complement future, the reference teams' profit in 2027: builder {profit_builder_2027}, middle path {profit_middle_2027}, cutter {profit_cutter_2027}, waiter {profit_waiter_2027}.",
                 "Ask: How many offers did you send, and what would make you change that number?",
                 "Watch for: Teams that skip checking Claire's plan.",
-                "Time: about {year_minutes} minutes in a workshop; one week in a term."
+                "Time: about {year_minutes} minutes in a workshop; one week in a term. Our expectation, not yet measured."
             ]
         },
         {
@@ -304,7 +310,7 @@
                 "In the complement future, the reference teams' profit in 2028: builder {profit_builder_2028}, middle path {profit_middle_2028}, cutter {profit_cutter_2028}, waiter {profit_waiter_2028}.",
                 "Ask: Who in your firm is doing the checking, and what did it cost them?",
                 "Watch for: The survey headline taken as written.",
-                "Time: about {year_minutes} minutes in a workshop; one week in a term."
+                "Time: about {year_minutes} minutes in a workshop; one week in a term. Our expectation, not yet measured."
             ]
         },
         {
@@ -317,7 +323,7 @@
                 "In the complement future, the reference teams' profit in 2029: builder {profit_builder_2029}, middle path {profit_middle_2029}, cutter {profit_cutter_2029}, waiter {profit_waiter_2029}.",
                 "Ask: Why did you answer Arjun the way you did?",
                 "Watch for: Teams that hand AI planning to IT without a word about checking.",
-                "Time: about {year_minutes} minutes in a workshop; one week in a term."
+                "Time: about {year_minutes} minutes in a workshop; one week in a term. Our expectation, not yet measured."
             ]
         },
         {
@@ -330,7 +336,7 @@
                 "In the complement future, the reference teams' profit in 2030: builder {profit_builder_2030}, middle path {profit_middle_2030}, cutter {profit_cutter_2030}, waiter {profit_waiter_2030}.",
                 "Ask: Which of your workflows could still run without AI this spring?",
                 "Watch for: How far the outage spread for teams with AI working alone.",
-                "Time: about {year_minutes} minutes in a workshop; one week in a term."
+                "Time: about {year_minutes} minutes in a workshop; one week in a term. Our expectation, not yet measured."
             ]
         },
         {
@@ -343,7 +349,7 @@
                 "In the complement future, the reference teams' profit in 2031: builder {profit_builder_2031}, middle path {profit_middle_2031}, cutter {profit_cutter_2031}, waiter {profit_waiter_2031}.",
                 "Ask: Who runs Helen's engagements in three years?",
                 "Watch for: The pipeline figure against the 2027 offers.",
-                "Time: about {year_minutes} minutes in a workshop; one week in a term."
+                "Time: about {year_minutes} minutes in a workshop; one week in a term. Our expectation, not yet measured."
             ]
         },
         {
@@ -356,7 +362,7 @@
                 "In the complement future, the reference teams' profit in 2032: builder {profit_builder_2032}, middle path {profit_middle_2032}, cutter {profit_cutter_2032}, waiter {profit_waiter_2032}.",
                 "Ask: What did your offer to Ruth say about how you value senior people?",
                 "Watch for: The spread of Ruth's terms on the panel.",
-                "Time: about {year_minutes} minutes in a workshop; one week in a term."
+                "Time: about {year_minutes} minutes in a workshop; one week in a term. Our expectation, not yet measured."
             ]
         },
         {
@@ -369,7 +375,7 @@
                 "In the complement future, the reference teams' profit in 2033: builder {profit_builder_2033}, middle path {profit_middle_2033}, cutter {profit_cutter_2033}, waiter {profit_waiter_2033}.",
                 "Ask: What evidence would have made you change direction, and did it arrive?",
                 "Watch for: In the rapid future, teams near the verification wall.",
-                "Time: about {year_minutes} minutes in a workshop; one week in a term."
+                "Time: about {year_minutes} minutes in a workshop; one week in a term. Our expectation, not yet measured."
             ]
         },
         {
@@ -382,7 +388,7 @@
                 "In the complement future, the reference teams' profit in 2034: builder {profit_builder_2034}, middle path {profit_middle_2034}, cutter {profit_cutter_2034}, waiter {profit_waiter_2034}.",
                 "Ask: Who would you back, and what did you build that they'll inherit?",
                 "Watch for: Handovers that name people against handovers that name slogans.",
-                "Time: about {year_minutes} minutes in a workshop; one week in a term."
+                "Time: about {year_minutes} minutes in a workshop; one week in a term. Our expectation, not yet measured."
             ]
         }
     ],
@@ -422,29 +428,35 @@
         "participant": [
             {
                 "title": "Welcome to Ashby Calder",
-                "text": "You sit on the firm's HR leadership team. Each year has five steps, along the top of the page."
+                "text": "You sit on the firm's HR leadership team. Each year has five steps, along the top of the page.",
+                "anchor": "steps"
             },
             {
                 "title": "Read the year",
-                "text": "The year in brief tells you what has happened and gives you three signals. They don't all point the same way."
+                "text": "The year in brief tells you what has happened and gives you three signals. They don't all point the same way.",
+                "anchor": "steps"
             },
             {
                 "title": "Talk and check",
-                "text": "At the table, each question costs a minute. Some facts come out only when you ask the right question, and the AI-written plan has one thing wrong with it."
+                "text": "At the table, each question costs a minute. Some facts come out only when you ask the right question, and the AI-written plan has one thing wrong with it.",
+                "anchor": "steps"
             },
             {
                 "title": "Decide together",
-                "text": "Each seat owns a card, and anyone can change any card. Only the CHRO confirms the year."
+                "text": "Each seat owns a card, and anyone can change any card. Only the CHRO confirms the year.",
+                "anchor": "steps"
             },
             {
                 "title": "Help is always here",
-                "text": "Help, at the top of every page, explains every step and answers the usual questions."
+                "text": "Help, at the top of every page, explains every step and answers the usual questions.",
+                "anchor": "help"
             }
         ],
         "instructor": [
             {
                 "title": "Your menu",
-                "text": "The menu on the left has five pages. Start here shows what needs you. Set up the future first, then open the first year."
+                "text": "The menu on the left has five pages. Start here shows what needs you. Set up the future first, then open the first year.",
+                "anchor": "menu"
             },
             {
                 "title": "Teams",
@@ -456,7 +468,8 @@
             },
             {
                 "title": "The manual",
-                "text": "The instructor manual has a teaching note for every year, with the reference teams' figures."
+                "text": "The instructor manual has a teaching note for every year, with the reference teams' figures.",
+                "anchor": "manual"
             }
         ],
         "admin": [

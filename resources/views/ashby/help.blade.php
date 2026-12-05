@@ -11,6 +11,14 @@
             @endif
             <a href="javascript:history.back()" class="btn">{{ $W['back'] }}</a>
         </nav>
+        <div class="mb-4 flex flex-wrap gap-2" x-data="{ tour: null }" data-test="tours">
+            @foreach ($tours as $t)
+                <button type="button" class="btn" x-on:click="tour = null; $nextTick(() => tour = '{{ $t['name'] }}')" data-test="replay-{{ $t['name'] }}">{{ $W['tour_replay'] }}: {{ $t['label'] }}</button>
+                <template x-if="tour === '{{ $t['name'] }}'">
+                    <div>@include('ashby.tour', ['name' => $t['name'], 'steps' => $t['steps'], 'words' => $W])</div>
+                </template>
+            @endforeach
+        </div>
         <h1 class="mb-3 text-3xl font-extrabold">{{ $heading }}</h1>
         <label class="field mb-4">
             <span class="sr-only">{{ $W['search'] }}</span>

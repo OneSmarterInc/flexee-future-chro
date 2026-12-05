@@ -34,11 +34,11 @@
         <div class="pill" x-data="{ m: {{ $minutesLeft }} }" x-on:minutes-left.window="m = $event.detail.minutes"
             x-text="@js($C['table_time']).replace('{minutes}', m)">{{ $t($C['table_time'], ['minutes' => $minutesLeft]) }}</div>
         @unless ($viewOnly)
-            <a href="/help" class="soft text-sm">{{ $C['help'] }}</a>
+            <a href="/help" class="soft text-sm" data-tour="help">{{ $C['help'] }}</a>
         @endunless
     </x-slot:bar>
     <x-slot:nav>
-        <nav class="play-steps" aria-label="Steps">
+        <nav class="play-steps" aria-label="Steps" data-tour="steps">
             @foreach ($C['steps'] as $i => $s)
                 @if ($i === 4 && ! $confirmed)
                     <span class="play-step disabled" aria-disabled="true">{{ $i + 1 }}. {{ $s }}</span>
@@ -71,7 +71,7 @@
                 <p class="soft mb-2 text-[13px]">{{ $TN['lead'] }}</p>
                 <p class="mb-2 text-[14px]">{{ $teaching['step'] }}</p>
                 @foreach ($teaching['lines'] as $line)<p class="mb-1 text-[14px]">{{ $line }}</p>@endforeach
-                @if ($teaching['time'])<p class="mb-1 text-[14px]">{{ $teaching['time'] }} <span class="soft text-[12px]">{{ $TN['expectation'] }}</span></p>@endif
+                @if ($teaching['time'])<p class="mb-1 text-[14px]">{{ $teaching['time'] }}</p>@endif
                 <a href="{{ $teaching['back'] }}" class="text-[13px] underline">{{ $TN['back'] }}</a>
             </aside>
         @endif

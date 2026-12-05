@@ -43,6 +43,26 @@ class HelpController extends Controller
         return back();
     }
 
+    /**
+     * The tours this page can replay (S1, H1): your own tour for the page you are on, the participant tour for staff
+     * who want to see what teams see, and the administrator tour for administrators.
+     *
+     * @return list<array{name: string, label: string, steps: list<array{title: string, text: string, anchor?: string}>}>
+     */
+    private function tours(mixed $user, string $audience): array
+    {
+        $names = ['participant'];
+        if ($user instanceof User && ($user->isFaculty() || $user->isAdmin())) {
+            $names = $audience === 'instructor' ? ['instructor', 'participant'] : ['participant', 'instructor'];
+            if ($user->isAdmin()) {
+                $names[] = 'admin';
+            }
+        }
+        $labels = (array) $this->manual->words()['tour_names'];
+
+        return array_map(fn (string $n): array => ['name' => $n, 'label' => (string) $labels[$n], 'steps' => $this->manual->tour($n)], $names);
+    }
+
     private function page(Request $request, string $audience): View
     {
         $user = $request->user();
@@ -53,6 +73,7 @@ class HelpController extends Controller
             'questions' => $this->manual->questions($audience),
             'changes' => $this->manual->changes($audience),
             'words' => ['manual' => $this->manual->words(), 'common' => $this->content->file('common')],
+            'tours' => $this->tours($user, $audience),
             'isStaff' => $user instanceof User && ($user->isFaculty() || $user->isAdmin()),
         ]);
     }
