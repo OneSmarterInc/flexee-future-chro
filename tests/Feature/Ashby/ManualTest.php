@@ -78,6 +78,70 @@ class ManualTest extends TestCase
         $this->assertContains("The manual uses a token the product doesn't have: {made_up}.", $problems);
     }
 
+    public function test_a_teaching_note_without_its_time_or_the_label_is_found(): void
+    {
+        $noTime = $this->broken(fn (array $m): array => $this->editSection($m, 'teach-2028', fn (array $s): array => ['body' => array_values(array_filter($s['body'], fn ($l): bool => ! str_starts_with((string) $l, 'Time:')))] + $s));
+        $this->assertContains('Teaching note [teach-2028] has no line giving its time.', $noTime->problems());
+        $noLabel = $this->broken(fn (array $m): array => $this->editSection($m, 'teach-2029', fn (array $s): array => ['body' => array_map(fn ($l) => is_string($l) ? str_replace(' '.Manual::NOT_MEASURED, '', $l) : $l, $s['body'])] + $s));
+        $this->assertNotEmpty(array_filter($noLabel->problems(), fn (string $p): bool => str_contains($p, '[teach-2029] gives a time without the label')));
+    }
+
+    public function test_a_tour_step_that_points_at_nothing_is_found(): void
+    {
+        $manual = $this->broken(function (array $m): array {
+            $m['tours']['instructor'][0]['anchor'] = 'nowhere';
+
+            return $m;
+        });
+        $this->assertContains('Step 1 of the instructor tour points at [nowhere], which is not a part of a page.', $manual->problems());
+    }
+
+    public function test_every_tour_anchor_is_on_the_page_the_tour_plays_on(): void
+    {
+        $manual = app(Manual::class);
+        $anchors = [];
+        foreach (['participant', 'instructor'] as $tour) {
+            foreach ($manual->tour($tour) as $step) {
+                if (isset($step['anchor'])) {
+                    $anchors[$tour][] = $step['anchor'];
+                }
+            }
+        }
+        $this->assertNotEmpty($anchors['participant'] ?? []);
+        $this->assertNotEmpty($anchors['instructor'] ?? []);
+        ['section' => $section, 'seats' => $seats] = $this->makeClass();
+        $page = (string) $this->actingAs($seats['talent'])->get('/play/2027')->assertOk()->getContent();
+        foreach ($anchors['participant'] as $anchor) {
+            $this->assertStringContainsString('data-tour="'.$anchor.'"', $page, "Participant tour points at [{$anchor}].");
+        }
+        $instructor = User::factory()->create(['role' => User::ROLE_FACULTY]);
+        $section->staff()->attach($instructor->id, ['role' => 'owner']);
+        $page = (string) $this->actingAs($instructor)->get("/faculty/{$section->id}")->assertOk()->getContent();
+        foreach ($anchors['instructor'] as $anchor) {
+            $this->assertStringContainsString('data-tour="'.$anchor.'"', $page, "Instructor tour points at [{$anchor}].");
+        }
+        $this->assertSame([], array_diff(array_merge(...array_values($anchors)), Manual::ANCHORS));
+    }
+
+    public function test_help_replays_a_tour_for_the_people_who_can_have_it(): void
+    {
+        ['section' => $section, 'seats' => $seats] = $this->makeClass();
+        $mine = (string) $this->actingAs($seats['talent'])->get('/help')->assertOk()->getContent();
+        $this->assertStringContainsString('data-test="replay-participant"', $mine);
+        $this->assertStringNotContainsString('data-test="replay-instructor"', $mine);
+        $this->assertStringNotContainsString('data-test="replay-admin"', $mine);
+        $instructor = User::factory()->create(['role' => User::ROLE_FACULTY]);
+        $section->staff()->attach($instructor->id, ['role' => 'owner']);
+        $theirs = (string) $this->actingAs($instructor)->get('/faculty/help')->assertOk()->getContent();
+        $this->assertStringContainsString('data-test="replay-instructor"', $theirs);
+        $this->assertStringContainsString('data-test="replay-participant"', $theirs);
+        $this->assertStringNotContainsString('data-test="replay-admin"', $theirs);
+        $admin = User::factory()->create(['role' => User::ROLE_ADMIN]);
+        $this->actingAs($admin)->get('/faculty/help')->assertSee('data-test="replay-admin"', false);
+        $this->post('/help/tours/participant/done')->assertRedirect();
+        $this->get('/faculty/help')->assertSee('data-test="replay-participant"', false);
+    }
+
     public function test_participants_read_their_manual_and_staff_read_both(): void
     {
         ['seats' => $seats] = $this->makeClass();

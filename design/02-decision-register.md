@@ -126,6 +126,12 @@ Vikram decides; Claude recommends. Each decision has lettered options and Claude
 - **RW-D16 (a).** Opening a team's page, or the sample class, shows a teaching note beside the page: what the step is for, then the year's question to ask, what to watch for, and the time, labelled "Our expectation, not yet measured". Options were (a) a note beside each page, **Claude's pick**, or (b) the manual only.
 - **RW-D17 (a).** Threads show for each team: the Threads tab keeps the class list and adds a fold for every team with its own thread table. Options were (a) a fold for each team, **Claude's pick**, or (b) a team picker.
 
+## Answered 5 Dec 2026 (Layer 4: help; Claude's picks under RW-D8)
+
+- **RW-D18 (a).** Help has a "Replay the tour" button for each tour the person may have: participants their own; instructors the instructor tour and the participant tour, so they see what teams see; administrators the administrator tour as well. The tour opens on the Help page itself. Options were (a) replay on Help, **Claude's pick**, or (b) a button that clears the done mark and sends the person back to the first page.
+- **RW-D19 (a).** A tour step may point at a named part of the page (`data-tour`), which gets an outline while the step shows. The manual check refuses a step that names a part the list does not hold, and a test finds each named part on the page its tour plays on. Steps about a part that is not on every page carry no pointer. Options were (a) named parts with a test, **Claude's pick**, or (b) a floating card as before.
+- **RW-D20 (a).** Every teaching note must give a time, and the time ends with "Our expectation, not yet measured." The manual check fails the build on a note with no time or no label, and the label shows beside each team page too. Options were (a) a check on the manual, **Claude's pick**, or (b) a label on screen only.
+
 ## Open
 
 Nothing open.

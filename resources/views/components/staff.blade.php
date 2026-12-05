@@ -15,7 +15,7 @@
     <div class="md:hidden">
         <button type="button" class="btn" x-on:click="menu = ! menu" x-bind:aria-expanded="menu">{{ $N['menu'] }}</button>
     </div>
-    <aside class="md:sticky md:top-20 md:self-start" x-bind:class="menu ? '' : 'max-md:hidden'" aria-label="{{ $N['menu'] }}">
+    <aside data-tour="menu" class="md:sticky md:top-20 md:self-start" x-bind:class="menu ? '' : 'max-md:hidden'" aria-label="{{ $N['menu'] }}">
         @if ($id !== null && count($classes) > 1)
             <label class="field mb-3">{{ $N['class'] }}
                 <select x-on:change="window.location = '/faculty/' + $event.target.value">
@@ -38,7 +38,7 @@
                 <hr class="my-2">
             @endif
             <a href="/faculty" @class([$item, $on => $here === 'classes']) @if ($here === 'classes') aria-current="page" @endif>{{ $N['classes'] }}</a>
-            <a href="/faculty/help" @class([$item, $on => $here === 'help']) @if ($here === 'help') aria-current="page" @endif>{{ $N['help'] }}</a>
+            <a href="/faculty/help" data-tour="manual" @class([$item, $on => $here === 'help']) @if ($here === 'help') aria-current="page" @endif>{{ $N['help'] }}</a>
             @if ($isAdmin)
                 <a href="/admin" @class([$item, $on => $here === 'admin']) @if ($here === 'admin') aria-current="page" @endif>{{ $N['admin'] }}</a>
             @endif

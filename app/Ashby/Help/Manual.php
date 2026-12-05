@@ -31,6 +31,12 @@ final class Manual
     /** Board buttons and their routes. */
     private const BUTTONS = ['future' => 'faculty.future', 'open' => 'faculty.open', 'close' => 'faculty.close', 'reopen' => 'faculty.reopen'];
 
+    /** The label every expected time carries (H5). */
+    public const NOT_MEASURED = 'Our expectation, not yet measured.';
+
+    /** The parts of a page a tour step may point at. Each is a data-tour attribute in a view, and a test finds it. */
+    public const ANCHORS = ['steps', 'help', 'menu', 'manual'];
+
     /** Things the manual covers that are ways of working, not rows in a table. */
     private const WAYS = ['calendar', 'length', 'replay', 'join'];
 
@@ -123,19 +129,19 @@ final class Manual
         return $out;
     }
 
-    /** @return array<string, string> */
+    /** @return array<string, string|array<string, string>> */
     public function words(): array
     {
-        /** @var array<string, string> $words */
+        /** @var array<string, string|array<string, string>> $words */
         $words = $this->notes()['words'];
 
         return $words;
     }
 
-    /** @return list<array{title: string, text: string}> */
+    /** @return list<array{title: string, text: string, anchor?: string}> */
     public function tour(string $name): array
     {
-        /** @var list<array{title: string, text: string}> $steps */
+        /** @var list<array{title: string, text: string, anchor?: string}> $steps */
         $steps = (array) ($this->notes()['tours'][$name] ?? []);
 
         return $steps;
@@ -214,6 +220,26 @@ final class Manual
                 }
                 if (! in_array($key, $universe['instructor'], true)) {
                     $problems[] = "Section [{$note['id']}] covers [{$key}], which no longer exists.";
+                }
+            }
+        }
+        foreach ($notes['sections'] as $note) {
+            if (str_starts_with((string) $note['id'], 'teach-')) {
+                $times = array_filter((array) $note['body'], fn ($line): bool => is_string($line) && str_starts_with($line, 'Time:'));
+                if ($times === []) {
+                    $problems[] = "Teaching note [{$note['id']}] has no line giving its time.";
+                }
+                foreach ($times as $line) {
+                    if (! str_ends_with((string) $line, self::NOT_MEASURED)) {
+                        $problems[] = "Teaching note [{$note['id']}] gives a time without the label \"".self::NOT_MEASURED.'".';
+                    }
+                }
+            }
+        }
+        foreach ((array) $notes['tours'] as $tour => $steps) {
+            foreach ((array) $steps as $n => $step) {
+                if (isset($step['anchor']) && ! in_array($step['anchor'], self::ANCHORS, true)) {
+                    $problems[] = 'Step '.($n + 1)." of the {$tour} tour points at [{$step['anchor']}], which is not a part of a page.";
                 }
             }
         }
@@ -385,10 +411,10 @@ final class Manual
         return true;
     }
 
-    /** @return array{words: array<string, string>, sections: list<array<string, mixed>>, faq: list<array<string, mixed>>, tours: array<string, mixed>} */
+    /** @return array{words: array<string, string|array<string, string>>, sections: list<array<string, mixed>>, faq: list<array<string, mixed>>, tours: array<string, mixed>} */
     private function notes(): array
     {
-        /** @var array{words: array<string, string>, sections: list<array<string, mixed>>, faq: list<array<string, mixed>>, tours: array<string, mixed>} $notes */
+        /** @var array{words: array<string, string|array<string, string>>, sections: list<array<string, mixed>>, faq: list<array<string, mixed>>, tours: array<string, mixed>} $notes */
         $notes = $this->content->file('manual');
 
         return $notes;

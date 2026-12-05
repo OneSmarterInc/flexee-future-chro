@@ -8,7 +8,7 @@ Key: **Have** = built and works the way the standard says. **Partly** = built, w
 
 | # | Feature | Status | What I found |
 |---|---|---|---|
-| S1 | Welcome tour, once, replayable from Help | Partly | Plays once, progress kept per person. No link in Help to replay it. The steps are a floating card, not tied to anything on the page, and no test checks the anchors. |
+| S1 | Welcome tour, once, replayable from Help | Have | Built in Layer 4 (RW-D18, RW-D19): replay on Help, steps point at the page, a test finds each pointer. |
 | S2 | Sticky header | Have | Check at 390px in the walk-through. |
 | S3 | Session bar: name, class, team, year, Sign out | Partly | Shows team, seat, year, company and Sign out. Does not show the person's name or the class name. |
 | S4 | Save on Next | Have | Moves between steps save first (`to_step`). |
@@ -59,11 +59,11 @@ Key: **Have** = built and works the way the standard says. **Partly** = built, w
 
 | # | Feature | Status | What I found |
 |---|---|---|---|
-| H1 | Help menu: tour, student tour for staff, manual, questions, What changed | Partly | Manual, questions, What changed and search are there. No way to replay a tour. |
-| H2 | Manuals that cannot fall behind | Partly | The checks exist and the tests show them failing: an unexplained year or button, a note on something gone, a typed number, a banned word, an unknown token. Missing: the check that every teaching note has a time. |
+| H1 | Help menu: tour, student tour for staff, manual, questions, What changed | Have | Replay buttons, with the participant tour for staff (RW-D18). |
+| H2 | Manuals that cannot fall behind | Have | The checks exist and the tests show them failing: an unexplained year or button, a note on something gone, a typed number, a banned word, an unknown token. The check that every teaching note has a time and its label is built (RW-D20). |
 | H3 | Questions and answers | Have | |
 | H4 | What changed | Have | |
-| H5 | Expected time per year, labelled "our expectation, not yet measured" | Partly | Each teaching note has a time. None carries the label. |
+| H5 | Expected time per year, labelled "our expectation, not yet measured" | Have | Every teaching note's time carries the label, and the build checks it (RW-D20). |
 
 ## Rules in sections 5 to 8
 
@@ -103,3 +103,4 @@ When we ship, add these to the standard: S11, S12, F17 and F18 (already proposed
 - Layer 1 (30 Nov, PR 27): F2, F3, F11 (page), F18 (page for threads comes in Layer 3).
 - Layer 2 (5 Dec, PR 28): S3, S5, S6, S7, no-break spaces.
 - Layer 3 (5 Dec): F8, F9, F10, F14, F18, and the header logo (RW-D9). The teaching note carries the "not yet measured" label on the page; the same label on the manual's teaching notes and the time check stay in Layer 4 (H2, H5).
+- Layer 4 (5 Dec): S1, H1, H2, H5. Only Ask Claude (F13) is left, and the two checks (S8, the no-key wording).
