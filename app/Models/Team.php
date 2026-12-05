@@ -35,7 +35,7 @@ class Team extends Model
     /** @return BelongsToMany<User, $this> */
     public function members(): BelongsToMany
     {
-        return $this->belongsToMany(User::class, 'team_members')->withPivot('seat')->withTimestamps();
+        return $this->belongsToMany(User::class, 'team_members')->withPivot('seat', 'seats')->withTimestamps();
     }
 
     /** @return HasMany<TeamYear, $this> */

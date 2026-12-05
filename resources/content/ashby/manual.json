@@ -199,7 +199,7 @@
             "covers": ["page:roster"],
             "body": [
                 "Add people from a pasted list or a spreadsheet's rows, or share the join link. New sign-ins show their password once.",
-                "Teams work best with {team_size}; {team_min} to {team_max} is fine. Seats go in order, and every team keeps a CHRO. You can move people, change seats, pause someone, mark them paid, give a new password or take them off. Taking someone off keeps their sign-in and their team's record."
+                "Teams work best with {team_size}; {team_min} to {team_max} is fine. A team of one holds all four seats, and each person who joins takes one. Tick the seats each person holds: someone can hold more than one, and a seat can sit empty. If someone leaves, another member takes their seats. Teams keep a CHRO unless you empty that seat. You can move people, change seats, pause someone, mark them paid, give a new password or take them off. Taking someone off keeps their sign-in and their team's record."
             ]
         },
         {
@@ -434,6 +434,12 @@
             "a": "Closing the year confirms it with the cards it saved.",
             "for": "instructor",
             "covers": ["button:close"]
+        },
+        {
+            "q": "How do I give a teammate a seat?",
+            "a": "If you hold the Chief HR Officer seat, open Who holds which seat at the top of the page and tick the seats for each person. Someone can hold more than one, and a seat can sit empty. The Chief HR Officer seat has to stay held.",
+            "for": "participant",
+            "covers": ["step:cards"]
         }
     ],
     "tours": {

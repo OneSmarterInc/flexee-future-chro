@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Ashby;
 use App\Ashby\Admin\ResultsExport;
 use App\Ashby\Admin\Roster;
 use App\Ashby\Content\ContentPack;
+use App\Ashby\Game\Seats;
 use App\Ashby\Mail\Outgoing;
 use App\Http\Controllers\Controller;
 use App\Models\Enrolment;
@@ -41,8 +42,8 @@ class RosterController extends Controller
         $placed = [];
         foreach ($section->teams()->with('members')->orderBy('id')->get() as $team) {
             $members = [];
-            foreach ($team->members->sortBy(fn (User $m) => array_search((string) $m->pivot?->getAttribute('seat'), Roster::SEATS, true)) as $member) {
-                $placed[$member->id] = ['team' => $team->id, 'seat' => (string) $member->pivot?->getAttribute('seat')];
+            foreach ($team->members->sortBy(fn (User $m): int => (int) array_search(Seats::held($m->pivot)[0] ?? '', [...Roster::SEATS, ''], true)) as $member) {
+                $placed[$member->id] = ['team' => $team->id, 'seats' => Seats::held($member->pivot)];
                 $members[] = $member->id;
             }
             $teams[] = [
@@ -62,7 +63,7 @@ class RosterController extends Controller
                 'paused' => $enrolment->status === Enrolment::PAUSED,
                 'paid' => $enrolment->paid_at !== null,
                 'team' => $placed[$enrolment->user_id]['team'] ?? null,
-                'seat' => $placed[$enrolment->user_id]['seat'] ?? null,
+                'seats' => $placed[$enrolment->user_id]['seats'] ?? null,
             ];
         }
         $instructors = $section->staff()->orderBy('section_staff.id')->get()
@@ -148,8 +149,8 @@ class RosterController extends Controller
     public function seat(Request $request, Section $section, User $user): RedirectResponse
     {
         $this->authorizeFor($request, $section);
-        $data = $request->validate(['seat' => ['required', Rule::in(Roster::SEATS)]]);
-        $this->attempt(fn () => $this->roster->setSeat($section, $user, (string) $data['seat']));
+        $data = $request->validate(['seats' => ['nullable', 'array'], 'seats.*' => ['string', Rule::in(Roster::SEATS)]]);
+        $this->attempt(fn () => $this->roster->setSeats($section, $user, array_values((array) ($data['seats'] ?? []))));
 
         return back();
     }

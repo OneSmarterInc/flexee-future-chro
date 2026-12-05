@@ -5,6 +5,7 @@ namespace Tests\Feature\Ashby;
 use App\Ashby\Admin\ResultsExport;
 use App\Ashby\Admin\Roster;
 use App\Ashby\Game\ReferenceTeams;
+use App\Ashby\Game\Seats;
 use App\Models\Enrolment;
 use App\Models\Section;
 use App\Models\Team;
@@ -107,18 +108,49 @@ class RosterTest extends TestCase
         }
     }
 
-    public function test_seats_move_and_a_team_always_keeps_a_chro(): void
+    /** @return array<string, list<string>> */
+    private function held(Team $team): array
+    {
+        return $team->members()->orderBy('team_members.id')->get()->mapWithKeys(fn (User $u) => [$u->email => Seats::held($u->pivot)])->all();
+    }
+
+    public function test_a_team_of_one_holds_all_four_seats_and_joiners_take_them_one_at_a_time(): void
+    {
+        ['section' => $section, 'instructor' => $instructor] = $this->classWithInstructor();
+        $team = Team::query()->create(['section_id' => $section->id, 'name' => 'Team 1']);
+        $this->actingAs($instructor)->post("/faculty/{$section->id}/roster/add", ['list' => $this->list(1), 'team_id' => $team->id]);
+        $this->assertSame(['p1@example.edu' => ['chro', 'talent', 'learning', 'governance']], $this->held($team));
+        $this->post("/faculty/{$section->id}/roster/add", ['list' => "Person 2 <p2@example.edu>\nPerson 3 <p3@example.edu>", 'team_id' => $team->id]);
+        $this->assertSame(['p1@example.edu' => ['chro', 'governance'], 'p2@example.edu' => ['talent'], 'p3@example.edu' => ['learning']], $this->held($team));
+    }
+
+    public function test_the_instructor_gives_seats_and_any_seat_can_be_empty(): void
     {
         ['section' => $section, 'instructor' => $instructor] = $this->classWithInstructor();
         $team = Team::query()->create(['section_id' => $section->id, 'name' => 'Team 1']);
         $this->actingAs($instructor)->post("/faculty/{$section->id}/roster/add", ['list' => $this->list(3), 'team_id' => $team->id]);
-        $this->assertSame(['p1@example.edu' => 'chro', 'p2@example.edu' => 'talent', 'p3@example.edu' => 'learning'], $this->seats($team));
         $p3 = User::query()->where('email', 'p3@example.edu')->firstOrFail();
-        $this->post("/faculty/{$section->id}/roster/people/{$p3->id}/seat", ['seat' => 'chro'])->assertSessionHasNoErrors();
-        $this->assertSame(['p1@example.edu' => 'learning', 'p2@example.edu' => 'talent', 'p3@example.edu' => 'chro'], $this->seats($team));
+        $this->post("/faculty/{$section->id}/roster/people/{$p3->id}/seat", ['seats' => ['chro', 'talent']])->assertSessionHasNoErrors();
+        $this->assertSame(['p1@example.edu' => ['governance'], 'p2@example.edu' => [], 'p3@example.edu' => ['chro', 'talent']], $this->held($team));
+        $this->get("/faculty/{$section->id}/roster")->assertOk()->assertSee('Chief HR Officer, Head of Talent', false);
+
+        $this->post("/faculty/{$section->id}/roster/people/{$p3->id}/seat")->assertSessionHasNoErrors();
+        $this->assertSame([], $this->held($team)['p3@example.edu'], 'The instructor can leave every seat empty, the CHRO seat too.');
+        $this->post("/faculty/{$section->id}/roster/people/{$p3->id}/seat", ['seats' => ['boss']])->assertSessionHasErrors('seats.0');
+    }
+
+    public function test_when_someone_leaves_another_member_takes_their_seats_and_a_team_keeps_a_chro(): void
+    {
+        ['section' => $section, 'instructor' => $instructor] = $this->classWithInstructor();
+        $team = Team::query()->create(['section_id' => $section->id, 'name' => 'Team 1']);
+        $this->actingAs($instructor)->post("/faculty/{$section->id}/roster/add", ['list' => $this->list(3), 'team_id' => $team->id]);
+        $p1 = User::query()->where('email', 'p1@example.edu')->firstOrFail();
+        $p3 = User::query()->where('email', 'p3@example.edu')->firstOrFail();
+        $this->post("/faculty/{$section->id}/roster/people/{$p1->id}/remove")->assertSessionHasNoErrors();
+        $this->assertSame(['p2@example.edu' => ['chro', 'talent', 'governance'], 'p3@example.edu' => ['learning']], $this->held($team));
         $this->post("/faculty/{$section->id}/roster/people/{$p3->id}/remove")->assertSessionHasNoErrors();
-        $this->assertSame(1, array_count_values($this->seats($team))['chro'] ?? 0);
-        $this->assertSame(2, Enrolment::query()->count());
+        $this->assertSame(['p2@example.edu' => ['chro', 'talent', 'learning', 'governance']], $this->held($team), 'A member left on their own holds all four.');
+        $this->assertSame(1, Enrolment::query()->count());
         $this->assertNotNull(User::query()->find($p3->id), 'The login stays.');
     }
 
@@ -243,7 +275,7 @@ class RosterTest extends TestCase
         $this->assertStringContainsString('Outage', $results);
 
         $grades = $this->get("/faculty/{$section->id}/export/gradebook.csv")->assertOk()->streamedContent();
-        $this->assertStringContainsString('"Chi Ro",chro@example.edu,Builders,"Chief HR Officer",active,yes,3,3,', $grades);
+        $this->assertStringContainsString('"Chi Ro",chro@example.edu,Builders,"Chief HR Officer, Head of Learning, Head of AI and Workforce Governance",active,yes,3,3,', $grades);
         $this->assertStringContainsString('"Tal Ent",talent@example.edu,Builders,"Head of Talent",active,no,3,3,', $grades);
     }
 

@@ -80,7 +80,7 @@ class Table extends Component
         $row = $this->viewOnly
             ? TeamYear::query()->where('team_id', $team->id)->where('year', $this->year)->firstOrFail()
             : $state->yearFor($team, $this->year);
-        $props = $play->playProps($team, $row, $this->year, '', $this->viewOnly);
+        $props = $play->playProps($team, $row, $this->year, [], $this->viewOnly);
         $people = is_array($props['people']) ? $props['people'] : [];
         $keys = [];
         foreach ($people as $p) {

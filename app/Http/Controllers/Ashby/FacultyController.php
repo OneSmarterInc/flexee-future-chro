@@ -330,7 +330,7 @@ class FacultyController extends Controller
         abort_unless($team->section_id === $section->id, 404);
         $row = TeamYear::query()->where('team_id', $team->id)->where('year', $year)->first();
         abort_if($row === null, 404);
-        $props = $play->playProps($team, $row, $year, '', viewOnly: true);
+        $props = $play->playProps($team, $row, $year, [], viewOnly: true);
 
         $step = PlayController::step($request, (bool) $props['confirmed']);
 

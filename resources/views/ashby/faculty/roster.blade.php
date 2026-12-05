@@ -82,14 +82,15 @@
             <ul class="mt-2 text-[13px]">
                 @foreach ($tm['members'] as $id)
                     <li class="mb-1">
-                        <form method="POST" action="{{ $base }}/people/{{ $id }}/seat" class="flex items-center gap-2" x-data>
+                        <form method="POST" action="{{ $base }}/people/{{ $id }}/seat" class="flex flex-wrap items-center gap-x-3 gap-y-1" x-data>
                             @csrf
-                            {{ $byId[$id]['name'] ?? '' }} ·
-                            <select name="seat" aria-label="{{ $R['teams']['seat'] }}" class="{{ $box }}" x-on:change="$el.form.requestSubmit()">
-                                @foreach ($seats as $s)
-                                    <option value="{{ $s }}" @selected(($byId[$id]['seat'] ?? null) === $s)>{{ $seatNames[$s] }}</option>
-                                @endforeach
-                            </select>
+                            <span>{{ $byId[$id]['name'] ?? '' }} ·</span>
+                            @foreach ($seats as $s)
+                                <label class="flex items-center gap-1">
+                                    <input type="checkbox" name="seats[]" value="{{ $s }}" @checked(in_array($s, $byId[$id]['seats'] ?? [], true)) x-on:change="$el.form.requestSubmit()">
+                                    {{ $seatNames[$s] }}
+                                </label>
+                            @endforeach
                             <noscript><button class="btn">{{ $R['teams']['seat'] }}</button></noscript>
                         </form>
                     </li>
@@ -118,7 +119,7 @@
                                 </select>
                             </form>
                         </td>
-                        <td class="text-[13px]">{{ $p['seat'] ? $seatNames[$p['seat']] : $R['people']['unplaced'] }}</td>
+                        <td class="text-[13px]">{{ $p['seats'] === null ? $R['people']['unplaced'] : \App\Ashby\Game\Seats::label($p['seats'], $seatNames, $words['common']['seats_all'], $words['common']['seats_none']) }}</td>
                         <td>
                             <form method="POST" action="{{ $base }}/people/{{ $p['id'] }}/pause" class="flex items-center gap-2">
                                 @csrf

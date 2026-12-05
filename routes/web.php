@@ -92,6 +92,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('play/{year}/moment', [PlayController::class, 'moment'])->whereNumber('year')->name('play.moment');
     Route::post('play/{year}/cards', [PlayController::class, 'cards'])->whereNumber('year')->name('play.cards');
     Route::post('play/{year}/confirm', [PlayController::class, 'confirm'])->whereNumber('year')->name('play.confirm');
+    Route::post('play/{year}/seats', [PlayController::class, 'giveSeats'])->whereNumber('year')->name('play.seats');
     Route::post('play/{year}/paragraph', [PlayController::class, 'paragraph'])->whereNumber('year')->name('play.paragraph');
     Route::post('play/{year}/feedback', [PlayController::class, 'feedback'])->whereNumber('year')->middleware('throttle:6,1')->name('play.feedback');
 });

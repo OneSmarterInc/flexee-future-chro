@@ -2,6 +2,7 @@
 
 namespace App\Ashby\Admin;
 
+use App\Ashby\Game\Seats;
 use App\Ashby\Mail\Outgoing;
 use App\Models\Enrolment;
 use App\Models\Section;
@@ -30,7 +31,7 @@ final class Roster
     public const LARGEST_TEAM = 5;
 
     /** Seats are given in this order; a fifth member shares the last seat (RO2). */
-    public const SEATS = ['chro', 'talent', 'learning', 'governance'];
+    public const SEATS = Seats::ALL;
 
     /**
      * Turns what an instructor pasted or uploaded into [email, name] pairs. Each line may be an email,
@@ -269,30 +270,35 @@ final class Roster
         }
     }
 
-    /** Gives a member a seat. Every team keeps one CHRO: the one who held it moves to the seat given up. */
-    public function setSeat(Section $section, User $user, string $seat): void
+    /**
+     * Sets the seats a member holds (RW-D29). A member can hold several and any seat can be empty. A seat has one
+     * holder, so a seat given here comes off whoever held it. The class's instructors can leave the Chief HR Officer
+     * seat empty; a team's own CHRO cannot ($keepChro), because only that seat confirms.
+     *
+     * @param  list<string>  $seats
+     */
+    public function setSeats(Section $section, User $user, array $seats, bool $keepChro = false): void
     {
-        if (! in_array($seat, self::SEATS, true)) {
-            throw new RuntimeException('not_a_seat');
+        foreach ($seats as $seat) {
+            if (! in_array($seat, self::SEATS, true)) {
+                throw new RuntimeException('not_a_seat');
+            }
         }
+        $mine = Seats::clean($seats);
         $team = $this->teamOf($section, $user);
         if ($team === null) {
             throw new RuntimeException('not_on_team');
         }
-        $old = (string) $team->members()->where('users.id', $user->id)->first()?->pivot?->getAttribute('seat');
-        if ($old === $seat) {
-            return;
-        }
-        DB::transaction(function () use ($team, $user, $seat, $old): void {
-            if ($seat === 'chro') {
-                $current = $team->members()->wherePivot('seat', 'chro')->first();
-                if ($current !== null) {
-                    $team->members()->updateExistingPivot($current->id, ['seat' => $old]);
-                }
+        DB::transaction(function () use ($team, $user, $mine, $keepChro): void {
+            $after = [];
+            foreach ($this->held($team) as $id => $held) {
+                $after[$id] = $id === $user->id ? $mine : array_values(array_diff($held, $mine));
             }
-            $team->members()->updateExistingPivot($user->id, ['seat' => $seat]);
-            if ($old === 'chro') {
-                $this->keepChro($team);
+            if ($keepChro && $after !== [] && ! in_array('chro', array_merge(...array_values($after)), true)) {
+                throw new RuntimeException('keep_chro');
+            }
+            foreach ($after as $id => $held) {
+                $this->write($team, $id, $held);
             }
         });
     }
@@ -353,36 +359,90 @@ final class Roster
         return $user->teams()->where('teams.section_id', $section->id)->first();
     }
 
-    /** Puts a user on a team in the first free seat, or the last seat when all four are taken (RO2). */
+    /**
+     * Puts a user on a team. The first member of a team holds all four seats. After that a joiner takes the first
+     * seat nobody holds; when all four are held they take a seat from the member who holds the most, and when every
+     * member holds only one they share the last seat (RO2).
+     */
     private function seat(Team $team, User $user): void
     {
-        $taken = $team->members()->pluck('team_members.seat')->all();
-        $seat = self::SEATS[count(self::SEATS) - 1];
-        foreach (self::SEATS as $s) {
-            if (! in_array($s, $taken, true)) {
-                $seat = $s;
-                break;
+        $held = $this->held($team);
+        $mine = Seats::ALL;
+        if ($held !== []) {
+            $free = array_values(array_diff(Seats::ALL, array_merge(...array_values($held))));
+            $mine = [self::SEATS[count(self::SEATS) - 1]];
+            if ($free !== []) {
+                $mine = [$free[0]];
+            } else {
+                $richest = array_key_first($held);
+                foreach ($held as $id => $seats) {
+                    if (count($seats) > count($held[$richest])) {
+                        $richest = $id;
+                    }
+                }
+                if (count($held[$richest]) > 1) {
+                    $give = array_values(array_diff($held[$richest], ['chro']))[0];
+                    $this->write($team, $richest, array_values(array_diff($held[$richest], [$give])));
+                    $mine = [$give];
+                }
             }
         }
-        $team->members()->attach($user->id, ['seat' => $seat]);
+        $team->members()->attach($user->id, Seats::columns($mine));
     }
 
+    /**
+     * Takes a user off a team. Seats nobody else holds pass to the longest-standing member, and a member left on
+     * their own holds all four (RW-D29).
+     */
     private function unseat(Team $team, User $user): void
     {
+        $leaving = Seats::held($team->members()->where('users.id', $user->id)->first()?->pivot);
         $team->members()->detach($user->id);
+        $held = $this->held($team);
+        if ($held === []) {
+            return;
+        }
+        $first = array_key_first($held);
+        $orphans = array_values(array_diff($leaving, array_merge(...array_values($held))));
+        if ($orphans !== []) {
+            $this->write($team, $first, array_merge($held[$first], $orphans));
+        }
+        if (count($held) === 1) {
+            $this->write($team, $first, Seats::ALL);
+        }
         $this->keepChro($team);
     }
 
-    /** When a team has members but no CHRO, its longest-standing member takes the seat. */
+    /** When a team has members but nobody holds the CHRO seat, its longest-standing member takes it. */
     private function keepChro(Team $team): void
     {
-        if ($team->members()->wherePivot('seat', 'chro')->exists()) {
+        $held = $this->held($team);
+        if ($held === [] || in_array('chro', array_merge(...array_values($held)), true)) {
             return;
         }
-        $next = $team->members()->orderBy('team_members.id')->first();
-        if ($next !== null) {
-            $team->members()->updateExistingPivot($next->id, ['seat' => 'chro']);
+        $first = array_key_first($held);
+        $this->write($team, $first, array_merge($held[$first], ['chro']));
+    }
+
+    /**
+     * The seats each member holds, longest-standing member first.
+     *
+     * @return array<int, list<string>>
+     */
+    private function held(Team $team): array
+    {
+        $out = [];
+        foreach ($team->members()->orderBy('team_members.id')->get() as $member) {
+            $out[$member->id] = Seats::held($member->pivot);
         }
+
+        return $out;
+    }
+
+    /** @param  list<string>  $seats */
+    private function write(Team $team, int $userId, array $seats): void
+    {
+        $team->members()->updateExistingPivot($userId, Seats::columns($seats));
     }
 
     private function user(int $id): User
