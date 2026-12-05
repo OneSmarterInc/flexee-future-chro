@@ -136,6 +136,10 @@ Vikram decides; Claude recommends. Each decision has lettered options and Claude
 
 - **RW-D21 (a).** Ask Claude is built the way the marketing strategy sim and Corporate Finance build it. A button at the bottom right of every page that belongs to a class opens a panel on the right (full screen on a phone), with three starter questions for each page. Claude answers from four read-only lookups (the class, one year across the class, one team in one year, the replay) and can change nothing. Nobody is named: a team goes by its name and a person by their seat. A dollar figure or percentage in an answer must be in what a lookup returned, and an answer with one that isn't, or with a word the checks refuse, is dropped with the reason kept for the instructor. Each answer says what Claude looked at and how many figures it checked. It is a sixth per-class switch (on by default); a burst limit of 10 questions in 10 minutes for a class; at most 6 lookups for a question; a site ceiling of $50 a month, set in the server's settings; no count for each class (the server can set one); and each question is logged for 90 days and then removed by the daily tidy. It is a new table, so the release stops for Mukesh to run the migration (LW-D7). Options were (a) the same as the reference sims, **Claude's pick and Vikram's word**, or (b) a design of our own.
 
+## Answered 5 Dec 2026 (releases)
+
+- **RW-D22.** Vikram, 5 Dec 2026: Vikram approves migrations and Mukesh has no part in releases for now. Where LW-D7 says Mukesh reviews a new migration, Vikram reviews it instead: Claude lists each new migration and what it does, Vikram says "approve", and Vikram sets the repository variable `MIGRATIONS_APPROVED` to the commit being released and reruns the deploy (Claude cannot reach Actions variables). LW-D7 is not edited; this replaces who acts on it. Claude still never sets `DEPLOY_ENABLED` and holds no server key. First use: Layers 3 and 5 went live at 4a6e224 with `add_ashby_writing_marks` and `create_faculty_questions`; the deploy log showed both DONE and the site live.
+
 ## Open
 
 Nothing open.
