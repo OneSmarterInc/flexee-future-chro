@@ -82,7 +82,8 @@
             "go": "Let her go",
             "stay": "Kept her two years",
             "capture": "Capture project"
-        }
+        },
+        "none": "Nothing to show yet. This fills in once a team confirms {year}."
     },
     "threads": {
         "title": "Threads coming back",
@@ -181,7 +182,8 @@
             "Judgment"
         ],
         "reference": "Reference teams",
-        "waiting": "The replay shows once every team has confirmed 2031."
+        "waiting": "The replay shows once every team has confirmed {year}.",
+        "debrief_wait": "You can write the note once the replay shows."
     },
     "rehearsal": {
         "title": "Try it yourself",
@@ -587,15 +589,25 @@
         "parts": {
             "purpose": "What this page is for",
             "buttons": "What the buttons do",
-            "check": "Check before you move on"
+            "check": "Check before you move on",
+            "columns": "What the columns mean"
         },
         "pages": {
             "start": {
                 "purpose": "It shows where your class stands and the one thing that needs you now.",
                 "buttons": [
-                    "Go takes you to the page that needs you.",
-                    "Open my rehearsal gives you a team of one, so you can play the whole sim yourself.",
-                    "Start my rehearsal over clears what your rehearsal saved."
+                    {
+                        "name": "Go",
+                        "text": "takes you to the page that needs you."
+                    },
+                    {
+                        "name": "Open my rehearsal",
+                        "text": "gives you a team of one, so you can play the whole sim yourself."
+                    },
+                    {
+                        "name": "Start my rehearsal over",
+                        "text": "clears what your rehearsal saved."
+                    }
                 ],
                 "check": [
                     "The class has a future chosen before you open 2027.",
@@ -605,10 +617,26 @@
             "setup": {
                 "purpose": "It sets up the class before the first year opens: the future, the calendar and the AI switches.",
                 "buttons": [
-                    "Use this future picks the future for the class.",
-                    "Draw one at random picks one for you.",
-                    "Fill the calendar sets every opening time from the first one, and Save the calendar keeps your changes.",
-                    "Each AI switch turns one AI feature on or off for this class."
+                    {
+                        "name": "Use this future",
+                        "text": "picks the future for the class."
+                    },
+                    {
+                        "name": "Draw one at random",
+                        "text": "picks one for you."
+                    },
+                    {
+                        "name": "Fill the calendar",
+                        "text": "sets every opening time from the first one."
+                    },
+                    {
+                        "name": "Save the calendar",
+                        "text": "keeps your changes."
+                    },
+                    {
+                        "name": "AI switches",
+                        "text": "turn one AI feature on or off for this class, one switch each."
+                    }
                 ],
                 "check": [
                     "The future is fixed once a team confirms a year, so choose it now.",
@@ -618,21 +646,56 @@
             "run": {
                 "purpose": "It opens and closes each year and shows where every team is in it.",
                 "buttons": [
-                    "Open a year lets teams start it. Teams move on when their CHRO confirms the year before.",
-                    "Close a year confirms every team that hasn't, with the cards it has saved.",
-                    "A team's name opens its row: its seats, cards, moment, paragraph and the threads coming back.",
-                    "Let them change a year clears one team's latest confirm so its CHRO can change it."
+                    {
+                        "name": "Open a year",
+                        "text": "lets teams start it. Teams move on when their CHRO confirms the year before."
+                    },
+                    {
+                        "name": "Close a year",
+                        "text": "confirms every team that hasn't, with the cards it has saved."
+                    },
+                    {
+                        "name": "A team's name",
+                        "text": "opens its row: its seats, cards, moment, paragraph and the threads coming back."
+                    },
+                    {
+                        "name": "Let them change a year",
+                        "text": "clears one team's latest confirmation so its CHRO can change it."
+                    }
                 ],
                 "check": [
                     "Every team has confirmed, or you are ready to close for the ones that haven't."
+                ],
+                "columns": [
+                    {
+                        "name": "Meeting minutes",
+                        "text": "is how much of the strategy meeting a team has used."
+                    },
+                    {
+                        "name": "Plan checks",
+                        "text": "counts the questions a team asked to check the firm's AI plan."
+                    },
+                    {
+                        "name": "Profit, Trust and Strain",
+                        "text": "show for the last year a team can see. They stay blank until a team has a result."
+                    }
                 ]
             },
             "after": {
                 "purpose": "It shows how the class chose, the class reading, your marks for the paragraphs and the threads coming back.",
                 "buttons": [
-                    "The tabs switch between the parts of the page.",
-                    "Save the mark keeps your score, adjustment and note for one paragraph.",
-                    "Draft a mark suggests a score with its reasons. You decide the mark."
+                    {
+                        "name": "Across the class, Class reading, Marks and Threads",
+                        "text": "switch between the parts of the page."
+                    },
+                    {
+                        "name": "Save the mark",
+                        "text": "keeps your score, adjustment and note for one paragraph."
+                    },
+                    {
+                        "name": "Draft a mark",
+                        "text": "suggests a score with its reasons. You decide the mark."
+                    }
                 ],
                 "check": [
                     "Every paragraph that has been written has a mark, if you are marking them."
@@ -641,7 +704,14 @@
             "replay": {
                 "purpose": "It holds every team's decisions to 2035 in all three futures, and shows each team's judgment.",
                 "buttons": [
-                    "Write the debrief note drafts a note for you to use in the debrief. Write it again makes a new one."
+                    {
+                        "name": "Write the debrief note",
+                        "text": "drafts a note for you to use in the debrief. It appears once the replay shows."
+                    },
+                    {
+                        "name": "Write it again",
+                        "text": "makes a new note."
+                    }
                 ],
                 "check": [
                     "Every team has confirmed the last year, or the replay stays closed."
@@ -650,11 +720,26 @@
             "roster": {
                 "purpose": "It adds people, puts them on teams and gives them seats.",
                 "buttons": [
-                    "Add reads a pasted list, one person per line.",
-                    "Make a join link gives people a link to sign themselves up.",
-                    "Put everyone not on a team onto teams forms teams of four.",
-                    "The seat tick boxes say who holds which seat. One person can hold several.",
-                    "Pause, Not paid, New password and Take off the class change one person. Taking someone off asks you first."
+                    {
+                        "name": "Add",
+                        "text": "reads a pasted list, one person per line."
+                    },
+                    {
+                        "name": "Make a join link",
+                        "text": "gives people a link to sign themselves up."
+                    },
+                    {
+                        "name": "Put everyone not on a team onto teams",
+                        "text": "forms teams of four."
+                    },
+                    {
+                        "name": "The seat tick boxes",
+                        "text": "say who holds which seat. One person can hold several."
+                    },
+                    {
+                        "name": "Pause, Not paid, New password and Take off the class",
+                        "text": "change one person. Taking someone off asks you first."
+                    }
                 ],
                 "check": [
                     "Every team has a Chief HR Officer, since only that seat confirms the year."
@@ -663,16 +748,28 @@
             "classes": {
                 "purpose": "It lists your classes. Pick one to run it.",
                 "buttons": [
-                    "A class name opens that class.",
-                    "The sample class shows what participants see, played by the four reference teams."
+                    {
+                        "name": "A class name",
+                        "text": "opens that class."
+                    },
+                    {
+                        "name": "The sample class",
+                        "text": "shows what participants see, played by the four reference teams."
+                    }
                 ],
                 "check": ["You are in the class you mean to run."]
             },
             "admin": {
                 "purpose": "It makes instructor logins and classes, and says who teaches each class.",
                 "buttons": [
-                    "Make the login creates an instructor and shows the password once.",
-                    "Make the class sets its length, format, lead instructor and time zone."
+                    {
+                        "name": "Make the login",
+                        "text": "creates an instructor and shows the password once."
+                    },
+                    {
+                        "name": "Make the class",
+                        "text": "sets its length, format, lead instructor and time zone."
+                    }
                 ],
                 "check": [
                     "Copy each new password before you leave the page. It shows once."

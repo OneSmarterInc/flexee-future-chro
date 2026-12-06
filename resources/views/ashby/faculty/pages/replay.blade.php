@@ -42,7 +42,7 @@
                 @endforeach
             </div>
         @else
-            <p class="soft">{{ $F['replay']['waiting'] }}</p>
+            <p class="soft">{{ $t($F['replay']['waiting'], ['year' => $lastYear]) }}</p>
         @endif
 
         <h2 class="mt-7 mb-2 text-xl font-bold">{{ $F['ai']['debrief_title'] }}</h2>
@@ -51,6 +51,9 @@
         @elseif ($ai['debrief']['note'])
             <p class="soft mb-2 text-[13px]">{{ $t($F['ai']['dropped'], ['note' => $ai['debrief']['note']]) }}</p>
         @endif
+        @unless ($replay)
+            <p class="soft mb-2 text-[13px]" data-test="debrief-wait">{{ $F['replay']['debrief_wait'] }}</p>
+        @endunless
         @if ($replay && $ai['available'] && $aiOn('debrief'))
             <form method="POST" action="{{ $base }}/debrief">
                 @csrf

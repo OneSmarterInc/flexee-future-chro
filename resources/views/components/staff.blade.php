@@ -53,17 +53,30 @@
         @endif
         @if (isset($pageHelp['pages'][$here]))
             @php($H = $pageHelp['pages'][$here])
-            <div class="mb-3 text-right" x-data="{ open: false }" data-test="page-help">
-                <button type="button" class="btn" x-on:click="open = ! open" x-bind:aria-expanded="open">{{ $pageHelp['label'] }}</button>
-                <div class="card mt-2 text-left text-[15px]" x-show="open" x-cloak>
+            <div x-data="{ open: false }" data-test="page-help" class="lg:grid lg:gap-6" x-bind:class="open ? 'lg:grid-cols-[minmax(0,1fr)_21rem]' : ''">
+                <div class="min-w-0 lg:col-start-1 lg:row-start-1">
+                    <div class="float-right mb-2 ml-3">
+                        <button type="button" class="btn" x-on:click="open = ! open" x-bind:aria-expanded="open">{{ $pageHelp['label'] }}</button>
+                    </div>
+                    {{ $slot }}
+                </div>
+                <aside class="card mb-4 text-left text-[15px] max-lg:order-first lg:sticky lg:top-20 lg:col-start-2 lg:row-start-1 lg:self-start" x-show="open" x-cloak aria-label="{{ $pageHelp['label'] }}">
                     <h2 class="mb-1 text-base font-bold">{{ $pageHelp['parts']['purpose'] }}</h2>
                     <p class="mb-3">{{ $H['purpose'] }}</p>
                     <h2 class="mb-1 text-base font-bold">{{ $pageHelp['parts']['buttons'] }}</h2>
                     <ul class="mb-3 list-disc pl-5">
                         @foreach ($H['buttons'] as $line)
-                            <li>{{ $line }}</li>
+                            <li><b>{{ $line['name'] }}</b> {{ $line['text'] }}</li>
                         @endforeach
                     </ul>
+                    @if (! empty($H['columns']))
+                        <h2 class="mb-1 text-base font-bold">{{ $pageHelp['parts']['columns'] }}</h2>
+                        <ul class="mb-3 list-disc pl-5">
+                            @foreach ($H['columns'] as $line)
+                                <li><b>{{ $line['name'] }}</b> {{ $line['text'] }}</li>
+                            @endforeach
+                        </ul>
+                    @endif
                     <h2 class="mb-1 text-base font-bold">{{ $pageHelp['parts']['check'] }}</h2>
                     <ul class="mb-3 list-disc pl-5">
                         @foreach ($H['check'] as $line)
@@ -71,9 +84,10 @@
                         @endforeach
                     </ul>
                     <button type="button" class="btn" x-on:click="open = false">{{ $pageHelp['close'] }}</button>
-                </div>
+                </aside>
             </div>
+        @else
+            {{ $slot }}
         @endif
-        {{ $slot }}
     </div>
 </div>

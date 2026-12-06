@@ -23,9 +23,9 @@
                         <td>{{ $status }}</td>
                         <td class="n">{{ $row['minutes'] }}</td>
                         <td class="n">{{ $row['checks'] }}</td>
-                        <td class="n">{{ $row['figures'] ? $money((float) $row['figures']['profit']) : '' }}</td>
-                        <td class="n">{{ $row['figures'] ? round((float) $row['figures']['trust']) : '' }}</td>
-                        <td class="n">{{ $row['figures'] ? round((float) $row['figures']['strain']) : '' }}</td>
+                        <td class="n">{{ $row['figures'] ? $money((float) $row['figures']['profit']) : '—' }}</td>
+                        <td class="n">{{ $row['figures'] ? round((float) $row['figures']['trust']) : '—' }}</td>
+                        <td class="n">{{ $row['figures'] ? round((float) $row['figures']['strain']) : '—' }}</td>
                     </tr>
                     <tr x-show="open" x-cloak>
                         <td colspan="7" class="text-[13px]">
@@ -88,6 +88,9 @@
     <h2 class="mt-2 mb-2 text-xl font-bold">{{ $t($F['panel']['title'], ['year' => $year]) }}</h2>
     <p class="soft mb-2 text-[13px]">{{ $F['panel']['lead'] }}</p>
     <div class="card">
+        @if (! $panel['confirmed'])
+            <p class="soft" data-test="panel-none">{{ $t($F['panel']['none'], ['year' => $year]) }}</p>
+        @else
         <p class="mb-1"><b>{{ $F['panel']['intake'] }}:</b> {{ collect($panel['intake'])->map(fn ($x) => $x['name'].' '.$x['value'].'%')->join(' · ') ?: '—' }}</p>
         <p class="mb-1"><b>{{ $F['panel']['modes'] }}:</b> {{ collect($panel['modes'])->map(fn ($n, $m) => $F['panel']['mode_names'][$m].' '.$n)->join(' · ') }}</p>
         <p class="mb-1"><b>{{ $F['panel']['alone'] }}:</b> {{ $panel['alone'] }} / {{ $panel['confirmed'] }}</p>
@@ -96,6 +99,7 @@
         @endif
         @if ($year === 2027)
             <p class="mb-1"><b>{{ $F['panel']['checked'] }}:</b> {{ $panel['checked'] }} / {{ $panel['confirmed'] }}</p>
+        @endif
         @endif
     </div>
     @endif

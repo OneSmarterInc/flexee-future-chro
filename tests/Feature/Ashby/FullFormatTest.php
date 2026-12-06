@@ -66,6 +66,18 @@ class FullFormatTest extends TestCase
             ->assertSee('AI works alone on')->assertSee('Reconnecting', false);
     }
 
+    public function test_the_waiting_notes_name_the_last_year_of_this_class_and_empty_cells_show_a_dash(): void
+    {
+        ['section' => $section] = $this->makeClass('rapid', 2034, 'full');
+        $this->actingAs(User::factory()->create(['role' => User::ROLE_ADMIN]));
+        $this->get("/faculty/{$section->id}/replay")->assertOk()
+            ->assertSee('once every team has confirmed 2034')->assertDontSee('confirmed 2031')
+            ->assertSee('You can write the note once the replay shows.');
+        $this->get("/faculty/{$section->id}/2027")->assertOk()->assertSee('<td class="n">—</td>', false)
+            ->assertSee('What the columns mean')->assertSee('Plan checks');
+        $this->get("/faculty/{$section->id}/after")->assertOk()->assertSee('Nothing to show yet. This fills in once a team confirms 2027.');
+    }
+
     public function test_a_retirement_is_not_told_as_a_vendor_loss(): void
     {
         ['seats' => $seats] = $this->makeClass('rapid', 2034, 'full');
