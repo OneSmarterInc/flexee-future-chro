@@ -59,6 +59,7 @@
         "paragraph": "What they expect next",
         "none": "Nothing written yet.",
         "members": "Seats",
+        "members_none": "No people on this team yet.",
         "cards": "Cards",
         "results_note": "Profit, trust and strain are for {through}, the last year the teams see after this decision."
     },

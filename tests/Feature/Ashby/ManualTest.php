@@ -149,7 +149,7 @@ class ManualTest extends TestCase
             ->assertViewIs('ashby.help')
             ->assertViewHas('audience', 'participant')
             ->assertViewHas('sections', fn ($s) => collect($s)->every(fn ($x) => $x['for'] === 'participant'))
-            ->assertViewHas('sections', fn ($s) => str_contains((string) $s[1]['body'][0], 'You have 15 minutes in the meeting'))
+            ->assertViewHas('sections', fn ($s) => str_contains((string) $s[1]['body'][1]['list'][0], 'You have 15 minutes in the meeting'))
             ->assertViewHas('changes')
             ->assertSee('You have 15 minutes in the meeting');
         $this->get('/faculty/help')->assertForbidden();

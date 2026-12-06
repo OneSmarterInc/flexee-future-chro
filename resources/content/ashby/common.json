@@ -55,7 +55,7 @@
     "paused": "Your place in this class is paused. Ask your instructor.",
     "join": {
         "title": "Join {class}",
-        "intro": "You'll sit on the HR leadership team of {company}. Make a sign-in to join.",
+        "intro": "You'll be part of the HR leadership team of {company}. Make a sign-in to join.",
         "signed_in": "You're signed in as {name}.",
         "join_button": "Join",
         "name": "Your name",
