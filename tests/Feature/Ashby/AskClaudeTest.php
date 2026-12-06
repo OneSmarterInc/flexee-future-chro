@@ -5,9 +5,11 @@ namespace Tests\Feature\Ashby;
 use App\Ashby\Ai\Ask;
 use App\Ashby\Ai\LlmClient;
 use App\Ashby\Ai\LlmReply;
+use App\Ashby\Ai\RankCheck;
 use App\Ashby\Ai\ReplyCheck;
 use App\Ashby\Ai\StubClient;
 use App\Ashby\Content\ContentPack;
+use App\Ashby\Faculty\SampleClass;
 use App\Ashby\Game\ReferenceTeams;
 use App\Livewire\Ashby\AskPanel;
 use App\Models\Enrolment;
@@ -180,6 +182,27 @@ class AskClaudeTest extends TestCase
         foreach (['start', 'setup', 'run', 'after', 'replay', 'team'] as $page) {
             $this->assertCount(3, $starters[$page]);
         }
+    }
+
+    public function test_the_replay_lookup_gives_plain_future_names_and_each_places_from_code(): void
+    {
+        ['instructor' => $instructor] = $this->classWithInstructor();
+        $section = app(SampleClass::class)->make($instructor, 'rapid');
+        $lookup = app(Ask::class)->lookup($section, 'replay', []);
+
+        foreach (['AI moved fast', 'AI helped people', 'AI was held back'] as $name) {
+            $this->assertStringContainsString($name, $lookup);
+        }
+        foreach (['rapid ', 'complement ', 'constrained '] as $code) {
+            $this->assertStringNotContainsString($code, $lookup);
+        }
+        $this->assertStringContainsString('(ranked ', $lookup);
+        $this->assertStringContainsString(' of 4)', $lookup);
+        $this->assertMatchesRegularExpression('/first in one future and last in another|No team was first in one future/', $lookup);
+        // The place a team is told it took in a future is the place its own scores give it.
+        preg_match_all('/^(?!Reference)([^:\n]+): (.+?); judgment/m', $lookup, $teams, PREG_SET_ORDER);
+        $this->assertCount(4, $teams);
+        $this->assertNull(RankCheck::failure('Nothing to check here.', [$lookup]));
     }
 
     public function test_a_starter_asks_its_question(): void

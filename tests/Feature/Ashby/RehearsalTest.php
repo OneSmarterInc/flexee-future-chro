@@ -124,6 +124,6 @@ class RehearsalTest extends TestCase
         $this->actingAs($instructor)->get("/faculty/{$section->id}")->assertOk()
             ->assertSee('Try it yourself')->assertSee('Open my rehearsal')->assertSee('Start my rehearsal over');
         $section->update(['future' => null]);
-        $this->get("/faculty/{$section->id}")->assertOk()->assertSee('Choose the future for the class first')->assertDontSee('Open my rehearsal');
+        $this->get("/faculty/{$section->id}")->assertOk()->assertSee('Choose the future for the class first')->assertDontSee("/faculty/{$section->id}/rehearsal\"", false);
     }
 }

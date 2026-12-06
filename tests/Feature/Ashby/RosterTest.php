@@ -51,6 +51,18 @@ class RosterTest extends TestCase
         $this->assertSame(['not an email'], $parsed['rejected']);
     }
 
+    public function test_taking_someone_off_asks_first_and_the_count_says_one_team(): void
+    {
+        ['section' => $section, 'instructor' => $instructor] = $this->classWithInstructor();
+        $this->actingAs($instructor)->post("/faculty/{$section->id}/roster/add", ['list' => $this->list(2)])->assertSessionHasNoErrors();
+
+        $this->post("/faculty/{$section->id}/roster/teams")->assertSessionHasNoErrors();
+        $page = $this->get("/faculty/{$section->id}/roster")->assertOk();
+        $page->assertSee('Take off the class')->assertSee('Yes, take off')->assertSee('Keep')->assertSee("off the class? Their sign-in and their team's record stay.");
+        $page->assertDontSee('1 teams')->assertSee('1 team.', false);
+        $page->assertSee('Help on this page')->assertSee('What the buttons do')->assertSee('Taking someone off asks you first.');
+    }
+
     public function test_adding_people_shows_each_new_password_once_and_stores_only_the_hash(): void
     {
         ['section' => $section, 'instructor' => $instructor] = $this->classWithInstructor();

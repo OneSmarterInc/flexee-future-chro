@@ -22,6 +22,8 @@
         @endif
         @if ($state === 'open')
             <span class="soft text-[13px]">{{ $F['year']['close_note'] }}</span>
+        @elseif ($state === 'closed')
+            <span class="soft text-[13px]" data-test="year-closed-note">{{ $t($F['year']['closed_note'], ['year' => $year]) }}</span>
         @elseif ($state === 'not_open' && $year !== (int) collect($years)->first()['year'])
             <span class="soft text-[13px]">{{ $t($F['year']['open_note'], ['year' => $year]) }}</span>
         @endif

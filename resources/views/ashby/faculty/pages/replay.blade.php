@@ -27,6 +27,20 @@
             </div>
             <p class="soft mt-2 text-[13px]">{{ $F['replay']['reference'] }}:
                 {{ collect($replay['reference'])->map(fn ($v, $k) => $F['reference_names'][$k].' '.number_format((float) $v, 1))->join(' · ') }}</p>
+            <h2 class="mt-7 mb-2 text-xl font-bold">{{ $words['replay']['decisions_title'] }}</h2>
+            <div data-test="replay-decisions">
+                @foreach ($replay['teams'] as $r)
+                    <details class="card mb-2">
+                        <summary class="cursor-pointer font-bold">{{ $r['name'] }}</summary>
+                        @foreach ($r['decisions'] as $y => $lines)
+                            <p class="mt-2 mb-1 text-[13px] font-bold">{{ $y }}</p>
+                            <ul class="list-disc pl-5 text-[14px]">
+                                @foreach ($lines as $line)<li>{{ $line }}</li>@endforeach
+                            </ul>
+                        @endforeach
+                    </details>
+                @endforeach
+            </div>
         @else
             <p class="soft">{{ $F['replay']['waiting'] }}</p>
         @endif

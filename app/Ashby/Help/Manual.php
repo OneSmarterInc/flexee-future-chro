@@ -81,6 +81,9 @@ final class Manual
             'label_close' => str_replace('{year}', 'a year', (string) $board['close_button']),
             'label_reopen' => str_replace('{year}', 'a year', (string) $teams['reopen']),
         ];
+        foreach ((array) ((array) $this->content->file('faculty')['page_help'])['pages'] as $key => $page) {
+            $facts['help_'.$key] = (string) ((array) $page)['purpose'];
+        }
         foreach (ReferenceTeams::NAMES as $name) {
             $decisions = ReferenceTeams::decisions($name);
             $facts['judgment_'.$name] = number_format($this->engine->judgment($decisions)['judgment'], 1);

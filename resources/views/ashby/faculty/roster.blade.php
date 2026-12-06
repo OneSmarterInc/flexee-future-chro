@@ -10,7 +10,7 @@
     <x-staff :section-id="$section['id']" here="roster">
     <h1 class="mb-2 text-3xl font-extrabold">{{ $R['title'] }}</h1>
     <p class="soft mb-2">{{ $R['lead'] }}</p>
-    <p class="mb-2">{{ $t($R['counts'], ['participants' => $counts['participants'], 'placed' => $counts['placed'], 'teams' => $counts['teams']]) }}</p>
+    <p class="mb-2">{{ $t($R['counts'], ['participants' => $counts['participants'], 'placed' => $counts['placed'], 'teams' => $counts['teams'] === 1 ? $R['teams_one'] : $t($R['teams_many'], ['count' => $counts['teams']])]) }}</p>
     @foreach ($errors->all() as $e)
         <p class="error" role="alert">{{ $e }}</p>
     @endforeach
@@ -106,8 +106,8 @@
             <tbody>
                 @foreach ($people as $p)
                     <tr>
-                        <td>{{ $p['name'] }}</td>
-                        <td class="text-[13px]">{{ $p['email'] }}</td>
+                        <td class="whitespace-nowrap">{{ $p['name'] }}</td>
+                        <td class="text-[13px] whitespace-nowrap">{{ $p['email'] }}</td>
                         <td>
                             <form method="POST" action="{{ $base }}/people/{{ $p['id'] }}/move" x-data>
                                 @csrf
@@ -119,7 +119,7 @@
                                 </select>
                             </form>
                         </td>
-                        <td class="text-[13px]">{{ $p['seats'] === null ? $R['people']['unplaced'] : \App\Ashby\Game\Seats::label($p['seats'], $seatNames, $words['common']['seats_all'], $words['common']['seats_none']) }}</td>
+                        <td class="min-w-[15rem] text-[13px]">{{ $p['seats'] === null ? $R['people']['unplaced'] : \App\Ashby\Game\Seats::label($p['seats'], $seatNames, $words['common']['seats_all'], $words['common']['seats_none']) }}</td>
                         <td>
                             <form method="POST" action="{{ $base }}/people/{{ $p['id'] }}/pause" class="flex items-center gap-2">
                                 @csrf
@@ -136,10 +136,13 @@
                             </form>
                         </td>
                         <td>
-                            <form method="POST" action="{{ $base }}/people/{{ $p['id'] }}/reset" class="flex flex-wrap gap-2">
+                            <form method="POST" action="{{ $base }}/people/{{ $p['id'] }}/reset" class="flex flex-wrap items-center gap-2" x-data="{ ask: false }">
                                 @csrf
-                                <button class="btn">{{ $R['people']['reset'] }}</button>
-                                <button class="btn btn-danger" formaction="{{ $base }}/people/{{ $p['id'] }}/remove">{{ $R['people']['remove'] }}</button>
+                                <button class="btn" x-show="! ask">{{ $R['people']['reset'] }}</button>
+                                <button type="button" class="btn btn-danger" x-show="! ask" x-on:click="ask = true">{{ $R['people']['remove'] }}</button>
+                                <span x-show="ask" x-cloak class="text-[13px]">{{ $t($R['people']['remove_ask'], ['name' => $p['name']]) }}</span>
+                                <button class="btn btn-danger" x-show="ask" x-cloak formaction="{{ $base }}/people/{{ $p['id'] }}/remove" data-test="remove-yes">{{ $R['people']['remove_yes'] }}</button>
+                                <button type="button" class="btn" x-show="ask" x-cloak x-on:click="ask = false">{{ $R['people']['remove_no'] }}</button>
                             </form>
                         </td>
                     </tr>

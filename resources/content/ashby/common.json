@@ -153,5 +153,6 @@
         "go_replay": "See the replay",
         "changed": "Someone on your team has saved changes since you opened this page. Reload to see them. If you save without reloading, you replace theirs.",
         "reload": "Reload"
-    }
+    },
+    "reconnecting": "Reconnecting…"
 }

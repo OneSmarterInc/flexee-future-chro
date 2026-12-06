@@ -53,6 +53,35 @@ class FullFormatTest extends TestCase
         }
     }
 
+    public function test_the_faculty_replay_lists_each_teams_decisions_and_the_page_has_a_quiet_refresh(): void
+    {
+        ['seats' => $seats, 'section' => $section] = $this->makeClass('rapid', 2034, 'full');
+        $this->actingAs($seats['chro']);
+        foreach (ReferenceTeams::cards('builder', PlayState::FULL_YEARS) as $year => $cards) {
+            $this->post("/play/{$year}/confirm", $cards)->assertRedirect();
+        }
+        $this->actingAs(User::factory()->create(['role' => User::ROLE_ADMIN]));
+        $this->get("/faculty/{$section->id}/replay")->assertOk()
+            ->assertSee('Your decisions, year by year')->assertSee('replay-decisions', false)
+            ->assertSee('AI works alone on')->assertSee('Reconnecting', false);
+    }
+
+    public function test_a_retirement_is_not_told_as_a_vendor_loss(): void
+    {
+        ['seats' => $seats] = $this->makeClass('rapid', 2034, 'full');
+        $this->actingAs($seats['chro']);
+        foreach (ReferenceTeams::cards('builder', PlayState::FULL_YEARS) as $year => $cards) {
+            if ($year > 2032) {
+                break;
+            }
+            $this->post("/play/{$year}/confirm", $cards)->assertRedirect("/play/{$year}?step=4");
+        }
+
+        $this->get('/play/2032?step=4')
+            ->assertSee(': Ruth Adeyemi retired, and you kept', false)
+            ->assertDontSee("the vendor's new terms cost");
+    }
+
     public function test_the_new_years_have_a_shorter_table(): void
     {
         ['seats' => $seats] = $this->makeClass('complement', 2028, 'full');
@@ -118,6 +147,7 @@ class FullFormatTest extends TestCase
         $this->post("/faculty/{$section->id}/years/2028/open")->assertSessionHasNoErrors();
         $this->post("/faculty/{$section->id}/years/2027/close")->assertSessionHasNoErrors();
         $this->assertSame(2027, $section->fresh()?->closed_through);
+        $this->get("/faculty/{$section->id}/2027")->assertOk()->assertSee('2027 is closed and every team', false);
 
         $plan = Calendar::plan('workshop', CarbonImmutable::parse('2027-03-01 09:00', 'UTC'), PlayState::FULL_YEARS);
         $local = array_map(fn (array $t): string => $t['opens_at']->format('D H:i'), $plan);

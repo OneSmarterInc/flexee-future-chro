@@ -30,6 +30,7 @@ class Staff extends Component
         return view('components.staff', [
             'N' => (array) app(ContentPack::class)->file('faculty')['nav'],
             'notices' => (array) app(ContentPack::class)->file('faculty')['notice'],
+            'pageHelp' => (array) app(ContentPack::class)->file('faculty')['page_help'],
             'isAdmin' => $isAdmin,
             'classes' => $classes,
             'runYear' => $section?->currentYear(),

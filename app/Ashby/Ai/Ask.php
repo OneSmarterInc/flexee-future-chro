@@ -2,6 +2,7 @@
 
 namespace App\Ashby\Ai;
 
+use App\Ashby\Content\ContentPack;
 use App\Ashby\Faculty\Board as BoardState;
 use App\Ashby\Faculty\BoardView;
 use App\Ashby\Game\PlayState;
@@ -64,6 +65,7 @@ final class Ask
         private readonly BoardView $view,
         private readonly BoardState $board,
         private readonly PlayState $state,
+        private readonly ContentPack $content,
     ) {}
 
     public function on(Section $section): bool
@@ -147,15 +149,15 @@ final class Ask
         if (trim($text) === '') {
             return 'No answer.';
         }
-        $reason = ReplyCheck::failure($text, $returned, [], 1, 180, ReplyCheck::STAFF_NEVER);
+        $reason = ReplyCheck::failure($text, $returned, [], 1, 180, ReplyCheck::STAFF_NEVER) ?? RankCheck::failure($text, $returned);
 
         return $reason === null ? null : ReplyCheck::plain($reason);
     }
 
-    /** How many dollar figures and percentages the answer carries, each checked against the lookups. */
+    /** How many dollar figures, percentages, scores and places the answer carries, each checked against the lookups. */
     public function figures(string $text): int
     {
-        return count(ReplyCheck::dollarFigures($text)) + count(ReplyCheck::percentFigures($text));
+        return count(ReplyCheck::dollarFigures($text)) + count(ReplyCheck::percentFigures($text)) + count(RankCheck::scores($text)) + RankCheck::placeCount($text);
     }
 
     public function spentThisMonth(): float
@@ -194,7 +196,7 @@ final class Ask
         return implode("\n\n", [
             $where,
             "You help the instructor of a class called {$section->name}, which plays Ashby Calder, an executive simulation of HR leadership from 2027 to 2035. You answer questions about that class and nothing else.",
-            'Use the lookups to find out. You may look things up; you cannot change anything. People are never named: a team goes by its name and a person by the seat they hold. Never say which future the class was given unless a lookup says so.',
+            'Use the lookups to find out. You may look things up; you cannot change anything. People are never named: a team goes by its name and a person by the seat they hold. Never say which future the class was given unless a lookup says so. Name each future as a lookup does ("AI moved fast", "AI helped people" or "AI was held back"), never by a code word. Quote a team\'s place in a future exactly as the lookup writes it.',
             'Use only figures a lookup returned, and write dollar figures exactly as the lookup writes them. If the lookups do not hold what is asked, say so in one sentence. Answer in plain sentences, under 150 words, with no headings, lists or bold.',
         ]);
     }
@@ -307,14 +309,37 @@ final class Ask
         if ($replay === null) {
             return 'The replay opens once every team has confirmed the last year.';
         }
-        $lines = ['Overall result under each future, then judgment (the worst of the three):'];
-        foreach ($replay['teams'] as $t) {
+        $names = (array) ($this->content->file('replay')['futures'] ?? []);
+        $teams = $replay['teams'];
+        $places = [];
+        foreach (array_keys((array) ($teams[0]['futures'] ?? [])) as $future) {
+            $scores = array_map(fn (array $t): float => round((float) $t['futures'][$future], 1), $teams);
+            foreach ($teams as $i => $t) {
+                $places[$i][$future] = 1 + count(array_filter($scores, fn (float $other): bool => $other > $scores[$i]));
+            }
+        }
+        $lines = ['Overall result under each future, with the place each team took in that future (1 is best), then judgment (the worst of the three). Quote places exactly as written; do not count them yourself.'];
+        $swing = [];
+        foreach ($teams as $i => $t) {
             $parts = [];
+            $first = [];
+            $last = [];
             foreach ($t['futures'] as $future => $overall) {
-                $parts[] = $future.' '.number_format((float) $overall, 1);
+                $name = (string) ($names[$future] ?? $future);
+                $parts[] = $name.' '.number_format((float) $overall, 1).' (ranked '.RankCheck::word($places[$i][$future]).' of '.count($teams).')';
+                if ($places[$i][$future] === 1) {
+                    $first[] = $name;
+                }
+                if ($places[$i][$future] === count($teams) && count($teams) > 1) {
+                    $last[] = $name;
+                }
             }
             $lines[] = $t['name'].': '.implode(', ', $parts).'; judgment '.number_format((float) $t['judgment'], 1);
+            if ($first !== [] && $last !== []) {
+                $swing[] = $t['name'].' (first when '.implode(' and ', $first).', last when '.implode(' and ', $last).')';
+            }
         }
+        $lines[] = $swing === [] ? 'No team was first in one future and last in another.' : 'Teams that were first in one future and last in another: '.implode('; ', $swing).'.';
         $lines[] = 'Reference teams, judgment: '.implode(', ', array_map(fn (string $k, float $v): string => $k.' '.number_format($v, 1), array_keys($replay['reference']), $replay['reference'])).'.';
 
         return implode("\n", $lines);

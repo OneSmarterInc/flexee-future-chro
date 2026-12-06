@@ -91,7 +91,7 @@
         @if ($viewOnly && ! empty($teaching))
             @php $TN = $teaching['words']; @endphp
             <aside class="card md:float-right md:ml-4 md:w-72" data-test="teaching-note" aria-label="{{ $TN['title'] }}">
-                <h2 class="mb-1 text-base font-bold">{{ $TN['title'] }}</h2>
+                <h2 class="mt-0 mb-1 text-base font-bold">{{ $TN['title'] }}</h2>
                 <p class="soft mb-2 text-[13px]">{{ $TN['lead'] }}</p>
                 <p class="mb-2 text-[14px]">{{ $teaching['step'] }}</p>
                 @foreach ($teaching['lines'] as $line)<p class="mb-1 text-[14px]">{{ $line }}</p>@endforeach
@@ -290,7 +290,15 @@
                 foreach ($ran as $y) {
                     foreach ($y['notes'] as $n) {
                         preg_match('/(\d+)/', $n, $m);
-                        $notes[] = $t(str_starts_with($n, 'Outage') ? $R['outage'] : $R['vendor'], ['year' => $y['year'], 'amount' => $m[1] ?? '']);
+                        $line = match (true) {
+                            str_starts_with($n, 'Outage') => $R['outage'],
+                            str_starts_with($n, 'Vendor') => $R['vendor'],
+                            str_starts_with($n, 'Ruth') => $R['ruth'],
+                            default => null,
+                        };
+                        if ($line !== null) {
+                            $notes[] = $t($line, ['year' => $y['year'], 'amount' => $m[1] ?? '']);
+                        }
                     }
                 }
                 $start = ['delivery' => [520, 360, 210, 90], 'operations' => [364, 252, 147, 63]];
@@ -317,7 +325,7 @@
             <h2>{{ $t($R['levels_title'], ['year' => $last['year']]) }}</h2>
             <div class="overflow-x-auto">
                 <table class="play-table">
-                    <thead><tr>@foreach ($R['levels_columns'] as $i => $c)<th @class(['n' => $i > 0])>{{ $c }}</th>@endforeach</tr></thead>
+                    <thead><tr>@foreach ($R['levels_columns'] as $i => $c)<th @class(['n' => $i > 0])>{{ $t($c, ['year' => $last['year']]) }}</th>@endforeach</tr></thead>
                     <tbody>
                         @foreach ($R['levels'] as $i => $l)
                             <tr>
