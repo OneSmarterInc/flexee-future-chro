@@ -618,7 +618,7 @@
             "run": {
                 "purpose": "It opens and closes each year and shows where every team is in it.",
                 "buttons": [
-                    "Open a year lets teams start it. Teams move on as soon as their CHRO confirms the year before.",
+                    "Open a year lets teams start it. Teams move on when their CHRO confirms the year before.",
                     "Close a year confirms every team that hasn't, with the cards it has saved.",
                     "A team's name opens its row: its seats, cards, moment, paragraph and the threads coming back.",
                     "Let them change a year clears one team's latest confirm so its CHRO can change it."

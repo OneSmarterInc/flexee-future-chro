@@ -58,7 +58,7 @@ class RosterTest extends TestCase
 
         $this->post("/faculty/{$section->id}/roster/teams")->assertSessionHasNoErrors();
         $page = $this->get("/faculty/{$section->id}/roster")->assertOk();
-        $page->assertSee('Take off the class')->assertSee('Yes, take off')->assertSee('Keep')->assertSee("off the class? Their sign-in and their team's record stay.", false);
+        $page->assertSee('Take off the class')->assertSee('Yes, take off')->assertSee('Keep')->assertSee("off the class? Their sign-in and their team's record stay.");
         $page->assertDontSee('1 teams')->assertSee('1 team.', false);
         $page->assertSee('Help on this page')->assertSee('What the buttons do')->assertSee('Taking someone off asks you first.');
     }

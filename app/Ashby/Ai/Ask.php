@@ -310,7 +310,7 @@ final class Ask
             return 'The replay opens once every team has confirmed the last year.';
         }
         $names = (array) ($this->content->file('replay')['futures'] ?? []);
-        $teams = array_values($replay['teams']);
+        $teams = $replay['teams'];
         $places = [];
         foreach (array_keys((array) ($teams[0]['futures'] ?? [])) as $future) {
             $scores = array_map(fn (array $t): float => round((float) $t['futures'][$future], 1), $teams);

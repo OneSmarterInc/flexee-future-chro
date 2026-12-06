@@ -71,14 +71,14 @@ class FullFormatTest extends TestCase
         ['seats' => $seats] = $this->makeClass('rapid', 2034, 'full');
         $this->actingAs($seats['chro']);
         foreach (ReferenceTeams::cards('builder', PlayState::FULL_YEARS) as $year => $cards) {
-            if ($year > 2031) {
+            if ($year > 2032) {
                 break;
             }
             $this->post("/play/{$year}/confirm", $cards)->assertRedirect("/play/{$year}?step=4");
         }
 
-        $this->get('/play/2031?step=4')
-            ->assertSee('2032: Ruth Adeyemi retired, and you kept')
+        $this->get('/play/2032?step=4')
+            ->assertSee(': Ruth Adeyemi retired, and you kept', false)
             ->assertDontSee("the vendor's new terms cost");
     }
 

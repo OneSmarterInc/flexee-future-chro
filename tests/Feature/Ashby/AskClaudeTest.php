@@ -5,6 +5,7 @@ namespace Tests\Feature\Ashby;
 use App\Ashby\Ai\Ask;
 use App\Ashby\Ai\LlmClient;
 use App\Ashby\Ai\LlmReply;
+use App\Ashby\Ai\RankCheck;
 use App\Ashby\Ai\ReplyCheck;
 use App\Ashby\Ai\StubClient;
 use App\Ashby\Content\ContentPack;
