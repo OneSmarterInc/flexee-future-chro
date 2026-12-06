@@ -29,7 +29,7 @@
                     </tr>
                     <tr x-show="open" x-cloak>
                         <td colspan="7" class="text-[13px]">
-                            <p class="mb-1"><b>{{ $F['teams']['members'] }}:</b> {{ collect($row['members'])->map(fn ($m) => $m['name'].' ('.$m['seat'].')')->join(', ') ?: '—' }}</p>
+                            <p class="mb-1"><b>{{ $F['teams']['members'] }}:</b> {{ collect($row['members'])->map(fn ($m) => $m['name'].' ('.$m['seat'].')')->join(', ') ?: $F['teams']['members_none'] }}</p>
                             <p class="mb-1"><b>{{ $F['teams']['moment'] }}:</b> {{ $row['moment'] ?: $F['teams']['none'] }}</p>
                             <p class="mb-1"><b>{{ $F['teams']['paragraph'] }}:</b> {{ $row['paragraph'] ?: $F['teams']['none'] }}</p>
                             @if ($row['feedback'])
