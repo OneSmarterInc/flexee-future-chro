@@ -53,6 +53,7 @@
     ],
     "outage": "{year}: the outage cost about {amount} people's worth of work.",
     "vendor": "{year}: the vendor's new terms cost {amount} points of firm knowledge.",
+    "ruth": "{year}: Ruth Adeyemi retired, and you kept {amount}% of what she knew.",
     "figures": {
         "profit": "profit",
         "revenue": "fees",
@@ -63,7 +64,13 @@
         "bench": "pipeline strength (1.00 = as in 2027)"
     },
     "levels_title": "People at each level, end of {year}",
-    "levels_columns": ["Level", "Client work", "2027", "Operations", "2027"],
+    "levels_columns": [
+        "Level",
+        "Client work, {year}",
+        "Client work, 2027",
+        "Operations, {year}",
+        "Operations, 2027"
+    ],
     "levels": ["Entry", "Experienced", "Expert", "Leaders"],
     "people_title": "What your people say",
     "ahead_title": "Looking ahead",

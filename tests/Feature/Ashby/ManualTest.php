@@ -133,6 +133,8 @@ class ManualTest extends TestCase
         $instructor = User::factory()->create(['role' => User::ROLE_FACULTY]);
         $section->staff()->attach($instructor->id, ['role' => 'owner']);
         $theirs = (string) $this->actingAs($instructor)->get('/faculty/help')->assertOk()->getContent();
+        $this->assertStringContainsString('Your classes', $theirs);
+        $this->assertStringContainsString('data-test="manual-contents"', $theirs);
         $this->assertStringContainsString('data-test="replay-instructor"', $theirs);
         $this->assertStringContainsString('data-test="replay-participant"', $theirs);
         $this->assertStringNotContainsString('data-test="replay-admin"', $theirs);

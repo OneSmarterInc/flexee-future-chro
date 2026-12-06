@@ -209,6 +209,9 @@
     .play-table .n {
         @apply text-right whitespace-nowrap;
     }
+    .play-table .btn {
+        @apply whitespace-nowrap;
+    }
     .play-kpis {
         @apply my-4 grid [grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr))] gap-3;
     }

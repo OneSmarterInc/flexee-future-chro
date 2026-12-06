@@ -417,6 +417,6 @@ class FacultyController extends Controller
     /** @return array<string, mixed> */
     private function words(): array
     {
-        return ['faculty' => $this->content->file('faculty'), 'common' => $this->content->file('common')];
+        return ['faculty' => $this->content->file('faculty'), 'common' => $this->content->file('common'), 'replay' => $this->content->file('replay')];
     }
 }

@@ -4,6 +4,7 @@ namespace App\Ashby\Faculty;
 
 use App\Ashby\Content\ContentPack;
 use App\Ashby\Engine\AshbyEngine;
+use App\Ashby\Game\Decisions;
 use App\Ashby\Game\PlayState;
 use App\Ashby\Game\ReferenceTeams;
 use App\Ashby\Game\Seats;
@@ -195,7 +196,11 @@ final class BoardView
                 return null;
             }
             $replay = $this->state->replay($team);
-            $out[] = ['id' => $team->id, 'name' => $team->name, 'futures' => array_map(fn (array $f): float => $f['overall'], $replay['futures']), 'judgment' => $replay['judgment']];
+            $decisions = [];
+            foreach (TeamYear::query()->where('team_id', $team->id)->whereNotNull('confirmed_at')->orderBy('year')->get() as $row) {
+                $decisions[$row->year] = Decisions::lines((array) $row->cards, $this->content->file('cards'), (array) $this->content->file('replay')['decisions']);
+            }
+            $out[] = ['id' => $team->id, 'name' => $team->name, 'futures' => array_map(fn (array $f): float => $f['overall'], $replay['futures']), 'judgment' => $replay['judgment'], 'decisions' => $decisions];
         }
         $reference = [];
         foreach (ReferenceTeams::NAMES as $name) {

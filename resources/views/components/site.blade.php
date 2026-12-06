@@ -45,6 +45,30 @@
         @php($askTeam = request()->route('team'))
         <livewire:ashby.ask-panel :section-id="$barSection" :page="match ($askRoute) { 'faculty.setup' => 'setup', 'faculty.board' => 'run', 'faculty.after' => 'after', 'faculty.replay' => 'replay', 'faculty.team' => 'team', default => 'start' }" :team-id="$askTeam instanceof \App\Models\Team ? $askTeam->id : null" />
     @endif
+    <div x-data="{ on: false }" x-on:ashby-offline.window="on = $event.detail" x-show="on" x-cloak data-test="reconnecting"
+        class="soft fixed right-3 bottom-3 rounded border border-[#e3e6ea] bg-white px-3 py-1.5 text-[13px] shadow">{{ $common['reconnecting'] }}</div>
     @livewireScripts
+    <script>
+        // A background refresh that fails keeps the page as it is and tries again on the next beat.
+        // The full-screen error stays for something the person clicked.
+        document.addEventListener('livewire:init', () => {
+            window.Livewire.interceptRequest(({ request, onError, onFailure, onSuccess }) => {
+                let background = false;
+                try {
+                    const body = JSON.parse(request.options.body);
+                    background = (body.components || []).every((c) => (c.calls || []).every((k) => k.method === '$refresh'));
+                } catch (e) { background = false; }
+                const tell = (on) => window.dispatchEvent(new CustomEvent('ashby-offline', { detail: on }));
+                onSuccess(() => tell(false));
+                onFailure(() => { if (background) tell(true); });
+                onError(({ response, preventDefault }) => {
+                    if (background && [419, 500, 502, 503, 504].includes(response.status)) {
+                        preventDefault();
+                        tell(true);
+                    }
+                });
+            });
+        });
+    </script>
 </body>
 </html>

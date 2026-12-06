@@ -34,6 +34,7 @@
         "open_button": "Open {year}",
         "close_button": "Close {year}",
         "close_note": "Closing confirms every team that hasn't confirmed, with the cards it has saved.",
+        "closed_note": "{year} is closed and every team's result is final. To let one team change its latest year, open its row below.",
         "open_note": "Teams move to {year} as soon as their CHRO confirms the year before.",
         "need_future": "Choose the future first."
     },
@@ -258,7 +259,9 @@
     "roster": {
         "title": "People and teams",
         "lead": "Add people by email, or share the join link. Teams of four work best; three to five is fine.",
-        "counts": "{participants} in the class, {placed} on teams, {teams} teams.",
+        "counts": "{participants} in the class, {placed} on teams, {teams}.",
+        "teams_one": "1 team",
+        "teams_many": "{count} teams",
         "add": {
             "title": "Add people",
             "hint": "One per line: an email, \"Name <email>\", or \"name, email\". A spreadsheet's rows work too.",
@@ -299,6 +302,9 @@
             "off_team": "Off every team",
             "reset": "New password",
             "remove": "Take off the class",
+            "remove_ask": "Take {name} off the class? Their sign-in and their team's record stay.",
+            "remove_yes": "Yes, take off",
+            "remove_no": "Keep",
             "unplaced": "Not on a team"
         },
         "instructors": "Instructors",
@@ -565,7 +571,7 @@
             ],
             "replay": [
                 "Which team's judgment is the strongest, and why?",
-                "Which team did worst under one future and best under another?",
+                "Which team came last in one future but first in another?",
                 "How do the teams compare with the reference teams?"
             ],
             "team": [
@@ -573,6 +579,105 @@
                 "Where did this team's profit and trust come from?",
                 "What should I ask this team?"
             ]
+        }
+    },
+    "page_help": {
+        "label": "Help on this page",
+        "close": "Close help",
+        "parts": {
+            "purpose": "What this page is for",
+            "buttons": "What the buttons do",
+            "check": "Check before you move on"
+        },
+        "pages": {
+            "start": {
+                "purpose": "It shows where your class stands and the one thing that needs you now.",
+                "buttons": [
+                    "Go takes you to the page that needs you.",
+                    "Open my rehearsal gives you a team of one, so you can play the whole sim yourself.",
+                    "Start my rehearsal over clears what your rehearsal saved."
+                ],
+                "check": [
+                    "The class has a future chosen before you open 2027.",
+                    "Everyone is on a team."
+                ]
+            },
+            "setup": {
+                "purpose": "It sets up the class before the first year opens: the future, the calendar and the AI switches.",
+                "buttons": [
+                    "Use this future picks the future for the class.",
+                    "Draw one at random picks one for you.",
+                    "Fill the calendar sets every opening time from the first one, and Save the calendar keeps your changes.",
+                    "Each AI switch turns one AI feature on or off for this class."
+                ],
+                "check": [
+                    "The future is fixed once a team confirms a year, so choose it now.",
+                    "The calendar matches your class times."
+                ]
+            },
+            "run": {
+                "purpose": "It opens and closes each year and shows where every team is in it.",
+                "buttons": [
+                    "Open a year lets teams start it. Teams move on as soon as their CHRO confirms the year before.",
+                    "Close a year confirms every team that hasn't, with the cards it has saved.",
+                    "A team's name opens its row: its seats, cards, moment, paragraph and the threads coming back.",
+                    "Let them change a year clears one team's latest confirm so its CHRO can change it."
+                ],
+                "check": [
+                    "Every team has confirmed, or you are ready to close for the ones that haven't."
+                ]
+            },
+            "after": {
+                "purpose": "It shows how the class chose, the class reading, your marks for the paragraphs and the threads coming back.",
+                "buttons": [
+                    "The tabs switch between the parts of the page.",
+                    "Save the mark keeps your score, adjustment and note for one paragraph.",
+                    "Draft a mark suggests a score with its reasons. You decide the mark."
+                ],
+                "check": [
+                    "Every paragraph that has been written has a mark, if you are marking them."
+                ]
+            },
+            "replay": {
+                "purpose": "It holds every team's decisions to 2035 in all three futures, and shows each team's judgment.",
+                "buttons": [
+                    "Write the debrief note drafts a note for you to use in the debrief. Write it again makes a new one."
+                ],
+                "check": [
+                    "Every team has confirmed the last year, or the replay stays closed."
+                ]
+            },
+            "roster": {
+                "purpose": "It adds people, puts them on teams and gives them seats.",
+                "buttons": [
+                    "Add reads a pasted list, one person per line.",
+                    "Make a join link gives people a link to sign themselves up.",
+                    "Put everyone not on a team onto teams forms teams of four.",
+                    "The seat tick boxes say who holds which seat. One person can hold several.",
+                    "Pause, Not paid, New password and Take off the class change one person. Taking someone off asks you first."
+                ],
+                "check": [
+                    "Every team has a Chief HR Officer, since only that seat confirms the year."
+                ]
+            },
+            "classes": {
+                "purpose": "It lists your classes. Pick one to run it.",
+                "buttons": [
+                    "A class name opens that class.",
+                    "The sample class shows what participants see, played by the four reference teams."
+                ],
+                "check": ["You are in the class you mean to run."]
+            },
+            "admin": {
+                "purpose": "It makes instructor logins and classes, and says who teaches each class.",
+                "buttons": [
+                    "Make the login creates an instructor and shows the password once.",
+                    "Make the class sets its length, format, lead instructor and time zone."
+                ],
+                "check": [
+                    "Copy each new password before you leave the page. It shows once."
+                ]
+            }
         }
     }
 }
