@@ -12,6 +12,9 @@ final class Cards
 
     public const MODES = ['people', 'assist', 'draft_check', 'alone'];
 
+    /** The two workflows a guided first year sets in 2027 (PA-7): one quick to check, one that can't be checked without redoing it. */
+    public const GUIDED = ['audit_testing', 'advisory_research'];
+
     /** The usual graduate intake in client work, as Maya counts it. */
     public const USUAL_OFFERS = 230;
 

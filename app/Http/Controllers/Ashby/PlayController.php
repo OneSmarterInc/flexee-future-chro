@@ -208,6 +208,8 @@ class PlayController extends Controller
             'checkingUsed' => $row->checking_used,
             'cards' => $row->cards ?? Cards::defaults(),
             'forecast' => $row->forecast ?? Forecast::START,
+            'guided' => $team->section->guided && $year === PlayState::FIRST_YEAR_GUIDED,
+            'primer' => $team->section->guided && $year === PlayState::FIRST_YEAR_GUIDED ? $years['primer'] : null,
             'futureNames' => (array) $this->content->file('replay')['futures'],
             'moment' => $row->moment,
             'paragraph' => $row->paragraph,

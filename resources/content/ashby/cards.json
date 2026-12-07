@@ -63,7 +63,8 @@
             ["light", "Samples only"]
         ],
         "checking_label": "Spend on checking capacity",
-        "checking_hint": "Reviewer training and checking tools: $2.5 million a year, cutting checking time by up to 30% over two years."
+        "checking_hint": "Reviewer training and checking tools: $2.5 million a year, cutting checking time by up to 30% over two years.",
+        "guided_note": "This year you set two kinds of work: audit testing, which is quick to check, and advisory research, which can't be checked without doing it again. The other six stay with people. All eight open in 2028."
     },
     "learning": {
         "title": "Head of Learning: how people learn alongside AI",

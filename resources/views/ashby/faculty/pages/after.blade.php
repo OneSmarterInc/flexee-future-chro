@@ -37,6 +37,10 @@
             @php $M = $F['marks']; $withParagraph = array_values(array_filter($teams, fn ($r) => trim((string) $r['paragraph']) !== '')); @endphp
             <h2 class="mt-7 mb-2 text-xl font-bold">{{ $t($M['title'], ['year' => $year]) }}</h2>
             <p class="soft mb-3 text-[13px]">{{ $M['lead'] }}</p>
+            <div class="card mb-3 text-[14px]" data-test="rubric">
+                <p class="mb-1 font-bold">{{ $M['rubric_title'] }}</p>
+                <ul class="list-disc pl-5">@foreach ($M['rubric'] as $r)<li>{{ $r }}</li>@endforeach</ul>
+            </div>
             @forelse ($withParagraph as $r)
                 @php $w = $r['writing']; @endphp
                 <form method="POST" action="{{ $base }}/teams/{{ $r['id'] }}/years/{{ $year }}/mark" class="card mb-3" data-test="mark-{{ $r['id'] }}"

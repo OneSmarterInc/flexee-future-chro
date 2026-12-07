@@ -51,6 +51,14 @@
         "hash": "25b1a486b2773f9d1a51eeb3d2c9c76b",
         "changed": "2026-12-06"
     },
+    "grading": {
+        "hash": "a877543b004cf25263c40fa8ad3f87f0",
+        "changed": "2026-12-07"
+    },
+    "debrief": {
+        "hash": "7c8a8491941b862f0c5a2fbe0d1e11a5",
+        "changed": "2026-12-07"
+    },
     "bell-search": {
         "hash": "2731f3ff8c3c6cb6fb7f9787e2164c13",
         "changed": "2026-12-06"
@@ -92,8 +100,8 @@
         "changed": "2026-12-07"
     },
     "teach-2031": {
-        "hash": "66d0b0bd9b00d57e304c681a729c3bfd",
-        "changed": "2026-12-05"
+        "hash": "cfe2827a4256367584a0bf401d79aa6a",
+        "changed": "2026-12-07"
     },
     "teach-2032": {
         "hash": "33a9704818ba1305012b2a5016a67fad",

@@ -25,6 +25,8 @@ C, L, F = load()
 W, M, T = load_work()
 data = {"C": C, "L": L, "F": {f"{k[0]}|{k[1]}": v for k, v in F.items()}, "W": W, "M": M, "T": {str(k): v for k, v in T.items()}}
 files[os.path.join(HERE, "..", "design", "prototype", "data.json")] = json.dumps(data)
+from assumptions import sheet  # noqa: E402
+files[os.path.join(HERE, "fixtures", "assumptions.json")] = json.dumps(sheet(), indent=1, sort_keys=True)
 
 stale = []
 for path, text in files.items():

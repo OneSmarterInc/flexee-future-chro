@@ -18,6 +18,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property string|null $join_code
  * @property int|null $capacity Most participants the class takes; null for no limit.
  * @property bool $auto_run Whether the calendar opens and closes years on its own.
+ * @property bool $guided Whether 2027 is the guided first year for MBA classes (PA-7).
  * @property list<string>|null $ai_off AI features the instructor has turned off for this class.
  * @property string|null $debrief
  * @property string|null $debrief_note
@@ -27,7 +28,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property int $open_through Last decision year the instructor has opened; 2026 means none.
  * @property int $closed_through Last decision year the instructor has closed; 2026 means none.
  */
-#[Fillable(['name', 'format', 'length', 'future', 'future_drawn', 'timezone', 'join_code', 'capacity', 'auto_run', 'ai_off', 'debrief', 'debrief_note', 'open_through', 'closed_through'])]
+#[Fillable(['name', 'format', 'length', 'future', 'future_drawn', 'timezone', 'join_code', 'capacity', 'auto_run', 'guided', 'ai_off', 'debrief', 'debrief_note', 'open_through', 'closed_through'])]
 class Section extends Model
 {
     /**
@@ -122,6 +123,6 @@ class Section extends Model
 
     protected function casts(): array
     {
-        return ['open_through' => 'integer', 'closed_through' => 'integer', 'future_drawn' => 'boolean', 'capacity' => 'integer', 'auto_run' => 'boolean', 'ai_off' => 'array'];
+        return ['open_through' => 'integer', 'closed_through' => 'integer', 'future_drawn' => 'boolean', 'capacity' => 'integer', 'auto_run' => 'boolean', 'guided' => 'boolean', 'ai_off' => 'array'];
     }
 }

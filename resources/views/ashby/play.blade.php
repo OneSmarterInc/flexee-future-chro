@@ -101,6 +101,12 @@
         @endif
         @if ($step === 0)
             {{-- 1. The year in brief --}}
+            @if ($primer)
+                <div class="card mb-4" data-test="primer">
+                    <h2 class="mt-0">{{ $primer['title'] }}</h2>
+                    @foreach ($primer['lines'] as $line)<p>{{ $line }}</p>@endforeach
+                </div>
+            @endif
             <h1>{{ $words['brief']['title'] }}</h1>
             @if ($yearMinutes)
                 <p class="soft">{{ $t($C['brief_time'], ['minutes' => $yearMinutes]) }}</p>
@@ -212,11 +218,18 @@
                     </div>
                     <h2>{{ $K['governance']['title'] }}</h2>
                     <p class="soft">{{ $K['governance']['hint'] }}</p>
+                    @if ($guided)
+                        <p data-test="guided-note">{{ $K['governance']['guided_note'] }}</p>
+                    @endif
                     <div class="overflow-x-auto">
                         <table class="play-table">
                             <thead><tr>@foreach ($K['governance']['columns'] as $c)<th>{{ $c }}</th>@endforeach</tr></thead>
                             <tbody>
                                 @foreach ($K['governance']['workflows'] as $w)
+                                    @if ($guided && ! in_array($w[0], \App\Ashby\Game\Cards::GUIDED, true))
+                                        <input type="hidden" name="workflows[{{ $w[0] }}]" value="{{ $cards['workflows'][$w[0]] ?? 'people' }}">
+                                        @continue
+                                    @endif
                                     <tr>
                                         <td><b>{{ $w[1] }}</b><br><small class="soft">{{ $w[2] }}</small></td>
                                         <td>{{ $w[3] }}</td>

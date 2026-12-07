@@ -386,6 +386,77 @@
             ]
         },
         {
+            "id": "grading",
+            "title": "Grading a graduate class",
+            "for": "instructor",
+            "covers": [],
+            "body": [
+                "For an MBA or EMBA grade, use the team paragraph with the rubric below, two short individual memos and a peer evaluation. The simulation's own results stay separate from the grade.",
+                {
+                    "title": "The paragraph rubric (out of ten)",
+                    "list": [
+                        "Uses the evidence (up to two and a half): it cites the signals, what people said in the meeting, the plan check or last year's results.",
+                        "Names the trade-off (up to two and a half): it says what the team gave up to get what it chose.",
+                        "States a belief about the future (up to two and a half): it says which future the team now thinks is more likely, and why.",
+                        "Says what would change its mind (up to two and a half): it names a sign the team will watch for next year."
+                    ]
+                },
+                {
+                    "title": "Two individual memos",
+                    "list": [
+                        "After 2030, one page in your own seat: what your seat's card did to the firm so far, and one thing you'd change.",
+                        "After 2034, one page for EMBA classes on your own organization: draw its path from entry level to leader, mark where AI is taking entry work, and name the year the gap would show. MBA classes write the same memo for Ashby Calder.",
+                        "Collect the memos in your own course site. They are not in the simulation."
+                    ]
+                },
+                {
+                    "title": "Peer evaluation",
+                    "list": [
+                        "At the end, each person rates each teammate from one to five on preparation, contribution to the meeting and to the paragraph, and gives one sentence.",
+                        "Use it to adjust individual marks, up or down, within the team's mark."
+                    ]
+                },
+                {
+                    "title": "Scores you can add",
+                    "list": [
+                        "Forecast score: in the results file. Zero is best and two is worst; even odds every year score about two thirds.",
+                        "Judgment and largest shortfall: in the results file. Use them for discussion rather than for marks, since the future was drawn by chance."
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "debrief",
+            "title": "Running the debrief",
+            "for": "instructor",
+            "covers": [],
+            "body": [
+                "Hold two debriefs: a short one after 2031, when the shortage of senior people shows, and the full one after the replay.",
+                {
+                    "title": "Mid-point debrief after 2031 (about fifteen minutes)",
+                    "list": [
+                        "Ask each team: what did you decide about graduates in 2027, and what does your senior bench look like now?",
+                        "Put two teams' 2031 results side by side, one that kept hiring and one that cut.",
+                        "Ask: which signal so far have you trusted most, and why?"
+                    ]
+                },
+                {
+                    "title": "The full debrief: three parts",
+                    "list": [
+                        "What happened (ten minutes): each team says in one sentence how it feels about its result. Then show the replay for the class.",
+                        "Why it happened (twenty-five minutes): compare judgment, largest shortfall and forecast score across teams. Ask where luck helped and where judgment did. Use the paragraphs: what did teams believe, and when?",
+                        "What you'd do at work (fifteen minutes): each person names one decision in their own organization that pays now and costs later. EMBA classes share the memo from after 2034."
+                    ]
+                },
+                {
+                    "title": "Share at the end",
+                    "list": [
+                        "The numbers behind the results, on the Replay page. Show it only after the replay. It shows which assumptions move the results most, and that a change of a fifth in some of them would change which team does best."
+                    ]
+                }
+            ]
+        },
+        {
             "id": "bell-search",
             "title": "The bell and the search",
             "for": "instructor",
@@ -605,6 +676,7 @@
                 "In the future where AI helped people, the reference teams' profit in 2031: builder {profit_builder_2031}, middle path {profit_middle_2031}, cutter {profit_cutter_2031}, waiter {profit_waiter_2031}.",
                 "Ask: Who runs Helen's engagements in three years?",
                 "Watch for: The pipeline figure against the 2027 offers.",
+                "Hold the mid-point debrief now: see Running the debrief.",
                 "Time: about {year_minutes} minutes in a workshop; one week in a term. Our expectation, not yet measured."
             ]
         },

@@ -1257,5 +1257,15 @@
                 "The outage is behind you, and this year the vendor changed its terms. The graduates you hired, or didn't, in 2027 are now the senior associates you have."
             ]
         }
+    },
+    "primer": {
+        "title": "Before you start: how a firm like Ashby Calder grows its people",
+        "lines": [
+            "Ashby Calder sells the hours of skilled people. Graduates join as analysts, become senior associates in about three years, managers in about six, and a few become partners after ten or more.",
+            "People learn mostly by doing the routine work under someone who checks it and explains what's wrong. The routine work is the training.",
+            "So the firm's future experts are being made right now, in the work its analysts do this year.",
+            "AI can now do part of that routine work. That saves money this year. It may also remove the work people learn from, and that cost arrives years later.",
+            "Your job is to decide how the firm uses AI and still grows the people it will need."
+        ]
     }
 }
