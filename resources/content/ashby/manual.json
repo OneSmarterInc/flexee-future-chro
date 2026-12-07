@@ -211,6 +211,7 @@
                     "list": [
                         "Your overall result in each future. It mixes profit, the senior bench and trust.",
                         "Your judgment: your worst result of the three.",
+                        "Your largest shortfall: how far below the best result in any future you fell.",
                         "Four other teams' judgments, played by the same rules, so you can see where yours sits.",
                         "Your decisions, year by year, in plain lines."
                     ]

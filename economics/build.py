@@ -9,7 +9,7 @@ CHECK = "--check" in sys.argv
 
 subprocess.run([sys.executable, os.path.join(HERE, "make_teams.py")], check=True, cwd=HERE,
                stdout=subprocess.DEVNULL) if not CHECK else None
-from model import simulate, summary, judgment, team, FUTURES, load, load_work  # noqa: E402
+from model import simulate, summary, judgment, regret, team, FUTURES, load, load_work  # noqa: E402
 from validate import checks  # noqa: E402
 
 if not all(ok for _, ok, _ in checks):
@@ -18,7 +18,7 @@ if not all(ok for _, ok, _ in checks):
 files = {}
 for n in ("builder", "middle", "cutter", "waiter"):
     t = team(n)
-    out = {"team": n, "judgment": judgment(t)[0],
+    out = {"team": n, "judgment": judgment(t)[0], "regret": regret(t)[0],
            "futures": {f: {"rows": simulate(t, f), "summary": summary(simulate(t, f))} for f in FUTURES}}
     files[os.path.join(HERE, "fixtures", n + ".json")] = json.dumps(out, indent=1, sort_keys=True)
 C, L, F = load()

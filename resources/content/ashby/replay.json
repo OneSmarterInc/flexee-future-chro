@@ -12,7 +12,8 @@
         "Profit 2027–2035",
         "Pipeline 2035",
         "Trust 2035",
-        "Overall"
+        "Overall",
+        "Short of the best"
     ],
     "overall_note": "Overall: financial results 40%, capability (pipeline and work delivered) 35%, trust 25%.",
     "judgment_title": "Your judgment: {value}",
@@ -47,5 +48,8 @@
     "none_written": "(none written)",
     "copy": "Copy our paragraphs",
     "copied": "Copied.",
-    "copy_failed": "Select the text and copy it."
+    "copy_failed": "Select the text and copy it.",
+    "regret_title": "Your largest shortfall: {value}",
+    "regret_body": "This is a second way to judge a plan. In each future, take the best result any team reached, and see how far short of it you fell. Your shortfall is the largest of the three. The first way asks how bad your worst result was. This way asks how much you gave up by not knowing the future (decision theorists call it regret).",
+    "regret_note": "Largest shortfall of the four other teams: {list}."
 }

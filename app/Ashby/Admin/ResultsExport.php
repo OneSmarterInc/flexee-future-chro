@@ -55,7 +55,7 @@ final class ResultsExport
     /** @return list<list<string|int|float>> */
     public function gradebook(Section $section): array
     {
-        $rows = [['Name', 'Email', 'Team', 'Seat', 'Access', 'Paid', 'Years confirmed', 'Paragraphs written', 'Paragraphs marked', 'Writing mark (0 to 10)', 'Overall in this future', 'Judgment (worst of three futures)']];
+        $rows = [['Name', 'Email', 'Team', 'Seat', 'Access', 'Paid', 'Years confirmed', 'Paragraphs written', 'Paragraphs marked', 'Writing mark (0 to 10)', 'Overall in this future', 'Judgment (worst of three futures)', 'Largest shortfall (regret)']];
         $seats = (array) $this->content->file('common')['seats'];
         $replays = [];
         foreach ($section->enrolments()->with('user')->get()->sortBy(fn (Enrolment $e) => $e->user->name) as $enrolment) {
@@ -74,6 +74,7 @@ final class ResultsExport
                 $marks->count(), $marks->isEmpty() ? '' : round((float) $marks->avg(), 1),
                 $replay === null ? '' : round($replay['futures'][(string) $section->future]['overall'], 1),
                 $replay === null ? '' : round($replay['judgment'], 1),
+                $replay === null ? '' : round($replay['regret'], 1),
             ];
         }
 

@@ -180,6 +180,21 @@ Vikram decides; Claude recommends. Each decision has lettered options and Claude
   - **After both:** a one-page "what each week involves" for graduate students, with the work and the team time in each week, built from `06-week-by-week.md`.
   - **Vikram, 6 Dec 2026: "go".** Every pick above stands, and the one-page takes option 1: each week gets a team-work block (read the year, hold the meeting, argue the cards, write the paragraph together) and a graded written part, at about three to four hours a week for a team, labelled "Our expectation, not yet measured". Option 2 was to describe the work as it is today with no added load.
 
+## Answered 7 Dec 2026 (pedagogy audit for MBA and EMBA use; Vikram: "go - lets fix")
+
+The audit is `claude/future-chro-pedagogy-audit.md` in the project. It found that one reference strategy won in every future and that the judgment score measured the futures as much as the team. Vikram answered "go", so every pick in bold stands.
+
+- **PA-1. Fix the dominant strategy?** (a) recalibrate the fast-AI future so the cutter leads on profit there and the builder still has the best worst case; (b) leave it and say in the debrief that people-first wins; (c) add a fourth future. **Pick (a).** As built: AI capability in the rapid future rises 5% from 2029 (`economics/data/futures.csv`). Over 2027 to 2035 in that future the cutter now earns $618M against the builder's $549M; the builder's judgment is 67.2 and still the best. New check: the cutter earns the most of the four in the rapid future.
+- **PA-2. How to score judgment?** (a) keep the worst result; **(b) show the worst result and the largest shortfall from the best in any future (regret), and teach both;** (c) regret only. **Pick (b).** As built: the best in a future is the best reference team's overall result there (or the team's own, if higher). The replay, the faculty replay, Ask Claude, the debrief note and the results CSV carry it. New check: the builder has the smallest regret.
+- **PA-3. Make the AI plan sound in some years?** **(a) sound in two of eight years (2030 and 2033);** (b) one year; (c) always flawed. **Pick (a).** A review doc comes before the build.
+- **PA-4. A yearly forecast?** **(a) odds on the three futures each year, scored at the replay (Brier score);** (b) unscored; (c) none. **Pick (a).** A review doc comes before the build.
+- **PA-5. Graduate assessment pack?** **(a) a four-part paragraph rubric, two individual memos (after 2030 and 2034) and a peer evaluation;** (b) rubric only. **Pick (a).**
+- **PA-6. Debrief?** **(a) a mid-point debrief after 2031 and a three-phase debrief guide;** (b) guide only. **Pick (a).**
+- **PA-7. MBA guided first year?** **(a) yes, a course-variant switch: two workflows in 2027, all eight from 2028, with a primer;** (b) primer only. **Pick (a).**
+- **PA-8. Assumptions sheet at the replay?** **(a) yes, instructor-only until the replay;** (b) no. **Pick (a).**
+- **PA-9. Positioning.** **(a) executive education and EMBA first, MBA elective second, and pitch for the MBA core Leadership and Ethics gap, not Organizational Behavior;** (b) keep the current pitch. **Pick (a).**
+- **Vikram, 7 Dec 2026: "go - lets fix".**
+
 ## Open
 
 Nothing open.

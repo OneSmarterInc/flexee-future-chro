@@ -432,6 +432,24 @@ final class AshbyEngine
     }
 
     /**
+     * How far a team falls short of the best result in each future, and its regret: the largest shortfall (PA-2).
+     * The best in a future is the better of the reference best there and the team's own result.
+     *
+     * @param  array<string, float>  $overall  the team's overall result by future
+     * @param  array<string, float>  $best  the reference teams' best overall result by future
+     * @return array{regret: float, shortfall: array<string, float>}
+     */
+    public function regret(array $overall, array $best): array
+    {
+        $shortfall = [];
+        foreach ($overall as $future => $value) {
+            $shortfall[$future] = max($best[$future] ?? $value, $value) - $value;
+        }
+
+        return ['regret' => $shortfall === [] ? 0.0 : max($shortfall), 'shortfall' => $shortfall];
+    }
+
+    /**
      * AI share of each level's work, the parts of it by way of working, the checking weight by way of working,
      * and error risk, for one family. Task types follow verification economics.
      *

@@ -160,7 +160,7 @@ final class PlayState
     /**
      * The team's decisions held to 2035 in all three futures, with each overall result and the judgment.
      *
-     * @return array{futures: array<string, array{cum_profit_m: float, end_bench: float, end_trust: float, overall: float}>, judgment: float, reference: array<string, float>}
+     * @return array{futures: array<string, array{cum_profit_m: float, end_bench: float, end_trust: float, overall: float}>, judgment: float, reference: array<string, float>, regret: float, shortfall: array<string, float>, reference_regret: array<string, float>}
      */
     public function replay(Team $team): array
     {
@@ -171,13 +171,23 @@ final class PlayState
             $futures[$future] = ['cum_profit_m' => $s['cum_profit_m'], 'end_bench' => $s['end_bench'], 'end_trust' => $s['end_trust'], 'overall' => $s['overall']];
         }
         $reference = [];
+        $referenceOverall = [];
         foreach (['builder', 'waiter', 'middle', 'cutter'] as $name) {
             $json = file_get_contents(base_path('economics/teams/'.$name.'.json'));
             /** @var array<string, array<string, mixed>> $teamDecisions */
             $teamDecisions = json_decode((string) $json, true, flags: JSON_THROW_ON_ERROR);
-            $reference[$name] = $this->engine->judgment($teamDecisions)['judgment'];
+            $j = $this->engine->judgment($teamDecisions);
+            $reference[$name] = $j['judgment'];
+            $referenceOverall[$name] = $j['overall'];
         }
+        $best = [];
+        foreach (ModelData::FUTURES as $future) {
+            $best[$future] = max(array_map(fn (array $o): float => $o[$future], $referenceOverall));
+        }
+        $own = $this->engine->regret(array_map(fn (array $f): float => $f['overall'], $futures), $best);
+        $referenceRegret = array_map(fn (array $o): float => $this->engine->regret($o, $best)['regret'], $referenceOverall);
 
-        return ['futures' => $futures, 'judgment' => min(array_column($futures, 'overall')), 'reference' => $reference];
+        return ['futures' => $futures, 'judgment' => min(array_column($futures, 'overall')), 'reference' => $reference,
+            'regret' => $own['regret'], 'shortfall' => $own['shortfall'], 'reference_regret' => $referenceRegret];
     }
 }

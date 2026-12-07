@@ -334,7 +334,7 @@ final class Ask
                     $last[] = $name;
                 }
             }
-            $lines[] = $t['name'].': '.implode(', ', $parts).'; judgment '.number_format((float) $t['judgment'], 1);
+            $lines[] = $t['name'].': '.implode(', ', $parts).'; judgment '.number_format((float) $t['judgment'], 1).'; largest shortfall '.number_format((float) $t['regret'], 1);
             if ($first !== [] && $last !== []) {
                 $swing[] = $t['name'].' (first when '.implode(' and ', $first).', last when '.implode(' and ', $last).')';
             }

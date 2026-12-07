@@ -38,6 +38,13 @@ check("There is no single winning strategy: the best team differs between future
 J = {n: judgment(T[n])[0] for n in T}
 check("Judgment: the builder has the best worst case across the three futures", max(J, key=J.get) == "builder",
       ", ".join(f"{n} {v:.1f}" for n, v in J.items()))
+check("In the fast-AI future cutting pays best in money: over nine years the cutter earns the most of the four (rapid, PA-1)",
+      max(T, key=lambda n: S[(n, "rapid")]["cum_profit_m"]) == "cutter",
+      ", ".join(f"{n} ${S[(n, 'rapid')]['cum_profit_m']:.0f}M" for n in T))
+from model import regret
+RG = {n: regret(T[n])[0] for n in T}
+check("Regret: the builder falls least short of the best in any future (PA-2)", min(RG, key=RG.get) == "builder",
+      ", ".join(f"{n} {v:.1f}" for n, v in RG.items()))
 def outage_hit(n, f):
     rows = R[(n, f)]
     return 1 - yr(rows, 2030)["met_demand"] / yr(rows, 2029)["met_demand"]
