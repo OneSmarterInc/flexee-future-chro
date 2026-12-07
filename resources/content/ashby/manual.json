@@ -80,7 +80,7 @@
                     "title": "Checking the plan",
                     "list": [
                         "Up to {checking_minutes} of your minutes ({short_checking} in the shorter years) can go on checking the plan the firm's AI tool wrote.",
-                        "Each plan has a flaw you can find.",
+                        "Some years the plan is wrong in a way that matters. Some years it's sound. Checking costs minutes either way.",
                         "Checking takes time from talking, so your team chooses how to split its minutes."
                     ]
                 }
@@ -591,6 +591,7 @@
                 "In the future where AI helped people, the reference teams' profit in 2030: builder {profit_builder_2030}, middle path {profit_middle_2030}, cutter {profit_cutter_2030}, waiter {profit_waiter_2030}.",
                 "Ask: Which of your workflows could still run without AI this spring?",
                 "Watch for: How far the outage spread for teams with AI working alone.",
+                "Watch for: Teams that spend their minutes checking a plan that is sound this year. Ask what told them it was worth checking.",
                 "Time: about {year_minutes} minutes in a workshop; one week in a term. Our expectation, not yet measured."
             ]
         },
@@ -630,6 +631,7 @@
                 "In the future where AI helped people, the reference teams' profit in 2033: builder {profit_builder_2033}, middle path {profit_middle_2033}, cutter {profit_cutter_2033}, waiter {profit_waiter_2033}.",
                 "Ask: What evidence would have made you change direction, and did it arrive?",
                 "Watch for: In the future where AI moved fast, teams near the verification wall.",
+                "Watch for: Teams that spend their minutes checking a plan that is sound this year. Ask what told them it was worth checking.",
                 "Time: about {year_minutes} minutes in a workshop; one week in a term. Our expectation, not yet measured."
             ]
         },

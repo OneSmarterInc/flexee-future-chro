@@ -21,6 +21,7 @@
                                 @endforeach
                                 <td class="n"><b>{{ number_format((float) $r['judgment'], 1) }}</b></td>
                                 <td class="n">{{ number_format((float) $r['regret'], 1) }}</td>
+                                <td class="n">{{ $r['forecast'] === null ? '—' : number_format((float) $r['forecast'], 2) }}</td>
                             </tr>
                         @endforeach
                     </tbody>

@@ -14,6 +14,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property int $team_id
  * @property int $year
  * @property array<string, mixed>|null $cards
+ * @property array<string, int>|null $forecast
  * @property int $minutes_used
  * @property int $checking_used
  * @property list<string>|null $checks
@@ -30,7 +31,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property CarbonImmutable|null $confirmed_at
  * @property int|null $confirmed_by
  */
-#[Fillable(['team_id', 'year', 'cards', 'minutes_used', 'checking_used', 'checks', 'revealed', 'moment', 'paragraph', 'feedback', 'feedback_note', 'writing_score', 'writing_adjustment', 'writing_note', 'writing_draft', 'writing_draft_note', 'confirmed_at', 'confirmed_by'])]
+#[Fillable(['team_id', 'year', 'cards', 'forecast', 'minutes_used', 'checking_used', 'checks', 'revealed', 'moment', 'paragraph', 'feedback', 'feedback_note', 'writing_score', 'writing_adjustment', 'writing_note', 'writing_draft', 'writing_draft_note', 'confirmed_at', 'confirmed_by'])]
 class TeamYear extends Model
 {
     /** @return BelongsTo<Team, $this> */
@@ -50,6 +51,7 @@ class TeamYear extends Model
         return [
             'year' => 'integer',
             'cards' => 'array',
+            'forecast' => 'array',
             'minutes_used' => 'integer',
             'checking_used' => 'integer',
             'checks' => 'array',

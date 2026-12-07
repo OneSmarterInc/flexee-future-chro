@@ -83,7 +83,8 @@
             "stay": "Kept her two years",
             "capture": "Capture project"
         },
-        "none": "Nothing to show yet. This fills in once a team confirms {year}."
+        "none": "Nothing to show yet. This fills in once a team confirms {year}.",
+        "odds": "Average odds on the three futures"
     },
     "threads": {
         "title": "Threads coming back",
@@ -173,14 +174,15 @@
     },
     "replay": {
         "title": "The replay",
-        "lead": "Each team's decisions held to 2035 in all three futures. Judgment is the worst overall result. Largest shortfall is how far below the best result in any future a team fell (regret).",
+        "lead": "Each team's decisions held to 2035 in all three futures. Judgment is the worst overall result. Largest shortfall is how far below the best result in any future a team fell (regret). Forecast score is how well a team's yearly odds matched the future that happened (0 best, 2 worst; even odds score 0.67).",
         "columns": [
             "Team",
             "AI moved fast",
             "AI helped people",
             "AI was held back",
             "Judgment",
-            "Largest shortfall"
+            "Largest shortfall",
+            "Forecast score"
         ],
         "reference": "Reference teams",
         "waiting": "The replay shows once every team has confirmed {year}.",

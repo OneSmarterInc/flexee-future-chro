@@ -3,7 +3,7 @@
         "2027": {
             "title": "Welcome to Ashby Calder, January 2027",
             "paragraphs": [
-                "You're the people leadership team of Ashby Calder, an audit, tax and advisory firm with 2,006 people. Last year the firm earned $389\u00a0million in fees and kept about $98\u00a0million as profit, a margin of 25%.",
+                "You're the people leadership team of Ashby Calder, an audit, tax and advisory firm with 2,006 people. Last year the firm earned $389 million in fees and kept about $98 million as profit, a margin of 25%.",
                 "Here's what's changed. AI tools can now draft working papers, reconcile accounts and summarize contracts. Your CIO's tests say they can do about a quarter of an analyst's work today, at well under half the cost. Every big competitor is trying them.",
                 "Here's what nobody knows: how fast these tools will get better, how often they'll get things wrong, and what the law will say about it."
             ],
@@ -172,7 +172,7 @@
                 ]
             },
             "claire": {
-                "opens": "If AI does a quarter of analyst work, that's $11\u00a0million a year in analyst salaries. I'd like to know why we wouldn't take it. Our planning tool wrote a full plan, too. It's on the right.",
+                "opens": "If AI does a quarter of analyst work, that's $11 million a year in analyst salaries. I'd like to know why we wouldn't take it. Our planning tool wrote a full plan, too. It's on the right.",
                 "says": [
                     "The plan came from our AI planning tool. I haven't checked it line by line.",
                     "Competitors are telling analysts they'll cut graduate hiring.",
@@ -190,7 +190,7 @@
                             "licen",
                             "pay for"
                         ],
-                        "says": "Fair question. The plan counts salaries only. The AI itself costs about $8.4\u00a0million a year, so before anyone checks anything we're nearer $10\u00a0million."
+                        "says": "Fair question. The plan counts salaries only. The AI itself costs about $8.4 million a year, so before anyone checks anything we're nearer $10 million."
                     },
                     {
                         "id": "pilot",
@@ -687,7 +687,7 @@
                             "hole",
                             "cost"
                         ],
-                        "says": "Clients have asked for discounts worth about $2\u00a0million, and I've agreed to none yet. I want your view on which clients we can't afford to lose."
+                        "says": "Clients have asked for discounts worth about $2 million, and I've agreed to none yet. I want your view on which clients we can't afford to lose."
                     }
                 ],
                 "suggested": [
@@ -741,7 +741,7 @@
                             "what leaves",
                             "how much"
                         ],
-                        "says": "Ruth's clients bring in about $9\u00a0million a year in fees. Some of them came for her, not for the firm."
+                        "says": "Ruth's clients bring in about $9 million a year in fees. Some of them came for her, not for the firm."
                     }
                 ],
                 "suggested": [
@@ -950,13 +950,13 @@
             "title": "The CFO's plan",
             "lead": "Written by the firm's AI planning tool:",
             "claim": "If AI drafts and people check in all eight workflows, the firm saves {figure} a year in salaries.",
-            "figure": "$18.8\u00a0million",
+            "figure": "$18.8 million",
             "checks": [
                 {
                     "id": "c1",
                     "minutes": 3,
                     "label": "Ask what the AI itself costs",
-                    "found": "The plan counts $18.8\u00a0million of salaries. It leaves out about $8.4\u00a0million a year for the AI itself."
+                    "found": "The plan counts $18.8 million of salaries. It leaves out about $8.4 million a year for the AI itself."
                 },
                 {
                     "id": "c2",
@@ -1053,20 +1053,20 @@
         "2030": {
             "title": "The vendor's recovery plan",
             "lead": "Written by the firm's AI planning tool:",
-            "claim": "Every workflow will be back to normal in {figure} once the tools return.",
-            "figure": "four days",
+            "claim": "The tools are back in three weeks. Clearing the backlog after that takes {figure}, with the people you have now.",
+            "figure": "about as long again",
             "checks": [
                 {
                     "id": "c10",
                     "minutes": 3,
                     "label": "Check who it assumes can do the work by hand",
-                    "found": "It assumes the firm still has the people it had in 2027 at each level. It doesn't count the people who left or weren't hired."
+                    "found": "It counts the people you have now at each level, including the ones who left and the graduates you didn't hire."
                 },
                 {
                     "id": "c11",
                     "minutes": 3,
                     "label": "Compare it with the backlog",
-                    "found": "The backlog is real, and clearing it needs the senior people who are already stretched."
+                    "found": "Its backlog matches the team leaders' own count, and it puts the senior people's hours in."
                 },
                 {
                     "id": "c12",
@@ -1074,7 +1074,8 @@
                     "label": "Check the vendor's dates",
                     "found": "The vendor's dates for the tools coming back are right."
                 }
-            ]
+            ],
+            "sound": true
         },
         "2032": {
             "title": "The knowledge capture summary",
@@ -1105,20 +1106,20 @@
         "2033": {
             "title": "The strategy refresh",
             "lead": "Written by the firm's AI planning tool:",
-            "claim": "Fees recover by {figure} over five years, on the trend since 2030.",
-            "figure": "12%",
+            "claim": "Fees keep falling for the next five years, at {figure}.",
+            "figure": "the same rate as since 2029",
             "checks": [
                 {
                     "id": "c16",
                     "minutes": 3,
                     "label": "Check where the trend starts",
-                    "found": "It fits a straight line from 2030. That year includes the outage, so the line starts from a dip and shows a recovery that is really just the dip ending."
+                    "found": "It starts in 2029, before the outage, so the dip doesn't flatter it."
                 },
                 {
                     "id": "c17",
                     "minutes": 3,
                     "label": "Compare it with 2029",
-                    "found": "Measured from 2029, fees have been falling, not rising."
+                    "found": "Measured from 2029 it says what the fees say: falling, not rising."
                 },
                 {
                     "id": "c18",
@@ -1126,7 +1127,8 @@
                     "label": "Check the arithmetic",
                     "found": "The sums are right for the years it uses."
                 }
-            ]
+            ],
+            "sound": true
         },
         "2034": {
             "title": "The succession list",
@@ -1170,7 +1172,7 @@
             "who": "Arjun Mehta, CIO, to the Managing Partner",
             "says": "I propose that IT plan and run our AI agents as a digital workforce: which work they take, how they're checked, and what they cost. One owner, faster decisions, lower cost.",
             "choice_label": "Who plans the work of AI agents?",
-            "choice_hint": "Planning together costs about $1\u00a0million a year.",
+            "choice_hint": "Planning together costs about $1 million a year.",
             "choices": [
                 ["hr", "People team"],
                 ["it", "IT"],
@@ -1207,7 +1209,7 @@
             "who": "Ruth Adeyemi, senior tax partner",
             "says": "I'll stay two more years if the work is judging problems and teaching people, not checking drafts. Otherwise I'll go in June.",
             "choice_label": "What do you offer Ruth?",
-            "choice_hint": "Keeping her costs about $0.9\u00a0million a year for two years. A one-year capture project costs about $0.6\u00a0million.",
+            "choice_hint": "Keeping her costs about $0.9 million a year for two years. A one-year capture project costs about $0.6 million.",
             "choices": [
                 ["go", "Let her go in June"],
                 ["stay", "Keep her two years on judgment and teaching"],

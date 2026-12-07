@@ -4,7 +4,9 @@ namespace App\Ashby\Faculty;
 
 use App\Ashby\Content\ContentPack;
 use App\Ashby\Engine\AshbyEngine;
+use App\Ashby\Engine\ModelData;
 use App\Ashby\Game\Decisions;
+use App\Ashby\Game\Forecast;
 use App\Ashby\Game\PlayState;
 use App\Ashby\Game\ReferenceTeams;
 use App\Ashby\Game\Seats;
@@ -58,6 +60,7 @@ final class BoardView
                 'minutes' => $row->minutes_used ?? 0,
                 'checks' => count($row->checks ?? []),
                 'cards' => $row?->cards,
+                'forecast' => $row?->forecast,
                 'moment' => $row?->moment,
                 'paragraph' => $row?->paragraph,
                 'feedback' => $row?->feedback,
@@ -90,11 +93,15 @@ final class BoardView
         $checked = 0;
         $confirmed = 0;
         $ruth = [];
+        $odds = array_fill_keys(ModelData::FUTURES, 0.0);
         foreach ($teams as $team) {
             if ($team['status'] !== 'confirmed' || ! is_array($team['cards'])) {
                 continue;
             }
             $confirmed++;
+            foreach (ModelData::FUTURES as $f) {
+                $odds[$f] += is_array($team['forecast'] ?? null) ? (float) $team['forecast'][$f] : 100 / 3;
+            }
             $cards = $team['cards'];
             $intake[] = ['name' => (string) $team['name'], 'value' => (int) round($year === 2027 ? (float) $cards['offers'] / 2.3 : (float) $cards['delivery_intake'])];
             $any = false;
@@ -111,7 +118,8 @@ final class BoardView
         }
         usort($intake, fn (array $a, array $b): int => [$a['value'], $a['name']] <=> [$b['value'], $b['name']]);
 
-        return ['confirmed' => $confirmed, 'intake' => $intake, 'modes' => $modes, 'alone' => $alone, 'checked' => $checked, 'ruth' => $ruth];
+        return ['confirmed' => $confirmed, 'intake' => $intake, 'modes' => $modes, 'alone' => $alone, 'checked' => $checked, 'ruth' => $ruth,
+            'odds' => $confirmed === 0 ? [] : array_map(fn (float $v): int => (int) round($v / $confirmed), $odds)];
     }
 
     /**
@@ -197,10 +205,13 @@ final class BoardView
             }
             $replay = $this->state->replay($team);
             $decisions = [];
+            $odds = [];
             foreach (TeamYear::query()->where('team_id', $team->id)->whereNotNull('confirmed_at')->orderBy('year')->get() as $row) {
                 $decisions[$row->year] = Decisions::lines((array) $row->cards, $this->content->file('cards'), (array) $this->content->file('replay')['decisions']);
+                $odds[$row->year] = $row->forecast;
             }
-            $out[] = ['id' => $team->id, 'name' => $team->name, 'futures' => array_map(fn (array $f): float => $f['overall'], $replay['futures']), 'judgment' => $replay['judgment'], 'regret' => $replay['regret'], 'decisions' => $decisions];
+            $forecast = Forecast::score($odds, (string) $section->future)['score'];
+            $out[] = ['id' => $team->id, 'name' => $team->name, 'futures' => array_map(fn (array $f): float => $f['overall'], $replay['futures']), 'judgment' => $replay['judgment'], 'regret' => $replay['regret'], 'forecast' => $forecast, 'decisions' => $decisions];
         }
         $reference = [];
         foreach (ReferenceTeams::NAMES as $name) {

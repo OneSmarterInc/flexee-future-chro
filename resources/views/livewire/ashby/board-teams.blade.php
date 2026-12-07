@@ -97,6 +97,9 @@
         @if ($year === 2032)
             <p class="mb-1"><b>{{ $F['panel']['ruth'] }}:</b> {{ collect($panel['ruth'])->map(fn ($n, $k) => $F['panel']['ruth_names'][$k].' '.$n)->join(' · ') }}</p>
         @endif
+        @if ($panel['odds'])
+            <p class="mb-1" data-test="panel-odds"><b>{{ $F['panel']['odds'] }}:</b> {{ collect($panel['odds'])->map(fn ($v, $f) => $F['future']['names'][$f].' '.$v.'%')->join(' · ') }}</p>
+        @endif
         @if ($year === 2027)
             <p class="mb-1"><b>{{ $F['panel']['checked'] }}:</b> {{ $panel['checked'] }} / {{ $panel['confirmed'] }}</p>
         @endif

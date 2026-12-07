@@ -10,6 +10,7 @@ use App\Ashby\Ai\Writer;
 use App\Ashby\Content\ContentPack;
 use App\Ashby\Game\Cards;
 use App\Ashby\Game\Decisions;
+use App\Ashby\Game\Forecast;
 use App\Ashby\Game\PlayState;
 use App\Ashby\Game\Seats;
 use App\Ashby\Game\TableTalk;
@@ -206,6 +207,8 @@ class PlayController extends Controller
             'yearMinutes' => Calendar::FULL_OPEN_MINUTES,
             'checkingUsed' => $row->checking_used,
             'cards' => $row->cards ?? Cards::defaults(),
+            'forecast' => $row->forecast ?? Forecast::START,
+            'futureNames' => (array) $this->content->file('replay')['futures'],
             'moment' => $row->moment,
             'paragraph' => $row->paragraph,
             'feedback' => ['on' => $this->writer->on($team->section, 'paragraph'), 'text' => $row->feedback, 'tried' => $row->feedback !== null || $row->feedback_note !== null],
@@ -337,7 +340,12 @@ class PlayController extends Controller
     {
         [, $row] = $this->playable($request, $year, open: true);
         /** @var array<string, mixed> $data */
-        $data = $request->validate(Cards::rules());
+        $data = $request->validate(Cards::rules() + Forecast::rules());
+        if (! Forecast::addsUp($data)) {
+            return back()->withErrors(['forecast' => $this->line('cards', 'forecast_total')])->withInput();
+        }
+        $row->forecast = Forecast::from($data);
+        unset($data['forecast']);
         $row->cards = array_merge(Cards::defaults(), $data);
         $row->save();
 
@@ -364,7 +372,12 @@ class PlayController extends Controller
             return back()->withErrors(['confirm' => str_replace('{seat}', Seats::label($held, (array) $common['seats'], (string) $common['seats_all'], (string) $common['seats_none']), $this->line('cards', 'confirm_only_chro'))]);
         }
         /** @var array<string, mixed> $data */
-        $data = $request->validate(Cards::rules());
+        $data = $request->validate(Cards::rules() + Forecast::rules());
+        if (! Forecast::addsUp($data)) {
+            return back()->withErrors(['forecast' => $this->line('cards', 'forecast_total')])->withInput();
+        }
+        $row->forecast = Forecast::from($data);
+        unset($data['forecast']);
         $row->cards = array_merge(Cards::defaults(), $data);
         $row->confirmed_at = now();
         $row->confirmed_by = $request->user()?->id;
@@ -416,11 +429,27 @@ class PlayController extends Controller
         $paragraphs = TeamYear::query()->where('team_id', $team->id)->orderBy('year')->pluck('paragraph', 'year')->all();
         $replayWords = $this->content->file('replay');
         $decisions = [];
+        $odds = [];
+        $plans = (array) $this->content->file('years')['plans'];
+        $checking = ['checked' => 0, 'years' => 0, 'sound_years' => 0, 'sound_minutes' => 0];
         foreach (TeamYear::query()->where('team_id', $team->id)->whereNotNull('confirmed_at')->orderBy('year')->get() as $row) {
             $decisions[$row->year] = Decisions::lines((array) $row->cards, $this->content->file('cards'), (array) $replayWords['decisions']);
+            $odds[$row->year] = $row->forecast;
+            $plan = (array) ($plans[(string) $row->year] ?? []);
+            $checks = (array) ($row->checks ?? []);
+            $checking['years']++;
+            $checking['checked'] += $checks === [] ? 0 : 1;
+            if (! empty($plan['sound'])) {
+                $checking['sound_years']++;
+                foreach ((array) ($plan['checks'] ?? []) as $c) {
+                    $checking['sound_minutes'] += in_array($c['id'], $checks, true) ? (int) $c['minutes'] : 0;
+                }
+            }
         }
 
         return view('ashby.replay', [
+            'forecast' => Forecast::score($odds, (string) $team->section->future),
+            'checking' => $checking,
             'decisions' => $decisions,
             'team' => ['name' => $team->name],
             'future' => $team->section->future,
