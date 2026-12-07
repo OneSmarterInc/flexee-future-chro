@@ -393,12 +393,12 @@
             "body": [
                 "For an MBA or EMBA grade, use the team paragraph with the rubric below, two short individual memos and a peer evaluation. The simulation's own results stay separate from the grade.",
                 {
-                    "title": "The paragraph rubric (out of 10)",
+                    "title": "The paragraph rubric (out of ten)",
                     "list": [
-                        "Uses the evidence (up to 2.5): it cites the signals, what people said in the meeting, the plan check or last year's results.",
-                        "Names the trade-off (up to 2.5): it says what the team gave up to get what it chose.",
-                        "States a belief about the future (up to 2.5): it says which future the team now thinks is more likely, and why.",
-                        "Says what would change its mind (up to 2.5): it names a sign the team will watch for next year."
+                        "Uses the evidence (up to two and a half): it cites the signals, what people said in the meeting, the plan check or last year's results.",
+                        "Names the trade-off (up to two and a half): it says what the team gave up to get what it chose.",
+                        "States a belief about the future (up to two and a half): it says which future the team now thinks is more likely, and why.",
+                        "Says what would change its mind (up to two and a half): it names a sign the team will watch for next year."
                     ]
                 },
                 {
@@ -412,14 +412,14 @@
                 {
                     "title": "Peer evaluation",
                     "list": [
-                        "At the end, each person rates each teammate from 1 to 5 on preparation, contribution to the meeting and to the paragraph, and gives one sentence.",
+                        "At the end, each person rates each teammate from one to five on preparation, contribution to the meeting and to the paragraph, and gives one sentence.",
                         "Use it to adjust individual marks, up or down, within the team's mark."
                     ]
                 },
                 {
                     "title": "Scores you can add",
                     "list": [
-                        "Forecast score: in the results file. 0 is best and 2 is worst; even odds every year score 0.67.",
+                        "Forecast score: in the results file. Zero is best and two is worst; even odds every year score about two thirds.",
                         "Judgment and largest shortfall: in the results file. Use them for discussion rather than for marks, since the future was drawn by chance."
                     ]
                 }
@@ -433,7 +433,7 @@
             "body": [
                 "Hold two debriefs: a short one after 2031, when the shortage of senior people shows, and the full one after the replay.",
                 {
-                    "title": "Mid-point debrief after 2031 (about 15 minutes)",
+                    "title": "Mid-point debrief after 2031 (about fifteen minutes)",
                     "list": [
                         "Ask each team: what did you decide about graduates in 2027, and what does your senior bench look like now?",
                         "Put two teams' 2031 results side by side, one that kept hiring and one that cut.",
@@ -443,15 +443,15 @@
                 {
                     "title": "The full debrief: three parts",
                     "list": [
-                        "What happened (10 minutes): each team says in one sentence how it feels about its result. Then show the replay for the class.",
-                        "Why it happened (25 minutes): compare judgment, largest shortfall and forecast score across teams. Ask where luck helped and where judgment did. Use the paragraphs: what did teams believe, and when?",
-                        "What you'd do at work (15 minutes): each person names one decision in their own organization that pays now and costs later. EMBA classes share the memo from after 2034."
+                        "What happened (ten minutes): each team says in one sentence how it feels about its result. Then show the replay for the class.",
+                        "Why it happened (twenty-five minutes): compare judgment, largest shortfall and forecast score across teams. Ask where luck helped and where judgment did. Use the paragraphs: what did teams believe, and when?",
+                        "What you'd do at work (fifteen minutes): each person names one decision in their own organization that pays now and costs later. EMBA classes share the memo from after 2034."
                     ]
                 },
                 {
                     "title": "Share at the end",
                     "list": [
-                        "The numbers behind the results, on the Replay page. Show it only after the replay. It shows which assumptions move the results most, and that a 20% change in some of them would change which team does best."
+                        "The numbers behind the results, on the Replay page. Show it only after the replay. It shows which assumptions move the results most, and that a change of a fifth in some of them would change which team does best."
                     ]
                 }
             ]
