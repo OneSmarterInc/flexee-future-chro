@@ -94,7 +94,8 @@ class FullFormatTest extends TestCase
         $this->get('/play/replay')->assertOk()
             ->assertSee('How well you read the signals')->assertSee('2027: 33% (left at even odds)')->assertSee('2028: 80%')
             ->assertSee('Your forecast score: 0.14', false)
-            ->assertSee('How you used the plan checks')->assertSee('In the years the plan was sound');
+            ->assertSee('How you used the plan checks')->assertSee('In the years the plan was sound')
+            ->assertSee('You found what was wrong in 0 of the 6 years it was wrong.');
         $this->actingAs(User::factory()->create(['role' => User::ROLE_ADMIN]));
         $this->get("/faculty/{$section->id}/replay")->assertOk()->assertSee('Forecast score');
         $this->get("/faculty/{$section->id}/after?year=2028")->assertOk();

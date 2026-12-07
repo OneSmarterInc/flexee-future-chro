@@ -212,6 +212,11 @@ The audit is `claude/future-chro-pedagogy-audit.md` in the project. It found tha
 - **PA-8 as built.** `economics/assumptions.py` moves each assumed number 20% down and up and records each reference team's judgment; `build.py` writes `economics/fixtures/assumptions.json`. The instructor's Replay page shows the 15 that move results most, plus the two that participants read on their cards, once the replay is open. Calibrated numbers (set by the firm's starting figures) are left out. Finding: at 20% lower operations support per unit of client work, the waiter's judgment passes the builder's.
 - **PA-9 as built.** The one-pager now leads with executive education and EMBA, then MBA electives and the MBA core course in leadership and ethics, and describes the guided year, regret, the forecast, sound plans and the grading pack.
 
+## Answered 7 Dec 2026 (two follow-ups to PA-8 and PF; Vikram: "go")
+
+- **PA-10 (a).** The weak spot the assumptions sheet found stays visible and is taught: if each unit of client work needs a fifth less operations work, the waiter's judgment passes the builder's. "Running the debrief" tells the instructor to show it and ask what has to be true for doing nothing to win. Options were (a) keep and teach, **Claude's pick**; (b) recalibrate so the builder holds at ±20%; (c) drop the row.
+- **PA-11 (a).** In each flawed plan the two checks that reveal the flaw are marked in the content pack (`reveals`), and the replay adds "You found what was wrong in N of the M years it was wrong." Whether a plan is sound and which checks reveal its flaw never reach the play page. Options were (a) build it, **Claude's pick**; (b) leave the replay as it was.
+
 ## Open
 
 Nothing open.

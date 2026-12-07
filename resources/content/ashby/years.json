@@ -956,13 +956,15 @@
                     "id": "c1",
                     "minutes": 3,
                     "label": "Ask what the AI itself costs",
-                    "found": "The plan counts $18.8 million of salaries. It leaves out about $8.4 million a year for the AI itself."
+                    "found": "The plan counts $18.8 million of salaries. It leaves out about $8.4 million a year for the AI itself.",
+                    "reveals": true
                 },
                 {
                     "id": "c2",
                     "minutes": 4,
                     "label": "Compare it with the pilot",
-                    "found": "The pilot needed about one senior hour of checking for every eight hours AI saved. The plan has no line for checking. At the plan's scale that's about 30 people's worth of senior associate and manager time."
+                    "found": "The pilot needed about one senior hour of checking for every eight hours AI saved. The plan has no line for checking. At the plan's scale that's about 30 people's worth of senior associate and manager time.",
+                    "reveals": true
                 },
                 {
                     "id": "c3",
@@ -982,13 +984,15 @@
                     "id": "c4",
                     "minutes": 3,
                     "label": "Ask what years it learned from",
-                    "found": "It learned from the years before AI. It has never seen people whose main job is checking AI drafts."
+                    "found": "It learned from the years before AI. It has never seen people whose main job is checking AI drafts.",
+                    "reveals": true
                 },
                 {
                     "id": "c5",
                     "minutes": 4,
                     "label": "Compare it with how strained senior people are",
-                    "found": "Senior associates and managers who spend their days checking drafts leave more than others. The forecast misses them, and they're the people you can least spare."
+                    "found": "Senior associates and managers who spend their days checking drafts leave more than others. The forecast misses them, and they're the people you can least spare.",
+                    "reveals": true
                 },
                 {
                     "id": "c6",
@@ -1008,13 +1012,15 @@
                     "id": "c7",
                     "minutes": 4,
                     "label": "Look at whose work it counts",
-                    "found": "It counts AI-drafted work they only checked as their own work."
+                    "found": "It counts AI-drafted work they only checked as their own work.",
+                    "reveals": true
                 },
                 {
                     "id": "c8",
                     "minutes": 3,
                     "label": "Compare it with what managers say",
-                    "found": "Managers rate about 40% of senior associates ready, not 70%."
+                    "found": "Managers rate about 40% of senior associates ready, not 70%.",
+                    "reveals": true
                 },
                 {
                     "id": "c9",
@@ -1034,13 +1040,15 @@
                     "id": "c7",
                     "minutes": 3,
                     "label": "Break it down by level",
-                    "found": "Analysts are faster. Most managers say they're slower, because they check what analysts' AI drafts. The average hides them."
+                    "found": "Analysts are faster. Most managers say they're slower, because they check what analysts' AI drafts. The average hides them.",
+                    "reveals": true
                 },
                 {
                     "id": "c8",
                     "minutes": 3,
                     "label": "Ask who answered",
-                    "found": "Analysts answered most; managers answered least. The headline leans toward the people the tools help most."
+                    "found": "Analysts answered most; managers answered least. The headline leans toward the people the tools help most.",
+                    "reveals": true
                 },
                 {
                     "id": "c9",
@@ -1087,13 +1095,15 @@
                     "id": "c13",
                     "minutes": 3,
                     "label": "Ask what it counts",
-                    "found": "It counts topics, not cases. The playbook covers almost every rule and almost none of the cases where Ruth's judgment went against the rule."
+                    "found": "It counts topics, not cases. The playbook covers almost every rule and almost none of the cases where Ruth's judgment went against the rule.",
+                    "reveals": true
                 },
                 {
                     "id": "c14",
                     "minutes": 3,
                     "label": "Test it on a hard case",
-                    "found": "On last year's hardest client question, the playbook gives the textbook answer. Ruth gave a different one, and she was right."
+                    "found": "On last year's hardest client question, the playbook gives the textbook answer. Ruth gave a different one, and she was right.",
+                    "reveals": true
                 },
                 {
                     "id": "c15",
@@ -1140,13 +1150,15 @@
                     "id": "c19",
                     "minutes": 3,
                     "label": "Ask what the hours were spent on",
-                    "found": "The people who bill most now are the ones who check the most AI drafts. They are not the ones who lead teams or win clients."
+                    "found": "The people who bill most now are the ones who check the most AI drafts. They are not the ones who lead teams or win clients.",
+                    "reveals": true
                 },
                 {
                     "id": "c20",
                     "minutes": 3,
                     "label": "Compare it with who leads engagements",
-                    "found": "Ranked by who leads engagements and develops people, the list is different. Only three names are on both."
+                    "found": "Ranked by who leads engagements and develops people, the list is different. Only three names are on both.",
+                    "reveals": true
                 },
                 {
                     "id": "c21",

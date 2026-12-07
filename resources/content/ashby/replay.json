@@ -59,5 +59,6 @@
     "forecast_score": "Your forecast score: {score}. The best possible is 0 and the worst is 2. Even odds every year score 0.67. (This is a Brier score: for each year, add up the squared gaps between your odds and what happened, then average the years.)",
     "checking_title": "How you used the plan checks",
     "checking_line": "You checked the firm's AI plan in {checked} of {years} years.",
-    "checking_sound": "In the years the plan was sound, you spent {minutes} minutes checking it."
+    "checking_sound": "In the years the plan was sound, you spent {minutes} minutes checking it.",
+    "checking_found": "You found what was wrong in {found} of the {flawed} years it was wrong."
 }

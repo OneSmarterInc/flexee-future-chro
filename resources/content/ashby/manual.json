@@ -451,7 +451,8 @@
                 {
                     "title": "Share at the end",
                     "list": [
-                        "The numbers behind the results, on the Replay page. Show it only after the replay. It shows which assumptions move the results most, and that a change of a fifth in some of them would change which team does best."
+                        "The numbers behind the results, on the Replay page. Show it only after the replay. It shows which assumptions move the results most, and that a change of a fifth in some of them would change which team does best.",
+                        "Point to the row on operations work: if each unit of client work needs a fifth less operations work, the team that changes nothing does better on judgment than the builder. Ask what has to be true for doing nothing to win, and whether it is true in your own organization."
                     ]
                 }
             ]
