@@ -1279,5 +1279,19 @@
             "AI can now do part of that routine work. That saves money this year. It may also remove the work people learn from, and that cost arrives years later.",
             "Your job is to decide how the firm uses AI and still grows the people it will need."
         ]
+    },
+    "briefs_no_ai": {
+        "2028": {
+            "title": "January 2028",
+            "paragraphs": [
+                "A year has passed since your first decisions. You kept the work with people, so there were no AI savings and no drafts to check. Competitors that moved faster are telling clients their fees will fall, and your partners have noticed."
+            ]
+        },
+        "2029": {
+            "title": "January 2029",
+            "paragraphs": [
+                "Two years have passed since your first decisions. You've kept most work with people, so the firm has seen little of the savings competitors talk about, and none of the hours their senior people now spend checking drafts. The CIO wants to run the firm's AI agents himself, and the board wants to hear about your people."
+            ]
+        }
     }
 }

@@ -80,7 +80,7 @@
         "button": "Ask Daniel for his reply",
         "waiting": "Daniel is reading it.",
         "unavailable": "Daniel can't reply to this one.",
-        "note": "Save what you expect first. Daniel replies once each year."
+        "note": "Write your paragraph first. Daniel replies once each year."
     },
     "help": "Help",
     "brief_time": "This year takes about {minutes} minutes.",
@@ -154,5 +154,6 @@
         "changed": "Someone on your team has saved changes since you opened this page. Reload to see them. If you save without reloading, you replace theirs.",
         "reload": "Reload"
     },
-    "reconnecting": "Reconnecting…"
+    "reconnecting": "Reconnecting…",
+    "brief_time_term": "This year is one week. Plan on about 4 hours, most of it with your team."
 }

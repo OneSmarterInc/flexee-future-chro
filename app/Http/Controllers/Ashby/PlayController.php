@@ -147,6 +147,37 @@ class PlayController extends Controller
      * @param  list<string>  $seats  The seats the viewer holds.
      * @return array<string, mixed>
      */
+    /**
+     * The year's opening story. A team that kept all work with people the year before reads a version that says so (item 18).
+     *
+     * @param  array<string, mixed>  $years
+     * @return array<string, mixed>
+     */
+    private function brief(Team $team, int $year, array $years): array
+    {
+        $key = (string) $year;
+        $before = TeamYear::query()->where('team_id', $team->id)->where('year', '<', $year)->whereNotNull('confirmed_at')->orderByDesc('year')->first();
+        $workflows = (array) (($before?->cards ?? [])['workflows'] ?? []);
+        $noAi = $before !== null && $workflows !== [] && collect($workflows)->every(fn ($mode): bool => $mode === 'people');
+        if ($noAi && isset($years['briefs_no_ai'][$key])) {
+            return $years['briefs_no_ai'][$key];
+        }
+
+        return $team->section->length === 'full' && isset($years['briefs_full'][$key]) ? $years['briefs_full'][$key] : $years['briefs'][$key];
+    }
+
+    /**
+     * The odds a team gave the year before, so the box carries them forward like the cards (item 19).
+     *
+     * @return array<string, int>
+     */
+    private function lastOdds(Team $team, int $year): array
+    {
+        $before = TeamYear::query()->where('team_id', $team->id)->where('year', '<', $year)->whereNotNull('forecast')->orderByDesc('year')->first();
+
+        return $before?->forecast ?? Forecast::START;
+    }
+
     public function playProps(Team $team, TeamYear $row, int $year, array $seats, bool $viewOnly = false): array
     {
         $years = $this->content->file('years');
@@ -193,7 +224,7 @@ class PlayController extends Controller
             'seen' => self::saved($row),
             'words' => [
                 'common' => $this->content->file('common'),
-                'brief' => $team->section->length === 'full' && isset($years['briefs_full'][(string) $year]) ? $years['briefs_full'][(string) $year] : $years['briefs'][(string) $year],
+                'brief' => $this->brief($team, $year, $years),
                 'signals_title' => $years['signals_title'],
                 'signals' => $years['signals'][(string) $year],
                 'moment' => $years['moments'][(string) $year],
@@ -208,7 +239,9 @@ class PlayController extends Controller
             'yearMinutes' => Calendar::FULL_OPEN_MINUTES,
             'checkingUsed' => $row->checking_used,
             'cards' => $row->cards ?? Cards::defaults(),
-            'forecast' => $row->forecast ?? Forecast::START,
+            'forecast' => $row->forecast ?? $this->lastOdds($team, $year),
+            'term' => $team->section->format === 'term',
+            'full' => $team->section->length === 'full',
             'guided' => $team->section->guided && $year === PlayState::FIRST_YEAR_GUIDED,
             'primer' => $team->section->guided && $year === PlayState::FIRST_YEAR_GUIDED ? $years['primer'] : null,
             'futureNames' => (array) $this->content->file('replay')['futures'],

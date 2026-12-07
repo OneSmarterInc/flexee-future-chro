@@ -12,7 +12,7 @@
     @foreach ($sections as $s)
         <div class="card flex flex-wrap items-center gap-3">
             <a href="/faculty/{{ $s['id'] }}" class="btn btn-main">{{ $s['name'] }}</a>
-            <span class="soft">{{ $t($F['teams_count'], ['count' => $s['teams']]) }}</span>
+            <span class="soft">{{ $s['teams'] === 1 ? $F['teams_count_one'] : $t($F['teams_count'], ['count' => $s['teams']]) }}</span>
         </div>
     @endforeach
     <h2 class="mt-8 mb-1 text-xl font-bold">{{ $F['sample_button'] }}</h2>

@@ -12,7 +12,7 @@
         [number_format(round((float) $f['headcount'])), $R['figures']['headcount']],
         [(string) round((float) $f['trust']), $R['figures']['trust']],
         [(string) round((float) $f['strain']), $R['figures']['strain']],
-        [number_format((float) $f['incidents'], 1), $R['figures']['incidents']],
+        [(float) $f['incidents'] < 0.05 ? $R['incidents_none'] : ((float) $f['incidents'] < 1 ? $R['incidents_under'] : number_format(round((float) $f['incidents']))), $R['figures']['incidents']],
         [number_format((float) $f['bench'], 2), $R['figures']['bench']],
     ];
     $stepUrl = fn (int $i): string => request()->fullUrlWithQuery(['step' => $i, 'person' => null]);
@@ -102,14 +102,14 @@
         @if ($step === 0)
             {{-- 1. The year in brief --}}
             @if ($primer)
-                <div class="card mb-4" data-test="primer">
+                <div class="card mb-4 max-w-[70ch]" data-test="primer">
                     <h2 class="mt-0">{{ $primer['title'] }}</h2>
                     @foreach ($primer['lines'] as $line)<p>{{ $line }}</p>@endforeach
                 </div>
             @endif
             <h1>{{ $words['brief']['title'] }}</h1>
             @if ($yearMinutes)
-                <p class="soft">{{ $t($C['brief_time'], ['minutes' => $yearMinutes]) }}</p>
+                <p class="soft">{{ $term ? $C['brief_time_term'] : $t($C['brief_time'], ['minutes' => $yearMinutes]) }}</p>
             @endif
             @foreach ($words['brief']['paragraphs'] as $p)
                 <p>{{ $p }}</p>
@@ -199,21 +199,21 @@
             <form id="step-form" method="POST" action="{{ $action }}">
                 @csrf
                 <h1>{{ $t($K['title'], ['year' => $year]) }}</h1>
-                <p>{{ $year === 2027 ? $K['lead_first'] : $K['lead_later'] }}</p>
+                <p>{{ $year === 2027 ? ($full ? $K['lead_first_one'] : $K['lead_first']) : ($full ? $K['lead_later_one'] : $K['lead_later']) }}</p>
                 <fieldset @disabled($locked)>
                     @php $odds = old('forecast', $forecast); @endphp
-                    <div class="card mb-4" data-test="forecast" x-data="{ o: @js(array_map('intval', $odds)) }">
+                    <div class="card mb-4 max-w-[70ch]" data-test="forecast" x-data="{ o: @js(array_map('intval', $odds)) }">
                         <h2 class="mt-0">{{ $K['forecast']['title'] }}</h2>
                         <p class="soft">{{ $K['forecast']['hint'] }}</p>
                         <div class="flex flex-wrap gap-4">
                             @foreach ($futureNames as $f => $name)
                                 <label class="field">{{ $name }}
-                                    <input type="number" name="forecast[{{ $f }}]" min="0" max="100" step="1" class="w-24" x-model.number="o.{{ $f }}">
+                                    <input type="number" name="forecast[{{ $f }}]" min="0" max="100" step="1" class="w-24" value="{{ (int) $odds[$f] }}" x-model.number="o.{{ $f }}">
                                 </label>
                             @endforeach
                         </div>
-                        <p class="mt-2 text-[13px]" x-bind:class="(o.rapid + o.complement + o.constrained) === 100 ? 'soft' : 'error'"
-                            x-text="@js($K['forecast']['total']).replace('{total}', o.rapid + o.complement + o.constrained)"></p>
+                        <p class="mt-2 text-[13px]"><span class="soft" x-text="@js($K['forecast']['total']).replace('{total}', o.rapid + o.complement + o.constrained)"></span>
+                            <span class="error font-bold" x-show="(o.rapid + o.complement + o.constrained) !== 100" x-cloak>{{ $K['forecast']['wrong'] }}</span></p>
                         @error('forecast') <p class="error">{{ $message }}</p> @enderror
                     </div>
                     <h2>{{ $K['governance']['title'] }}</h2>
@@ -336,10 +336,12 @@
                 <div>
                     <p class="soft">{{ $t($R['profit_in'], ['year' => $last['year']]) }}</p>
                     <div class="play-big"><span class="play-slab">{{ $money($p) }}</span></div>
-                    <p class="soft">{{ collect($ran)->map(fn ($y) => $y['year'].': '.$money((float) $y['profit']))->join(' · ') }}</p>
+                    @if (count($ran) > 1)
+                        <p class="soft">{{ collect($ran)->map(fn ($y) => $y['year'].': '.$money((float) $y['profit']))->join(' · ') }}</p>
+                    @endif
                 </div>
                 <div class="card play-panel">
-                    <p>{{ $R['stories'][$band] }}</p>
+                    <p>{{ (count($ran) === 1 ? $R['stories_one'] : $R['stories'])[$band] }}</p>
                     @foreach ($notes as $n)
                         <p>{{ $n }}</p>
                     @endforeach
@@ -376,6 +378,9 @@
                 @csrf
                 <h2>{{ $handover ? $R['handover_title'] : $R['ahead_title'] }}</h2>
                 <p>{{ $handover ? $R['handover_question'] : $t($R['ahead_question'], ['when' => $nextDecision ? $t($R['ahead_when_next'], ['year' => $nextDecision]) : $R['ahead_when_last']]) }}</p>
+                @unless ($handover)
+                    <p class="soft text-[14px]" data-test="ahead-parts">{{ $R['ahead_parts'] }}</p>
+                @endunless
                 <textarea name="paragraph" x-model="text" @class(['tall' => $handover]) placeholder="{{ $handover ? $R['handover_placeholder'] : $R['ahead_placeholder'] }}" @disabled($viewOnly)></textarea>
                 @if ($handover)
                     <p class="play-note" x-bind:class="{ 'error': text.trim().split(/\s+/).filter(w => w !== '').length > 300 }"

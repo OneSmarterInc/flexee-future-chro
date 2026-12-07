@@ -61,15 +61,15 @@
         "trust": "trust in leadership (out of 100)",
         "strain": "strain on senior people (out of 100)",
         "incidents": "AI errors that reached a client",
-        "bench": "pipeline strength (1.00 = as in 2027)"
+        "bench": "pipeline strength (1.00 = as at the start of 2027)"
     },
     "levels_title": "People at each level, end of {year}",
     "levels_columns": [
         "Level",
         "Client work, {year}",
-        "Client work, 2027",
+        "Client work, start of 2027",
         "Operations, {year}",
-        "Operations, 2027"
+        "Operations, start of 2027"
     ],
     "levels": ["Entry", "Experienced", "Expert", "Leaders"],
     "people_title": "What your people say",
@@ -84,5 +84,14 @@
     "handover_title": "Your handover",
     "handover_question": "Write the handover for the next CHRO, up to 300 words: what you built, what you'd do differently, and who you'd back.",
     "handover_placeholder": "To the next CHRO...",
-    "words_left": "{count} words"
+    "words_left": "{count} words",
+    "stories_one": [
+        "A strong year. Profit held up, and the firm still does its own work well.",
+        "A solid year. AI is paying its way, and most of the cost of checking it is under control.",
+        "A tight year. The savings were smaller than hoped, checking took real hours, and some work slipped.",
+        "A hard year. Costs stayed high, work slipped, and people are worried about what comes next."
+    ],
+    "incidents_none": "None",
+    "incidents_under": "Under 1",
+    "ahead_parts": "A strong paragraph uses the evidence, names the trade-off you accepted, says which future you now think is coming and why, and says what would change your mind next year."
 }
