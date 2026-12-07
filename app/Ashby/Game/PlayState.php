@@ -27,6 +27,9 @@ final class PlayState
     /** The 2034 handover's length (FF-D4). */
     public const HANDOVER_WORDS = 300;
 
+    /** The year a guided class sets two workflows, not eight (PA-7). */
+    public const FIRST_YEAR_GUIDED = 2027;
+
     /** @return non-empty-list<int> */
     public static function yearsFor(?string $length): array
     {

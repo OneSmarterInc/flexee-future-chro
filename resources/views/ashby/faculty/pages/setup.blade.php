@@ -28,6 +28,20 @@
         @endif
     </div>
 
+    <div class="card" data-test="guided">
+        <h2 class="mb-1 text-xl font-bold">{{ $F['guided']['title'] }}</h2>
+        <p class="soft mb-2">{{ $F['guided']['lead'] }}</p>
+        <p class="mb-2"><b>{{ $section['guided'] ? $F['guided']['on'] : $F['guided']['off'] }}</b></p>
+        @if ($section['future_locked'])
+            <p class="soft text-[13px]">{{ $F['guided']['locked'] }}</p>
+        @else
+            <form method="POST" action="{{ $base }}/guided">
+                @csrf
+                <button name="guided" value="{{ $section['guided'] ? 0 : 1 }}" class="btn">{{ $section['guided'] ? $F['guided']['turn_off'] : $F['guided']['turn_on'] }}</button>
+            </form>
+        @endif
+    </div>
+
     <div class="card">
         <h2 class="mb-1 text-xl font-bold">{{ $F['calendar']['title'] }} · {{ $F['calendar']['format'][$section['format']] }}</h2>
         <p class="soft mb-3 text-[13px]">{{ $t($F['calendar']['lead'], ['timezone' => $section['timezone']]) }}</p>

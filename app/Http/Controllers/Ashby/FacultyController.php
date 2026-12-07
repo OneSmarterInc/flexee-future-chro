@@ -113,6 +113,7 @@ class FacultyController extends Controller
                 'id' => $section->id, 'name' => $section->name, 'future' => $section->future, 'future_drawn' => $section->future_drawn,
                 'future_locked' => $this->board->anyConfirmed($section), 'format' => $section->format, 'timezone' => $section->timezone,
                 'auto_run' => $section->auto_run,
+                'guided' => $section->guided,
             ],
             'calendar' => $calendar,
             'ai' => [
@@ -129,6 +130,8 @@ class FacultyController extends Controller
             'panel' => $this->view->panel($teams, $year),
             'replay' => $year === $section->lastYear() || $page === 'replay' ? $this->view->replay($section) : null,
             'lastYear' => $section->lastYear(),
+            // PA-8: the assumptions sheet reveals how the model works, so it shows only on Replay, once the replay is open.
+            'assumptions' => $page === 'replay' ? json_decode((string) file_get_contents(base_path('economics/fixtures/assumptions.json')), true) : null,
             'tour' => $user->needsTour('instructor') ? $this->manual->tour('instructor') : null,
             'tourWords' => $this->manual->words(),
             'futures' => ModelData::FUTURES,
@@ -142,6 +145,19 @@ class FacultyController extends Controller
         $data = $request->validate(['future' => ['required', 'in:draw,'.implode(',', ModelData::FUTURES)]]);
 
         return $this->attempt(fn () => $this->board->setFuture($section, (string) $data['future']), notice: 'future_set');
+    }
+
+    /** PA-7: the guided first year, for MBA classes. It can change until a team confirms 2027. */
+    public function guided(Request $request, Section $section): RedirectResponse
+    {
+        $this->staff($request, $section);
+        $data = $request->validate(['guided' => ['required', 'boolean']]);
+        if ($this->board->anyConfirmed($section)) {
+            return back()->withErrors(['board' => (string) $this->content->file('faculty')['guided']['locked']]);
+        }
+        $section->update(['guided' => (bool) $data['guided']]);
+
+        return back()->with('notice', 'guided_saved');
     }
 
     /** Opens the instructor's own rehearsal team and goes to the play page (RW-D26). */

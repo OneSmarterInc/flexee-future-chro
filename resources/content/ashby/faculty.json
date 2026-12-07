@@ -186,7 +186,22 @@
         ],
         "reference": "Reference teams",
         "waiting": "The replay shows once every team has confirmed {year}.",
-        "debrief_wait": "You can write the note once the replay shows."
+        "debrief_wait": "You can write the note once the replay shows.",
+        "assumptions": {
+            "title": "The numbers behind the results",
+            "lead": "The assumed numbers that move the judgments most, and two that participants read on their cards. Each is moved 20% down and 20% up, with everything else the same. Share this with the class at the debrief, not before: it shows how the results are worked out.",
+            "columns": [
+                "What it is",
+                "Now",
+                "Builder's judgment, 20% lower",
+                "Builder's judgment, 20% higher",
+                "Best team, 20% lower",
+                "Best team, 20% higher"
+            ],
+            "sources": {
+                "Assumption": "Our assumption"
+            }
+        }
     },
     "rehearsal": {
         "title": "Try it yourself",
@@ -476,7 +491,8 @@
         "login_made": "Login made.",
         "dismiss": "Close",
         "mark_saved": "Mark saved.",
-        "draft_made": "Draft written. It is a draft only."
+        "draft_made": "Draft written. It is a draft only.",
+        "guided_saved": "Guided first year saved."
     },
     "marks": {
         "title": "Your marks for {year}",
@@ -495,7 +511,14 @@
         "draft_button": "Draft a mark",
         "draft_again": "Draft it again",
         "use_draft": "Use this draft",
-        "draft_off": "Drafts are off for this class. You can still mark by hand."
+        "draft_off": "Drafts are off for this class. You can still mark by hand.",
+        "rubric_title": "Mark each paragraph on four parts, up to 2.5 each",
+        "rubric": [
+            "Uses the evidence: signals, the meeting, the plan check or last year's results.",
+            "Names the trade-off: what the team gave up.",
+            "States a belief about the future, and why.",
+            "Says what would change its mind next year."
+        ]
     },
     "bar": {
         "bell": {
@@ -639,6 +662,10 @@
                     {
                         "name": "AI switches",
                         "text": "turn one AI feature on or off for this class, one switch each."
+                    },
+                    {
+                        "name": "Guided first year",
+                        "text": "gives MBA classes two kinds of work to set in 2027, not eight, and a short primer."
                     }
                 ],
                 "check": [
@@ -779,5 +806,14 @@
                 ]
             }
         }
+    },
+    "guided": {
+        "title": "Guided first year",
+        "lead": "For MBA classes, or any class new to HR. In 2027 teams set the way of working for two kinds of work, audit testing and advisory research, not all eight, and read a one-page primer first. All eight open in 2028.",
+        "on": "Guided first year is on.",
+        "off": "Guided first year is off.",
+        "turn_on": "Turn it on",
+        "turn_off": "Turn it off",
+        "locked": "The guided first year can't change once a team has confirmed 2027."
     }
 }

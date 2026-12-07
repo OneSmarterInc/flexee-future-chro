@@ -204,6 +204,14 @@ The audit is `claude/future-chro-pedagogy-audit.md` in the project. It found tha
 - **PF-5 (a).** The 2033 plan carries no number, so it does not give the future away. Options were (a), **Claude's pick**, or (b) a number from the fees in the future that happened.
 - **As built.** The 2030 and 2033 plans are sound and marked so in the content pack. The replay shows how many years a team checked the plan and the minutes it spent checking sound plans; the line that counted flaws found is left out, because the checks carry no flag for which ones reveal a flaw. One column is added to the team's year (`forecast`), which runs with the deploy (RW-D28).
 
+## Built 7 Dec 2026 (PA-5 to PA-9, under Vikram's "go - lets fix")
+
+- **PA-5 as built.** The Marks tab shows a four-part rubric (evidence, trade-off, belief about the future, what would change the team's mind; up to 2.5 each), and the draft mark is written to it. The manual has a section "Grading a graduate class" with the rubric, two individual memos (after 2030, and after 2034 on the participant's own organization for EMBA) and a peer evaluation. Memos and peer evaluation are collected in the instructor's own course site, not in the simulation.
+- **PA-6 as built.** The manual has "Running the debrief": a 15-minute mid-point debrief after 2031 and the full debrief in three parts (what happened, why, what you'd do at work). The 2031 teaching note points to it.
+- **PA-7 as built.** A class switch on Set up, "Guided first year", which can change until a team confirms 2027. In 2027 teams set two kinds of work, audit testing (quick to check) and advisory research (can't be checked without redoing it); the other six keep their values. A one-page primer opens the 2027 brief. All eight open in 2028. One add-only column on sections.
+- **PA-8 as built.** `economics/assumptions.py` moves each assumed number 20% down and up and records each reference team's judgment; `build.py` writes `economics/fixtures/assumptions.json`. The instructor's Replay page shows the 15 that move results most, plus the two that participants read on their cards, once the replay is open. Calibrated numbers (set by the firm's starting figures) are left out. Finding: at 20% lower operations support per unit of client work, the waiter's judgment passes the builder's.
+- **PA-9 as built.** The one-pager now leads with executive education and EMBA, then MBA electives and the MBA core course in leadership and ethics, and describes the guided year, regret, the forecast, sound plans and the grading pack.
+
 ## Open
 
 Nothing open.

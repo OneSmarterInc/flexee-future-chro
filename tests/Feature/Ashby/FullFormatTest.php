@@ -63,7 +63,8 @@ class FullFormatTest extends TestCase
         $this->actingAs(User::factory()->create(['role' => User::ROLE_ADMIN]));
         $this->get("/faculty/{$section->id}/replay")->assertOk()
             ->assertSee('Your decisions, year by year')->assertSee('replay-decisions', false)
-            ->assertSee('AI works alone on')->assertSee('Reconnecting', false);
+            ->assertSee('AI works alone on')->assertSee('Reconnecting', false)
+            ->assertSee('The numbers behind the results')->assertSee('data-test="assumptions"', false);
     }
 
     public function test_the_waiting_notes_name_the_last_year_of_this_class_and_empty_cells_show_a_dash(): void
@@ -97,6 +98,22 @@ class FullFormatTest extends TestCase
         $this->actingAs(User::factory()->create(['role' => User::ROLE_ADMIN]));
         $this->get("/faculty/{$section->id}/replay")->assertOk()->assertSee('Forecast score');
         $this->get("/faculty/{$section->id}/after?year=2028")->assertOk();
+    }
+
+    public function test_a_guided_first_year_shows_two_workflows_and_a_primer(): void
+    {
+        ['seats' => $seats, 'section' => $section] = $this->makeClass('complement', 2034, 'full');
+        $admin = User::factory()->create(['role' => User::ROLE_ADMIN]);
+        $this->actingAs($admin)->get("/faculty/{$section->id}/setup")->assertSee('Guided first year')->assertSee('Turn it on');
+        $this->post("/faculty/{$section->id}/guided", ['guided' => 1])->assertSessionHasNoErrors();
+        $this->get("/faculty/{$section->id}/after")->assertSee('Mark each paragraph on four parts');
+        $this->actingAs($seats['chro']);
+        $this->get('/play/2027?step=0')->assertSee('how a firm like Ashby Calder grows its people');
+        $page = $this->get('/play/2027?step=3')->assertSee('data-test="guided-note"', false)->assertSee('aria-label="Audit testing"', false)
+            ->assertDontSee('aria-label="Billing"', false)->assertSee('name="workflows[billing]"', false);
+        $this->post('/play/2027/confirm', ReferenceTeams::cards('builder', PlayState::FULL_YEARS)[2027])->assertRedirect();
+        $this->get('/play/2028?step=3')->assertSee('aria-label="Billing"', false)->assertDontSee('data-test="primer"', false);
+        $this->actingAs($admin)->post("/faculty/{$section->id}/guided", ['guided' => 0])->assertSessionHasErrors('board');
     }
 
     public function test_a_retirement_is_not_told_as_a_vendor_loss(): void

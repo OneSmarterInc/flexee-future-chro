@@ -43,6 +43,28 @@
                     </details>
                 @endforeach
             </div>
+            @if ($assumptions)
+                @php $A = $F['replay']['assumptions']; @endphp
+                <h2 class="mt-7 mb-2 text-xl font-bold">{{ $A['title'] }}</h2>
+                <p class="soft mb-2 text-[13px]">{{ $A['lead'] }}</p>
+                <div class="overflow-x-auto" data-test="assumptions">
+                    <table class="play-table">
+                        <thead><tr>@foreach ($A['columns'] as $i => $c)<th @class(['n' => $i > 0])>{{ $c }}</th>@endforeach</tr></thead>
+                        <tbody>
+                            @foreach ($assumptions['rows'] as $a)
+                                <tr>
+                                    <td>{{ ucfirst($a['unit']) }}<br><small class="soft">{{ $A['sources'][$a['source']] ?? $a['source'] }}</small></td>
+                                    <td class="n">{{ rtrim(rtrim(number_format((float) $a['value'], 4, '.', ','), '0'), '.') }}</td>
+                                    <td class="n">{{ number_format((float) $a['builder_low'], 1) }}</td>
+                                    <td class="n">{{ number_format((float) $a['builder_high'], 1) }}</td>
+                                    <td class="n">{{ $F['reference_names'][$a['best_low']] }}</td>
+                                    <td class="n">{{ $F['reference_names'][$a['best_high']] }}</td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </div>
+            @endif
         @else
             <p class="soft">{{ $t($F['replay']['waiting'], ['year' => $lastYear]) }}</p>
         @endif
