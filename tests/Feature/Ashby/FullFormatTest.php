@@ -78,6 +78,27 @@ class FullFormatTest extends TestCase
         $this->get("/faculty/{$section->id}/after")->assertOk()->assertSee('Nothing to show yet. This fills in once a team confirms 2027.');
     }
 
+    public function test_odds_must_add_to_100_and_the_replay_scores_them_with_the_plan_record(): void
+    {
+        ['seats' => $seats, 'section' => $section] = $this->makeClass('complement', 2034, 'full');
+        $this->actingAs($seats['chro']);
+        $this->get('/play/2027?step=3')->assertSee('Your odds on the three futures');
+        $cards = ReferenceTeams::cards('builder', PlayState::FULL_YEARS);
+        $this->post('/play/2027/confirm', $cards[2027] + ['forecast' => ['rapid' => 50, 'complement' => 30, 'constrained' => 30]])
+            ->assertSessionHasErrors('forecast');
+        foreach ($cards as $year => $c) {
+            $odds = $year === 2027 ? [] : ['forecast' => ['rapid' => 10, 'complement' => 80, 'constrained' => 10]];
+            $this->post("/play/{$year}/confirm", $c + $odds)->assertRedirect();
+        }
+        $this->get('/play/replay')->assertOk()
+            ->assertSee('How well you read the signals')->assertSee('2027: 33% (left at even odds)')->assertSee('2028: 80%')
+            ->assertSee('Your forecast score: 0.14', false)
+            ->assertSee('How you used the plan checks')->assertSee('In the years the plan was sound');
+        $this->actingAs(User::factory()->create(['role' => User::ROLE_ADMIN]));
+        $this->get("/faculty/{$section->id}/replay")->assertOk()->assertSee('Forecast score');
+        $this->get("/faculty/{$section->id}/after?year=2028")->assertOk();
+    }
+
     public function test_a_retirement_is_not_told_as_a_vendor_loss(): void
     {
         ['seats' => $seats] = $this->makeClass('rapid', 2034, 'full');

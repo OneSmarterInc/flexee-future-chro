@@ -195,6 +195,15 @@ The audit is `claude/future-chro-pedagogy-audit.md` in the project. It found tha
 - **PA-9. Positioning.** **(a) executive education and EMBA first, MBA elective second, and pitch for the MBA core Leadership and Ethics gap, not Organizational Behavior;** (b) keep the current pitch. **Pick (a).**
 - **Vikram, 7 Dec 2026: "go - lets fix".**
 
+## Answered 7 Dec 2026 (sound plans and the yearly forecast, `19-sound-plans-and-forecast-review.md`; Vikram: "ok" to Claude's picks)
+
+- **PF-1 (a).** The odds box starts at 34, 33 and 33 and must add to 100. Leaving it as it started is allowed and the replay says so. Options were (a), **Claude's pick**; (b) the team must change the numbers; (c) optional.
+- **PF-2 (a).** The Brier score, with the odds given to the future that happened shown beside it. Options were (a), **Claude's pick**, or (b) the log score.
+- **PF-3 (a).** The instructor sees the class's average odds each year on After the year. Options were (a), **Claude's pick**, or (b) only at the replay.
+- **PF-4 (a).** The forecast score is a CSV column; the instructor decides how to grade it. Options were (a), **Claude's pick**, or (b) part of the writing mark.
+- **PF-5 (a).** The 2033 plan carries no number, so it does not give the future away. Options were (a), **Claude's pick**, or (b) a number from the fees in the future that happened.
+- **As built.** The 2030 and 2033 plans are sound and marked so in the content pack. The replay shows how many years a team checked the plan and the minutes it spent checking sound plans; the line that counted flaws found is left out, because the checks carry no flag for which ones reveal a flaw. One column is added to the team's year (`forecast`), which runs with the deploy (RW-D28).
+
 ## Open
 
 Nothing open.

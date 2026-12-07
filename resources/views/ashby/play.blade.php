@@ -195,6 +195,21 @@
                 <h1>{{ $t($K['title'], ['year' => $year]) }}</h1>
                 <p>{{ $year === 2027 ? $K['lead_first'] : $K['lead_later'] }}</p>
                 <fieldset @disabled($locked)>
+                    @php $odds = old('forecast', $forecast); @endphp
+                    <div class="card mb-4" data-test="forecast" x-data="{ o: @js(array_map('intval', $odds)) }">
+                        <h2 class="mt-0">{{ $K['forecast']['title'] }}</h2>
+                        <p class="soft">{{ $K['forecast']['hint'] }}</p>
+                        <div class="flex flex-wrap gap-4">
+                            @foreach ($futureNames as $f => $name)
+                                <label class="field">{{ $name }}
+                                    <input type="number" name="forecast[{{ $f }}]" min="0" max="100" step="1" class="w-24" x-model.number="o.{{ $f }}">
+                                </label>
+                            @endforeach
+                        </div>
+                        <p class="mt-2 text-[13px]" x-bind:class="(o.rapid + o.complement + o.constrained) === 100 ? 'soft' : 'error'"
+                            x-text="@js($K['forecast']['total']).replace('{total}', o.rapid + o.complement + o.constrained)"></p>
+                        @error('forecast') <p class="error">{{ $message }}</p> @enderror
+                    </div>
                     <h2>{{ $K['governance']['title'] }}</h2>
                     <p class="soft">{{ $K['governance']['hint'] }}</p>
                     <div class="overflow-x-auto">
@@ -266,7 +281,7 @@
                     @endforeach
                 </fieldset>
                 @error('confirm') <p class="error">{{ $message }}</p> @enderror
-                @if ($errors->any() && ! $errors->has('confirm'))
+                @if ($errors->any() && ! $errors->has('confirm') && ! $errors->has('forecast'))
                     <p class="error">{{ $errors->first() }}</p>
                 @endif
                 <div class="play-foot">

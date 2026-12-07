@@ -46,6 +46,20 @@
             @endforeach
             <p class="soft text-[13px]">{{ $W['teams_note'] }}</p>
         </div>
+        <h2>{{ $W['forecast_title'] }}</h2>
+        <div data-test="replay-forecast">
+            <p>{{ $t($W['forecast_lead'], ['future' => $W['futures'][$future]]) }}</p>
+            <p>{{ collect($forecast['years'])->map(fn ($y, $yr) => $y['left'] ? $t($W['forecast_left'], ['year' => $yr]) : $t($W['forecast_year'], ['year' => $yr, 'pct' => $y['on_happened']]))->join(' · ') }}</p>
+            @if ($forecast['score'] !== null)
+                <p><b>{{ $t($W['forecast_score'], ['score' => number_format((float) $forecast['score'], 2)]) }}</b></p>
+            @endif
+        </div>
+        <h2>{{ $W['checking_title'] }}</h2>
+        <p data-test="replay-checking">{{ $t($W['checking_line'], ['checked' => $checking['checked'], 'years' => $checking['years']]) }}
+            @if ($checking['sound_years'] > 0)
+                {{ $t($W['checking_sound'], ['minutes' => $checking['sound_minutes']]) }}
+            @endif
+        </p>
         <h2>{{ $W['decisions_title'] }}</h2>
         <div data-test="replay-decisions">
             @foreach ($decisions as $y => $lines)

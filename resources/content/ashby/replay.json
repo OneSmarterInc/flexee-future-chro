@@ -51,5 +51,13 @@
     "copy_failed": "Select the text and copy it.",
     "regret_title": "Your largest shortfall: {value}",
     "regret_body": "This is a second way to judge a plan. In each future, take the best result any team reached, and see how far short of it you fell. Your shortfall is the largest of the three. The first way asks how bad your worst result was. This way asks how much you gave up by not knowing the future (decision theorists call it regret).",
-    "regret_note": "Largest shortfall of the four other teams: {list}."
+    "regret_note": "Largest shortfall of the four other teams: {list}.",
+    "forecast_title": "How well you read the signals",
+    "forecast_lead": "Each year you gave your odds on the three futures. The future that happened was {future}. These are the odds you gave it:",
+    "forecast_year": "{year}: {pct}%",
+    "forecast_left": "{year}: 33% (left at even odds)",
+    "forecast_score": "Your forecast score: {score}. The best possible is 0 and the worst is 2. Even odds every year score 0.67. (This is a Brier score: for each year, add up the squared gaps between your odds and what happened, then average the years.)",
+    "checking_title": "How you used the plan checks",
+    "checking_line": "You checked the firm's AI plan in {checked} of {years} years.",
+    "checking_sound": "In the years the plan was sound, you spent {minutes} minutes checking it."
 }
