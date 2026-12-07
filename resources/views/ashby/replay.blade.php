@@ -56,6 +56,9 @@
         </div>
         <h2>{{ $W['checking_title'] }}</h2>
         <p data-test="replay-checking">{{ $t($W['checking_line'], ['checked' => $checking['checked'], 'years' => $checking['years']]) }}
+            @if ($checking['flawed_years'] > 0)
+                {{ $t($W['checking_found'], ['found' => $checking['found'], 'flawed' => $checking['flawed_years']]) }}
+            @endif
             @if ($checking['sound_years'] > 0)
                 {{ $t($W['checking_sound'], ['minutes' => $checking['sound_minutes']]) }}
             @endif

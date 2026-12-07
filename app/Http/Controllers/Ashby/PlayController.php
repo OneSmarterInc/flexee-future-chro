@@ -164,6 +164,7 @@ class PlayController extends Controller
             ];
         }
         $plan = $years['plans'][(string) $year];
+        unset($plan['sound']); // whether the plan is sound is the answer; it never reaches the play page
         $checks = $row->checks ?? [];
         $plan['checks'] = array_map(fn (array $check): array => [
             'id' => $check['id'], 'minutes' => $check['minutes'], 'label' => $check['label'],
@@ -433,7 +434,7 @@ class PlayController extends Controller
         $decisions = [];
         $odds = [];
         $plans = (array) $this->content->file('years')['plans'];
-        $checking = ['checked' => 0, 'years' => 0, 'sound_years' => 0, 'sound_minutes' => 0];
+        $checking = ['checked' => 0, 'years' => 0, 'sound_years' => 0, 'sound_minutes' => 0, 'flawed_years' => 0, 'found' => 0];
         foreach (TeamYear::query()->where('team_id', $team->id)->whereNotNull('confirmed_at')->orderBy('year')->get() as $row) {
             $decisions[$row->year] = Decisions::lines((array) $row->cards, $this->content->file('cards'), (array) $replayWords['decisions']);
             $odds[$row->year] = $row->forecast;
@@ -441,6 +442,11 @@ class PlayController extends Controller
             $checks = (array) ($row->checks ?? []);
             $checking['years']++;
             $checking['checked'] += $checks === [] ? 0 : 1;
+            if (empty($plan['sound']) && $plan !== []) {
+                $checking['flawed_years']++;
+                $revealing = array_column(array_filter((array) ($plan['checks'] ?? []), fn (array $c): bool => ! empty($c['reveals'])), 'id');
+                $checking['found'] += array_intersect($revealing, $checks) === [] ? 0 : 1;
+            }
             if (! empty($plan['sound'])) {
                 $checking['sound_years']++;
                 foreach ((array) ($plan['checks'] ?? []) as $c) {
