@@ -142,12 +142,6 @@ class PlayController extends Controller
     }
 
     /**
-     * Everything the play screen needs for one team and year. Staff see the same screen with viewOnly set.
-     *
-     * @param  list<string>  $seats  The seats the viewer holds.
-     * @return array<string, mixed>
-     */
-    /**
      * The year's opening story. A team that kept all work with people the year before reads a version that says so (item 18).
      *
      * @param  array<string, mixed>  $years
@@ -157,7 +151,7 @@ class PlayController extends Controller
     {
         $key = (string) $year;
         $before = TeamYear::query()->where('team_id', $team->id)->where('year', '<', $year)->whereNotNull('confirmed_at')->orderByDesc('year')->first();
-        $workflows = (array) (($before?->cards ?? [])['workflows'] ?? []);
+        $workflows = (array) ((($before !== null ? $before->cards : null) ?? [])['workflows'] ?? []);
         $noAi = $before !== null && $workflows !== [] && collect($workflows)->every(fn ($mode): bool => $mode === 'people');
         if ($noAi && isset($years['briefs_no_ai'][$key])) {
             return $years['briefs_no_ai'][$key];
@@ -175,9 +169,15 @@ class PlayController extends Controller
     {
         $before = TeamYear::query()->where('team_id', $team->id)->where('year', '<', $year)->whereNotNull('forecast')->orderByDesc('year')->first();
 
-        return $before?->forecast ?? Forecast::START;
+        return $before !== null && $before->forecast !== null ? $before->forecast : Forecast::START;
     }
 
+    /**
+     * Everything the play screen needs for one team and year. Staff see the same screen with viewOnly set.
+     *
+     * @param  list<string>  $seats  The seats the viewer holds.
+     * @return array<string, mixed>
+     */
     public function playProps(Team $team, TeamYear $row, int $year, array $seats, bool $viewOnly = false): array
     {
         $years = $this->content->file('years');
