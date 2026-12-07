@@ -154,7 +154,7 @@ final class Replies
         $futureNames = (array) $this->content->file('faculty')['future']['names'];
         $system = Writer::fill((string) $spec['system'], [
             'future' => (string) ($futureNames[$section->future] ?? $section->future),
-            'teams' => implode("\n", array_map(fn (array $t): string => $t['name'].': '.implode(', ', array_map(fn ($f, $v) => ($futureNames[$f] ?? $f).' '.number_format((float) $v, 1), array_keys($t['futures']), $t['futures'])).'; judgment '.number_format((float) $t['judgment'], 1), $replay['teams'])),
+            'teams' => implode("\n", array_map(fn (array $t): string => $t['name'].': '.implode(', ', array_map(fn ($f, $v) => ($futureNames[$f] ?? $f).' '.number_format((float) $v, 1), array_keys($t['futures']), $t['futures'])).'; judgment '.number_format((float) $t['judgment'], 1).'; largest shortfall '.number_format((float) $t['regret'], 1), $replay['teams'])),
             'reference' => implode(', ', array_map(fn ($k, $v) => ($names[$k] ?? $k).' '.number_format((float) $v, 1), array_keys($replay['reference']), $replay['reference'])),
         ]);
         $result = $this->writer->write($system, [['role' => 'user', 'content' => 'Write the debrief note.']], (int) $spec['max_tokens'], [], [], (int) $spec['words_min'], (int) $spec['words_max'], ReplyCheck::STAFF_NEVER, noAdvice: false);

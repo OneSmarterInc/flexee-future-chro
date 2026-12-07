@@ -200,7 +200,7 @@ final class BoardView
             foreach (TeamYear::query()->where('team_id', $team->id)->whereNotNull('confirmed_at')->orderBy('year')->get() as $row) {
                 $decisions[$row->year] = Decisions::lines((array) $row->cards, $this->content->file('cards'), (array) $this->content->file('replay')['decisions']);
             }
-            $out[] = ['id' => $team->id, 'name' => $team->name, 'futures' => array_map(fn (array $f): float => $f['overall'], $replay['futures']), 'judgment' => $replay['judgment'], 'decisions' => $decisions];
+            $out[] = ['id' => $team->id, 'name' => $team->name, 'futures' => array_map(fn (array $f): float => $f['overall'], $replay['futures']), 'judgment' => $replay['judgment'], 'regret' => $replay['regret'], 'decisions' => $decisions];
         }
         $reference = [];
         foreach (ReferenceTeams::NAMES as $name) {

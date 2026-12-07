@@ -20,6 +20,7 @@
                                     <td @class(['n', 'font-bold' => $f === $section['future']])>{{ isset($r['futures'][$f]) ? number_format((float) $r['futures'][$f], 1) : '' }}</td>
                                 @endforeach
                                 <td class="n"><b>{{ number_format((float) $r['judgment'], 1) }}</b></td>
+                                <td class="n">{{ number_format((float) $r['regret'], 1) }}</td>
                             </tr>
                         @endforeach
                     </tbody>

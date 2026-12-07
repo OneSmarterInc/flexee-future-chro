@@ -347,6 +347,23 @@ def judgment(team_decisions):
     return min(s.values()), s
 
 
+REFERENCE = ("builder", "middle", "cutter", "waiter")
+
+
+def best_by_future():
+    """The best overall result any reference team reaches in each future (decision PA-2)."""
+    return {f: max(summary(simulate(team(n), f))["overall"] for n in REFERENCE) for f in FUTURES}
+
+
+def regret(team_decisions, best=None):
+    """How far the team falls short of the best result in each future; its regret is the largest shortfall (PA-2).
+    The best in a future is the better of the reference teams' best and the team's own result."""
+    best = best or best_by_future()
+    s = judgment(team_decisions)[1]
+    short = {f: max(best[f], s[f]) - s[f] for f in FUTURES}
+    return max(short.values()), short
+
+
 def team(name):
     return json.load(open(os.path.join(HERE, "teams", name + ".json")))
 

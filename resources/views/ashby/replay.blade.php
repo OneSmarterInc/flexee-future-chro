@@ -21,6 +21,7 @@
                             <td class="n">{{ number_format((float) $x['end_bench'], 2) }}</td>
                             <td class="n">{{ round((float) $x['end_trust']) }}</td>
                             <td class="n"><b>{{ number_format((float) $x['overall'], 1) }}</b></td>
+                            <td class="n">{{ number_format((float) $replay['shortfall'][$f], 1) }}</td>
                         </tr>
                     @endforeach
                 </tbody>
@@ -29,6 +30,9 @@
         <p class="soft mt-2">{{ $W['overall_note'] }}</p>
         <h2>{{ $t($W['judgment_title'], ['value' => number_format((float) $replay['judgment'], 1)]) }}</h2>
         <p>{{ $W['judgment_body'] }}</p>
+        <h2 data-test="replay-regret">{{ $t($W['regret_title'], ['value' => number_format((float) $replay['regret'], 1)]) }}</h2>
+        <p>{{ $W['regret_body'] }}</p>
+        <p class="soft text-[13px]">{{ $t($W['regret_note'], ['list' => collect($replay['reference_regret'])->map(fn ($v, $k) => $W['teams'][$k].' '.number_format((float) $v, 1))->join(', ')]) }}</p>
         <div class="card">
             @foreach ($bars as $k => $v)
                 <div class="my-1.5 flex items-center gap-2.5">

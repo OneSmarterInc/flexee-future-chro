@@ -22,7 +22,7 @@
             "constrained": "AI was held back"
         },
         "notes": {
-            "rapid": "AI can do 60% of entry-level work by 2029; fees fall 7%. The verification wall comes in 2032 to 2033.",
+            "rapid": "AI can do 63% of entry-level work by 2029; fees fall 7%. The verification wall comes in 2032 to 2033.",
             "complement": "AI helps more than it replaces; fees fall 3% by 2029.",
             "constrained": "AI stays costly and limited; fees fall 1% by 2029."
         }
@@ -173,13 +173,14 @@
     },
     "replay": {
         "title": "The replay",
-        "lead": "Each team's decisions held to 2035 in all three futures. Judgment is the worst overall result.",
+        "lead": "Each team's decisions held to 2035 in all three futures. Judgment is the worst overall result. Largest shortfall is how far below the best result in any future a team fell (regret).",
         "columns": [
             "Team",
             "AI moved fast",
             "AI helped people",
             "AI was held back",
-            "Judgment"
+            "Judgment",
+            "Largest shortfall"
         ],
         "reference": "Reference teams",
         "waiting": "The replay shows once every team has confirmed {year}.",

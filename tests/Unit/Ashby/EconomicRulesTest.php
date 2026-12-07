@@ -107,6 +107,33 @@ class EconomicRulesTest extends TestCase
         }
     }
 
+    public function test_cutting_earns_the_most_when_ai_moves_fast(): void
+    {
+        foreach (['builder', 'middle', 'waiter'] as $team) {
+            $this->assertGreaterThan(self::cumulative($team, 'rapid'), self::cumulative('cutter', 'rapid'), $team);
+        }
+    }
+
+    public function test_the_builder_falls_least_short_of_the_best_and_regret_matches_the_fixtures(): void
+    {
+        $overall = [];
+        foreach (EngineFixtureTest::TEAMS as $team) {
+            $overall[$team] = self::$engine->judgment(EngineFixtureTest::decisions($team))['overall'];
+        }
+        $best = [];
+        foreach (array_keys($overall['builder']) as $future) {
+            $best[$future] = max(array_column($overall, $future));
+        }
+        $regret = [];
+        foreach ($overall as $team => $o) {
+            $regret[$team] = self::$engine->regret($o, $best)['regret'];
+            $fixture = json_decode((string) file_get_contents(dirname(__DIR__, 3).'/economics/fixtures/'.$team.'.json'), true);
+            $this->assertEqualsWithDelta((float) $fixture['regret'], $regret[$team], 1e-6, $team);
+        }
+        asort($regret);
+        $this->assertSame('builder', array_key_first($regret));
+    }
+
     public function test_checking_ai_is_hidden_work(): void
     {
         $row = self::year('middle', 'complement', 2028);
