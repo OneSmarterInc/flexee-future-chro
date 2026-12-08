@@ -14,6 +14,7 @@
         [(string) round((float) $f['strain']), $R['figures']['strain']],
         [(float) $f['incidents'] < 0.05 ? $R['incidents_none'] : ((float) $f['incidents'] < 1 ? $R['incidents_under'] : number_format(round((float) $f['incidents']))), $R['figures']['incidents']],
         [number_format((float) $f['bench'], 2), $R['figures']['bench']],
+        ...((float) ($f['stalled'] ?? 0) >= 1 ? [[number_format(round((float) $f['stalled'])), $R['figures']['stalled']]] : []),
     ];
     $stepUrl = fn (int $i): string => request()->fullUrlWithQuery(['step' => $i, 'person' => null]);
     // Steps 3 and 4 hold a form; moving off them saves it first, as the old page did.

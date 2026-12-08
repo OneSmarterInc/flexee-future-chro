@@ -256,6 +256,7 @@ def simulate(team, future):
         lateral_market = C["lateral_market_base"] * (C["lateral_scarcity_rapid"] if future == "rapid" else 1.0)
         bench = {}
         out23 = 0.0
+        stalled = 0.0
         for f in FAMILIES:
             scale = 1.0 if f == "delivery" else C["ops_support_ratio"]
             bm = split[f][1]
@@ -291,6 +292,12 @@ def simulate(team, future):
                     lat = min(still, d["lateral"] * lateral_market * (h[i + 1] + still))
                     h[i + 1] += lat
                     profit -= lat * L[f][i + 1]["salary"] * (C["lateral_cost_mult"] - 1)
+            # up or out (RW-D33): people at levels 0-1 beyond the work their level needs next year, with
+            # some slack kept, leave over time when no seat above opens for them
+            for i in (0, 1):
+                surplus = max(0.0, h[i] - next_need[i] * (1 + C["surplus_slack"]))
+                stalled += surplus * C["up_or_out"]
+                h[i] -= surplus * C["up_or_out"]
             h[0] += hires[f]
             hc[f] = h
             # pipeline strength: people coming up through levels 0-1, against the senior work they will have to carry
@@ -321,7 +328,7 @@ def simulate(team, future):
             "delivery_levels": [round(x, 1) for x in hc["delivery"]],
             "operations_levels": [round(x, 1) for x in hc["operations"]],
             "expert_bench": bench["delivery"], "ops_bench": bench["operations"],
-            "met_demand": delivered / demand, "notes": notes,
+            "met_demand": delivered / demand, "stalled": stalled, "notes": notes,
         })
     return rows
 
