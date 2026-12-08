@@ -8,49 +8,6 @@
         "A tight two years. The savings were smaller than hoped, checking took real hours, and some work slipped.",
         "A hard two years. Costs stayed high, work slipped, and people are worried about what comes next."
     ],
-    "quotes": [
-        [
-            [
-                "Analyst",
-                "I'm learning the work, and the AI helps me learn it faster."
-            ],
-            ["Manager", "We're busy, but it's the right kind of busy."],
-            ["Partner", "Clients see the difference."]
-        ],
-        [
-            [
-                "Analyst",
-                "Some days I draft, some days I check. I'd like more of the first."
-            ],
-            ["Manager", "Checking takes time, but we've planned for it."],
-            [
-                "Partner",
-                "We're moving. I want to see who's coming up behind us."
-            ]
-        ],
-        [
-            [
-                "Analyst",
-                "Most days I review what the AI wrote. I'm not sure I'm learning the work."
-            ],
-            [
-                "Manager",
-                "I spend my evenings checking drafts. Something has to give."
-            ],
-            ["Partner", "The savings were real, but smaller than we were told."]
-        ],
-        [
-            [
-                "Analyst",
-                "Half my friends here are gone. Who trains the rest of us now?"
-            ],
-            ["Manager", "We're checking drafts with fewer people every year."],
-            [
-                "Partner",
-                "I'm getting calls from clients about errors. That's new."
-            ]
-        ]
-    ],
     "outage": "{year}: the outage cost about {amount} people's worth of work.",
     "vendor": "{year}: the vendor's new terms cost {amount} points of firm knowledge.",
     "ruth": "{year}: Ruth Adeyemi retired, and you kept {amount}% of what she knew.",
@@ -94,5 +51,34 @@
     ],
     "incidents_none": "None",
     "incidents_under": "Under 1",
-    "ahead_parts": "A strong paragraph uses the evidence, names the trade-off you accepted, says which future you now think is coming and why, and says what would change your mind next year."
+    "ahead_parts": "A strong paragraph uses the evidence, names the trade-off you accepted, says which future you now think is coming and why, and says what would change your mind next year.",
+    "voices": {
+        "names": {
+            "analyst": "Analyst",
+            "manager": "Manager",
+            "partner": "Partner"
+        },
+        "analyst": {
+            "laid_off": "Half my friends here are gone. Who trains the rest of us now?",
+            "no_seat": "People I started with are leaving. There's no seat above us to grow into.",
+            "coached": "I draft first and the AI coaches me. I'm learning fast.",
+            "reviewing": "Most days I review what the AI wrote. I'm not sure I'm learning the work.",
+            "assisted": "I do the work and the AI helps. I'm learning it properly.",
+            "old_way": "I'm learning the work the old way. It's slow, but I'm learning it."
+        },
+        "manager": {
+            "evenings": "I spend my evenings checking drafts. Something has to give.",
+            "stretched": "We're stretched thin. Something has to give.",
+            "planned": "Checking takes time, but we've planned for it.",
+            "right_busy": "We're busy, but it's the right kind of busy."
+        },
+        "partner": {
+            "errors": "I'm getting calls from clients about errors. That's new.",
+            "fees_falling": "Clients pay less every year. We can't keep working the way we did in 2027.",
+            "savings": "The savings were real, but smaller than we were told.",
+            "clients_see": "Clients see the difference."
+        }
+    },
+    "change_up": "Profit rose from {from} to {to}.",
+    "change_down": "Profit fell from {from} to {to}."
 }

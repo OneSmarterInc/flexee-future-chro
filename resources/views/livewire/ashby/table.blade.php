@@ -43,11 +43,11 @@
         @php [$before, $after] = array_pad(explode('{figure}', $plan['claim'], 2), 2, ''); @endphp
         <h3 class="mb-1.5 text-[17px] font-bold">{{ $plan['title'] }}</h3>
         <p class="mb-3">{{ $plan['lead'] }}</p>
-        <p class="mb-3"><b>{{ $before }}<span class="play-slab">{{ $plan['figure'] }}</span>{{ $after }}</b></p>
+        <p class="mb-3"><b>{{ $before }}@if (preg_match('/\d/', (string) $plan['figure']))<span class="play-slab">{{ $plan['figure'] }}</span>@else{{ $plan['figure'] }}@endif{{ $after }}</b></p>
         @if ($guided)
             <p class="soft mb-3 text-[14px]" data-test="guided-plan">{{ $words['cards']['governance']['guided_plan'] }}</p>
         @endif
-        <p class="soft mb-2">{{ strtr($C['table']['checking_used'], ['{used}' => $checkingUsed]) }}</p>
+        <p class="soft mb-2">{{ strtr($C['table']['checking_used'], ['{used}' => $checkingUsed, '{checking}' => $checkingMinutes]) }}</p>
         @foreach ($plan['checks'] as $k)
             @if ($k['found'])
                 <div class="play-found"><b>{{ $k['label'] }}.</b> {{ $k['found'] }}</div>

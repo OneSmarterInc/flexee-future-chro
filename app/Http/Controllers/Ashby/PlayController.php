@@ -161,6 +161,77 @@ class PlayController extends Controller
     }
 
     /**
+     * Whether a team kept the given work with people in every year it confirmed before this one: 'any' means all
+     * eight kinds of work, 'client' the four kinds of client work, otherwise one workflow (item 21).
+     */
+    private function keptWithPeople(Team $team, int $year, string $which): bool
+    {
+        $rows = TeamYear::query()->where('team_id', $team->id)->where('year', '<', $year)->whereNotNull('confirmed_at')->get();
+        if ($rows->isEmpty()) {
+            return false;
+        }
+        $client = ['audit_testing', 'tax_returns', 'advisory_research', 'client_reports'];
+        foreach ($rows as $row) {
+            foreach ((array) (((array) $row->cards)['workflows'] ?? []) as $key => $mode) {
+                $counts = $which === 'any' || ($which === 'client' && in_array($key, $client, true)) || $which === $key;
+                if ($counts && $mode !== 'people') {
+                    return false;
+                }
+            }
+        }
+
+        return true;
+    }
+
+    /**
+     * The year's plan, in its version for a team that kept the work with people when the flaw needs AI drafts.
+     *
+     * @param  array<string, mixed>  $years
+     * @return array<string, mixed>
+     */
+    public function planFor(Team $team, int $year, array $years): array
+    {
+        $plan = (array) $years['plans'][(string) $year];
+        $when = (array) ($years['no_ai']['when']['plans'] ?? []);
+        if (isset($when[(string) $year]) && $this->keptWithPeople($team, $year, (string) $when[(string) $year])) {
+            $v = (array) $years['no_ai']['plans'][(string) $year];
+            foreach (['sound', 'title', 'claim', 'figure'] as $k) {
+                if (array_key_exists($k, $v)) {
+                    $plan[$k] = $v[$k];
+                }
+            }
+            $plan['checks'] = array_map(function (array $c) use ($v): array {
+                if (isset($v['checks'][$c['id']])) {
+                    $c['found'] = $v['checks'][$c['id']];
+                    unset($c['reveals']);
+                }
+
+                return $c;
+            }, (array) $plan['checks']);
+        }
+
+        return $plan;
+    }
+
+    /**
+     * The year's moment, in its version for a team that kept the work with people, and Helen's 2031 framing for a
+     * team that has at least as many managers as in 2027.
+     *
+     * @param  array<string, mixed>  $years
+     * @return array<string, mixed>
+     */
+    private function momentFor(Team $team, int $year, array $years): array
+    {
+        $moment = (array) $years['moments'][(string) $year];
+        $when = (array) ($years['no_ai']['when']['moments'] ?? []);
+        if (isset($when[(string) $year]) && $this->keptWithPeople($team, $year, (string) $when[(string) $year])) {
+            $moment = array_merge($moment, (array) $years['no_ai']['moments'][(string) $year]);
+        }
+
+        return $moment;
+    }
+
+    /**
      * The odds a team gave the year before, so the box carries them forward like the cards (item 19).
      *
      * @return array<string, int>
@@ -194,7 +265,7 @@ class PlayController extends Controller
                 'messages' => $messages->where('person', $key)->map(fn (TableMessage $m): array => ['question' => $m->question, 'answer' => $m->answer, 'new' => $m->revealed !== null, 'ai' => $m->source === 'ai'])->values()->all(),
             ];
         }
-        $plan = $years['plans'][(string) $year];
+        $plan = $this->planFor($team, $year, $years);
         unset($plan['sound']); // whether the plan is sound is the answer; it never reaches the play page
         $checks = $row->checks ?? [];
         $plan['checks'] = array_map(fn (array $check): array => [
@@ -227,13 +298,14 @@ class PlayController extends Controller
                 'brief' => $this->brief($team, $year, $years),
                 'signals_title' => $years['signals_title'],
                 'signals' => $years['signals'][(string) $year],
-                'moment' => $years['moments'][(string) $year],
+                'moment' => $this->momentFor($team, $year, $years),
                 'cards' => $this->content->file('cards'),
                 'results' => $this->content->file('results'),
             ],
             'people' => $people,
             'plan' => $plan,
             'minutesLeft' => $table[0] - $row->minutes_used,
+            'tableMinutes' => $table[0],
             'checkingMinutes' => $table[1],
             'questionsPerPerson' => TableTalk::QUESTIONS_PER_PERSON,
             'yearMinutes' => Calendar::FULL_OPEN_MINUTES,
@@ -469,9 +541,9 @@ class PlayController extends Controller
         $plans = (array) $this->content->file('years')['plans'];
         $checking = ['checked' => 0, 'years' => 0, 'sound_years' => 0, 'sound_minutes' => 0, 'flawed_years' => 0, 'found' => 0];
         foreach (TeamYear::query()->where('team_id', $team->id)->whereNotNull('confirmed_at')->orderBy('year')->get() as $row) {
-            $decisions[$row->year] = Decisions::lines((array) $row->cards, $this->content->file('cards'), (array) $replayWords['decisions']);
+            $decisions[$row->year] = Decisions::lines((array) $row->cards, $this->content->file('cards'), (array) $replayWords['decisions'], $row->year);
             $odds[$row->year] = $row->forecast;
-            $plan = (array) ($plans[(string) $row->year] ?? []);
+            $plan = isset($plans[(string) $row->year]) ? $this->planFor($team, $row->year, (array) $this->content->file('years')) : [];
             $checks = (array) ($row->checks ?? []);
             $checking['years']++;
             $checking['checked'] += $checks === [] ? 0 : 1;

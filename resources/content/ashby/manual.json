@@ -437,7 +437,8 @@
                     "list": [
                         "Ask each team: what did you decide about graduates in 2027, and what does your senior bench look like now?",
                         "Put two teams' 2031 results side by side, one that kept hiring and one that cut.",
-                        "Ask: which signal so far have you trusted most, and why?"
+                        "Ask: which signal so far have you trusted most, and why?",
+                        "If a team's profit fell sharply in its first year with AI drafts, ask how much came from what the AI and its checking cost, and how much from fees falling while the team kept hiring at full pace."
                     ]
                 },
                 {

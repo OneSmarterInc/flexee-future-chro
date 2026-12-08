@@ -147,7 +147,7 @@
         @elseif ($step === 1)
             {{-- 2. The table --}}
             <h1>{{ $C['table']['title'] }}</h1>
-            <p>{{ $t($C['table']['lead'], ['count' => count($people) > 3 ? $C['table']['five'] : $C['table']['three']]) }}</p>
+            <p>{{ $t($C['table']['lead'], ['count' => count($people) > 3 ? $C['table']['five'] : $C['table']['three'], 'minutes' => $tableMinutes, 'checking' => $checkingMinutes]) }}</p>
             <livewire:ashby.table :team-id="$teamId" :year="$year" :view-only="$viewOnly" :person="(string) request('person', '')" />
             <div class="play-foot">
                 <a href="{{ $stepUrl(0) }}" class="btn">{{ $C['back'] }}</a>
@@ -158,9 +158,13 @@
             <form id="step-form" method="POST" action="{{ $action }}">
                 @csrf
                 <h1>{{ $M['title'] }}</h1>
-                <div class="play-quote"><p><b>{{ $M['who'] }}:</b> "{{ $M['says'] }}"</p></div>
+                @php
+                    $staffed = ! empty($M['says_staffed']) && $standing && (float) $standing['delivery_levels'][2] >= 210;
+                    $offersAll = round((float) ($cards['offers'] ?? 230)) >= 230 && ! empty($M['context_all']);
+                @endphp
+                <div class="play-quote"><p><b>{{ $M['who'] }}:</b> "{{ $staffed ? $M['says_staffed'] : $M['says'] }}"</p></div>
                 @if (! empty($M['context']) && $standing)
-                    <p>{{ $t($M['context'], ['offers' => round((float) ($cards['offers'] ?? 230)), 'seniors' => round((float) $standing['delivery_levels'][1]), 'managers' => round((float) $standing['delivery_levels'][2])]) }}</p>
+                    <p>{{ $t($offersAll ? $M['context_all'] : $M['context'], ['offers' => round((float) ($cards['offers'] ?? 230)), 'seniors' => round((float) $standing['delivery_levels'][1]), 'managers' => round((float) $standing['delivery_levels'][2])]) }}</p>
                 @endif
                 <fieldset @disabled($locked)>
                     @if ($year === 2027)
@@ -343,6 +347,9 @@
                 </div>
                 <div class="card play-panel">
                     <p>{{ (count($ran) === 1 ? $R['stories_one'] : $R['stories'])[$band] }}</p>
+                    @if (count($ran) === 1 && $standing && (int) $standing['year'] === (int) $last['year'] - 1)
+                        <p data-test="profit-change">{{ $t((float) $last['profit'] >= (float) $standing['profit'] ? $R['change_up'] : $R['change_down'], ['from' => $money((float) $standing['profit']), 'to' => $money((float) $last['profit'])]) }}</p>
+                    @endif
                     @foreach ($notes as $n)
                         <p>{{ $n }}</p>
                     @endforeach
@@ -371,8 +378,8 @@
                 </table>
             </div>
             <h2>{{ $R['people_title'] }}</h2>
-            @foreach ($R['quotes'][$band] as $q)
-                <div class="play-quote"><b>{{ $q[0] }}:</b> "{{ $q[1] }}"</div>
+            @foreach (\App\Ashby\Game\Voices::pick((array) $cards, (array) $last) as $role => $key)
+                <div class="play-quote" data-test="voice-{{ $role }}"><b>{{ $R['voices']['names'][$role] }}:</b> "{{ $R['voices'][$role][$key] }}"</div>
             @endforeach
 
             <form method="POST" action="{{ url("/play/{$year}/paragraph") }}" x-data="{ text: @js(old('paragraph', $paragraph ?? '')) }">
@@ -396,7 +403,7 @@
                         @elseif ($feedback['tried'])
                             <p class="soft">{{ $C['feedback']['unavailable'] }}</p>
                         @else
-                            <p class="soft">{{ $C['feedback']['note'] }}</p>
+                            <p class="soft">{{ $handover ? $C['feedback']['note_handover'] : $C['feedback']['note'] }}</p>
                             <button name="after" value="feedback" class="btn" x-bind:disabled="text.trim() === ''">{{ $C['feedback']['button'] }}</button>
                         @endif
                         @error('feedback') <p class="error">{{ $message }}</p> @enderror

@@ -207,7 +207,7 @@ final class BoardView
             $decisions = [];
             $odds = [];
             foreach (TeamYear::query()->where('team_id', $team->id)->whereNotNull('confirmed_at')->orderBy('year')->get() as $row) {
-                $decisions[$row->year] = Decisions::lines((array) $row->cards, $this->content->file('cards'), (array) $this->content->file('replay')['decisions']);
+                $decisions[$row->year] = Decisions::lines((array) $row->cards, $this->content->file('cards'), (array) $this->content->file('replay')['decisions'], $row->year);
                 $odds[$row->year] = $row->forecast;
             }
             $forecast = Forecast::score($odds, (string) $section->future)['score'];

@@ -44,7 +44,7 @@
         "board": "Sent the board a people and skills report: {value}",
         "planning": "AI work planned by {who}"
     },
-    "paragraphs_title": "Your three paragraphs",
+    "paragraphs_title": "Your paragraphs",
     "none_written": "(none written)",
     "copy": "Copy our paragraphs",
     "copied": "Copied.",
