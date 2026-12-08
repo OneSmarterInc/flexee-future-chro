@@ -65,7 +65,7 @@ class FacultyPagesTest extends TestCase
         $this->get("/faculty/{$id}")->assertPage(fn (AssertableJson $p) => $p->where('start.now.key', 'no_teams')->where('start.steps.0.done', true)->etc());
 
         Team::query()->create(['section_id' => $section->id, 'name' => 'Team 1']);
-        $this->get("/faculty/{$id}")->assertPage(fn (AssertableJson $p) => $p->where('start.now.key', 'ready')->where('start.now.href', "/faculty/{$id}/2027")->where('start.steps.2.done', true)->etc());
+        $this->get("/faculty/{$id}")->assertPage(fn (AssertableJson $p) => $p->where('start.now.key', 'no_calendar')->where('start.now.href', "/faculty/{$id}/setup")->where('start.steps.2.done', true)->etc());
 
         $this->post("/faculty/{$id}/years/2027/open");
         $this->get("/faculty/{$id}")->assertPage(fn (AssertableJson $p) => $p->where('start.now.key', 'waiting')->where('start.now.vars.total', 1)->where('start.steps.3.done', true)->etc());

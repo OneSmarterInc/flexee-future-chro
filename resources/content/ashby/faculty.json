@@ -436,7 +436,7 @@
         "lead": "Four things to do before your first year opens, and what needs you right now.",
         "now_title": "What needs you now",
         "steps": {
-            "future": "Choose the future",
+            "future": "Choose the future (and, for MBA classes, the guided first year)",
             "calendar": "Set when each year opens and closes",
             "teams": "Add people and form teams",
             "open": "Open the first year"
@@ -450,7 +450,8 @@
             "waiting": "{year} is open. {done} of {total} teams have confirmed.",
             "all_confirmed": "Every team has confirmed {year}. Close it to move on.",
             "between": "{year} is closed. Open {next} when your teams are ready.",
-            "finished": "Every year is closed. The replay is ready."
+            "finished": "Every year is closed. The replay is ready.",
+            "no_calendar": "Set when each year opens and closes, or open each year yourself on Run the year."
         },
         "go": "Go there"
     },
@@ -815,5 +816,6 @@
         "turn_on": "Turn it on",
         "turn_off": "Turn it off",
         "locked": "The guided first year can't change once a team has confirmed 2027."
-    }
+    },
+    "teams_count_one": "1 team"
 }

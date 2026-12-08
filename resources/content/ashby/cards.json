@@ -64,7 +64,8 @@
         ],
         "checking_label": "Spend on checking capacity",
         "checking_hint": "Reviewer training and checking tools: $2.5 million a year, cutting checking time by up to 30% over two years.",
-        "guided_note": "This year you set two kinds of work: audit testing, which is quick to check, and advisory research, which can't be checked without doing it again. The other six stay with people. All eight open in 2028."
+        "guided_note": "This year you set two kinds of work: audit testing, which is quick to check, and advisory research, which can't be checked without doing it again. The other six stay with people. All eight open in 2028.",
+        "guided_plan": "The plan covers all eight kinds of work. This year you set two of them; the other six stay with people."
     },
     "learning": {
         "title": "Head of Learning: how people learn alongside AI",
@@ -131,7 +132,10 @@
     "forecast": {
         "title": "Your odds on the three futures",
         "hint": "How likely do you think each future is? Your three numbers must add up to 100. Anyone on your team can change them. They're saved with your cards, and nobody sees them until the replay.",
-        "total": "Total: {total}"
+        "total": "Total: {total}",
+        "wrong": "Must add up to 100."
     },
-    "forecast_total": "Your odds on the three futures must add up to 100."
+    "forecast_total": "Your odds on the three futures must add up to 100.",
+    "lead_first_one": "Each seat sets its card. Talk about any card, but the seat owns it. Your choices hold for this year, and carry into the next unless you change them.",
+    "lead_later_one": "Each seat sets its card. Your choices from before are already set. Change what you want to change."
 }

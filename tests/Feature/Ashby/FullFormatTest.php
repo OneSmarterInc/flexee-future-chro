@@ -5,6 +5,7 @@ namespace Tests\Feature\Ashby;
 use App\Ashby\Admin\Calendar;
 use App\Ashby\Engine\AshbyEngine;
 use App\Ashby\Engine\ModelData;
+use App\Ashby\Game\Cards;
 use App\Ashby\Game\PlayState;
 use App\Ashby\Game\ReferenceTeams;
 use App\Models\Section;
@@ -88,6 +89,9 @@ class FullFormatTest extends TestCase
         $this->post('/play/2027/confirm', $cards[2027] + ['forecast' => ['rapid' => 50, 'complement' => 30, 'constrained' => 30]])
             ->assertSessionHasErrors('forecast');
         foreach ($cards as $year => $c) {
+            if ($year === 2029) {
+                $this->get('/play/2029?step=3')->assertSee('value="80"', false);
+            }
             $odds = $year === 2027 ? [] : ['forecast' => ['rapid' => 10, 'complement' => 80, 'constrained' => 10]];
             $this->post("/play/{$year}/confirm", $c + $odds)->assertRedirect();
         }
@@ -113,8 +117,21 @@ class FullFormatTest extends TestCase
         $page = $this->get('/play/2027?step=3')->assertSee('data-test="guided-note"', false)->assertSee('aria-label="Audit testing"', false)
             ->assertDontSee('aria-label="Billing"', false)->assertSee('name="workflows[billing]"', false);
         $this->post('/play/2027/confirm', ReferenceTeams::cards('builder', PlayState::FULL_YEARS)[2027])->assertRedirect();
-        $this->get('/play/2028?step=3')->assertSee('aria-label="Billing"', false)->assertDontSee('data-test="primer"', false);
+        $this->get('/play/2028?step=3')->assertSee('aria-label="Billing"', false)->assertDontSee('data-test="primer"', false)
+            ->assertDontSee('hold for two years');
+        $this->get('/play/2027?step=4')->assertSee('Client work, start of 2027')->assertDontSee('two years.');
+
         $this->actingAs($admin)->post("/faculty/{$section->id}/guided", ['guided' => 0])->assertSessionHasErrors('board');
+    }
+
+    public function test_a_team_that_kept_work_with_people_is_not_told_its_ai_savings_arrived(): void
+    {
+        ['seats' => $seats, 'section' => $section] = $this->makeClass('complement', 2034, 'full');
+        $section->update(['format' => 'term']);
+        $this->actingAs($seats['chro']);
+        $this->post('/play/2027/confirm', Cards::defaults())->assertRedirect();
+        $this->get('/play/2028?step=0')->assertSee('You kept the work with people')->assertDontSee('The savings from AI arrived')
+            ->assertSee('This year is one week');
     }
 
     public function test_a_retirement_is_not_told_as_a_vendor_loss(): void

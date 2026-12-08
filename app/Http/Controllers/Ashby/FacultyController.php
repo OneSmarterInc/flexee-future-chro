@@ -403,6 +403,8 @@ class FacultyController extends Controller
                 : ['key' => 'waiting', 'vars' => ['year' => $current, 'done' => $done, 'total' => count($rows)], 'href' => $run];
         } elseif ($section->closed_through >= $first) {
             $now = ['key' => 'between', 'vars' => ['year' => $section->closed_through, 'next' => $current], 'href' => $run];
+        } elseif (! $steps[1]['done']) {
+            $now = ['key' => 'no_calendar', 'vars' => [], 'href' => $base.'/setup'];
         } else {
             $now = ['key' => 'ready', 'vars' => ['year' => $current], 'href' => $run];
         }
