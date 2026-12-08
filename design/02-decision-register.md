@@ -225,6 +225,10 @@ The audit is `claude/future-chro-pedagogy-audit.md` in the project. It found tha
 
 - **RW-D33 (1).** Vikram's rehearsal showed analysts piling up (520 to 804 by 2031) while senior associates stayed flat, because promotion only fills a seat that opens and nobody left for lack of one. Options were (1) up or out in the model plus a figure participants see, **Vikram's pick**; (2) the figure only; (3) leave it and explain it in the debrief. Claude then found that most of the growth follows the model's 4% a year growth in client work, and that up or out moves the rehearsal's 2035 analysts only from 843 to 815; Claude suggested showing the causes instead, and Vikram kept (1). As built: each year, people at levels 0 and 1 beyond next year's need plus 10% slack leave at 10% a year (`up_or_out` 0.10, `surplus_slack` 0.10, both assumptions). The results show "people who left because no promotion opened" when at least one did. The builder's judgment moves from 67.2 to 67.8; the other three do not move; PA-1 still holds. One check is loosened and says so: the cutter's 2035 pipeline is now under 60% of the builder's in every future, not under half (in the rapid future it is 0.27 against 0.50). One check is added: the builder loses people to up or out in the rapid future and the waiter none.
 
+## Answered 8 Dec 2026 (trust a team has to earn; Vikram: "go" to Claude's pick)
+
+- **RW-D34 (1).** Trust fell only with layoffs, so a team that never told people or shared gains kept 60 for free. Options were (1) trust also falls with strain and with AI taken on without telling people, and the fast-AI future is recalibrated so the cutter leads on profit there again, **Claude's pick and Vikram's "go"**; (2) the same, retiring PA-1; (3) leave trust, and score only what happened to it. As built: `strain_trust` 0.05 above `strain_trust_from` 45, `untold_trust` 1; AI in the fast-AI future does 6% more from 2029. Review: `20-trust-review.md`. Also from 8 Dec: the model does not change while a class is running, because results are worked out from the cards each time they are shown.
+
 ## Open
 
 Nothing open.

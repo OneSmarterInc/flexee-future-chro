@@ -74,3 +74,6 @@ ruth_capture_cost,600000,dollars for the one-year capture project (2032),Assumpt
 ruth_stay_mentor,0.02,mentoring share Ruth adds while she stays,Assumption
 up_or_out,0.10,share of people above the work their level needs who leave each year when no seat above opens (RW-D33),Assumption
 surplus_slack,0.10,slack the firm keeps above next year's need at levels 0-1 before people start to leave (RW-D33),Assumption
+strain_trust,0.05,trust points lost per year per strain point above strain_trust_from (RW-D34),Assumption
+strain_trust_from,45,strain level above which trust starts to fall (RW-D34),Assumption
+untold_trust,1,trust points lost in a year when AI takes more work and people were not told early (RW-D34),Assumption

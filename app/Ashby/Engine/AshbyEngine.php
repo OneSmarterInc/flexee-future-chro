@@ -63,6 +63,7 @@ final class AshbyEngine
         }
 
         $trust = $D->c('trust_start');
+        $lastShare = 0.0;
         $strain = $D->c('strain_start');
         $influence = $D->c('influence_start');
         $checkingYears = 0;
@@ -374,6 +375,13 @@ final class AshbyEngine
             $influence += ['hr' => 1.0, 'it' => -3.0, 'joint' => 2.0][$planning] + ($d['board_report'] ? 2.5 : 0)
                 + ($profit > 0.15 * $revenue ? 2 : -2) + ($delivered / $demand > 0.95 ? 1 : -2);
             $influence = $this->clamp($influence, 0, 100);
+            // trust also falls when senior people are worn down, and when AI takes more work and nobody was told (RW-D34)
+            $trust -= $D->c('strain_trust') * max(0.0, $strain - $D->c('strain_trust_from'));
+            if ($aiShare > $lastShare + 0.01 && ! $d['transparency']) {
+                $trust -= $D->c('untold_trust');
+            }
+            $lastShare = $aiShare;
+            $trust = $this->clamp($trust, 0, 100);
             $trust += 0.10 * (60 - $trust);
 
             $headcount = 0.0;
