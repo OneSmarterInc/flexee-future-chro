@@ -73,6 +73,10 @@ One-time setup for those rare cases: in Settings, then Environments, the `migrat
 
 If an earlier deploy failed after the check, the server's own gate can still stop the run. Then set the repository variable `MIGRATIONS_APPROVED` to the commit the log names and rerun, as before.
 
+## 6a. No model changes while a class is running
+
+Results are worked out from each team's cards every time they're shown, not stored. A release that changes `economics/` or the engine therefore changes the results of a class already running, including years teams have already seen. So a release that touches the model waits until no class is running (decision RW-D34, 8 Dec 2026). Wording, faculty tools and fixes that leave the engine alone can go out at any time.
+
 ## 7. fileinfo
 
 fileinfo is on in GoDaddy's PHP settings for chro.flexee.org (decision LW-D8, Mukesh, 28 Nov 2026). The deploy checks for it with `php -m` and stops if it's missing.
