@@ -60,7 +60,7 @@ class EngineFixtureTest extends TestCase
             $this->assertEqualsWithDelta($fixture['judgment'], $engine->judgment(self::decisions($team))['judgment'], 1e-6, "{$team} judgment.");
         }
 
-        $this->assertSame(2808, $checked, 'The fixtures hold 2,808 values.');
+        $this->assertSame(2916, $checked, 'The fixtures hold 2,916 values.');
     }
 
     /**

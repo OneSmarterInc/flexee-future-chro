@@ -61,7 +61,8 @@
         "trust": "trust in leadership (out of 100)",
         "strain": "strain on senior people (out of 100)",
         "incidents": "AI errors that reached a client",
-        "bench": "pipeline strength (1.00 = as at the start of 2027)"
+        "bench": "pipeline strength (1.00 = as at the start of 2027)",
+        "stalled": "people who left because no promotion opened"
     },
     "levels_title": "People at each level, end of {year}",
     "levels_columns": [

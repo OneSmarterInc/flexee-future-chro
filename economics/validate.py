@@ -29,8 +29,8 @@ check("Cutting ahead of what AI can do hurts at once when AI is slow: in 2028 th
 check("...and costs later: by 2033 the cutter meets under 60% of its work (complement and constrained)",
       all(yr(R[("cutter", f)], 2033)["met_demand"] < 0.60 for f in ("complement", "constrained")),
       ", ".join(f"{f} {yr(R[('cutter', f)], 2033)['met_demand']:.0%}" for f in ("complement", "constrained")))
-check("By 2035 the cutter's pipeline is under half the builder's, in every future",
-      all(S[("cutter", f)]["end_bench"] < 0.5 * S[("builder", f)]["end_bench"] for f in FUTURES),
+check("By 2035 the cutter's pipeline is under 60% of the builder's, in every future (was half until RW-D33's up or out)",
+      all(S[("cutter", f)]["end_bench"] < 0.6 * S[("builder", f)]["end_bench"] for f in FUTURES),
       "; ".join(f"{f}: cutter {S[('cutter', f)]['end_bench']:.2f}, builder {S[('builder', f)]['end_bench']:.2f}" for f in FUTURES))
 best = {f: max(T, key=lambda n: S[(n, f)]["overall"]) for f in FUTURES}
 check("There is no single winning strategy: the best team differs between futures", len(set(best.values())) >= 2,
@@ -45,6 +45,9 @@ from model import regret
 RG = {n: regret(T[n])[0] for n in T}
 check("Regret: the builder falls least short of the best in any future (PA-2)", min(RG, key=RG.get) == "builder",
       ", ".join(f"{n} {v:.1f}" for n, v in RG.items()))
+check("Up or out: when AI takes senior associates' work, analysts with no seat above leave over time (RW-D33)",
+      sum(r["stalled"] for r in R[("builder", "rapid")]) > sum(r["stalled"] for r in R[("waiter", "rapid")]),
+      f"builder {sum(r['stalled'] for r in R[('builder', 'rapid')]):.0f}, waiter {sum(r['stalled'] for r in R[('waiter', 'rapid')]):.0f} people over nine years (rapid)")
 def outage_hit(n, f):
     rows = R[(n, f)]
     return 1 - yr(rows, 2030)["met_demand"] / yr(rows, 2029)["met_demand"]

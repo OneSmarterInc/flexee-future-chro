@@ -123,7 +123,7 @@ function chroEngine(D) {
       strain = clamp(strain, 0, 100);
       const ment = clamp((d.mentoring + (ruth === "stay" && ruthHere ? C.ruth_stay_mentor : 0)) / C.mentor_full, 0, 1);
       const latMarket = C.lateral_market_base * (future === "rapid" ? C.lateral_scarcity_rapid : 1);
-      const bench = {}; let out23 = 0;
+      const bench = {}; let out23 = 0; let stalled = 0;
       for (const f of FAM) {
         const scale = f === "delivery" ? 1 : C.ops_support_ratio, bm = split[f][1];
         const nextNeed = [0, 1, 2, 3].map(i => demand * (1 + C.demand_growth) * scale * mix[i] * (1 - a[f][i]) / prod);
@@ -146,6 +146,7 @@ function chroEngine(D) {
           const still = Math.max(0, nextNeed[i + 1] - h[i + 1]);
           if (still > 0 && d.lateral > 0) { const lat = Math.min(still, d.lateral * latMarket * (h[i + 1] + still)); h[i + 1] += lat; profit -= lat * L[f][i + 1].salary * (C.lateral_cost_mult - 1); }
         }
+        for (const i of [0, 1]) { const surplus = Math.max(0, h[i] - nextNeed[i] * (1 + C.surplus_slack)); stalled += surplus * C.up_or_out; h[i] -= surplus * C.up_or_out; } // up or out (RW-D33)
         h[0] += hires[f]; hc[f] = h;
         bench[f] = (0.3 * h[0] + h[1]) / Math.max(1e-9, nextNeed[2] + nextNeed[3]) / START_PIPE;
       }
@@ -157,7 +158,7 @@ function chroEngine(D) {
       know.people = clamp(know.people, 0, 1.2 * C.knowledge_start); know.held = clamp(know.held, 0, 0.6 * C.knowledge_start);
       influence = clamp(influence + ({ hr: 1, it: -3, joint: 2 }[d.planning]) + (d.board_report ? 2.5 : 0) + (profit > 0.15 * revenue ? 2 : -2) + (delivered / demand > 0.95 ? 1 : -2), 0, 100);
       trust += 0.10 * (60 - trust);
-      rows.push({ year: y, demand, delivered, revenue, cost, profit, ai_cost: aiCost, naive_saving: naive, ai_units: aiUnits, review_units: reviewUnits, wall_ratio: wallRatio, strain, knowledge: know.people + know.held, influence, ai_share: aiShare, incidents, trust, headcount: sum(FAM.map(f => sum(hc[f]))), delivery_levels: hc.delivery.slice(), operations_levels: hc.operations.slice(), expert_bench: bench.delivery, met_demand: delivered / demand, notes });
+      rows.push({ year: y, demand, delivered, revenue, cost, profit, ai_cost: aiCost, naive_saving: naive, ai_units: aiUnits, review_units: reviewUnits, wall_ratio: wallRatio, strain, knowledge: know.people + know.held, influence, ai_share: aiShare, incidents, trust, headcount: sum(FAM.map(f => sum(hc[f]))), delivery_levels: hc.delivery.slice(), operations_levels: hc.operations.slice(), expert_bench: bench.delivery, met_demand: delivered / demand, stalled, notes });
     }
     return rows;
   }

@@ -72,3 +72,5 @@ ruth_stay_capture,0.50,share of Ruth's knowledge kept after two years of teachin
 ruth_stay_cost,900000,dollars a year to keep Ruth on judgment and teaching (2032 and 2033),Assumption
 ruth_capture_cost,600000,dollars for the one-year capture project (2032),Assumption
 ruth_stay_mentor,0.02,mentoring share Ruth adds while she stays,Assumption
+up_or_out,0.10,share of people above the work their level needs who leave each year when no seat above opens (RW-D33),Assumption
+surplus_slack,0.10,slack the firm keeps above next year's need at levels 0-1 before people start to leave (RW-D33),Assumption

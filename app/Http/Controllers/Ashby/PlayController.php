@@ -652,7 +652,7 @@ class PlayController extends Controller
     {
         return [
             'year' => $row['year'], 'profit' => $row['profit'], 'revenue' => $row['revenue'], 'headcount' => $row['headcount'],
-            'trust' => $row['trust'], 'strain' => $row['strain'], 'incidents' => $row['incidents'], 'bench' => $row['expert_bench'],
+            'trust' => $row['trust'], 'strain' => $row['strain'], 'incidents' => $row['incidents'], 'bench' => $row['expert_bench'], 'stalled' => $row['stalled'] ?? 0.0,
             'delivery_levels' => $row['delivery_levels'], 'operations_levels' => $row['operations_levels'], 'notes' => $row['notes'],
         ];
     }

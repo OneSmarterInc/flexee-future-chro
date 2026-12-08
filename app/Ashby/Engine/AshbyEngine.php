@@ -296,6 +296,7 @@ final class AshbyEngine
             $tutor = (float) $d['tutor'];
             $bench = [];
             $out23 = 0.0;
+            $stalled = 0.0;
             foreach ($families as $f) {
                 $scale = $f === 'delivery' ? 1.0 : $D->c('ops_support_ratio');
                 $bm = $split[$f]['by'];
@@ -346,6 +347,12 @@ final class AshbyEngine
                         $profit -= $lat * $D->level($f, $i + 1, 'salary') * ($D->c('lateral_cost_mult') - 1);
                     }
                 }
+                // up or out (RW-D33)
+                foreach ([0, 1] as $i) {
+                    $surplus = max(0.0, $h[$i] - $nextNeed[$i] * (1 + $D->c('surplus_slack')));
+                    $stalled += $surplus * $D->c('up_or_out');
+                    $h[$i] -= $surplus * $D->c('up_or_out');
+                }
                 $h[0] += $hires[$f];
                 $hc[$f] = $h;
                 $bench[$f] = (0.3 * $h[0] + $h[1]) / max(1e-9, $nextNeed[2] + $nextNeed[3]) / $startPipe;
@@ -383,7 +390,7 @@ final class AshbyEngine
                 'delivery_levels' => array_map(fn (float $x): float => round($x, 1), $hc['delivery']),
                 'operations_levels' => array_map(fn (float $x): float => round($x, 1), $hc['operations']),
                 'expert_bench' => $bench['delivery'], 'ops_bench' => $bench['operations'],
-                'met_demand' => $delivered / $demand, 'notes' => $notes,
+                'met_demand' => $delivered / $demand, 'stalled' => $stalled, 'notes' => $notes,
             ];
         }
 
