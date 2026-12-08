@@ -12,10 +12,13 @@ final class Decisions
      * @param  array<string, mixed>  $cards  What the team confirmed.
      * @param  array<string, mixed>  $cardWords  The cards content file.
      * @param  array<string, mixed>  $words  The `decisions` block of the replay words.
+     * @param  int  $year  The decision year. Checking spend, where knowledge is kept, the board report and who plans AI
+     *                     work arrive in 2029, so earlier years leave them out (item 29).
      * @return list<string>
      */
-    public static function lines(array $cards, array $cardWords, array $words): array
+    public static function lines(array $cards, array $cardWords, array $words, int $year = 2029): array
     {
+        $later = $year >= 2029;
         $t = fn (string $key, array $vars = []): string => strtr((string) $words[$key], collect($vars)->mapWithKeys(fn ($v, $k) => ['{'.$k.'}' => (string) $v])->all());
         $yes = fn (mixed $v): string => (string) $words[$v ? 'yes' : 'no'];
         $pick = function (array $options, mixed $value): string {
@@ -32,8 +35,10 @@ final class Decisions
             $t('alone', ['n' => $modes['alone'] ?? 0, 'of' => count(Cards::WORKFLOWS)]),
             $t('draft_check', ['n' => $modes['draft_check'] ?? 0]),
             $t('oversight', ['value' => mb_strtolower($pick((array) $cardWords['governance']['oversight'], $cards['oversight'] ?? 'light'))]),
-            $t('checking', ['value' => $yes($cards['checking'] ?? false)]),
-            $t('knowledge', ['value' => mb_strtolower($pick((array) $cardWords['learning']['knowledge'], $cards['knowledge'] ?? 'people'))]),
+            ...($later ? [
+                $t('checking', ['value' => $yes($cards['checking'] ?? false)]),
+                $t('knowledge', ['value' => mb_strtolower($pick((array) $cardWords['learning']['knowledge'], $cards['knowledge'] ?? 'people'))]),
+            ] : []),
             $t('mentoring', ['value' => mb_strtolower($pick((array) $cardWords['learning']['mentoring'], $cards['mentoring'] ?? 0))]),
             $t('offers', ['n' => (int) round((float) ($cards['offers'] ?? 0))]),
             $t('lateral', ['value' => mb_strtolower($pick((array) $cardWords['talent']['lateral'], $cards['lateral'] ?? 0))]),
@@ -44,9 +49,11 @@ final class Decisions
         }
         $lines[] = $t('told', ['value' => $yes($cards['transparency'] ?? false)]);
         $lines[] = $t('gains', ['value' => $yes($cards['share_gains'] ?? false)]);
-        $lines[] = $t('board', ['value' => $yes($cards['board_report'] ?? false)]);
-        $planning = (array) $cardWords['chro']['planning_names'];
-        $lines[] = $t('planning', ['who' => (string) ($planning[(string) ($cards['planning'] ?? 'hr')] ?? '')]);
+        if ($later) {
+            $lines[] = $t('board', ['value' => $yes($cards['board_report'] ?? false)]);
+            $planning = (array) $cardWords['chro']['planning_names'];
+            $lines[] = $t('planning', ['who' => (string) ($planning[(string) ($cards['planning'] ?? 'hr')] ?? '')]);
+        }
 
         return $lines;
     }

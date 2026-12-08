@@ -1,0 +1,54 @@
+<?php
+
+namespace App\Ashby\Game;
+
+/**
+ * What the analyst, the manager and the partner say on the results page, chosen from the team's own record
+ * (item 20 of the walk of 8 Dec) rather than from the profit band, so a line never contradicts the figures.
+ */
+final class Voices
+{
+    /** The firm's fees the year before the first decision, as the 2027 brief gives them. */
+    public const START_FEES = 389_400_000.0;
+
+    /**
+     * @param  array<string, mixed>  $cards  The team's cards for the year.
+     * @param  array<string, mixed>  $figures  The year's figures (incidents, strain, stalled, revenue).
+     * @return array{analyst: string, manager: string, partner: string}
+     */
+    public static function pick(array $cards, array $figures): array
+    {
+        $startFees = self::START_FEES;
+        $modes = array_values((array) ($cards['workflows'] ?? []));
+        $usesAi = collect($modes)->contains(fn ($m): bool => $m !== 'people');
+        $drafts = collect($modes)->contains(fn ($m): bool => in_array($m, ['draft_check', 'alone'], true));
+        $laidOff = (float) ($cards['lay_delivery'] ?? 0) > 0 || (float) ($cards['lay_delivery_experienced'] ?? 0) > 0;
+        $strain = (float) ($figures['strain'] ?? 0);
+        $incidents = (float) ($figures['incidents'] ?? 0);
+        $stalled = (float) ($figures['stalled'] ?? 0);
+        $fees = (float) ($figures['revenue'] ?? $startFees);
+
+        $analyst = match (true) {
+            $laidOff => 'laid_off',
+            $stalled >= 1 => 'no_seat',
+            $drafts && (int) ($cards['tutor'] ?? 0) >= 50 => 'coached',
+            $drafts => 'reviewing',
+            $usesAi => 'assisted',
+            default => 'old_way',
+        };
+        $manager = match (true) {
+            $strain >= 55 && $drafts => 'evenings',
+            $strain >= 55 => 'stretched',
+            $drafts => 'planned',
+            default => 'right_busy',
+        };
+        $partner = match (true) {
+            $incidents >= 1 => 'errors',
+            $fees < 0.95 * $startFees => 'fees_falling',
+            $usesAi => 'savings',
+            default => 'clients_see',
+        };
+
+        return ['analyst' => $analyst, 'manager' => $manager, 'partner' => $partner];
+    }
+}

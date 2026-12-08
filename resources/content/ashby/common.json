@@ -33,13 +33,13 @@
     },
     "table": {
         "title": "The annual HR strategy meeting",
-        "lead": "{count} people in the meeting want time with you this year. Each one remembers what you tell them. You have 15 minutes. Each question takes a minute, and checking the planning tool's work takes longer. You can spend up to 10 minutes checking.",
+        "lead": "{count} people in the meeting want time with you this year. Each one remembers what you tell them. You have {minutes} minutes. Each question takes a minute, and checking the planning tool's work takes longer. You can spend up to {checking} minutes checking.",
         "three": "Three",
         "five": "Five",
         "ask_placeholder": "Ask {name} anything",
         "ask": "Ask",
         "left": "{count} questions left for {name} this year.",
-        "checking_used": "Checking time used: {used} of 10 minutes.",
+        "checking_used": "Checking time used: {used} of {checking} minutes.",
         "check_button": "{label} ({minutes} min)",
         "no_time": "You've used your time in the meeting this year.",
         "limit": "You've asked {name} all your questions this year.",
@@ -80,7 +80,8 @@
         "button": "Ask Daniel for his reply",
         "waiting": "Daniel is reading it.",
         "unavailable": "Daniel can't reply to this one.",
-        "note": "Write your paragraph first. Daniel replies once each year."
+        "note": "Write your paragraph first. Daniel replies once each year.",
+        "note_handover": "Write your handover first. Daniel replies once."
     },
     "help": "Help",
     "brief_time": "This year takes about {minutes} minutes.",
