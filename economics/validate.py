@@ -48,6 +48,9 @@ check("Regret: the builder falls least short of the best in any future (PA-2)", 
 check("Up or out: when AI takes senior associates' work, analysts with no seat above leave over time (RW-D33)",
       sum(r["stalled"] for r in R[("builder", "rapid")]) > sum(r["stalled"] for r in R[("waiter", "rapid")]),
       f"builder {sum(r['stalled'] for r in R[('builder', 'rapid')]):.0f}, waiter {sum(r['stalled'] for r in R[('waiter', 'rapid')]):.0f} people over nine years (rapid)")
+check("Trust is not free: every reference team that never tells people early ends 2035 below where it started, in the fast-AI future (RW-D34)",
+      all(R[(n, "rapid")][-1]["trust"] < 60 for n in T if not any(v.get("transparency") for v in team(n).values())),
+      ", ".join(f"{n} {R[(n, 'rapid')][-1]['trust']:.0f}" for n in T))
 def outage_hit(n, f):
     rows = R[(n, f)]
     return 1 - yr(rows, 2030)["met_demand"] / yr(rows, 2029)["met_demand"]

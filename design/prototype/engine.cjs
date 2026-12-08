@@ -33,7 +33,7 @@ function chroEngine(D) {
     const hc = {}; FAM.forEach(f => hc[f] = L[f].map(l => l.start_headcount));
     const start23 = sum(FAM.map(f => L[f][2].start_headcount + L[f][3].start_headcount));
     const baseIntake = {}; FAM.forEach(f => baseIntake[f] = L[f][0].start_headcount * (L[f][0].attrition_base + L[f][0].promo_base));
-    let trust = C.trust_start, strain = C.strain_start, influence = C.influence_start, checkingYears = 0;
+    let trust = C.trust_start, strain = C.strain_start, influence = C.influence_start, checkingYears = 0, lastShare = 0;
     const know = { people: C.knowledge_start, held: 0 };
     const d = clone(DEFAULT); const rows = []; const ruthY = C.ruth_year; let ruth = null, ruthLeft = false;
     for (let y = y0; y <= y1; y++) {
@@ -157,6 +157,10 @@ function chroEngine(D) {
       know.people += C.knowledge_renew * C.knowledge_start * Math.min(1, now23 / start23) * (0.85 + 0.15 * ment);
       know.people = clamp(know.people, 0, 1.2 * C.knowledge_start); know.held = clamp(know.held, 0, 0.6 * C.knowledge_start);
       influence = clamp(influence + ({ hr: 1, it: -3, joint: 2 }[d.planning]) + (d.board_report ? 2.5 : 0) + (profit > 0.15 * revenue ? 2 : -2) + (delivered / demand > 0.95 ? 1 : -2), 0, 100);
+      trust -= C.strain_trust * Math.max(0, strain - C.strain_trust_from); // RW-D34
+      if (aiShare > lastShare + 0.01 && !d.transparency) trust -= C.untold_trust;
+      lastShare = aiShare;
+      trust = clamp(trust, 0, 100);
       trust += 0.10 * (60 - trust);
       rows.push({ year: y, demand, delivered, revenue, cost, profit, ai_cost: aiCost, naive_saving: naive, ai_units: aiUnits, review_units: reviewUnits, wall_ratio: wallRatio, strain, knowledge: know.people + know.held, influence, ai_share: aiShare, incidents, trust, headcount: sum(FAM.map(f => sum(hc[f]))), delivery_levels: hc.delivery.slice(), operations_levels: hc.operations.slice(), expert_bench: bench.delivery, met_demand: delivered / demand, stalled, notes });
     }

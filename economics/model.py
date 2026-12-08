@@ -99,6 +99,7 @@ def simulate(team, future):
     start23 = sum(L[f][i]["start_headcount"] for f in FAMILIES for i in (2, 3))
     base_intake = {f: L[f][0]["start_headcount"] * (L[f][0]["attrition_base"] + L[f][0]["promo_base"]) for f in FAMILIES}
     trust, strain, influence = C["trust_start"], C["strain_start"], C["influence_start"]
+    last_share = 0.0
     know = {"people": C["knowledge_start"], "held": 0.0}  # knowledge in people's heads, and captured in a system
     d = copy.deepcopy(DEFAULT)
     ruth_y = int(C["ruth_year"])
@@ -316,6 +317,12 @@ def simulate(team, future):
         influence += ({"hr": 1.0, "it": -3.0, "joint": 2.0}[d["planning"]] + (2.5 if d["board_report"] else 0)
                       + (2 if profit > 0.15 * revenue else -2) + (1 if delivered / demand > 0.95 else -2))
         influence = clamp(influence, 0, 100)
+        # trust also falls when senior people are worn down, and when AI takes more work and nobody was told (RW-D34)
+        trust -= C["strain_trust"] * max(0.0, strain - C["strain_trust_from"])
+        if ai_share > last_share + 0.01 and not d["transparency"]:
+            trust -= C["untold_trust"]
+        last_share = ai_share
+        trust = clamp(trust, 0, 100)
         trust += 0.10 * (60 - trust)
 
         rows.append({
