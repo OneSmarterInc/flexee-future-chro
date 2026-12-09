@@ -20,6 +20,7 @@ use App\Models\TeamYear;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 use RuntimeException;
 
@@ -41,10 +42,14 @@ class FacultyController extends Controller
         private readonly Manual $manual,
     ) {}
 
-    public function home(Request $request): View
+    public function home(Request $request): View|RedirectResponse
     {
         $user = $this->staffUser($request);
-        $sections = $user->isAdmin() ? Section::query()->withCount('teams')->orderByDesc('id')->get() : $user->sections()->withCount('teams')->orderByDesc('sections.id')->get();
+        // RW-D35: an administrator's list of classes is the admin Classes page.
+        if ($user->isAdmin()) {
+            return to_route('admin');
+        }
+        $sections = $user->sections()->current()->withCount('teams')->orderByDesc('sections.id')->get();
 
         return view('ashby.faculty.home', [
             'sections' => $sections->map(fn (Section $s): array => ['id' => $s->id, 'name' => $s->name, 'teams' => (int) $s->getAttribute('teams_count')])->values()->all(),
@@ -101,7 +106,7 @@ class FacultyController extends Controller
         }
         $teams = $this->view->teams($section, $year);
         $user = $this->staffUser($request);
-        $classes = $user->isAdmin() ? Section::query()->orderByDesc('id')->get(['id', 'name']) : $user->sections()->orderByDesc('sections.id')->get(['sections.id', 'sections.name']);
+        $classes = $user->isAdmin() ? Section::query()->current()->orderByDesc('id')->get(['id', 'name']) : $user->sections()->current()->orderByDesc('sections.id')->get(['sections.id', 'sections.name']);
 
         $states = array_map(fn (int $y): array => ['year' => $y, 'state' => $this->board->state($section, $y)], $section->years());
         $calendar = $this->calendar->localTimes($section);
@@ -373,7 +378,7 @@ class FacultyController extends Controller
      *
      * @param  list<array{year: int, state: string}>  $states
      * @param  array<int, array{opens_at: string|null, closes_at: string|null}>  $calendar
-     * @return array{steps: list<array{key: string, done: bool, href: string}>, now: array{key: string, vars: array<string, int|string>, href: string}}
+     * @return array{steps: list<array{key: string, done: bool, href: string}>, now: array{key: string, vars: array<string, int|string>, href: string}, next: int|false, started: bool, see: array{team: string, href: string}|null}
      */
     private function startData(Section $section, array $states, array $calendar): array
     {
@@ -382,17 +387,26 @@ class FacultyController extends Controller
         $teamCount = $section->teams()->count();
         $current = $section->currentYear();
         $state = collect($states)->firstWhere('year', $current)['state'] ?? 'not_open';
+        $people = $section->enrolments()->count();
+        $placed = DB::table('team_members')->whereIn('team_id', $section->teams()->select('id'))->distinct()->count('user_id');
+        $unplaced = max(0, $people - $placed);
+        // RW-D35: five steps, in the order an instructor takes them.
         $steps = [
             ['key' => 'future', 'done' => $section->future !== null, 'href' => $base.'/setup'],
+            ['key' => 'people', 'done' => $people > 0, 'href' => $base.'/roster'],
+            ['key' => 'teams', 'done' => $teamCount > 0 && $people > 0 && $unplaced === 0, 'href' => $base.'/roster'],
             ['key' => 'calendar', 'done' => collect($calendar)->contains(fn ($c): bool => ! empty($c['opens_at'])), 'href' => $base.'/setup'],
-            ['key' => 'teams', 'done' => $teamCount > 0, 'href' => $base.'/roster'],
             ['key' => 'open', 'done' => $section->open_through >= $first, 'href' => $base.'/'.$first],
         ];
         $run = $base.'/'.$current;
         if ($section->future === null) {
             $now = ['key' => 'no_future', 'vars' => [], 'href' => $base.'/setup'];
+        } elseif ($people === 0) {
+            $now = ['key' => 'no_people', 'vars' => [], 'href' => $base.'/roster'];
         } elseif ($teamCount === 0) {
             $now = ['key' => 'no_teams', 'vars' => [], 'href' => $base.'/roster'];
+        } elseif ($unplaced > 0 && $section->open_through < $first) {
+            $now = $unplaced === 1 ? ['key' => 'unplaced_one', 'vars' => [], 'href' => $base.'/roster'] : ['key' => 'unplaced', 'vars' => ['count' => $unplaced], 'href' => $base.'/roster'];
         } elseif ($section->closed_through >= $section->lastYear()) {
             $now = ['key' => 'finished', 'vars' => [], 'href' => $base.'/replay'];
         } elseif ($state === 'open') {
@@ -403,13 +417,21 @@ class FacultyController extends Controller
                 : ['key' => 'waiting', 'vars' => ['year' => $current, 'done' => $done, 'total' => count($rows)], 'href' => $run];
         } elseif ($section->closed_through >= $first) {
             $now = ['key' => 'between', 'vars' => ['year' => $section->closed_through, 'next' => $current], 'href' => $run];
-        } elseif (! $steps[1]['done']) {
+        } elseif (! $steps[3]['done']) {
             $now = ['key' => 'no_calendar', 'vars' => [], 'href' => $base.'/setup'];
         } else {
             $now = ['key' => 'ready', 'vars' => ['year' => $current], 'href' => $run];
         }
 
-        return ['steps' => $steps, 'now' => $now];
+        // The first team with a row this year, to see the participant page as it is (RW-D35).
+        $see = null;
+        $row = TeamYear::query()->whereIn('team_id', $section->teams()->select('id'))->where('year', $current)->orderBy('team_id')->first();
+        if ($row !== null) {
+            $team = Team::query()->find($row->team_id);
+            $see = $team === null ? null : ['team' => $team->name, 'href' => $base.'/teams/'.$team->id.'/years/'.$current];
+        }
+
+        return ['steps' => $steps, 'now' => $now, 'next' => collect($steps)->search(fn (array $st): bool => ! $st['done']), 'started' => $section->open_through >= $first, 'see' => $see];
     }
 
     private function staffUser(Request $request): User

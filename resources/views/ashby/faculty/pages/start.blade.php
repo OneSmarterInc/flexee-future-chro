@@ -8,17 +8,21 @@
     <p class="mb-3">{{ $t($S['now'][$start['now']['key']], $start['now']['vars']) }}</p>
     <a href="{{ $start['now']['href'] }}" class="btn btn-main">{{ $S['go'] }}</a>
 </div>
-<ol class="my-4 flex flex-col gap-2">
-    @foreach ($start['steps'] as $i => $step)
-        <li class="card my-0 flex flex-wrap items-center justify-between gap-3">
-            <span><span class="soft mr-2">{{ $i + 1 }}</span><b>{{ $S['steps'][$step['key']] }}</b></span>
-            <span class="flex items-center gap-3">
-                <span @class(['pill', 'pill-on' => $step['done']])>{{ $step['done'] ? $S['done'] : $S['todo'] }}</span>
-                <a href="{{ $step['href'] }}" class="btn">{{ $S['go'] }}</a>
-            </span>
-        </li>
-    @endforeach
-</ol>
+<details class="my-4" @if (! $start['started']) open @endif>
+    <summary class="soft cursor-pointer text-[14px]">{{ $start['started'] ? $S['show_steps'] : $S['steps_title'] }}</summary>
+    <ol class="mt-3 flex flex-col gap-2">
+        @foreach ($start['steps'] as $i => $step)
+            @php($isNext = $start['next'] === $i)
+            <li @class(['card my-0 flex flex-wrap items-center justify-between gap-3', 'border-2 border-[#101418]' => $isNext, 'bg-[#f6fbf7]' => $step['done']])>
+                <span><span class="soft mr-2">{{ $i + 1 }}</span><b>{{ $S['steps'][$step['key']] }}</b></span>
+                <span class="flex items-center gap-3">
+                    <span @class(['pill', 'pill-on' => $step['done']])>{{ $step['done'] ? $S['done'] : $S['todo'] }}</span>
+                    <a href="{{ $step['href'] }}" @class(['btn', 'btn-main' => $isNext])>{{ $isNext ? $S['do_now'] : $S['go'] }}</a>
+                </span>
+            </li>
+        @endforeach
+    </ol>
+</details>
 @php $R = $F['rehearsal']; @endphp
 <div class="card">
     <h2 class="mb-1 text-xl font-bold">{{ $R['title'] }}</h2>
@@ -35,5 +39,8 @@
         <p class="soft mt-2 text-[13px]">{{ $R['again_note'] }}</p>
     @else
         <p class="error">{{ $R['need_future'] }}</p>
+    @endif
+    @if ($start['see'])
+        <a href="{{ $start['see']['href'] }}" class="btn mt-2">{{ $t($S['see_team'], ['team' => $start['see']['team']]) }}</a>
     @endif
 </div>

@@ -33,5 +33,6 @@
             @error('join') <p class="error" role="alert">{{ $message }}</p> @enderror
             <button class="btn btn-main">{{ $J['join_button'] }}</button>
         </form>
+        <p class="mt-5">{{ $J['have_signin'] }} <a href="{{ route('login') }}" class="underline">{{ $J['sign_in'] }}</a></p>
     @endif
 </x-site>

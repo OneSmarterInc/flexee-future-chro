@@ -26,6 +26,6 @@
             <button class="primary" type="submit" name="decision" value="approve" data-test="approve">Allow read-only access</button>
             <button class="ghost" type="submit" name="decision" value="deny" data-test="deny">Cancel</button>
         </form>
-        <p class="muted">You can end this connection at any time on the Classes and logins page.</p>
+        <p class="muted">You can end this connection at any time on the Instructors page.</p>
     </div>
 @endsection

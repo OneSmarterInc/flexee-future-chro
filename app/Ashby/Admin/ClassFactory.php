@@ -81,6 +81,15 @@ final class ClassFactory
         $section->staff()->wherePivot('role', 'co')->detach($co->id);
     }
 
+    /** A class that has opened a year can be archived: it leaves every list and keeps its record (RW-D35). */
+    public function archive(Section $section, bool $archived = true): void
+    {
+        if ($archived && $section->open_through < 2027) {
+            throw new RuntimeException('not_started');
+        }
+        $section->forceFill(['archived_at' => $archived ? now() : null])->save();
+    }
+
     /** A class can be deleted only before 2027 opens (RO4). */
     public function delete(Section $section): void
     {

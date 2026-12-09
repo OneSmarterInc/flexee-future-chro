@@ -4,9 +4,11 @@ namespace App\Models;
 
 use App\Ashby\Game\PlayState;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Carbon;
 
 /**
  * A class running the sim. The future is chosen or drawn by the instructor and shown to staff only until the replay.
@@ -27,6 +29,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property string $timezone
  * @property int $open_through Last decision year the instructor has opened; 2026 means none.
  * @property int $closed_through Last decision year the instructor has closed; 2026 means none.
+ * @property Carbon|null $archived_at When an administrator archived the class (RW-D35).
  */
 #[Fillable(['name', 'format', 'length', 'future', 'future_drawn', 'timezone', 'join_code', 'capacity', 'auto_run', 'guided', 'ai_off', 'debrief', 'debrief_note', 'open_through', 'closed_through'])]
 class Section extends Model
@@ -116,6 +119,16 @@ class Section extends Model
         return ! in_array($feature, $this->ai_off ?? [], true);
     }
 
+    /**
+     * Classes that are not archived (RW-D35).
+     *
+     * @param  Builder<Section>  $query
+     */
+    public function scopeCurrent(Builder $query): void
+    {
+        $query->whereNull('archived_at');
+    }
+
     public function isStaff(User $user): bool
     {
         return $user->isAdmin() || ($user->isFaculty() && $this->staff()->where('users.id', $user->id)->exists());
@@ -123,6 +136,6 @@ class Section extends Model
 
     protected function casts(): array
     {
-        return ['open_through' => 'integer', 'closed_through' => 'integer', 'future_drawn' => 'boolean', 'capacity' => 'integer', 'auto_run' => 'boolean', 'guided' => 'boolean', 'ai_off' => 'array'];
+        return ['open_through' => 'integer', 'closed_through' => 'integer', 'future_drawn' => 'boolean', 'capacity' => 'integer', 'auto_run' => 'boolean', 'guided' => 'boolean', 'ai_off' => 'array', 'archived_at' => 'datetime'];
     }
 }

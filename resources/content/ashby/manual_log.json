@@ -32,8 +32,8 @@
         "changed": "2026-12-06"
     },
     "board": {
-        "hash": "6db882abe42838eecbe1f22d654cb420",
-        "changed": "2026-12-06"
+        "hash": "b5185b3e863b4e004c1bc3b1d9b04198",
+        "changed": "2026-12-09"
     },
     "calendar": {
         "hash": "fa576591ea6443a7f2d0b71678152a81",
@@ -68,12 +68,12 @@
         "changed": "2026-12-06"
     },
     "rehearsal": {
-        "hash": "75ab844f164aab818cf19d3b5254f4ee",
-        "changed": "2026-12-06"
+        "hash": "7f856b02783681035aeacd8cbcec9fda",
+        "changed": "2026-12-09"
     },
     "admin": {
-        "hash": "ee7888f66a2be730a60ba223f89fed3b",
-        "changed": "2026-12-06"
+        "hash": "196ec4c47d3ecadcc819db61373ebc28",
+        "changed": "2026-12-09"
     },
     "ai": {
         "hash": "9ca81050cf8a4438355ea060e3a75afc",

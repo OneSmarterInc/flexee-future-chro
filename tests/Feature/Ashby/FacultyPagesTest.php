@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Ashby;
 
+use App\Models\Enrolment;
 use App\Models\Section;
 use App\Models\Team;
 use App\Models\User;
@@ -33,13 +34,13 @@ class FacultyPagesTest extends TestCase
     {
         [$section, $instructor] = $this->aClass();
         $id = $section->id;
-        $pages = ['' => 'Start here', '/setup' => 'Set up', '/2027' => 'Run the year', '/after' => 'After the year', '/replay' => 'Replay', '/roster' => 'People and teams'];
+        $pages = ['' => 'Get this class ready', '/setup' => 'Set up', '/2027' => 'Run the year', '/after' => 'After the year', '/replay' => 'Replay', '/roster' => 'People and teams'];
         $this->actingAs($instructor);
         foreach ($pages as $path => $name) {
             $html = $this->get("/faculty/{$id}{$path}")->assertOk()->getContent();
             $this->assertStringContainsString('aria-current="page"', (string) $html);
             $this->assertMatchesRegularExpression('/aria-current="page"[^>]*>'.preg_quote($name, '/').'</', (string) $html, $name);
-            foreach (['Start here', 'Set up', 'Run the year', 'After the year', 'Replay', 'People and teams', 'Your classes', 'Instructor manual'] as $item) {
+            foreach (['Get this class ready', 'Set up', 'Run the year', 'After the year', 'Replay', 'People and teams', 'Your classes', 'Instructor manual'] as $item) {
                 $this->assertStringContainsString($item, (string) $html);
             }
         }
@@ -49,9 +50,9 @@ class FacultyPagesTest extends TestCase
     public function test_the_menu_for_an_instructor_has_no_admin_page_and_the_admin_has_one(): void
     {
         [$section, $instructor] = $this->aClass();
-        $this->actingAs($instructor)->get("/faculty/{$section->id}")->assertDontSee('Classes and logins');
+        $this->actingAs($instructor)->get("/faculty/{$section->id}")->assertDontSee('href="/admin/instructors"', false);
         $admin = User::factory()->create(['role' => User::ROLE_ADMIN]);
-        $this->actingAs($admin)->get("/faculty/{$section->id}")->assertSee('Classes and logins');
+        $this->actingAs($admin)->get("/faculty/{$section->id}")->assertSee('href="/admin/instructors"', false)->assertSee('All classes');
     }
 
     public function test_start_here_says_what_needs_you_in_order(): void
@@ -62,13 +63,20 @@ class FacultyPagesTest extends TestCase
             ->where('page', 'start')->where('start.now.key', 'no_future')->where('start.steps.0.done', false)->etc());
 
         $this->post("/faculty/{$id}/future", ['future' => 'rapid']);
-        $this->get("/faculty/{$id}")->assertPage(fn (AssertableJson $p) => $p->where('start.now.key', 'no_teams')->where('start.steps.0.done', true)->etc());
+        $this->get("/faculty/{$id}")->assertPage(fn (AssertableJson $p) => $p->where('start.now.key', 'no_people')->where('start.steps.0.done', true)->where('start.next', 1)->etc());
 
-        Team::query()->create(['section_id' => $section->id, 'name' => 'Team 1']);
-        $this->get("/faculty/{$id}")->assertPage(fn (AssertableJson $p) => $p->where('start.now.key', 'no_calendar')->where('start.now.href', "/faculty/{$id}/setup")->where('start.steps.2.done', true)->etc());
+        $person = User::factory()->create();
+        Enrolment::query()->create(['section_id' => $section->id, 'user_id' => $person->id, 'status' => Enrolment::ACTIVE]);
+        $this->get("/faculty/{$id}")->assertPage(fn (AssertableJson $p) => $p->where('start.now.key', 'no_teams')->where('start.steps.1.done', true)->etc());
+
+        $team = Team::query()->create(['section_id' => $section->id, 'name' => 'Team 1']);
+        $this->get("/faculty/{$id}")->assertPage(fn (AssertableJson $p) => $p->where('start.now.key', 'unplaced_one')->where('start.steps.2.done', false)->etc());
+
+        $team->members()->attach($person->id, ['seat' => 'chro']);
+        $this->get("/faculty/{$id}")->assertPage(fn (AssertableJson $p) => $p->where('start.now.key', 'no_calendar')->where('start.now.href', "/faculty/{$id}/setup")->where('start.steps.2.done', true)->where('start.see', null)->etc());
 
         $this->post("/faculty/{$id}/years/2027/open");
-        $this->get("/faculty/{$id}")->assertPage(fn (AssertableJson $p) => $p->where('start.now.key', 'waiting')->where('start.now.vars.total', 1)->where('start.steps.3.done', true)->etc());
+        $this->get("/faculty/{$id}")->assertPage(fn (AssertableJson $p) => $p->where('start.now.key', 'waiting')->where('start.now.vars.total', 1)->where('start.steps.4.done', true)->where('start.started', true)->where('start.see.team', 'Team 1')->etc());
     }
 
     public function test_the_other_pages_open_on_the_right_year_and_carry_no_start_data(): void

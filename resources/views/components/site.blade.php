@@ -29,6 +29,10 @@
         @if ($staffBar)
             <div class="ml-auto"><livewire:ashby.staff-bar :section-id="$barSection" /></div>
         @endif
+        @if ($staffBar)
+            @php($roleNames = app(\App\Ashby\Content\ContentPack::class)->file('faculty')['admin']['people']['roles'])
+            <span class="pill whitespace-nowrap" data-test="role">{{ auth()->user()->name }} · {{ $roleNames[auth()->user()->role] ?? '' }}</span>
+        @endif
         @auth
             <form method="POST" action="{{ route('logout') }}" @class(['ml-auto' => ! isset($bar) && ! $staffBar])>
                 @csrf
