@@ -373,7 +373,12 @@
             "delete_note": "Only before 2027 opens."
         },
         "people": {
-            "title": "Instructors and administrators"
+            "title": "Instructors and administrators",
+            "roles": {
+                "faculty": "Instructor",
+                "admin": "Administrator"
+            },
+            "new_password": "New password"
         },
         "reporting": {
             "title": "Reporting connector",
@@ -400,7 +405,10 @@
             "reset": "New password",
             "new_mailed": "New login; its sign-in was emailed too",
             "existing_mailed": "Had a login; added to the class and told by email"
-        }
+        },
+        "copy": "Copy",
+        "copied": "Copied",
+        "copy_all": "Copy all, one person a line"
     },
     "ai": {
         "title": "AI help in this class",
