@@ -12,7 +12,7 @@
     <summary class="soft cursor-pointer text-[14px]">{{ $start['started'] ? $S['show_steps'] : $S['steps_title'] }}</summary>
     <ol class="mt-3 flex flex-col gap-2">
         @foreach ($start['steps'] as $i => $step)
-            @php($isNext = $start['next'] === $i)
+            @php $isNext = $start['next'] === $i; @endphp
             <li @class(['card my-0 flex flex-wrap items-center justify-between gap-3', 'border-2 border-[#101418]' => $isNext, 'bg-[#f6fbf7]' => $step['done']])>
                 <span><span class="soft mr-2">{{ $i + 1 }}</span><b>{{ $S['steps'][$step['key']] }}</b></span>
                 <span class="flex items-center gap-3">
