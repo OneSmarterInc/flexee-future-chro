@@ -24,7 +24,7 @@ Route::post('join/{code}', [JoinController::class, 'store'])->middleware('thrott
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('dashboard', fn () => to_route(match (true) {
         (bool) request()->user()?->isStudent() => 'play',
-        (bool) request()->user()?->isAdmin() && ! request()->user()->sections()->exists() => 'admin',
+        (bool) request()->user()?->isAdmin() => 'admin',
         default => 'faculty',
     }))->name('dashboard');
 
@@ -53,6 +53,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
     });
 
     Route::get('admin', [AdminController::class, 'index'])->name('admin');
+    Route::get('admin/instructors', [AdminController::class, 'instructors'])->name('admin.instructors');
+    Route::post('admin/classes/{section}/archive', [AdminController::class, 'archive'])->whereNumber('section')->name('admin.classes.archive');
     Route::post('admin/logins', [AdminController::class, 'storeLogin'])->name('admin.logins');
     Route::post('admin/logins/{user}/password', [AdminController::class, 'resetLogin'])->whereNumber('user')->name('admin.logins.password');
     Route::post('admin/classes', [AdminController::class, 'storeClass'])->name('admin.classes');

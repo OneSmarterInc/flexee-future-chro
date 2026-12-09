@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Ashby;
 
 use App\Ashby\Admin\ClassFactory;
 use App\Ashby\Content\ContentPack;
+use App\Ashby\Engine\ModelData;
 use App\Ashby\Game\PlayState;
 use App\Ashby\Help\Manual;
 use App\Ashby\Reporting\ReportingOAuth;
@@ -28,12 +29,20 @@ class AdminController extends Controller
 {
     public function __construct(private readonly ContentPack $content, private readonly ClassFactory $factory, private readonly Manual $manual) {}
 
+    /** Classes: every class on the site, and a new one (RW-D35). */
     public function index(Request $request): View
     {
         $this->admin($request);
         $words = $this->content->file('faculty');
+        $user = $request->user();
+        abort_unless($user instanceof User, 403);
+        $showArchived = $request->boolean('archived');
         $classes = [];
-        foreach (Section::query()->with('staff')->withCount('enrolments')->orderBy('id')->get() as $section) {
+        $query = Section::query()->with('staff')->withCount('enrolments')->orderByDesc('id');
+        if (! $showArchived) {
+            $query->current();
+        }
+        foreach ($query->get() as $section) {
             $lead = $section->staff->first(fn (User $u): bool => $u->pivot?->getAttribute('role') === 'owner');
             $classes[] = [
                 'id' => $section->id,
@@ -45,20 +54,67 @@ class AdminController extends Controller
                 'people' => (int) $section->getAttribute('enrolments_count').($section->capacity === null ? '' : ' / '.$section->capacity),
                 'open_through' => $section->open_through,
                 'can_delete' => $section->open_through < 2027,
+                'archived' => $section->archived_at !== null,
             ];
         }
 
         return view('ashby.faculty.admin', [
             'classes' => $classes,
-            'instructors' => User::query()->whereIn('role', [User::ROLE_FACULTY, User::ROLE_ADMIN])->orderBy('name')->get()
-                ->map(fn (User $u): array => ['id' => $u->id, 'name' => $u->name, 'email' => $u->email, 'role' => $u->role])->all(),
-            'timezones' => DateTimeZone::listIdentifiers(),
-            'passwords' => $request->session()->get('one_time_passwords'),
-            'reporting' => $this->reporting(),
-            'tour' => $request->user() instanceof User && $request->user()->needsTour('admin') ? $this->manual->tour('admin') : null,
+            'archivedCount' => Section::query()->whereNotNull('archived_at')->count(),
+            'showArchived' => $showArchived,
+            'instructors' => $this->instructorList(),
+            'me' => $user->id,
+            'timezones' => self::timezones(),
+            'futures' => ModelData::FUTURES,
+            'tour' => $user->needsTour('admin') ? $this->manual->tour('admin') : null,
             'tourWords' => $this->manual->words(),
             'words' => ['faculty' => $words, 'common' => $this->content->file('common')],
         ]);
+    }
+
+    /** Instructors: sign-ins for the people who run classes, and the reporting connector (RW-D35). */
+    public function instructors(Request $request): View
+    {
+        $this->admin($request);
+        $leads = [];
+        foreach (Section::query()->current()->with('staff')->orderBy('name')->get() as $section) {
+            foreach ($section->staff as $u) {
+                if ($u->pivot?->getAttribute('role') === 'owner') {
+                    $leads[$u->id][] = $section->name;
+                }
+            }
+        }
+
+        return view('ashby.faculty.instructors', [
+            'instructors' => array_map(fn (array $i): array => $i + ['leads' => $leads[$i['id']] ?? []], $this->instructorList()),
+            'passwords' => $request->session()->get('one_time_passwords'),
+            'reporting' => $this->reporting(),
+            'words' => ['faculty' => $this->content->file('faculty'), 'common' => $this->content->file('common')],
+        ]);
+    }
+
+    /** @return list<array{id: int, name: string, email: string, role: string}> */
+    private function instructorList(): array
+    {
+        return array_values(User::query()->whereIn('role', [User::ROLE_FACULTY, User::ROLE_ADMIN])->orderBy('name')->get()
+            ->map(fn (User $u): array => ['id' => $u->id, 'name' => $u->name, 'email' => $u->email, 'role' => $u->role])->all());
+    }
+
+    /**
+     * Time zones by place, with the region after it: "New York (America)".
+     *
+     * @return array<string, string>
+     */
+    public static function timezones(): array
+    {
+        $out = [];
+        foreach (DateTimeZone::listIdentifiers() as $zone) {
+            $parts = explode('/', $zone);
+            $place = str_replace('_', ' ', (string) end($parts));
+            $out[$zone] = count($parts) > 1 ? $place.' ('.str_replace('_', ' ', $parts[0]).')' : $place;
+        }
+
+        return $out;
     }
 
     /**
@@ -98,7 +154,7 @@ class AdminController extends Controller
         $data = $request->validate(['name' => ['required', 'string', 'max:120'], 'email' => ['required', 'email:rfc', 'max:190']]);
         $made = $this->attempt(fn () => $this->factory->login((string) $data['name'], (string) $data['email'], User::ROLE_FACULTY));
 
-        return back()->with('one_time_passwords', [['email' => $made['user']->email, 'name' => $made['user']->name, 'password' => $made['password'], 'note' => 'new']])->with('notice', 'login_made');
+        return to_route('admin.instructors')->with('one_time_passwords', [['email' => $made['user']->email, 'name' => $made['user']->name, 'password' => $made['password'], 'note' => 'new']])->with('notice', 'login_made');
     }
 
     /** A new password for an instructor login, shown once. Administrators change their own from their profile. */
@@ -124,12 +180,12 @@ class AdminController extends Controller
             'capacity' => ['nullable', 'integer', 'between:1,2000'],
             'timezone' => ['nullable', 'timezone:all'],
         ]);
-        $this->attempt(fn () => $this->factory->create(
+        $section = $this->attempt(fn () => $this->factory->create(
             (string) $data['name'], (string) $data['format'], $this->instructor((int) $data['instructor_id']),
             (int) ($data['teams'] ?? 0), isset($data['capacity']) ? (int) $data['capacity'] : null, (string) ($data['timezone'] ?? 'America/New_York'), (string) ($data['length'] ?? 'slice'),
         ));
 
-        return back()->with('notice', 'class_made');
+        return to_route('faculty.start', ['section' => $section->id])->with('notice', 'class_made');
     }
 
     public function assign(Request $request, Section $section): RedirectResponse
@@ -154,6 +210,14 @@ class AdminController extends Controller
     {
         $this->admin($request);
         $this->factory->removeCo($section, $user);
+
+        return back();
+    }
+
+    public function archive(Request $request, Section $section): RedirectResponse
+    {
+        $this->admin($request);
+        $this->attempt(fn () => $this->factory->archive($section, ! $request->boolean('restore')));
 
         return back();
     }

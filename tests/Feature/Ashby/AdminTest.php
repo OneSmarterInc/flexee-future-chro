@@ -36,6 +36,8 @@ class AdminTest extends TestCase
         $this->post("/admin/classes/{$section->id}/co", ['instructor_id' => $other->id])->assertForbidden();
         $this->post("/admin/classes/{$section->id}/co/{$other->id}/remove")->assertForbidden();
         $this->post("/admin/classes/{$section->id}/delete")->assertForbidden();
+        $this->post("/admin/classes/{$section->id}/archive")->assertForbidden();
+        $this->get('/admin/instructors')->assertForbidden();
         $this->post("/admin/logins/{$other->id}/password")->assertForbidden();
         $this->assertSame(1, Section::query()->count());
     }
@@ -43,14 +45,14 @@ class AdminTest extends TestCase
     public function test_a_new_instructor_login_shows_its_password_once_and_stores_only_the_hash(): void
     {
         $this->actingAs($this->admin())->post('/admin/logins', ['name' => 'Pat Lee', 'email' => 'Pat@Example.edu'])->assertSessionHasNoErrors()->assertSessionHas('notice', 'login_made');
-        $this->get('/admin')->assertSee('Login made.')->assertSee('Passwords, shown once')->assertPage(function (AssertableJson $p) {
+        $this->get('/admin/instructors')->assertSee('Sign-in made.')->assertSee('Passwords, shown once')->assertPage(function (AssertableJson $p) {
             $p->has('passwords', 1)->where('passwords.0.email', 'pat@example.edu')->where('passwords.0.note', 'new');
 
             return $p;
         });
         $user = User::query()->where('email', 'pat@example.edu')->firstOrFail();
         $this->assertTrue($user->isFaculty());
-        $this->get('/admin')->assertPage(fn (AssertableJson $p) => $p->where('passwords', null));
+        $this->get('/admin/instructors')->assertPage(fn (AssertableJson $p) => $p->where('passwords', null));
         $this->post('/admin/logins', ['name' => 'Again', 'email' => 'pat@example.edu'])->assertSessionHasErrors('admin');
     }
 
@@ -100,9 +102,13 @@ class AdminTest extends TestCase
         $this->assertSame([$two->id], Section::query()->pluck('id')->all());
     }
 
-    public function test_an_administrator_with_no_class_starts_on_the_admin_page(): void
+    public function test_an_administrator_always_starts_on_the_classes_page(): void
     {
-        $this->actingAs($this->admin())->get('/dashboard')->assertRedirect('/admin');
+        $admin = $this->admin();
+        $section = Section::query()->create(['name' => 'Mine']);
+        $section->staff()->attach($admin->id, ['role' => 'owner']);
+        $this->actingAs($admin)->get('/dashboard')->assertRedirect('/admin');
+        $this->get('/faculty')->assertRedirect('/admin');
         $this->actingAs(User::factory()->create(['role' => User::ROLE_FACULTY]))->get('/dashboard')->assertRedirect('/faculty');
         $this->actingAs(User::factory()->create())->get('/dashboard')->assertRedirect('/play');
     }
@@ -121,11 +127,40 @@ class AdminTest extends TestCase
     {
         $admin = $this->admin();
         $teacher = User::factory()->create(['role' => User::ROLE_FACULTY, 'password' => Hash::make('old-password-1')]);
-        $this->actingAs($admin)->from('/admin')->post("/admin/logins/{$teacher->id}/password")->assertRedirect('/admin');
+        $this->actingAs($admin)->from('/admin/instructors')->post("/admin/logins/{$teacher->id}/password")->assertRedirect('/admin/instructors');
         $this->assertFalse(Hash::check('old-password-1', (string) $teacher->fresh()?->password));
-        $this->get('/admin')->assertOk()->assertSee('Passwords, shown once')->assertSee('Copy all, one person a line')->assertSee('Instructor')->assertSee('New password');
+        $this->get('/admin/instructors')->assertOk()->assertSee('Passwords, shown once')->assertSee('Copy all, one person a line')->assertSee('Instructor')->assertSee('New password');
         $this->post("/admin/logins/{$admin->id}/password")->assertNotFound();
         $student = User::factory()->create();
         $this->post("/admin/logins/{$student->id}/password")->assertNotFound();
+    }
+
+    public function test_a_class_that_has_run_is_archived_and_leaves_every_list(): void
+    {
+        $admin = $this->admin();
+        $lead = User::factory()->create(['role' => User::ROLE_FACULTY]);
+        $this->actingAs($admin)->post('/admin/classes', ['name' => 'Old class', 'format' => 'term', 'instructor_id' => $lead->id])
+            ->assertRedirect();
+        $section = Section::query()->firstOrFail();
+        $this->post("/admin/classes/{$section->id}/archive")->assertSessionHasErrors('admin');
+        $section->update(['future' => 'rapid', 'open_through' => 2027]);
+        $this->post("/admin/classes/{$section->id}/archive")->assertSessionHasNoErrors();
+        $this->assertNotNull($section->fresh()?->archived_at);
+        $this->get('/admin')->assertDontSee('Old class')->assertSee('Show archived classes (1)');
+        $this->get('/admin?archived=1')->assertSee('Old class')->assertSee('Bring back');
+        $this->actingAs($lead)->get('/faculty')->assertDontSee('Old class');
+        $this->actingAs($lead)->get("/faculty/{$section->id}")->assertOk();
+        $this->actingAs($admin)->post("/admin/classes/{$section->id}/archive", ['restore' => 1]);
+        $this->assertNull($section->fresh()?->archived_at);
+    }
+
+    public function test_making_a_class_opens_it_and_the_top_bar_names_the_role(): void
+    {
+        $admin = $this->admin();
+        $this->actingAs($admin)->post('/admin/classes', ['name' => 'New one', 'format' => 'term', 'length' => 'full', 'instructor_id' => $admin->id])
+            ->assertRedirect('/faculty/'.Section::query()->firstOrFail()->id);
+        $this->get('/admin')->assertSee($admin->name.' · Administrator')->assertSee('New York (America)');
+        $teacher = User::factory()->create(['role' => User::ROLE_FACULTY]);
+        $this->actingAs($teacher)->get('/faculty')->assertSee($teacher->name.' · Instructor')->assertDontSee('href="/admin/instructors"', false);
     }
 }

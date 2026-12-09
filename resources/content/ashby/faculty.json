@@ -235,6 +235,7 @@
         "email_taken": "That email already has a login.",
         "needs_instructor": "A class needs an instructor login.",
         "not_a_format": "Pick workshop or term.",
+        "not_started": "This class hasn't opened a year, so delete it instead.",
         "started": "This class has started, so it stays. Its record is part of the participants' work.",
         "closes_before_opens": "Each year has to close after it opens.",
         "need_time": "Give a date and time.",
@@ -245,7 +246,7 @@
         "no_paragraph": "The team hasn't written its paragraph yet."
     },
     "nav": {
-        "start": "Start here",
+        "start": "Get this class ready",
         "setup": "Set up",
         "run": "Run the year",
         "after": "After the year",
@@ -254,7 +255,9 @@
         "files": "Files",
         "results": "Results (CSV)",
         "gradebook": "Gradebook (CSV)",
-        "admin": "Classes and logins",
+        "admin": "Classes",
+        "instructors": "Instructors",
+        "all_classes": "All classes",
         "classes": "Your classes",
         "help": "Instructor manual",
         "menu": "Menu",
@@ -280,6 +283,8 @@
         "title": "People and teams",
         "lead": "Add people by email, or share the join link. Teams of four work best; three to five is fine.",
         "counts": "{participants} in the class, {placed} on teams, {teams}.",
+        "people_one": "1 person",
+        "people_many": "{count} people",
         "teams_one": "1 team",
         "teams_many": "{count} teams",
         "add": {
@@ -297,7 +302,8 @@
             "replace": "Make a new link (the old one stops working)",
             "limit": "Most people the class takes",
             "no_limit": "No limit",
-            "save_limit": "Save"
+            "save_limit": "Save",
+            "lead": "People sign themselves up. Someone who already has a sign-in signs in from the same link."
         },
         "teams": {
             "title": "Teams",
@@ -307,6 +313,8 @@
             "delete": "Delete",
             "empty": "No one yet.",
             "size_note": "{count} people: teams work best with three to five.",
+            "size_note_one": "1 person: teams work best with three to five.",
+            "see": "See as a participant",
             "seat": "Seat"
         },
         "people": {
@@ -318,6 +326,8 @@
             "restore": "Restore",
             "paid": "Paid",
             "not_paid": "Not paid",
+            "mark_paid": "Mark paid",
+            "mark_unpaid": "Mark not paid",
             "move": "Move to",
             "off_team": "Off every team",
             "reset": "New password",
@@ -333,13 +343,21 @@
         "mail_off": "Mail is off on this site, so give each person their sign-in yourself. The password shows here once."
     },
     "admin": {
-        "title": "Classes and logins",
-        "lead": "Make instructor logins and classes, and say who teaches each one.",
+        "title": "Classes",
+        "lead": "Every class on the site. Open one to run it. Instructors see only their own.",
+        "make_button": "Make a class",
         "login": {
-            "title": "New instructor login",
+            "title": "Add an instructor",
             "name": "Name",
             "email": "Email",
-            "button": "Make the login"
+            "button": "Make the sign-in",
+            "note": "The password shows once, with a Copy button."
+        },
+        "instructors": {
+            "title": "Instructors",
+            "lead": "Sign-ins for the people who run classes. Participants' sign-ins are inside each class, on People and teams.",
+            "columns": ["Name", "Email", "Role", "Leads", ""],
+            "own": "Change yours in your profile"
         },
         "class": {
             "title": "New class",
@@ -349,18 +367,19 @@
             "teams": "Empty teams to start with",
             "capacity": "Most people (blank for no limit)",
             "timezone": "Time zone",
-            "button": "Make the class",
-            "length": "Length"
+            "button": "Make the class and open it",
+            "length": "Length",
+            "you": "{name} (you)",
+            "next": "People and teams come next, inside the class."
         },
         "classes": {
             "title": "Classes",
             "columns": [
                 "Class",
-                "Format",
                 "Lead",
                 "Co-instructors",
                 "People",
-                "Progress",
+                "Where it is",
                 ""
             ],
             "none": "No classes yet. Make one above, then open it from here.",
@@ -370,7 +389,14 @@
             "add_co": "Add co-instructor",
             "remove": "Take off",
             "delete": "Delete",
-            "delete_note": "Only before 2027 opens."
+            "delete_note": "Only before 2027 opens.",
+            "open": "Open",
+            "archive": "Archive",
+            "unarchive": "Bring back",
+            "archived": "Archived",
+            "rule": "Delete is for a class that hasn't opened a year. Archive hides a class from every list and keeps its record.",
+            "show_archived": "Show archived classes ({count})",
+            "hide_archived": "Hide archived classes"
         },
         "people": {
             "title": "Instructors and administrators",
@@ -437,16 +463,24 @@
     },
     "length": {
         "slice": "Three years (2027, 2029, 2031)",
-        "full": "Eight years (2027 to 2034)"
+        "full": "Eight years (2027 to 2034)",
+        "short_slice": "Short: 2027, 2029, 2031",
+        "short_full": "Full: 2027 to 2034"
     },
     "start": {
-        "title": "Start here",
-        "lead": "Four things to do before your first year opens, and what needs you right now.",
+        "title": "Get this class ready",
+        "lead": "Five steps, in order. Each ticks itself when it's done.",
+        "started_lead": "Your class is under way. The steps are below if you need them.",
+        "show_steps": "Show the five steps",
+        "steps_title": "The five steps",
+        "do_now": "Do this now",
+        "see_team": "See {team} as a participant",
         "now_title": "What needs you now",
         "steps": {
             "future": "Choose the future (and, for MBA classes, the guided first year)",
+            "people": "Add people: share the join link or paste a list",
+            "teams": "Put people on teams",
             "calendar": "Set when each year opens and closes",
-            "teams": "Add people and form teams",
             "open": "Open the first year"
         },
         "done": "Done",
@@ -454,6 +488,9 @@
         "now": {
             "no_future": "Choose the future for this class. Teams can't start until you do.",
             "no_teams": "Add people and form teams.",
+            "no_people": "Add people: share the join link or paste a list.",
+            "unplaced": "{count} people aren't on a team yet.",
+            "unplaced_one": "1 person isn't on a team yet.",
             "ready": "Everything is set. Open {year} when your teams are ready.",
             "waiting": "{year} is open. {done} of {total} teams have confirmed.",
             "all_confirmed": "Every team has confirmed {year}. Close it to move on.",
@@ -497,7 +534,7 @@
         "reading_made": "Class reading written.",
         "debrief_made": "Debrief note written.",
         "class_made": "Class made.",
-        "login_made": "Login made.",
+        "login_made": "Sign-in made.",
         "dismiss": "Close",
         "mark_saved": "Mark saved.",
         "draft_made": "Draft written. It is a draft only.",
@@ -799,15 +836,37 @@
                 "check": ["You are in the class you mean to run."]
             },
             "admin": {
-                "purpose": "It makes instructor logins and classes, and says who teaches each class.",
+                "purpose": "It lists every class on the site and makes new ones.",
                 "buttons": [
                     {
-                        "name": "Make the login",
+                        "name": "Open",
+                        "text": "runs that class."
+                    },
+                    {
+                        "name": "Make lead",
+                        "text": "says who teaches it. The old lead stays on as a co-instructor."
+                    },
+                    {
+                        "name": "Archive",
+                        "text": "hides a class that has run from every list and keeps its record."
+                    },
+                    {
+                        "name": "Make the class and open it",
+                        "text": "sets its length, format, lead instructor and time zone, then takes you into it."
+                    }
+                ],
+                "check": ["Each class has the lead you mean."]
+            },
+            "instructors": {
+                "purpose": "It makes and looks after the sign-ins of the people who run classes.",
+                "buttons": [
+                    {
+                        "name": "Make the sign-in",
                         "text": "creates an instructor and shows the password once."
                     },
                     {
-                        "name": "Make the class",
-                        "text": "sets its length, format, lead instructor and time zone."
+                        "name": "New password",
+                        "text": "gives an instructor a new password and shows it once."
                     }
                 ],
                 "check": [

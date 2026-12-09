@@ -255,7 +255,7 @@
                 {
                     "title": "What each page does",
                     "list": [
-                        "Start here: {help_start}",
+                        "Get this class ready: {help_start}",
                         "Set up: {help_setup}",
                         "Run the year: {help_run}",
                         "After the year: {help_after}",
@@ -520,7 +520,7 @@
             "for": "instructor",
             "covers": [],
             "body": [
-                "The Try it yourself card on the Start here page has an Open my rehearsal button. It gives you a team of one in your own login.",
+                "The Try it yourself card on the Get this class ready page has an Open my rehearsal button. It gives you a team of one in your own login.",
                 {
                     "title": "How it works",
                     "list": [
@@ -539,17 +539,17 @@
         },
         {
             "id": "admin",
-            "title": "Classes and logins",
+            "title": "Classes and instructors",
             "for": "instructor",
-            "covers": ["page:admin"],
+            "covers": ["page:admin", "page:instructors"],
             "body": [
-                "Administrators have a Classes and logins page.",
+                "Administrators have two pages of their own, Classes and Instructors, and can run any class. An administrator's sign-in opens on Classes.",
                 {
                     "title": "What they do",
                     "list": [
-                        "Make instructor logins.",
-                        "Make classes and set the lead and co-instructors.",
-                        "Delete a class before 2027 opens."
+                        "On Classes: open any class, make classes, set the lead and co-instructors, archive a class that has run, and delete a class before 2027 opens.",
+                        "On Instructors: make instructor sign-ins and give an instructor a new password. Each password shows once, with a Copy button.",
+                        "Participants' sign-ins are inside each class, on People and teams."
                     ]
                 }
             ]
@@ -816,7 +816,7 @@
         "instructor": [
             {
                 "title": "Your menu",
-                "text": "The menu on the left has five pages. Start here shows what needs you. Set up the future first, then open the first year.",
+                "text": "The menu on the left has five pages. Get this class ready shows the steps in order and what needs you now.",
                 "anchor": "menu"
             },
             {
@@ -835,12 +835,12 @@
         ],
         "admin": [
             {
-                "title": "Classes and logins",
-                "text": "Make instructor logins first. Each password shows once."
+                "title": "Classes",
+                "text": "Every class on the site is here. Open one to run it, or make a new one. Instructor sign-ins are on the Instructors page."
             },
             {
                 "title": "A class",
-                "text": "Pick a workshop or a term, and three years or eight. You can delete a class only before 2027 opens."
+                "text": "Pick a workshop or a term, and three years or eight. Delete a class before 2027 opens; archive one that has run."
             }
         ]
     }

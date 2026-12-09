@@ -36,6 +36,11 @@ class JoinController extends Controller
             $blocked = $words['full'];
         }
 
+        if (! $user instanceof User) {
+            // Someone who already has a sign-in comes straight back here after signing in.
+            $request->session()->put('url.intended', url('/join/'.$code));
+        }
+
         return view('ashby.join', [
             'code' => $code,
             'title' => $this->fill((string) $words['title'], $vars),

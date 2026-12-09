@@ -22,7 +22,7 @@ class Staff extends Component
         $isAdmin = $user instanceof User && $user->isAdmin();
         $classes = [];
         if ($user instanceof User) {
-            $found = $isAdmin ? Section::query()->orderByDesc('id')->get(['id', 'name']) : $user->sections()->orderByDesc('sections.id')->get(['sections.id', 'sections.name']);
+            $found = $isAdmin ? Section::query()->current()->orderByDesc('id')->get(['id', 'name']) : $user->sections()->current()->orderByDesc('sections.id')->get(['sections.id', 'sections.name']);
             $classes = $found->map(fn (Section $s): array => ['id' => $s->id, 'name' => $s->name])->values()->all();
         }
         $section = $this->sectionId === null ? null : Section::query()->find($this->sectionId);

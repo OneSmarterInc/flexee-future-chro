@@ -51,7 +51,7 @@ final class Ask
 
     /** What the instructor has open, so "this team" and "this page" mean something. */
     private const PAGES = [
-        'start' => 'the Start here page, where the class is set going',
+        'start' => 'the Get this class ready page, where the class is set going',
         'setup' => 'the Set up page: the future, the calendar and the switches',
         'run' => 'the Run the year page, where each team is followed through the open year',
         'after' => 'the After the year page: the class reading, the marks and the threads coming back',

@@ -229,6 +229,10 @@ The audit is `claude/future-chro-pedagogy-audit.md` in the project. It found tha
 
 - **RW-D34 (1).** Trust fell only with layoffs, so a team that never told people or shared gains kept 60 for free. Options were (1) trust also falls with strain and with AI taken on without telling people, and the fast-AI future is recalibrated so the cutter leads on profit there again, **Claude's pick and Vikram's "go"**; (2) the same, retiring PA-1; (3) leave trust, and score only what happened to it. As built: `strain_trust` 0.05 above `strain_trust_from` 45, `untold_trust` 1; AI in the fast-AI future does 6% more from 2029. Review: `20-trust-review.md`. Also from 8 Dec: the model does not change while a class is running, because results are worked out from the cards each time they are shown.
 
+## Answered 9 Dec 2026 (staff pages reorganized; Vikram: "yes" to Claude's pick, "approved" on the mockup)
+
+- **RW-D35 (1).** Setting up a class was spread over three pages with no order: classes on two lists, instructor sign-ins beside classes, participants' passwords inside the class. Options were (1) reorganize all of it, mockup first, **Claude's pick and Vikram's "yes"**; (2) only a checklist on the class home; (3) only split the admin page. As built: an administrator has two pages, Classes (every class, Open, lead, Archive, Delete, Make a class, sample class) and Instructors (sign-ins, New password, reporting connector), and always lands on Classes. A class opens on Get this class ready: five steps in order (future, people, teams, calendar, first year), the next one marked Do this now, folded away once 2027 opens, with Open my rehearsal and See a team as a participant. People and teams puts the join link (with Copy) beside Add people, and each person's actions on a line under their name. The top bar names the person and their role. A class that has opened a year can be archived; it leaves every list and keeps its record. The join page links to sign-in and comes back after. Mockup: the Design canvas "Future CHRO: staff pages reorganized (RW-D35)".
+
 ## Open
 
 Nothing open.

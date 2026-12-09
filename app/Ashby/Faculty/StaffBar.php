@@ -38,7 +38,7 @@ final class StaffBar
     /** @return Collection<int, Section> the classes this person runs, newest first */
     public function classes(User $user, ?int $limit = null): Collection
     {
-        $query = Section::query()->orderByDesc('id');
+        $query = Section::query()->current()->orderByDesc('id');
         if (! $user->isAdmin()) {
             $query->whereIn('id', $user->sections()->pluck('sections.id'));
         }

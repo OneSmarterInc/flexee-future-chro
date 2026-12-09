@@ -40,6 +40,8 @@ class RosterController extends Controller
         $words = $this->content->file('faculty');
         $teams = [];
         $placed = [];
+        $year = $section->currentYear();
+        $withRow = TeamYear::query()->whereIn('team_id', $section->teams()->select('id'))->where('year', $year)->pluck('team_id')->all();
         foreach ($section->teams()->with('members')->orderBy('id')->get() as $team) {
             $members = [];
             foreach ($team->members->sortBy(fn (User $m): int => (int) array_search(Seats::held($m->pivot)[0] ?? '', [...Roster::SEATS, ''], true)) as $member) {
@@ -52,6 +54,8 @@ class RosterController extends Controller
                 'members' => $members,
                 'can_delete' => $members === [] && ! TeamYear::query()->where('team_id', $team->id)->whereNotNull('confirmed_at')->exists(),
                 'size_note' => $members !== [] && (count($members) < Roster::SMALLEST_TEAM || count($members) > Roster::LARGEST_TEAM),
+                // RW-D35: see the participant page as this team sees it, once the team has a year.
+                'see' => in_array($team->id, $withRow, true) ? '/faculty/'.$section->id.'/teams/'.$team->id.'/years/'.$year : null,
             ];
         }
         $people = [];
