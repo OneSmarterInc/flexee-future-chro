@@ -20,7 +20,7 @@ final class SampleClass
     {
         return DB::transaction(function () use ($owner, $future): Section {
             $section = Section::query()->create([
-                'name' => 'Sample class ('.$future.')', 'future' => $future, 'timezone' => 'America/New_York',
+                'name' => 'Sample class ('.(string) (app(ContentPack::class)->file('faculty')['future']['names'][$future] ?? $future).')', 'future' => $future, 'timezone' => 'America/New_York',
                 'open_through' => 2031, 'closed_through' => 2031,
             ]);
             $section->staff()->attach($owner->id, ['role' => 'owner']);

@@ -69,6 +69,9 @@
     .pill-on {
         @apply bg-[#ffd84a];
     }
+    .pill-done {
+        @apply bg-[#1a7f37] text-white;
+    }
     .error {
         @apply text-sm text-[#a3261b];
     }
