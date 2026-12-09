@@ -13,17 +13,23 @@
             <p class="mb-2"><b>{{ $t($section['future_drawn'] ? $F['future']['drawn'] : $F['future']['chosen'], ['future' => $F['future']['names'][$section['future']]]) }}</b>
                 <span class="soft">{{ $F['future']['notes'][$section['future']] }}</span></p>
         @else
-            <p class="error mb-2">{{ $F['future']['none'] }}</p>
+            <p class="soft mb-2"><b>{{ $F['future']['none'] }}</b></p>
         @endif
         @if ($section['future_locked'])
             <p class="soft text-[13px]">{{ $F['future']['locked'] }}</p>
         @else
-            <form method="POST" action="{{ $base }}/future" class="flex flex-wrap gap-2">
+            <form method="POST" action="{{ $base }}/future">
                 @csrf
-                @foreach ($futures as $f)
-                    <button name="future" value="{{ $f }}" @class(['btn', 'btn-main' => $section['future'] === $f])>{{ $F['future']['choose'] }}: {{ $F['future']['names'][$f] }}</button>
-                @endforeach
-                <button name="future" value="draw" class="btn">{{ $F['future']['draw'] }}</button>
+                <fieldset class="mb-3 flex flex-col gap-2">
+                    <legend class="sr-only">{{ $F['future']['title'] }}</legend>
+                    @foreach ([...$futures, 'draw'] as $f)
+                        <label class="flex items-start gap-2">
+                            <input type="radio" name="future" value="{{ $f }}" class="mt-1" @checked($section['future'] === $f) required>
+                            <span><b>{{ $f === 'draw' ? $F['future']['draw'] : $F['future']['names'][$f] }}.</b> {{ $F['future']['means'][$f] }}</span>
+                        </label>
+                    @endforeach
+                </fieldset>
+                <button class="btn btn-main">{{ $F['future']['choose'] }}</button>
             </form>
         @endif
     </div>
@@ -31,6 +37,7 @@
     <div class="card" data-test="guided">
         <h2 class="mb-1 text-xl font-bold">{{ $F['guided']['title'] }}</h2>
         <p class="soft mb-2">{{ $F['guided']['lead'] }}</p>
+        <p class="mb-2 text-[14px]">{{ $F['guided']['use_for'] }}</p>
         <p class="mb-2"><b>{{ $section['guided'] ? $F['guided']['on'] : $F['guided']['off'] }}</b></p>
         @if ($section['future_locked'])
             <p class="soft text-[13px]">{{ $F['guided']['locked'] }}</p>

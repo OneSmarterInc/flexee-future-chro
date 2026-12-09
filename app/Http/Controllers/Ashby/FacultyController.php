@@ -395,7 +395,8 @@ class FacultyController extends Controller
             ['key' => 'future', 'done' => $section->future !== null, 'href' => $base.'/setup'],
             ['key' => 'people', 'done' => $people > 0, 'href' => $base.'/roster'],
             ['key' => 'teams', 'done' => $teamCount > 0 && $people > 0 && $unplaced === 0, 'href' => $base.'/roster'],
-            ['key' => 'calendar', 'done' => collect($calendar)->contains(fn ($c): bool => ! empty($c['opens_at'])), 'href' => $base.'/setup'],
+            // Done when the dates are set, or when the instructor opens years by hand (walk of 9 Dec, item 28).
+            ['key' => 'calendar', 'done' => ! $section->auto_run || collect($calendar)->contains(fn ($c): bool => ! empty($c['opens_at'])), 'href' => $base.'/setup'],
             ['key' => 'open', 'done' => $section->open_through >= $first, 'href' => $base.'/'.$first],
         ];
         $run = $base.'/'.$current;

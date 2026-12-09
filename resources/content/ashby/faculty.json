@@ -9,13 +9,19 @@
     "teams_count": "{count} teams",
     "future": {
         "title": "The future for this class",
-        "lead": "Participants don't see it until the replay. Choose one, or let the class draw one. It's fixed once a team confirms a year.",
+        "lead": "Every class plays 2027 to 2034 in one of three hidden futures. Teams learn which one at the replay, where they also see how their decisions would have done in the other two. You can change it until a team confirms a year.",
+        "means": {
+            "rapid": "AI gets good quickly. Cutting people early earns the most, and firms with no pipeline pay for it later.",
+            "complement": "AI works best beside staff. Firms that trained and kept people do best.",
+            "constrained": "Rules and failures slow AI. Firms that bet heavily on it are exposed.",
+            "draw": "The site picks one, and you won't see which until the replay, like your teams."
+        },
         "choose": "Use this future",
         "draw": "Draw one at random",
         "chosen": "This class runs in the future where {future}.",
         "drawn": "This class runs in the future where {future}, drawn at random.",
         "locked": "A team has confirmed a year, so the future is fixed.",
-        "none": "Choose the future before you open 2027.",
+        "none": "No future chosen yet. Choose one before you open 2027.",
         "names": {
             "rapid": "AI moved fast",
             "complement": "AI helped people",
@@ -477,10 +483,10 @@
         "see_team": "See {team} as a participant",
         "now_title": "What needs you now",
         "steps": {
-            "future": "Choose the future (and, for MBA classes, the guided first year)",
+            "future": "Choose the future",
             "people": "Add people: share the join link or paste a list",
             "teams": "Put people on teams",
-            "calendar": "Set when each year opens and closes",
+            "calendar": "Set when each year opens and closes, or open them by hand",
             "open": "Open the first year"
         },
         "done": "Done",
@@ -568,7 +574,7 @@
     },
     "bar": {
         "bell": {
-            "label": "Bell",
+            "label": "Notices",
             "empty": "Nothing needs you right now.",
             "waiting": "{class}: {n} of {of} teams haven't confirmed {year}.",
             "all_confirmed": "{class}: every team has confirmed {year}. You can close it.",
@@ -579,7 +585,7 @@
         },
         "search": {
             "label": "Search",
-            "hint": "/ or Ctrl+K",
+            "hint": "(/ or Ctrl+K)",
             "placeholder": "Pages, classes, people, teams and the manual",
             "none": "Nothing found.",
             "pages": "Pages",
@@ -877,7 +883,8 @@
     },
     "guided": {
         "title": "Guided first year",
-        "lead": "For MBA classes, or any class new to HR. In 2027 teams set the way of working for two kinds of work, audit testing and advisory research, not all eight, and read a one-page primer first. All eight open in 2028.",
+        "lead": "In 2027 teams set the way of working for two kinds of work, audit testing and advisory research, not all eight, and read a one-page primer first. All eight open in 2028.",
+        "use_for": "Turn it on for MBA classes, or any group new to HR. Leave it off for EMBA and executive groups.",
         "on": "Guided first year is on.",
         "off": "Guided first year is off.",
         "turn_on": "Turn it on",

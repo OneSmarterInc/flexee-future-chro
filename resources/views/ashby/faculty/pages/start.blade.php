@@ -3,11 +3,13 @@
     $S = $F['start'];
     $t = fn (string $text, array $vars = []): string => strtr($text, collect($vars)->mapWithKeys(fn ($v, $k) => ['{'.$k.'}' => (string) $v])->all());
 @endphp
+@if ($start['next'] === false)
 <div class="card">
     <h2 class="mb-1 text-xl font-bold">{{ $S['now_title'] }}</h2>
     <p class="mb-3">{{ $t($S['now'][$start['now']['key']], $start['now']['vars']) }}</p>
     <a href="{{ $start['now']['href'] }}" class="btn btn-main">{{ $S['go'] }}</a>
 </div>
+@endif
 <details class="my-4" @if (! $start['started']) open @endif>
     <summary class="soft cursor-pointer text-[14px]">{{ $start['started'] ? $S['show_steps'] : $S['steps_title'] }}</summary>
     <ol class="mt-3 flex flex-col gap-2">
@@ -16,7 +18,7 @@
             <li @class(['card my-0 flex flex-wrap items-center justify-between gap-3', 'border-2 border-[#101418]' => $isNext, 'bg-[#f6fbf7]' => $step['done']])>
                 <span><span class="soft mr-2">{{ $i + 1 }}</span><b>{{ $S['steps'][$step['key']] }}</b></span>
                 <span class="flex items-center gap-3">
-                    <span @class(['pill', 'pill-on' => $step['done']])>{{ $step['done'] ? $S['done'] : $S['todo'] }}</span>
+                    <span @class(['pill', 'pill-done' => $step['done']])>{{ $step['done'] ? '✓ '.$S['done'] : $S['todo'] }}</span>
                     <a href="{{ $step['href'] }}" @class(['btn', 'btn-main' => $isNext])>{{ $isNext ? $S['do_now'] : $S['go'] }}</a>
                 </span>
             </li>

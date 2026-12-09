@@ -60,6 +60,7 @@ class FacultyPagesTest extends TestCase
     {
         [$section, $instructor] = $this->aClass(0);
         $id = $section->id;
+        $section->update(['auto_run' => true]);
         $this->actingAs($instructor)->get("/faculty/{$id}")->assertPage(fn (AssertableJson $p) => $p
             ->where('page', 'start')->where('start.now.key', 'no_future')->where('start.steps.0.done', false)->etc());
 
@@ -75,6 +76,8 @@ class FacultyPagesTest extends TestCase
 
         $team->members()->attach($person->id, ['seat' => 'chro']);
         $this->get("/faculty/{$id}")->assertPage(fn (AssertableJson $p) => $p->where('start.now.key', 'no_calendar')->where('start.now.href', "/faculty/{$id}/setup")->where('start.steps.2.done', true)->where('start.see', null)->etc());
+        $section->update(['auto_run' => false]);
+        $this->get("/faculty/{$id}")->assertPage(fn (AssertableJson $p) => $p->where('start.now.key', 'ready')->where('start.steps.3.done', true)->where('start.next', 4)->etc());
 
         $this->post("/faculty/{$id}/years/2027/open");
         $this->get("/faculty/{$id}")->assertPage(fn (AssertableJson $p) => $p->where('start.now.key', 'waiting')->where('start.now.vars.total', 1)->where('start.steps.4.done', true)->where('start.started', true)->etc());
