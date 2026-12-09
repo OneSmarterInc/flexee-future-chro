@@ -14,6 +14,8 @@ use App\Models\User;
 use DateTimeZone;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
@@ -97,6 +99,17 @@ class AdminController extends Controller
         $made = $this->attempt(fn () => $this->factory->login((string) $data['name'], (string) $data['email'], User::ROLE_FACULTY));
 
         return back()->with('one_time_passwords', [['email' => $made['user']->email, 'name' => $made['user']->name, 'password' => $made['password'], 'note' => 'new']])->with('notice', 'login_made');
+    }
+
+    /** A new password for an instructor login, shown once. Administrators change their own from their profile. */
+    public function resetLogin(Request $request, User $user): RedirectResponse
+    {
+        $this->admin($request);
+        abort_unless($user->role === User::ROLE_FACULTY, 404);
+        $password = Str::password(12, symbols: false);
+        $user->forceFill(['password' => Hash::make($password)])->save();
+
+        return back()->with('one_time_passwords', [['email' => $user->email, 'name' => $user->name, 'password' => $password, 'note' => 'reset']]);
     }
 
     public function storeClass(Request $request): RedirectResponse

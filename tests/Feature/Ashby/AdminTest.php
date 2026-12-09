@@ -36,6 +36,7 @@ class AdminTest extends TestCase
         $this->post("/admin/classes/{$section->id}/co", ['instructor_id' => $other->id])->assertForbidden();
         $this->post("/admin/classes/{$section->id}/co/{$other->id}/remove")->assertForbidden();
         $this->post("/admin/classes/{$section->id}/delete")->assertForbidden();
+        $this->post("/admin/logins/{$other->id}/password")->assertForbidden();
         $this->assertSame(1, Section::query()->count());
     }
 
@@ -114,5 +115,17 @@ class AdminTest extends TestCase
         $this->assertFalse(Hash::check('password', $user->password));
         $this->artisan('ashby:admin', ['--email' => 'head@example.edu'])->assertFailed();
         $this->artisan('ashby:admin', ['--email' => 'not-an-email'])->assertFailed();
+    }
+
+    public function test_an_administrator_gives_an_instructor_a_new_password_once(): void
+    {
+        $admin = $this->admin();
+        $teacher = User::factory()->create(['role' => User::ROLE_FACULTY, 'password' => Hash::make('old-password-1')]);
+        $this->actingAs($admin)->from('/admin')->post("/admin/logins/{$teacher->id}/password")->assertRedirect('/admin');
+        $this->assertFalse(Hash::check('old-password-1', (string) $teacher->fresh()?->password));
+        $this->get('/admin')->assertOk()->assertSee('Passwords, shown once')->assertSee('Copy all, one person a line')->assertSee('Instructor')->assertSee('New password');
+        $this->post("/admin/logins/{$admin->id}/password")->assertNotFound();
+        $student = User::factory()->create();
+        $this->post("/admin/logins/{$student->id}/password")->assertNotFound();
     }
 }

@@ -98,7 +98,11 @@
     <h2 class="mt-7 mb-2 text-xl font-bold">{{ $A['people']['title'] }}</h2>
     <ul class="text-[13px]">
         @foreach ($instructors as $i)
-            <li>{{ $i['name'] }} · {{ $i['email'] }} · {{ $i['role'] }}</li>
+            <li class="mb-1">{{ $i['name'] }} · {{ $i['email'] }} · {{ $A['people']['roles'][$i['role']] ?? $i['role'] }}
+                @if ($i['role'] === 'faculty')
+                    <form method="POST" action="/admin/logins/{{ $i['id'] }}/password" class="inline">@csrf<button class="btn ml-1 px-2 py-0.5 text-[13px]">{{ $A['people']['new_password'] }}</button></form>
+                @endif
+            </li>
         @endforeach
     </ul>
 
