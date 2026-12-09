@@ -5,6 +5,7 @@ namespace Tests\Feature\Ashby;
 use App\Models\Enrolment;
 use App\Models\Section;
 use App\Models\Team;
+use App\Models\TeamYear;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Testing\Fluent\AssertableJson;
@@ -76,7 +77,10 @@ class FacultyPagesTest extends TestCase
         $this->get("/faculty/{$id}")->assertPage(fn (AssertableJson $p) => $p->where('start.now.key', 'no_calendar')->where('start.now.href', "/faculty/{$id}/setup")->where('start.steps.2.done', true)->where('start.see', null)->etc());
 
         $this->post("/faculty/{$id}/years/2027/open");
-        $this->get("/faculty/{$id}")->assertPage(fn (AssertableJson $p) => $p->where('start.now.key', 'waiting')->where('start.now.vars.total', 1)->where('start.steps.4.done', true)->where('start.started', true)->where('start.see.team', 'Team 1')->etc());
+        $this->get("/faculty/{$id}")->assertPage(fn (AssertableJson $p) => $p->where('start.now.key', 'waiting')->where('start.now.vars.total', 1)->where('start.steps.4.done', true)->where('start.started', true)->etc());
+        TeamYear::query()->firstOrCreate(['team_id' => $team->id, 'year' => 2027]);
+        $this->get("/faculty/{$id}")->assertPage(fn (AssertableJson $p) => $p->where('start.see.team', 'Team 1')->where('start.see.href', "/faculty/{$id}/teams/{$team->id}/years/2027")->etc());
+        $this->get("/faculty/{$id}/teams/{$team->id}/years/2027")->assertOk();
     }
 
     public function test_the_other_pages_open_on_the_right_year_and_carry_no_start_data(): void

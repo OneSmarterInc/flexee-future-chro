@@ -96,8 +96,8 @@ class AdminController extends Controller
     /** @return list<array{id: int, name: string, email: string, role: string}> */
     private function instructorList(): array
     {
-        return User::query()->whereIn('role', [User::ROLE_FACULTY, User::ROLE_ADMIN])->orderBy('name')->get()
-            ->map(fn (User $u): array => ['id' => $u->id, 'name' => $u->name, 'email' => $u->email, 'role' => $u->role])->values()->all();
+        return array_values(User::query()->whereIn('role', [User::ROLE_FACULTY, User::ROLE_ADMIN])->orderBy('name')->get()
+            ->map(fn (User $u): array => ['id' => $u->id, 'name' => $u->name, 'email' => $u->email, 'role' => $u->role])->all());
     }
 
     /**
