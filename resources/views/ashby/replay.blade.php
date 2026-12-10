@@ -119,7 +119,7 @@
                     <p class="font-bold">{{ $i + 1 }}. {{ $lesson['title'] }}</p>
                     <p>{{ $lesson['body'] }}</p>
                     @if ($firm[$i] !== null)
-                        <p class="soft"><b>{{ $F['firm_label'] }}</b> {{ $firm[$i] }}</p>
+                        <p class="soft"><b>{{ $E['firm_label'] }}</b> {{ $firm[$i] }}</p>
                     @endif
                 </div>
             @endforeach

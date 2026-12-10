@@ -36,7 +36,7 @@ final class Ending
             return $signals;
         }
         $others = array_values(array_filter(ModelData::FUTURES, fn (string $f): bool => $f !== $future));
-        $other = $others[$year % 2];
+        $other = $others[abs($year) % 2] ?? $others[0] ?? $future;
         $keep = [];
         foreach ($signals as $i => $s) {
             if ($tags[$i] === $future || $tags[$i] === $other) {
@@ -96,6 +96,9 @@ final class Ending
     public static function weakestHappened(array $futures, string $happened): bool
     {
         $overall = array_map(fn (array $f): float => (float) $f['overall'], $futures);
+        if ($overall === []) {
+            return false;
+        }
 
         return array_keys($overall, min($overall), true)[0] === $happened;
     }

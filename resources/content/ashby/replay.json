@@ -91,7 +91,7 @@
             "Future managers",
             "AI errors that reached a client"
         ],
-        "view_note": "Green, amber and red: profit under $30 million is amber and a loss is red; trust under 60 is amber and under 50 red; strain above 40 is amber and above 45 red; future managers under 0.95 is amber and under 0.80 red; one AI error a year is amber and three or more red.",
+        "view_note": "Green, amber and red: profit under $30 million is amber and a loss is red; trust under 60 is amber and under 50 red; strain above 40 is amber and above 45 red; future managers under 0.95 is amber and under 0.80 red; one AI error a year is amber and three or more red.",
         "futures_title": "What your plan did in each future",
         "futures": {
             "rapid": {
