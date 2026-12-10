@@ -248,10 +248,10 @@ The audit is `claude/future-chro-pedagogy-audit.md` in the project. It found tha
 - **RW-D45 (open, with the economics review).** Every class sees the same three mixed signals each year, so they carry no information about the drawn future and the forecast score rewards nothing a team can learn. Options: (1) keep the signals and show the firm's own evidence on Results (what AI could do this year at each level, fees against 2027); (2) make two of three signals follow the drawn future; (3) **both, Claude's pick**.
 - **RW-D46 (1).** The board's offer from a larger firm (2033) is closed in the story: in 2034 Grace gives the board's answer, chosen from the team's record against marks the economics review proposes, and the replay names it. Options were (1) close it in the story, **Claude's pick and Vikram's**; (2) a 2034 moment to recommend selling or staying; (3) remove the line.
 - **RW-D47 ("more teaching, more education, more insights, and then leave them with a vision for the future CHRO").** A fuller ending: the eight years in one view, what the plan did in each future, six lessons each with a line from the team's record, the board's answer, "The CHRO of the future", and three questions to take back. Proposed in `25-ending-proposal.md`: fixed text chosen by the record, **Claude's pick**; a letter from Daniel only after item 61. Waiting for Vikram's approval of the words.
+- **RW-D47 approved (Vikram, 10 Dec 2026: "approve").** The ending is built as `25-ending-proposal.md` words it: fixed text chosen by the team's record, in the order proposed. The Daniel letter waits for item 61.
 
 The full list of the walk's 118 items is `21-walk-9-dec-change-list.md`.
 
 ## Open
 
 - RW-D45: decide with the economics review.
-- RW-D47: approve the ending's words.
