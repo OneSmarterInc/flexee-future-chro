@@ -7,7 +7,9 @@ use App\Ashby\Ai\Replies;
 use App\Ashby\Ai\ReplyCheck;
 use App\Ashby\Ai\StubClient;
 use App\Ashby\Ai\Writer;
+use App\Ashby\Content\ContentPack;
 use App\Ashby\Faculty\BoardView;
+use App\Ashby\Game\Decisions;
 use App\Ashby\Game\ReferenceTeams;
 use App\Models\SectionYear;
 use App\Models\TableMessage;
@@ -159,11 +161,33 @@ class AiVoicesTest extends TestCase
         $this->post('/play/2027/feedback')->assertSessionHasNoErrors();
         $row = TeamYear::query()->where('team_id', $team->id)->where('year', 2027)->firstOrFail();
         $this->assertStringStartsWith('Your note says', (string) $row->feedback);
-        $this->assertStringContainsString('161 graduate offers', $this->stub->calls[0]['system']);
+        $this->assertStringContainsString('Graduate offers in client work: 161', $this->stub->calls[0]['system']);
         $this->assertStringContainsString('In 2028: profit $', $this->stub->calls[0]['system']);
         $this->post('/play/2027/feedback')->assertSessionHasErrors('feedback');
         $this->assertCount(1, $this->stub->calls, 'Once per year.');
         $this->get('/play/2027')->assertPage(fn (AssertableJson $p) => $p->where('feedback.text', $row->feedback)->where('feedback.tried', true));
+    }
+
+    public function test_daniel_is_given_every_card_and_the_figures_as_the_screens_show_them(): void
+    {
+        // Walk of 10 Dec, items 61, 75, 91, 92, 98, 114: Daniel told correct teams they were wrong because his input
+        // left out their cards, rounded nothing, named the level differently and dropped last year's figures.
+        ['team' => $team, 'seats' => $seats] = $this->makeClass();
+        $this->actingAs($seats['chro'])->post('/play/2027/confirm', ReferenceTeams::cards('builder')[2027])->assertRedirect();
+        $this->post('/play/2029/confirm', ReferenceTeams::cards('builder')[2029])->assertRedirect();
+        $this->post('/play/2029/paragraph', ['paragraph' => 'We checked every piece of client work and kept our graduates.'])->assertSessionHasNoErrors();
+        $this->stub->queue('Your note matches the record: you check every piece of client work, and your graduate intake holds in client work this year.');
+        $this->post('/play/2029/feedback')->assertSessionHasNoErrors();
+        $system = $this->stub->calls[0]['system'];
+        foreach (['Audit testing (Client work):', 'Billing (Operations):', "Checking AI's work:", 'Teaching time from managers and partners:', 'Graduate intake in client work:', 'New associates in operations:', 'Firm knowledge kept:', 'AI work planned by', 'Their odds on the three futures:', 'In 2028: profit $', 'in operations', 'at the start of 2027', 'future managers coming up'] as $needle) {
+            $this->assertStringContainsString($needle, $system);
+        }
+        $this->assertStringNotContainsString('senior associates', $system, 'The screens say "experienced".');
+        $this->assertStringNotContainsString('units of work', $system);
+        $this->assertDoesNotMatchRegularExpression('/reached a client: \d+\.\d/', $system, 'Errors are rounded as the screens show them.');
+        $this->assertDoesNotMatchRegularExpression('/\b[a-z]+_[a-z]+\b/', $system, 'No code word reaches the writer.');
+        $this->assertStringContainsString('(changed this year)', $system);
+        $this->assertStringContainsString('Graduate offers in client work:', implode(' ', Decisions::lines(ReferenceTeams::cards('builder')[2027], app(ContentPack::class)->file('cards'), (array) app(ContentPack::class)->file('replay')['decisions'], 2027)));
     }
 
     public function test_a_dropped_reply_from_daniel_can_be_asked_again(): void

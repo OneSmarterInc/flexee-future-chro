@@ -81,10 +81,21 @@ final class Writer
     public static function figures(array $row): string
     {
         $y = (int) $row['year'];
+        $inc = (float) $row['incidents'];
+        // Rounded and named exactly as the participant's screens show them (items 75, 91, 92, 114).
+        $errors = $inc < 0.05 ? 'none' : ($inc < 1 ? 'under 1' : number_format(round($inc)));
+        $lv = fn (string $key): array => array_map(fn ($n): string => number_format(round((float) $n)), array_values((array) ($row[$key] ?? [])));
+        $d = $lv('delivery_levels');
+        $o = $lv('operations_levels');
+        $stalled = round((float) ($row['stalled'] ?? 0));
+        $notes = array_map(fn ($n): string => (string) preg_replace('/^Outage cost (\d+) units of work$/', "The outage cost about $1 people's worth of work", (string) $n), (array) ($row['notes'] ?? []));
 
         return "In {$y}: profit ".self::money((float) $row['profit']).', fees '.self::money((float) $row['revenue'])
             .', '.number_format((float) $row['headcount']).' people, trust '.round((float) $row['trust']).' out of 100, strain '.round((float) $row['strain']).' out of 100, '
-            .number_format((float) $row['incidents'], 1).' AI errors that reached clients, senior associates '.round((float) ((array) $row['delivery_levels'])[1]).'.'
-            .((array) $row['notes'] === [] ? '' : ' '.implode(' ', array_map('strval', (array) $row['notes'])).'.');
+            ."AI errors that reached a client: {$errors}"
+            .(isset($row['expert_bench']) ? ', future managers coming up (pipeline strength) '.number_format((float) $row['expert_bench'], 2).' (1.00 was the start of 2027)' : '')
+            .($stalled >= 1 ? ", {$stalled} people left because no promotion opened" : '').'.'
+            .(count($d) === 4 && count($o) === 4 ? " People at each level at the end of {$y}: in client work {$d[0]} entry, {$d[1]} experienced, {$d[2]} expert and {$d[3]} leaders; in operations {$o[0]} entry, {$o[1]} experienced, {$o[2]} expert and {$o[3]} leaders (at the start of 2027: client work 520, 360, 210 and 90; operations 364, 252, 147 and 63)." : '')
+            .($notes === [] ? '' : ' '.implode('. ', $notes).'.');
     }
 }

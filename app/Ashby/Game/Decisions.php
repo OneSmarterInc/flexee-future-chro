@@ -40,7 +40,10 @@ final class Decisions
                 $t('knowledge', ['value' => mb_strtolower($pick((array) $cardWords['learning']['knowledge'], $cards['knowledge'] ?? 'people'))]),
             ] : []),
             $t('mentoring', ['value' => mb_strtolower($pick((array) $cardWords['learning']['mentoring'], $cards['mentoring'] ?? 0))]),
-            $t('offers', ['n' => (int) round((float) ($cards['offers'] ?? 0))]),
+            $t('tutor', ['n' => (int) round((float) ($cards['tutor'] ?? 0))]),
+            // 2027's number is Maya's offers; from 2028 the card is a share of a usual year (item 115).
+            $year <= 2027 ? $t('offers', ['n' => (int) round((float) ($cards['offers'] ?? 0))]) : $t('intake', ['n' => (int) round((float) ($cards['delivery_intake'] ?? 100))]),
+            $t('ops_intake', ['n' => (int) round((float) ($cards['ops_intake'] ?? 100))]),
             $t('lateral', ['value' => mb_strtolower($pick((array) $cardWords['talent']['lateral'], $cards['lateral'] ?? 0))]),
         ];
         $let = (float) ($cards['lay_delivery'] ?? 0) + (float) ($cards['lay_ops'] ?? 0);
@@ -53,6 +56,9 @@ final class Decisions
             $lines[] = $t('board', ['value' => $yes($cards['board_report'] ?? false)]);
             $planning = (array) $cardWords['chro']['planning_names'];
             $lines[] = $t('planning', ['who' => (string) ($planning[(string) ($cards['planning'] ?? 'hr')] ?? '')]);
+        }
+        if ($year >= 2032) {
+            $lines[] = $t('ruth', ['value' => (string) (((array) $words['ruth_names'])[(string) ($cards['ruth'] ?? 'go')] ?? '')]);
         }
 
         return $lines;

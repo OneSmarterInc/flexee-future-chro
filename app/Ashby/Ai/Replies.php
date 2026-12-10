@@ -4,6 +4,8 @@ namespace App\Ashby\Ai;
 
 use App\Ashby\Content\ContentPack;
 use App\Ashby\Faculty\BoardView;
+use App\Ashby\Game\Decisions;
+use App\Ashby\Game\Forecast;
 use App\Ashby\Game\PlayState;
 use App\Models\Section;
 use App\Models\SectionYear;
@@ -75,7 +77,8 @@ final class Replies
             $spec['system'] = (string) $this->content->file('ai')['paragraph_2034'];
             $spec['words_max'] = 150;
         }
-        $rows = array_values(array_filter($this->state->rows($team, PlayState::shownThrough($team->section, $row->year)), fn (array $r): bool => $r['year'] >= $row->year));
+        // Last year's row too, so Daniel can confirm what rose or fell (item 98).
+        $rows = array_values(array_filter($this->state->rows($team, PlayState::shownThrough($team->section, $row->year)), fn (array $r): bool => $r['year'] >= $row->year - 1));
         $system = Writer::fill((string) $spec['system'], [
             'year' => $row->year,
             'decisions' => $this->decisions($row),
@@ -106,7 +109,8 @@ final class Replies
             throw new RuntimeException('no_paragraph');
         }
         $spec = (array) $this->content->file('ai')['marking'];
-        $rows = array_values(array_filter($this->state->rows($team, PlayState::shownThrough($team->section, $row->year)), fn (array $r): bool => $r['year'] >= $row->year));
+        // Last year's row too, so Daniel can confirm what rose or fell (item 98).
+        $rows = array_values(array_filter($this->state->rows($team, PlayState::shownThrough($team->section, $row->year)), fn (array $r): bool => $r['year'] >= $row->year - 1));
         $system = Writer::fill((string) $spec['system'], [
             'year' => $row->year,
             'decisions' => $this->decisions($row),
@@ -192,16 +196,36 @@ final class Replies
     }
 
     /** A team's cards for a year as plain sentences. */
+    /**
+     * Every card the team confirmed, in the words its screens use, marked where it changed from the year before, with
+     * the moment's choice and the odds (item 61). "Every piece of client work" is the checking card, kept apart from
+     * how each kind of work is done.
+     */
     private function decisions(TeamYear $row): string
     {
-        $c = $row->cards ?? [];
-        $modes = (array) $this->content->file('faculty')['panel']['mode_names'];
-        $counts = array_count_values(array_map('strval', (array) ($c['workflows'] ?? [])));
-        $ways = implode(', ', array_map(fn ($m, $n) => ($modes[$m] ?? $m).": {$n} of 8 workflows", array_keys($counts), $counts));
-        $intake = $row->year === 2027 ? round((float) ($c['offers'] ?? 230)).' graduate offers in client work (the usual is 230)' : round((float) ($c['delivery_intake'] ?? 100)).'% of the usual graduate intake in client work';
+        $c = (array) ($row->cards ?? []);
+        $prev = TeamYear::query()->where('team_id', $row->team_id)->where('year', '<', $row->year)->whereNotNull('confirmed_at')->orderByDesc('year')->first();
+        $p = $prev === null ? null : (array) ($prev->cards ?? []);
+        $words = $this->content->file('cards');
+        $modeNames = collect((array) $words['governance']['modes'])->mapWithKeys(fn (array $m): array => [(string) $m[0] => (string) $m[1]])->all();
+        $mark = fn (bool $changed): string => $changed ? ' (changed this year)' : '';
+        $work = [];
+        foreach ((array) $words['governance']['workflows'] as $w) {
+            $key = (string) $w[0];
+            $mode = (string) (((array) ($c['workflows'] ?? []))[$key] ?? 'people');
+            $was = $p === null ? $mode : (string) (((array) ($p['workflows'] ?? []))[$key] ?? 'people');
+            $work[] = "{$w[1]} ({$w[2]}): ".($modeNames[$mode] ?? $mode).$mark($p !== null && $was !== $mode);
+        }
+        $replay = (array) $this->content->file('replay')['decisions'];
+        $now = Decisions::lines($c, $words, $replay, $row->year);
+        $before = $p === null ? [] : Decisions::lines($p, $words, $replay, $row->year);
+        $lines = array_map(fn (string $l): string => $l.$mark($p !== null && ! in_array($l, $before, true)), $now);
+        $odds = (array) ($row->forecast ?? Forecast::START);
+        $futures = (array) $this->content->file('replay')['futures'];
+        $oddsLine = 'Their odds on the three futures: '.implode(', ', array_map(fn (string $f): string => ((int) ($odds[$f] ?? 0)).'% '.((string) ($futures[$f] ?? $f)), array_keys($futures))).'.';
 
-        return "{$ways}. {$intake}, ".round((float) ($c['ops_intake'] ?? 100)).'% in operations. AI tutoring for '.round((float) ($c['tutor'] ?? 0)).'% of analysts. '
-            .(($c['transparency'] ?? false) ? 'Told people early about changes. ' : 'Did not tell people early. ')
-            .(($c['share_gains'] ?? false) ? 'Shared gains with staff.' : 'Did not share gains with staff.');
+        return 'How each kind of work is done: '.implode('; ', $work).".\n"
+            .implode(".\n", $lines).".\n"
+            .$oddsLine;
     }
 }

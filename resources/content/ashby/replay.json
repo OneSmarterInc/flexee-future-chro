@@ -36,13 +36,22 @@
         "checking": "Spending on checking capacity: {value}",
         "knowledge": "Firm knowledge kept: {value}",
         "mentoring": "Teaching time from managers and partners: {value}",
+        "tutor": "Analysts who draft first with AI coaching, where AI drafts: {n}%",
         "offers": "Graduate offers in client work: {n}",
+        "intake": "Graduate intake in client work: {n}% of a usual year",
+        "ops_intake": "New associates in operations: {n}% of a usual year",
         "lateral": "Hiring experienced people from outside: {value}",
         "let_go": "Let go: {delivery}% of analysts and {ops}% of operations associates",
         "told": "Told everyone early what's changing: {value}",
         "gains": "Shared what AI saves with people: {value}",
         "board": "Sent the board a people and skills report: {value}",
-        "planning": "AI work planned by {who}"
+        "planning": "AI work planned by {who}",
+        "ruth": "Ruth Adeyemi's terms: {value}",
+        "ruth_names": {
+            "go": "let her go in June",
+            "stay": "kept her two years on judgment and teaching",
+            "capture": "a one-year project to capture what she knows"
+        }
     },
     "paragraphs_title": "Your paragraphs",
     "none_written": "(none written)",
