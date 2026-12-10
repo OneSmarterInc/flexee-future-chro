@@ -105,10 +105,18 @@
         "lay_hint": "Severance is four months' pay.",
         "promotion_label": "How you decide who's ready to be a manager",
         "promotion_hint": "An output rating promotes the most people quickly. Managers' judgment is how the firm has always done it. Running an engagement first promotes fewer people and takes some senior time.",
-        "promotion": [["output", "By output rating"], ["judgment", "By managers' judgment"], ["engagement", "After they run an engagement"]],
+        "promotion": [
+            ["output", "By output rating"],
+            ["judgment", "By managers' judgment"],
+            ["engagement", "After they run an engagement"]
+        ],
         "retrain_label": "Retrain operations people for client work, each year",
         "retrain_hint": "About $15,000 each. They join client work at entry level.",
-        "retrain": [[0, "None"], [5, "5%"], [10, "10%"]],
+        "retrain": [
+            [0, "None"],
+            [5, "5%"],
+            [10, "10%"]
+        ],
         "lay_ops_label": "Let operations associates go this year",
         "lay": [
             [0, "None"],

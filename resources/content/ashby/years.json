@@ -1213,7 +1213,10 @@
             "choices": [
                 ["agree", "Agree to four days"],
                 ["no", "Say no"],
-                ["redesign", "Keep her full time, with less reviewing and more advisory work"]
+                [
+                    "redesign",
+                    "Keep her full time, with less reviewing and more advisory work"
+                ]
             ],
             "text_label": "What do you tell Sofia?",
             "text_placeholder": "Sofia, ...",
