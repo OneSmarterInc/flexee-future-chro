@@ -250,8 +250,10 @@ The audit is `claude/future-chro-pedagogy-audit.md` in the project. It found tha
 - **RW-D47 ("more teaching, more education, more insights, and then leave them with a vision for the future CHRO").** A fuller ending: the eight years in one view, what the plan did in each future, six lessons each with a line from the team's record, the board's answer, "The CHRO of the future", and three questions to take back. Proposed in `25-ending-proposal.md`: fixed text chosen by the record, **Claude's pick**; a letter from Daniel only after item 61. Waiting for Vikram's approval of the words.
 - **RW-D47 approved (Vikram, 10 Dec 2026: "approve").** The ending is built as `25-ending-proposal.md` words it: fixed text chosen by the team's record, in the order proposed. The Daniel letter waits for item 61.
 
+- **RW-D48 (1, Vikram, 10 Dec 2026).** Teaching becomes insurance, from `26-economics-review-walk.md`. Options were (1) teaching gets a real return (half its hours taught on live work; taught people 15% more productive, check 30% faster and 3% fewer leave, building 20% a year), the builder teaches 2% not 6%, and PA-1's two money checks are retired, with no single winning strategy held by overall result, **Claude's pick and Vikram's**; (2) teaching full price with a small slow return, keeping PA-1; (3) hold. Built with item 110 (the seats a level needs include its checking) and item 88 (the 2030 outage uses the 2029 cards), which the option's numbers assumed. As built: 36 of 36 checks pass. Retired: "the cutter out-earns the builder and the middle team in 2028" and "the cutter earns the most of the four over nine years" (rapid). Added: the cutter still out-earns the middle team in 2028 and the waiter over nine years when AI moves fast; teaching is insurance for the middle team (10% against none: rapid −$56M, held back +$111M); checking is staffed (item 110); the outage is set by the year before (item 88). The checking-capacity check is reworded: it pays when AI moves fast and costs under $15M in the other two. Reference judgments: builder 74.0, middle 59.8, waiter 59.3, cutter 20.3.
+
 The full list of the walk's 118 items is `21-walk-9-dec-change-list.md`.
 
 ## Open
 
-- RW-D45: decide with the economics review.
+- RW-D45, RW-D46 marks, item 99 and the new choices in `26-economics-review-walk.md` sections 4 to 10: waiting for Vikram.

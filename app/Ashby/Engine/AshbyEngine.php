@@ -64,6 +64,8 @@ final class AshbyEngine
 
         $trust = $D->c('trust_start');
         $lastShare = 0.0;
+        $prevOutage = null; // item 88: the outage happens in spring, under the work set the year before
+        $taught = 0.0; // RW-D48: how far teaching has built up; it grows over years and fades when teaching stops
         $strain = $D->c('strain_start');
         $influence = $D->c('influence_start');
         $checkingYears = 0;
@@ -166,7 +168,8 @@ final class AshbyEngine
             $reviewRate = [];
             foreach ($modes as $m) {
                 $reviewRate[$m] = ($D->modes[$m]['review'] + ($strong && $m !== 'people' ? $D->c('review_strong_extra') : 0))
-                    * (1 - $D->c('review_learning_fall') * $maturity) * $planReview;
+                    * (1 - $D->c('review_learning_fall') * $maturity) * $planReview
+                    * (1 - $D->c('mentor_review_cut') * $taught); // RW-D48: taught reviewers check faster
             }
             if ($d['checking']) {
                 $checkingYears++;
@@ -183,11 +186,13 @@ final class AshbyEngine
                 $rpu[$f] = $checkFactor * $s;
             }
 
-            $units = function (string $f, float $scale) use ($hc, $D, $prod, $kf, $d, $mix, $a, $rpu): array {
+            $units = function (string $f, float $scale) use ($hc, $D, $prod, $kf, $d, $mix, $a, $rpu, $taught): array {
                 $cap = [];
                 $need = [];
                 for ($i = 0; $i < 4; $i++) {
-                    $cap[$i] = $hc[$f][$i] * $D->level($f, $i, 'work_per_person') * $prod * ($i >= 2 ? $kf : 1) * (1 - ($i >= 2 ? (float) $d['mentoring'] : 0));
+                    $cap[$i] = $hc[$f][$i] * $D->level($f, $i, 'work_per_person') * $prod * ($i >= 2 ? $kf : 1)
+                        * (1 - ($i >= 2 ? (float) $d['mentoring'] * $D->c('mentor_capacity_cost') : 0)) // RW-D48: part of teaching happens on client work
+                        * (1 + ($i <= 1 ? $D->c('mentor_productivity') * $taught : 0)); // RW-D48: people who were taught work better
                     $need[$i] = $mix[$i] * (1 - $a[$f][$i]) * $scale;
                 }
                 $need[1] += $rpu[$f] * $D->c('review_to_l1') * $scale;
@@ -220,8 +225,13 @@ final class AshbyEngine
                     $aiAll += array_sum($split[$f]['a']);
                     $alone += array_sum($split[$f]['by']['alone']);
                 }
-                $spread = $D->c('outage_alone_base') + $D->c('outage_alone_slope') * ($alone / max($aiAll, 1e-9));
-                $lost = $D->c('outage_loss') * $spread * $aiShare * $delivered * max(0.0, 1 - $spare / max($aiShare, 1e-9));
+                $aloneShare = $alone / max($aiAll, 1e-9);
+                $aiShareO = $aiShare;
+                if ($prevOutage !== null) {
+                    [$aiShareO, $aloneShare] = $prevOutage;
+                }
+                $spread = $D->c('outage_alone_base') + $D->c('outage_alone_slope') * $aloneShare;
+                $lost = $D->c('outage_loss') * $spread * $aiShareO * $delivered * max(0.0, 1 - $spare / max($aiShareO, 1e-9));
                 $delivered -= $lost;
                 $notes[] = 'Outage cost '.sprintf('%.0f', $lost).' units of work';
             }
@@ -293,6 +303,7 @@ final class AshbyEngine
 
             // People move at the end of the year.
             $ment = $this->clamp(((float) $d['mentoring'] + ($ruth === 'stay' && $ruthHere ? $D->c('ruth_stay_mentor') : 0)) / $D->c('mentor_full'), 0, 1);
+            $taught += $D->c('mentor_build') * ($ment - $taught);
             $latMarket = $D->c('lateral_market_base') * ($future === 'rapid' ? $D->c('lateral_scarcity_rapid') : 1.0);
             $tutor = (float) $d['tutor'];
             $bench = [];
@@ -305,6 +316,9 @@ final class AshbyEngine
                 for ($i = 0; $i < 4; $i++) {
                     $nextNeed[$i] = $demand * (1 + $D->c('demand_growth')) * $scale * $mix[$i] * (1 - $a[$f][$i]) / $prod;
                 }
+                // item 110: checking AI's work is work the level must be staffed for, as in $units
+                $nextNeed[1] += $demand * (1 + $D->c('demand_growth')) * $scale * $rpu[$f] * $D->c('review_to_l1') / $prod;
+                $nextNeed[2] += $demand * (1 + $D->c('demand_growth')) * $scale * $rpu[$f] * (1 - $D->c('review_to_l1')) / $prod;
                 $reps = function (int $i) use ($bm, $modes, $D, $tutor): float {
                     $lost = 0.0;
                     foreach ($modes as $m) {
@@ -323,7 +337,8 @@ final class AshbyEngine
                 for ($i = 0; $i < 4; $i++) {
                     $attr = $D->level($f, $i, 'attrition_base') + $D->c('trust_attrition') * max(0, 60 - $trust)
                         + ($i === 0 ? 0.06 * (1 - $reps(0)) : 0)
-                        + (($i === 1 || $i === 2) ? $D->c('strain_attrition') * max(0, $strain - 40) : 0);
+                        + (($i === 1 || $i === 2) ? $D->c('strain_attrition') * max(0, $strain - 40) : 0)
+                        - ($i <= 1 ? $D->c('mentor_retention') * $taught : 0); // RW-D48: people who are taught stay
                     $out[$i] = $h[$i] * ($attr + $D->level($f, $i, 'retire'));
                 }
                 $out23 += $out[2] + $out[3];
@@ -381,6 +396,13 @@ final class AshbyEngine
                 $trust -= $D->c('untold_trust');
             }
             $lastShare = $aiShare;
+            $aiAllY = 0.0;
+            $aloneY = 0.0;
+            foreach ($families as $f) {
+                $aiAllY += array_sum($split[$f]['a']);
+                $aloneY += array_sum($split[$f]['by']['alone']);
+            }
+            $prevOutage = [$aiShare, $aloneY / max($aiAllY, 1e-9)];
             $trust = $this->clamp($trust, 0, 100);
             $trust += 0.10 * (60 - $trust);
 

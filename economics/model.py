@@ -100,6 +100,8 @@ def simulate(team, future):
     base_intake = {f: L[f][0]["start_headcount"] * (L[f][0]["attrition_base"] + L[f][0]["promo_base"]) for f in FAMILIES}
     trust, strain, influence = C["trust_start"], C["strain_start"], C["influence_start"]
     last_share = 0.0
+    prev_outage = None  # item 88: the outage happens in spring, under the work set the year before
+    taught = 0.0  # RW-D44: how far teaching has built up; it grows over years and fades when teaching stops
     know = {"people": C["knowledge_start"], "held": 0.0}  # knowledge in people's heads, and captured in a system
     d = copy.deepcopy(DEFAULT)
     ruth_y = int(C["ruth_year"])
@@ -171,7 +173,8 @@ def simulate(team, future):
         maturity = clamp((caps[0] - 0.20) / 0.75, 0, 1)
         plan_review = {"hr": 1.10, "it": 1.0, "joint": 0.90}[d["planning"]]
         review_rate = {m: (M[m]["review"] + (C["review_strong_extra"] if strong and m != "people" else 0))
-                       * (1 - C["review_learning_fall"] * maturity) * plan_review for m in M}
+                       * (1 - C["review_learning_fall"] * maturity) * plan_review
+                       * (1 - C["mentor_review_cut"] * taught) for m in M}  # RW-D44: taught reviewers check faster
         if d["checking"]:
             checking_years += 1
         check_factor = 1 - C["checking_cut"] * min(1.0, checking_years / C["checking_build_years"])
@@ -179,7 +182,9 @@ def simulate(team, future):
 
         def units(f, scale):
             # most units this family can carry: higher levels can do lower-level work, not the reverse
-            cap = [hc[f][i] * L[f][i]["work_per_person"] * prod * (kf if i >= 2 else 1) * (1 - (d["mentoring"] if i >= 2 else 0)) for i in range(4)]
+            cap = [hc[f][i] * L[f][i]["work_per_person"] * prod * (kf if i >= 2 else 1)
+                   * (1 - (d["mentoring"] * C["mentor_capacity_cost"] if i >= 2 else 0))  # RW-D44: part of teaching happens on client work
+                   * (1 + (C["mentor_productivity"] * taught if i <= 1 else 0)) for i in range(4)]  # RW-D44: people who were taught work better
             need = [mix[i] * (1 - a[f][i]) * scale for i in range(4)]
             need[1] += review_per_unit[f] * C["review_to_l1"] * scale  # checking AI is real work for seniors
             need[2] += review_per_unit[f] * (1 - C["review_to_l1"]) * scale
@@ -201,8 +206,12 @@ def simulate(team, future):
             spare = max(0.0, min(u_del, u_ops) - delivered) / max(delivered, 1e-9)
             ai_all = sum(sum(split[f][0]) for f in FAMILIES)
             alone_share = sum(sum(split[f][1]["alone"]) for f in FAMILIES) / max(ai_all, 1e-9)
+            if prev_outage is not None:
+                ai_share_o, alone_share = prev_outage
+            else:
+                ai_share_o = ai_share
             spread = C["outage_alone_base"] + C["outage_alone_slope"] * alone_share  # the more AI works alone on one vendor, the further it spreads
-            lost = C["outage_loss"] * spread * ai_share * delivered * max(0.0, 1 - spare / max(ai_share, 1e-9))
+            lost = C["outage_loss"] * spread * ai_share_o * delivered * max(0.0, 1 - spare / max(ai_share_o, 1e-9))
             delivered -= lost
             notes.append(f"Outage cost {lost:.0f} units of work")
 
@@ -254,6 +263,7 @@ def simulate(team, future):
 
         # ---- people move at the end of the year ----
         ment = clamp((d["mentoring"] + (C["ruth_stay_mentor"] if ruth == "stay" and ruth_here else 0)) / C["mentor_full"], 0, 1)
+        taught += C["mentor_build"] * (ment - taught)
         lateral_market = C["lateral_market_base"] * (C["lateral_scarcity_rapid"] if future == "rapid" else 1.0)
         bench = {}
         out23 = 0.0
@@ -262,6 +272,9 @@ def simulate(team, future):
             scale = 1.0 if f == "delivery" else C["ops_support_ratio"]
             bm = split[f][1]
             next_need = [demand * (1 + C["demand_growth"]) * scale * mix[i] * (1 - a[f][i]) / prod for i in range(4)]
+            # item 110: checking AI's work is work the level must be staffed for, as in units()
+            next_need[1] += demand * (1 + C["demand_growth"]) * scale * review_per_unit[f] * C["review_to_l1"] / prod
+            next_need[2] += demand * (1 + C["demand_growth"]) * scale * review_per_unit[f] * (1 - C["review_to_l1"]) / prod
             def reps(i):
                 lost = sum(bm[m][i] * M[m]["lost"] for m in M)
                 lost -= bm["draft_check"][i] * d["tutor"]
@@ -274,6 +287,7 @@ def simulate(team, future):
             for i in range(4):
                 attr = (L[f][i]["attrition_base"] + C["trust_attrition"] * max(0, 60 - trust)
                         + (0.06 * (1 - reps(0)) if i == 0 else 0)
+                        - (C["mentor_retention"] * taught if i <= 1 else 0)  # RW-D44: people who are taught stay
                         + (C["strain_attrition"] * max(0, strain - 40) if i in (1, 2) else 0))
                 out.append(h[i] * (attr + L[f][i]["retire"]))
             out23 += out[2] + out[3]
@@ -322,6 +336,8 @@ def simulate(team, future):
         if ai_share > last_share + 0.01 and not d["transparency"]:
             trust -= C["untold_trust"]
         last_share = ai_share
+        ai_all_y = sum(sum(split[f][0]) for f in FAMILIES)
+        prev_outage = (ai_share, sum(sum(split[f][1]["alone"]) for f in FAMILIES) / max(ai_all_y, 1e-9))
         trust = clamp(trust, 0, 100)
         trust += 0.10 * (60 - trust)
 

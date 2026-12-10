@@ -33,7 +33,7 @@ function chroEngine(D) {
     const hc = {}; FAM.forEach(f => hc[f] = L[f].map(l => l.start_headcount));
     const start23 = sum(FAM.map(f => L[f][2].start_headcount + L[f][3].start_headcount));
     const baseIntake = {}; FAM.forEach(f => baseIntake[f] = L[f][0].start_headcount * (L[f][0].attrition_base + L[f][0].promo_base));
-    let trust = C.trust_start, strain = C.strain_start, influence = C.influence_start, checkingYears = 0, lastShare = 0;
+    let trust = C.trust_start, strain = C.strain_start, influence = C.influence_start, checkingYears = 0, lastShare = 0, prevOutage = null, taught = 0; // item 88; RW-D48
     const know = { people: C.knowledge_start, held: 0 };
     const d = clone(DEFAULT); const rows = []; const ruthY = C.ruth_year; let ruth = null, ruthLeft = false;
     for (let y = y0; y <= y1; y++) {
@@ -71,12 +71,12 @@ function chroEngine(D) {
       const mix = C.level_mix;
       const maturity = clamp((caps[0] - 0.20) / 0.75, 0, 1);
       const planReview = { hr: 1.10, it: 1.0, joint: 0.90 }[d.planning];
-      const reviewRate = {}; modes.forEach(m => reviewRate[m] = (M[m].review + (strong && m !== "people" ? C.review_strong_extra : 0)) * (1 - C.review_learning_fall * maturity) * planReview);
+      const reviewRate = {}; modes.forEach(m => reviewRate[m] = (M[m].review + (strong && m !== "people" ? C.review_strong_extra : 0)) * (1 - C.review_learning_fall * maturity) * planReview * (1 - C.mentor_review_cut * taught));
       if (d.checking) checkingYears += 1;
       const checkFactor = 1 - C.checking_cut * Math.min(1, checkingYears / C.checking_build_years);
       const rpu = {}; FAM.forEach(f => { let s = 0; modes.forEach(m => { for (let i = 0; i < 3; i++) s += mix[i] * split[f][3][m][i] * reviewRate[m]; }); rpu[f] = checkFactor * s; });
       function units(f, scale) {
-        const cap = [0, 1, 2, 3].map(i => hc[f][i] * L[f][i].work_per_person * prod * (i >= 2 ? kf : 1) * (1 - (i >= 2 ? d.mentoring : 0)));
+        const cap = [0, 1, 2, 3].map(i => hc[f][i] * L[f][i].work_per_person * prod * (i >= 2 ? kf : 1) * (1 - (i >= 2 ? d.mentoring * C.mentor_capacity_cost : 0)) * (1 + (i <= 1 ? C.mentor_productivity * taught : 0)));
         const need = [0, 1, 2, 3].map(i => mix[i] * (1 - a[f][i]) * scale);
         need[1] += rpu[f] * C.review_to_l1 * scale; need[2] += rpu[f] * (1 - C.review_to_l1) * scale;
         let u = Infinity;
@@ -90,9 +90,10 @@ function chroEngine(D) {
       if (y === C.outage_year) {
         const spare = Math.max(0, Math.min(uDel, uOps) - delivered) / Math.max(delivered, 1e-9);
         const aiAll = sum(FAM.map(f => sum(split[f][0])));
-        const aloneShare = sum(FAM.map(f => sum(split[f][1].alone))) / Math.max(aiAll, 1e-9);
+        let aloneShare = sum(FAM.map(f => sum(split[f][1].alone))) / Math.max(aiAll, 1e-9), aiShareO = aiShare;
+        if (prevOutage !== null) [aiShareO, aloneShare] = prevOutage;
         const spread = C.outage_alone_base + C.outage_alone_slope * aloneShare;
-        const lost = C.outage_loss * spread * aiShare * delivered * Math.max(0, 1 - spare / Math.max(aiShare, 1e-9));
+        const lost = C.outage_loss * spread * aiShareO * delivered * Math.max(0, 1 - spare / Math.max(aiShareO, 1e-9));
         delivered -= lost; notes.push("Outage cost " + lost.toFixed(0) + " units of work");
       }
       const revenue = delivered * C.revenue_per_unit * fx.price_index - ruthFeeLoss;
@@ -122,15 +123,17 @@ function chroEngine(D) {
       strain += C.strain_per_review * reviewUnits / Math.max(1, seniors) + C.strain_per_stretch * stretch - (d.share_gains ? C.strain_relief_gains : 0) + (d.planning === "it" ? 1.5 : 0) + C.wall_strain * over - C.strain_recovery * (strain - C.strain_start);
       strain = clamp(strain, 0, 100);
       const ment = clamp((d.mentoring + (ruth === "stay" && ruthHere ? C.ruth_stay_mentor : 0)) / C.mentor_full, 0, 1);
+      taught += C.mentor_build * (ment - taught);
       const latMarket = C.lateral_market_base * (future === "rapid" ? C.lateral_scarcity_rapid : 1);
       const bench = {}; let out23 = 0; let stalled = 0;
       for (const f of FAM) {
         const scale = f === "delivery" ? 1 : C.ops_support_ratio, bm = split[f][1];
         const nextNeed = [0, 1, 2, 3].map(i => demand * (1 + C.demand_growth) * scale * mix[i] * (1 - a[f][i]) / prod);
+        nextNeed[1] += demand * (1 + C.demand_growth) * scale * rpu[f] * C.review_to_l1 / prod; nextNeed[2] += demand * (1 + C.demand_growth) * scale * rpu[f] * (1 - C.review_to_l1) / prod; // item 110
         const reps = i => { let lost = 0; modes.forEach(m => lost += bm[m][i] * M[m].lost); lost -= bm.draft_check[i] * d.tutor; let r = 1 - lost * C.substitute_penalty; if (i === 1) r -= C.check_deskill * (bm.draft_check[1] + bm.draft_check[0]); return r; };
         let h = hc[f].slice(); const out = [];
         for (let i = 0; i < 4; i++) {
-          const attr = L[f][i].attrition_base + C.trust_attrition * Math.max(0, 60 - trust) + (i === 0 ? 0.06 * (1 - reps(0)) : 0) + ((i === 1 || i === 2) ? C.strain_attrition * Math.max(0, strain - 40) : 0);
+          const attr = L[f][i].attrition_base + C.trust_attrition * Math.max(0, 60 - trust) + (i === 0 ? 0.06 * (1 - reps(0)) : 0) + ((i === 1 || i === 2) ? C.strain_attrition * Math.max(0, strain - 40) : 0) - (i <= 1 ? C.mentor_retention * taught : 0);
           out.push(h[i] * (attr + L[f][i].retire));
         }
         out23 += out[2] + out[3];
@@ -160,6 +163,7 @@ function chroEngine(D) {
       trust -= C.strain_trust * Math.max(0, strain - C.strain_trust_from); // RW-D34
       if (aiShare > lastShare + 0.01 && !d.transparency) trust -= C.untold_trust;
       lastShare = aiShare;
+      prevOutage = [aiShare, sum(FAM.map(f => sum(split[f][1].alone))) / Math.max(sum(FAM.map(f => sum(split[f][0]))), 1e-9)];
       trust = clamp(trust, 0, 100);
       trust += 0.10 * (60 - trust);
       rows.push({ year: y, demand, delivered, revenue, cost, profit, ai_cost: aiCost, naive_saving: naive, ai_units: aiUnits, review_units: reviewUnits, wall_ratio: wallRatio, strain, knowledge: know.people + know.held, influence, ai_share: aiShare, incidents, trust, headcount: sum(FAM.map(f => sum(hc[f]))), delivery_levels: hc.delivery.slice(), operations_levels: hc.operations.slice(), expert_bench: bench.delivery, met_demand: delivered / demand, stalled, notes });

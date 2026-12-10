@@ -77,3 +77,8 @@ surplus_slack,0.10,slack the firm keeps above next year's need at levels 0-1 bef
 strain_trust,0.05,trust points lost per year per strain point above strain_trust_from (RW-D34),Assumption
 strain_trust_from,45,strain level above which trust starts to fall (RW-D34),Assumption
 untold_trust,1,trust points lost in a year when AI takes more work and people were not told early (RW-D34),Assumption
+mentor_capacity_cost,0.5,share of teaching time lost to client work; the rest is taught on live work (RW-D48),Assumption
+mentor_build,0.2,share of the gap to the teaching level closed each year (RW-D48),Assumption
+mentor_productivity,0.15,extra output of levels 0-1 at full teaching (RW-D48),Assumption
+mentor_review_cut,0.3,cut in checking time at full teaching (RW-D48),Assumption
+mentor_retention,0.03,fall in yearly leaving at levels 0-1 at full teaching (RW-D48),Assumption

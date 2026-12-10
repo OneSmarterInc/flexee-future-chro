@@ -90,8 +90,9 @@ final class Battery
 
         $year = fn (string $n, string $f, int $y): array => $this->engine->play(ReferenceTeams::decisions($n), $f)[$y - 2027];
         $cut = $year('cutter', 'rapid', 2028)['profit'];
-        $this->add('The lessons', 'Cutting pays first when AI arrives fast: the cutter out-earns the builder in 2028 (rapid)', 'cutter ahead',
-            sprintf('cutter %s, builder %s', Writer::money((float) $cut), Writer::money((float) $year('builder', 'rapid', 2028)['profit'])), $cut > $year('builder', 'rapid', 2028)['profit']);
+        // RW-D48: against the middle team, since teaching now pays back the builder sooner.
+        $this->add('The lessons', 'Cutting pays first when AI arrives fast: the cutter out-earns the middle team in 2028 (rapid)', 'cutter ahead',
+            sprintf('cutter %s, middle %s', Writer::money((float) $cut), Writer::money((float) $year('middle', 'rapid', 2028)['profit'])), $cut > $year('middle', 'rapid', 2028)['profit']);
 
         $bench = fn (string $n, string $f): float => (float) $this->engine->summary($this->engine->play(ReferenceTeams::decisions($n), $f))['end_bench'];
         $this->add('The lessons', "...and costs later: by 2035 the cutter's pipeline is under half the builder's (complement)", 'under half',
