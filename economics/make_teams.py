@@ -11,7 +11,7 @@ def all_(mode, keys=DEL + OPS):
 
 builder = {
  "2027": {"workflows": all_("assist"), "tutor": 1.0,
-          "intake": {"delivery": 0.70, "operations": 0.60}, "mentoring": 0.06, "share_gains": True,
+          "intake": {"delivery": 0.70, "operations": 0.60}, "mentoring": 0.02, "share_gains": True,
           "transparency": True, "oversight": "strong", "lateral": 0.0, "planning": "hr"},
  "2029": {"workflows": {"audit_testing": "draft_check", "billing": "draft_check", "scheduling": "draft_check"},
           "intake": {"delivery": 0.55, "operations": 0.45}, "knowledge": "firm", "planning": "joint", "board_report": True, "checking": True},

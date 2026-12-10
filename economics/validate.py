@@ -21,8 +21,11 @@ wr = R[("waiter", "rapid")]
 check("A firm that changes nothing is squeezed when competitors adopt AI fast",
       yr(wr, 2035)["profit"] < 0.5 * yr(wr, 2027)["profit"],
       f"profit ${yr(wr, 2027)['profit'] / 1e6:.0f}M in 2027, ${yr(wr, 2035)['profit'] / 1e6:.0f}M in 2035")
-check("Cutting pays once the layoffs are paid for when AI arrives fast: in 2028 the cutter out-earns the builder and the middle team (rapid)",
-      all(yr(R[("cutter", "rapid")], 2028)["profit"] > yr(R[(n, "rapid")], 2028)["profit"] for n in ("builder", "middle")),
+# RW-D48 (10 Dec 2026) retired PA-1's two money checks (the cutter out-earns the others in 2028 and over nine
+# years when AI moves fast) once teaching pays back. No single winning strategy is now held by overall result:
+# the best team differs between futures, and the builder has the best judgment (checks below).
+check("Cutting still pays first when AI arrives fast: in 2028 the cutter out-earns the middle team (rapid)",
+      yr(R[("cutter", "rapid")], 2028)["profit"] > yr(R[("middle", "rapid")], 2028)["profit"],
       ", ".join(f"{n} ${yr(R[(n, 'rapid')], 2028)['profit'] / 1e6:.0f}M" for n in T))
 check("Cutting ahead of what AI can do hurts at once when AI is slow: in 2028 the cutter earns least (constrained)",
       all(yr(R[("cutter", "constrained")], 2028)["profit"] < yr(R[(n, "constrained")], 2028)["profit"] for n in ("builder", "middle", "waiter")))
@@ -38,8 +41,8 @@ check("There is no single winning strategy: the best team differs between future
 J = {n: judgment(T[n])[0] for n in T}
 check("Judgment: the builder has the best worst case across the three futures", max(J, key=J.get) == "builder",
       ", ".join(f"{n} {v:.1f}" for n, v in J.items()))
-check("In the fast-AI future cutting pays best in money: over nine years the cutter earns the most of the four (rapid, PA-1)",
-      max(T, key=lambda n: S[(n, "rapid")]["cum_profit_m"]) == "cutter",
+check("Cutting earns more than doing nothing when AI moves fast: over nine years the cutter out-earns the waiter (rapid)",
+      S[("cutter", "rapid")]["cum_profit_m"] > S[("waiter", "rapid")]["cum_profit_m"],
       ", ".join(f"{n} ${S[(n, 'rapid')]['cum_profit_m']:.0f}M" for n in T))
 from model import regret
 RG = {n: regret(T[n])[0] for n in T}
@@ -123,9 +126,9 @@ check("The verification wall: in the rapid future, checking needed passes what s
 check("No team hits the wall before 2031 in any future: it comes from years of growing AI output, not from one choice",
       all((wall_year(R[(n, f)]) or 9999) > 2031 for n in T for f in FUTURES))
 mc = copy.deepcopy(T["middle"]); mc["2029"]["checking"] = True
-check("Spending on checking capacity pays when AI keeps growing (rapid, complement) and costs little when it stalls (constrained, under $15M): middle team with and without it",
-      all(summary(simulate(mc, f))["cum_profit_m"] > S[("middle", f)]["cum_profit_m"] for f in ("rapid", "complement"))
-      and summary(simulate(mc, "constrained"))["cum_profit_m"] > S[("middle", "constrained")]["cum_profit_m"] - 15,
+check("Spending on checking capacity pays when AI moves fast and costs under $15M in the other two futures: middle team with and without it (reworded under RW-D48)",
+      summary(simulate(mc, "rapid"))["cum_profit_m"] > S[("middle", "rapid")]["cum_profit_m"]
+      and all(summary(simulate(mc, f))["cum_profit_m"] > S[("middle", f)]["cum_profit_m"] - 15 for f in ("complement", "constrained")),
       ", ".join(f"{f} +${summary(simulate(mc, f))['cum_profit_m'] - S[('middle', f)]['cum_profit_m']:.0f}M" for f in FUTURES))
 def lost30(rows):
     r = yr(rows, 2030)
@@ -150,3 +153,24 @@ if __name__ == "__main__":
         print(("PASS  " if ok else "FAIL  ") + name + (f"  [{detail}]" if detail else ""))
     print(f"{sum(ok for _, ok, _ in checks)} of {len(checks)} checks pass")
     raise SystemExit(0 if all(ok for _, ok, _ in checks) else 1)
+
+# RW-D48: teaching is insurance. For the middle team, 10% teaching against none costs money when AI moves fast
+# and pays when AI is held back.
+mt10 = copy.deepcopy(T["middle"]); mt10["2027"]["mentoring"] = 0.10
+mt0 = copy.deepcopy(T["middle"]); mt0["2027"]["mentoring"] = 0.0
+tdiff = {f: summary(simulate(mt10, f))["cum_profit_m"] - summary(simulate(mt0, f))["cum_profit_m"] for f in FUTURES}
+check("Teaching is insurance: for the middle team, 10% teaching against none costs money when AI moves fast and pays when AI is held back (RW-D48)",
+      tdiff["rapid"] < 0 < tdiff["constrained"], ", ".join(f"{f} {v:+.0f}M" for f, v in tdiff.items()))
+# item 110: the seats each level needs include the checking it does, so a team that drafts with AI keeps more
+# experienced people than the work done by hand alone would need.
+ml = yr(R[("middle", "rapid")], 2035)["delivery_levels"][1]
+check("Checking is staffed: when AI moves fast, the middle team, whose AI drafts everywhere, still has at least 90 experienced people in client work in 2035 (74 before item 110)",
+      ml >= 90, f"middle {ml:.0f}")
+# item 88: the 2030 outage happens in spring, under the work set the year before, so moving work to AI in 2030
+# doesn't change it.
+mo = copy.deepcopy(T["middle"]); mo.setdefault("2030", {})["workflows"] = {w: "draft_check" for w in mo["2027"]["workflows"]}
+lostm = lambda rows: float(yr(rows, 2030)["notes"][0].split()[2])
+check("The 2030 outage is set by the year before: moving every kind of work to AI drafts in 2030 changes what the outage cost by under 5% (item 88)",
+      abs(lostm(simulate(mo, "rapid")) - lostm(R[("middle", "rapid")])) < 0.05 * lostm(R[("middle", "rapid")]),
+      f"{yr(simulate(mo, 'rapid'), 2030)['notes']} against {yr(R[('middle', 'rapid')], 2030)['notes']}")
+

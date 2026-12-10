@@ -59,11 +59,10 @@ class EconomicRulesTest extends TestCase
         $this->assertLessThan(0, self::year('waiter', 'rapid', 2035)['profit']);
     }
 
+    /** RW-D48 retired PA-1's money checks; cutting still pays first against the middle team. */
     public function test_cutting_pays_in_2028_when_ai_arrives_fast(): void
     {
-        foreach (['builder', 'middle'] as $team) {
-            $this->assertGreaterThan(self::year($team, 'rapid', 2028)['profit'], self::year('cutter', 'rapid', 2028)['profit'], $team);
-        }
+        $this->assertGreaterThan(self::year('middle', 'rapid', 2028)['profit'], self::year('cutter', 'rapid', 2028)['profit']);
     }
 
     public function test_cutting_ahead_of_slow_ai_leaves_the_firm_short_of_people(): void
@@ -107,11 +106,10 @@ class EconomicRulesTest extends TestCase
         }
     }
 
-    public function test_cutting_earns_the_most_when_ai_moves_fast(): void
+    /** RW-D48: cutting earns more than doing nothing when AI moves fast (PA-1's "the most of the four" is retired). */
+    public function test_cutting_earns_more_than_doing_nothing_when_ai_moves_fast(): void
     {
-        foreach (['builder', 'middle', 'waiter'] as $team) {
-            $this->assertGreaterThan(self::cumulative($team, 'rapid'), self::cumulative('cutter', 'rapid'), $team);
-        }
+        $this->assertGreaterThan(self::cumulative('waiter', 'rapid'), self::cumulative('cutter', 'rapid'));
     }
 
     public function test_the_builder_falls_least_short_of_the_best_and_regret_matches_the_fixtures(): void

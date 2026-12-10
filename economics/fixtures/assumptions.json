@@ -1,18 +1,18 @@
 {
  "base": {
-  "builder": 66.07380310345042,
-  "cutter": 20.268985818499107,
-  "middle": 52.23564129670483,
+  "builder": 74.00320898884841,
+  "cutter": 20.26871025665543,
+  "middle": 59.82555666753082,
   "waiter": 59.25341539645531
  },
  "rows": [
   {
    "best_high": "builder",
-   "best_low": "waiter",
-   "builder_high": 48.97059328801233,
-   "builder_low": 67.52809210080883,
+   "best_low": "builder",
+   "builder_high": 52.83252841146605,
+   "builder_low": 75.85385410408175,
    "key": "ops_support_ratio",
-   "move": 28.31063197186439,
+   "move": 32.37810273380867,
    "source": "Assumption",
    "unit": "units of operations work per unit of delivery work",
    "value": 0.7
@@ -20,8 +20,8 @@
   {
    "best_high": "builder",
    "best_low": "builder",
-   "builder_high": 67.66356750494862,
-   "builder_low": 64.1450458918334,
+   "builder_high": 75.9344697954113,
+   "builder_low": 69.36936443594425,
    "key": "trust_start",
    "move": 15.892871467136189,
    "source": "Assumption",
@@ -31,10 +31,10 @@
   {
    "best_high": "builder",
    "best_low": "builder",
-   "builder_high": 61.75380310345041,
-   "builder_low": 70.39380310345041,
+   "builder_high": 69.6832089888484,
+   "builder_low": 78.32320898884842,
    "key": "overhead",
-   "move": 8.640000000000008,
+   "move": 8.640000000000015,
    "source": "Assumption",
    "unit": "dollars per year",
    "value": 60000000.0
@@ -42,32 +42,10 @@
   {
    "best_high": "builder",
    "best_low": "builder",
-   "builder_high": 68.68595467877978,
-   "builder_low": 63.39719635932547,
-   "key": "review_learning_fall",
-   "move": 8.499791210475067,
-   "source": "Assumption",
-   "unit": "share of review time saved as AI tools mature from 2027 to their 2035 level",
-   "value": 0.5
-  },
-  {
-   "best_high": "builder",
-   "best_low": "builder",
-   "builder_high": 67.05909888482896,
-   "builder_low": 64.44851326251035,
-   "key": "wall_share",
-   "move": 7.264923407176241,
-   "source": "Assumption",
-   "unit": "most of senior associates' and managers' time that can go to checking before the wall",
-   "value": 0.07
-  },
-  {
-   "best_high": "builder",
-   "best_low": "builder",
-   "builder_high": 65.5434246537466,
-   "builder_low": 66.56271842277545,
+   "builder_high": 73.62487524983479,
+   "builder_low": 74.30293892891594,
    "key": "strain_start",
-   "move": 5.62412769203798,
+   "move": 7.696045703434365,
    "source": "Assumption",
    "unit": "points (0-100)",
    "value": 30.0
@@ -75,10 +53,10 @@
   {
    "best_high": "builder",
    "best_low": "builder",
-   "builder_high": 68.51301655291921,
-   "builder_low": 63.740674067338475,
+   "builder_high": 75.4624371512471,
+   "builder_low": 71.54071540139341,
    "key": "demand_growth",
-   "move": 4.772342485580737,
+   "move": 4.979546678449424,
    "source": "Assumption",
    "unit": "per year",
    "value": 0.04
@@ -86,21 +64,10 @@
   {
    "best_high": "builder",
    "best_low": "builder",
-   "builder_high": 65.86984886375798,
-   "builder_low": 66.27775734314282,
-   "key": "incident_cost",
-   "move": 3.5742556278200155,
-   "source": "Assumption",
-   "unit": "dollars per incident at full AI dependence with no oversight",
-   "value": 4000000.0
-  },
-  {
-   "best_high": "builder",
-   "best_low": "builder",
-   "builder_high": 65.73964654416753,
-   "builder_low": 66.39108015258273,
+   "builder_high": 73.88716021918924,
+   "builder_low": 74.09115884781905,
    "key": "strain_per_stretch",
-   "move": 3.210945120549482,
+   "move": 4.297058264776489,
    "source": "Assumption",
    "unit": "strain points per unit of work above 95% of capacity",
    "value": 150.0
@@ -108,21 +75,10 @@
   {
    "best_high": "builder",
    "best_low": "builder",
-   "builder_high": 66.92653781136863,
-   "builder_low": 64.45550263253159,
-   "key": "knowledge_renew",
-   "move": 2.7676377671469368,
-   "source": "Assumption",
-   "unit": "knowledge added a year by experts at full strength (share of start)",
-   "value": 0.09
-  },
-  {
-   "best_high": "builder",
-   "best_low": "builder",
-   "builder_high": 66.32781856522203,
-   "builder_low": 65.76946375115915,
+   "builder_high": 74.10258045291815,
+   "builder_low": 73.86555965542686,
    "key": "strain_recovery",
-   "move": 2.493833894487466,
+   "move": 3.4389163952805433,
    "source": "Assumption",
    "unit": "share of strain above the start that fades each year",
    "value": 0.35
@@ -130,21 +86,43 @@
   {
    "best_high": "builder",
    "best_low": "builder",
-   "builder_high": 67.262179356725,
-   "builder_low": 64.8694057896281,
-   "key": "checking_cut",
-   "move": 2.3927735670968957,
+   "builder_high": 74.56072141778908,
+   "builder_low": 72.84867604968555,
+   "key": "wall_share",
+   "move": 2.7725125653023426,
    "source": "Assumption",
-   "unit": "share of review time saved once checking capacity is fully built",
-   "value": 0.3
+   "unit": "most of senior associates' and managers' time that can go to checking before the wall",
+   "value": 0.07
   },
   {
    "best_high": "builder",
    "best_low": "builder",
-   "builder_high": 66.44093930342272,
-   "builder_low": 65.51253178955211,
+   "builder_high": 73.96668588482952,
+   "builder_low": 74.0513685869048,
+   "key": "mentor_full",
+   "move": 2.360011015170116,
+   "source": "Assumption",
+   "unit": "share of expert time that gives full mentoring credit",
+   "value": 0.1
+  },
+  {
+   "best_high": "builder",
+   "best_low": "builder",
+   "builder_high": 74.83663862045798,
+   "builder_low": 72.86146491987452,
+   "key": "review_learning_fall",
+   "move": 2.2654502356921853,
+   "source": "Assumption",
+   "unit": "share of review time saved as AI tools mature from 2027 to their 2035 level",
+   "value": 0.5
+  },
+  {
+   "best_high": "builder",
+   "best_low": "builder",
+   "builder_high": 74.20907122363647,
+   "builder_low": 73.61702563642639,
    "key": "strain_trust_from",
-   "move": 2.312325198776051,
+   "move": 2.2393354429382697,
    "source": "Assumption",
    "unit": "strain level above which trust starts to fall (RW-D34)",
    "value": 45.0
@@ -152,21 +130,10 @@
   {
    "best_high": "builder",
    "best_low": "builder",
-   "builder_high": 66.97411013605019,
-   "builder_low": 64.7950498194413,
-   "key": "review_to_l1",
-   "move": 2.2326968578696267,
-   "source": "Assumption",
-   "unit": "share of review work done by level 1 (the rest by level 2)",
-   "value": 0.6
-  },
-  {
-   "best_high": "builder",
-   "best_low": "builder",
-   "builder_high": 66.07380310345042,
-   "builder_low": 66.07380310345042,
+   "builder_high": 74.00320898884841,
+   "builder_low": 74.00320898884841,
    "key": "layoff_trust_hit",
-   "move": 2.0734339417914605,
+   "move": 2.072927820391641,
    "source": "Assumption",
    "unit": "points per 10% of the firm laid off",
    "value": 15.0
@@ -174,10 +141,43 @@
   {
    "best_high": "builder",
    "best_low": "builder",
-   "builder_high": 66.07380310345042,
-   "builder_low": 66.07380310345042,
+   "builder_high": 73.84436278746365,
+   "builder_low": 74.16205519023316,
+   "key": "incident_cost",
+   "move": 1.8458020184215727,
+   "source": "Assumption",
+   "unit": "dollars per incident at full AI dependence with no oversight",
+   "value": 4000000.0
+  },
+  {
+   "best_high": "builder",
+   "best_low": "builder",
+   "builder_high": 74.41949501412135,
+   "builder_low": 73.58623205412668,
+   "key": "transparency_trust",
+   "move": 1.7305948823258603,
+   "source": "Assumption",
+   "unit": "points per year with open communication",
+   "value": 1.0
+  },
+  {
+   "best_high": "builder",
+   "best_low": "builder",
+   "builder_high": 74.29539860587714,
+   "builder_low": 73.26861044200413,
+   "key": "knowledge_renew",
+   "move": 1.5975191478617177,
+   "source": "Assumption",
+   "unit": "knowledge added a year by experts at full strength (share of start)",
+   "value": 0.09
+  },
+  {
+   "best_high": "builder",
+   "best_low": "builder",
+   "builder_high": 74.00320898884841,
+   "builder_low": 74.00320898884841,
    "key": "lateral_cost_mult",
-   "move": 0.021330698664691283,
+   "move": 0.16511284658771075,
    "source": "Assumption",
    "unit": "cost of an outside hire relative to salary",
    "value": 1.6
@@ -185,10 +185,10 @@
   {
    "best_high": "builder",
    "best_low": "builder",
-   "builder_high": 66.07380310345042,
-   "builder_low": 66.07380310345042,
+   "builder_high": 74.00320898884841,
+   "builder_low": 74.00320898884841,
    "key": "severance_months",
-   "move": 0.01872920928555999,
+   "move": 0.01730066528990193,
    "source": "Assumption",
    "unit": "months of salary per layoff",
    "value": 4.0
