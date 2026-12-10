@@ -37,7 +37,8 @@ final class Replies
         }
         $claimed = DB::transaction(function () use ($row): bool {
             $locked = TeamYear::query()->lockForUpdate()->findOrFail($row->id);
-            if ($locked->feedback !== null || $locked->feedback_note !== null) {
+            // A reply that was dropped doesn't use up the team's turn (walk of 9-10 Dec, item 70); one being written does.
+            if ($locked->feedback !== null || $locked->feedback_note === 'Writing') {
                 return false;
             }
             $locked->update(['feedback_note' => 'Writing']);

@@ -403,7 +403,7 @@
                         @elseif ($feedback['tried'])
                             <p class="soft">{{ $C['feedback']['unavailable'] }}</p>
                         @else
-                            <p class="soft">{{ $handover ? $C['feedback']['note_handover'] : $C['feedback']['note'] }}</p>
+                            <p class="soft">{{ ($feedback['dropped'] ?? false) ? $C['feedback']['dropped'] : ($handover ? $C['feedback']['note_handover'] : $C['feedback']['note']) }}</p>
                             <button name="after" value="feedback" class="btn" x-bind:disabled="text.trim() === ''">{{ $C['feedback']['button'] }}</button>
                         @endif
                         @error('feedback') <p class="error">{{ $message }}</p> @enderror

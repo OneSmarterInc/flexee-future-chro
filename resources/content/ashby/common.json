@@ -82,6 +82,7 @@
         "button": "Ask Daniel for his reply",
         "waiting": "Daniel is reading it.",
         "unavailable": "Daniel can't reply to this one.",
+        "dropped": "Daniel's reply didn't come through. Your paragraph is saved. Ask him again.",
         "note": "Write your paragraph first. Daniel replies once each year.",
         "note_handover": "Write your handover first. Daniel replies once."
     },
