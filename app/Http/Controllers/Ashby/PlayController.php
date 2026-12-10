@@ -319,7 +319,7 @@ class PlayController extends Controller
             'futureNames' => (array) $this->content->file('replay')['futures'],
             'moment' => $row->moment,
             'paragraph' => $row->paragraph,
-            'feedback' => ['on' => $this->writer->on($team->section, 'paragraph'), 'text' => $row->feedback, 'tried' => $row->feedback !== null, 'dropped' => $row->feedback === null && $row->feedback_note !== null && $row->feedback_note !== 'Writing'],
+            'feedback' => ['on' => $this->writer->on($team->section, 'paragraph'), 'text' => $row->feedback, 'tried' => $row->feedback !== null, 'dropped' => $row->feedback === null && $row->feedback_note !== null && ! Replies::writing($row->feedback_note)],
             'confirmed' => $row->confirmed_at !== null,
             'standing' => $standing,
             'results' => $results,

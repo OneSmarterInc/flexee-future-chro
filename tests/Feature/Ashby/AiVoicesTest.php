@@ -3,6 +3,7 @@
 namespace Tests\Feature\Ashby;
 
 use App\Ashby\Ai\LlmClient;
+use App\Ashby\Ai\Replies;
 use App\Ashby\Ai\ReplyCheck;
 use App\Ashby\Ai\StubClient;
 use App\Ashby\Ai\Writer;
@@ -180,6 +181,24 @@ class AiVoicesTest extends TestCase
         $this->assertStringStartsWith('Your note says', (string) $row->fresh()?->feedback);
         $this->post('/play/2027/feedback')->assertSessionHasErrors('feedback');
         $this->assertStringContainsString('under 140 words', $this->stub->calls[0]['system']);
+    }
+
+    public function test_a_reply_left_half_written_does_not_block_asking_again(): void
+    {
+        ['team' => $team, 'seats' => $seats] = $this->makeClass();
+        $this->actingAs($seats['chro'])->post('/play/2027/confirm', ReferenceTeams::cards('builder')[2027])->assertRedirect();
+        $this->post('/play/2027/paragraph', ['paragraph' => 'We expect AI to move slowly, so we kept graduate hiring at 70% and trained people.'])->assertSessionHasNoErrors();
+        $row = TeamYear::query()->where('team_id', $team->id)->where('year', 2027)->firstOrFail();
+        // A request that dies while Daniel writes leaves its claim behind (walk of 10 Dec).
+        $row->update(['feedback_note' => 'Writing']);
+        $this->get('/play/2027')->assertPage(fn (AssertableJson $p) => $p->where('feedback.dropped', true));
+        $row->update(['feedback_note' => 'Writing '.now()->subMinutes(5)->toIso8601String()]);
+        $this->stub->queue('Your note says you kept graduate hiring at 70%, and the record agrees: you made 161 offers. You expect AI to move slowly; what the record shows so far is a firm that still has its analysts in place.');
+        $this->post('/play/2027/feedback')->assertSessionHasNoErrors();
+        $this->assertStringStartsWith('Your note says', (string) $row->fresh()?->feedback);
+        $row->update(['feedback' => null, 'feedback_note' => 'Writing '.now()->toIso8601String()]);
+        $this->post('/play/2027/feedback')->assertSessionHasErrors('feedback');
+        $this->assertTrue(Replies::writing((string) $row->fresh()?->feedback_note), 'A fresh claim still blocks a second request.');
     }
 
     public function test_the_class_reading_and_debrief_are_for_the_instructor_once_every_team_is_in(): void

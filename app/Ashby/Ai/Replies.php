@@ -9,8 +9,10 @@ use App\Models\Section;
 use App\Models\SectionYear;
 use App\Models\Team;
 use App\Models\TeamYear;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use RuntimeException;
+use Throwable;
 
 /**
  * The AI texts besides the table: Daniel's reply to a team's paragraph (AI3), a draft mark for it (F10), the class reading for a
@@ -25,7 +27,26 @@ final class Replies
         private readonly BoardView $board,
     ) {}
 
-    /** Daniel's reply to the paragraph. Once per team per year; a dropped reply is not tried again. */
+    public const WRITING = 'Writing';
+
+    /** Whether a reply is being written now. A claim older than three minutes, or one with no time, is stale. */
+    public static function writing(?string $note): bool
+    {
+        if ($note === null || ! str_starts_with($note, self::WRITING)) {
+            return false;
+        }
+        $at = trim(substr($note, strlen(self::WRITING)));
+        if ($at === '') {
+            return false;
+        }
+        try {
+            return Carbon::parse($at)->gt(now()->subMinutes(3));
+        } catch (Throwable) {
+            return false;
+        }
+    }
+
+    /** Daniel's reply to the paragraph. One kept reply per team per year; a dropped or stale one can be asked again. */
     public function paragraph(Team $team, TeamYear $row): TeamYear
     {
         if (! $this->writer->on($team->section, 'paragraph')) {
@@ -38,10 +59,11 @@ final class Replies
         $claimed = DB::transaction(function () use ($row): bool {
             $locked = TeamYear::query()->lockForUpdate()->findOrFail($row->id);
             // A reply that was dropped doesn't use up the team's turn (walk of 9-10 Dec, item 70); one being written does.
-            if ($locked->feedback !== null || $locked->feedback_note === 'Writing') {
+            // A claim left behind by a request that died mid-write goes stale after a few minutes (item 72).
+            if ($locked->feedback !== null || self::writing($locked->feedback_note)) {
                 return false;
             }
-            $locked->update(['feedback_note' => 'Writing']);
+            $locked->update(['feedback_note' => self::WRITING.' '.now()->toIso8601String()]);
 
             return true;
         });
@@ -59,7 +81,12 @@ final class Replies
             'decisions' => $this->decisions($row),
             'figures' => implode("\n", array_map(fn (array $r): string => Writer::figures($r), $rows)),
         ]);
-        $result = $this->writer->write($system, [['role' => 'user', 'content' => $paragraph]], (int) $spec['max_tokens'], [], [$paragraph], (int) $spec['words_min'], (int) $spec['words_max']);
+        try {
+            $result = $this->writer->write($system, [['role' => 'user', 'content' => $paragraph]], (int) $spec['max_tokens'], [], [$paragraph], (int) $spec['words_min'], (int) $spec['words_max']);
+        } catch (Throwable $e) {
+            $row->update(['feedback_note' => 'The reply could not be written: '.mb_substr($e->getMessage(), 0, 150)]);
+            throw $e;
+        }
         $row->update(['feedback' => $result['text'], 'feedback_note' => $result['note']]);
 
         return $row;
