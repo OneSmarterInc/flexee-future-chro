@@ -212,7 +212,7 @@ class FullFormatTest extends TestCase
 
         $rows = app(PlayState::class)->rows(Team::query()->findOrFail($team->id), 2035);
         $notes = array_merge(...array_map(fn (array $r): array => $r['notes'], $rows));
-        $this->assertContains('Ruth Adeyemi retired; 50% of her knowledge kept', $notes, 'She stays two years and hands over half of what she knows.');
+        $this->assertContains('Ruth Adeyemi retired; 85% of her knowledge kept', $notes, 'She stays two years and teaches the hard cases (item 99).');
         $this->assertSame([], $rows[5]['notes'], 'She is still at work in 2032.');
     }
 
