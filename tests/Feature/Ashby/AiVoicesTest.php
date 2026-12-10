@@ -165,6 +165,23 @@ class AiVoicesTest extends TestCase
         $this->get('/play/2027')->assertPage(fn (AssertableJson $p) => $p->where('feedback.text', $row->feedback)->where('feedback.tried', true));
     }
 
+    public function test_a_dropped_reply_from_daniel_can_be_asked_again(): void
+    {
+        ['team' => $team, 'seats' => $seats] = $this->makeClass();
+        $this->actingAs($seats['chro'])->post('/play/2027/confirm', ReferenceTeams::cards('builder')[2027])->assertRedirect();
+        $this->post('/play/2027/paragraph', ['paragraph' => 'We expect AI to move slowly, so we kept graduate hiring at 70% and trained people.'])->assertSessionHasNoErrors();
+        $this->stub->queue(trim(str_repeat('Your note matches the record on graduate hiring and on teaching. ', 14)));
+        $this->post('/play/2027/feedback');
+        $row = TeamYear::query()->where('team_id', $team->id)->where('year', 2027)->firstOrFail();
+        $this->assertNull($row->feedback, 'Too long: dropped.');
+        $this->get('/play/2027')->assertSee("Daniel's reply didn't come through")->assertPage(fn (AssertableJson $p) => $p->where('feedback.tried', false)->where('feedback.dropped', true));
+        $this->stub->queue('Your note says you kept graduate hiring at 70%, and the record agrees: you made 161 offers. You expect AI to move slowly; what the record shows so far is a firm that still has its analysts in place.');
+        $this->post('/play/2027/feedback')->assertSessionHasNoErrors();
+        $this->assertStringStartsWith('Your note says', (string) $row->fresh()?->feedback);
+        $this->post('/play/2027/feedback')->assertSessionHasErrors('feedback');
+        $this->assertStringContainsString('under 140 words', $this->stub->calls[0]['system']);
+    }
+
     public function test_the_class_reading_and_debrief_are_for_the_instructor_once_every_team_is_in(): void
     {
         ['section' => $section, 'team' => $team, 'seats' => $seats] = $this->makeClass('rapid');
