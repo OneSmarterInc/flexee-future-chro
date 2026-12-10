@@ -50,6 +50,11 @@ DEFAULT = {
     "board_report": False,   # a yearly people and skills report to the board
     "checking": False,       # invest in checking capacity: reviewer training and checking tools
     "ruth": "go",            # 2032: Ruth Adeyemi's terms: go (leaves in June), stay (two years on judgment and teaching) or capture (a one-year project)
+    "sofia": "none",         # 2028: Sofia Lindqvist's request: agree (four days), no, or redesign (less reviewing, more advisory) (RW-D43)
+    "discount": "none",      # 2030: Helen Park's client: yes (a fair discount now) or no (RW-D43)
+    "promotion": "judgment", # from 2031: how readiness is judged: output, judgment (managers') or engagement (running one first) (item 95)
+    "retrain": 0.0,          # from 2033: share of operations entry and experienced people retrained for client work each year (item 103)
+    "ai_check": False,       # from 2034: AI checks AI's drafts on work that is quick to check (item 111)
 }
 
 
@@ -140,6 +145,26 @@ def simulate(team, future):
         ruth_fee_loss = C["ruth_fees"] * C["ruth_fee_loss_" + ruth] if ruth_left and ruth is not None else 0.0
         ruth_here = ruth is not None and not ruth_left
 
+        # Sofia Lindqvist's request (2028, RW-D43): one person, so small effects on figures the team sees
+        if y == int(C["sofia_year"]) and d["sofia"] != "none":
+            if d["sofia"] == "agree":
+                hc["delivery"][2] -= C["sofia_days_cut"]
+                strain -= 1
+                trust += 1
+                notes.append("Sofia agree")
+            elif d["sofia"] == "no":
+                hc["delivery"][2] -= 1
+                strain += 1
+                notes.append("Sofia no")
+            else:
+                strain -= 1.5
+                notes.append("Sofia redesign")
+        # letting Ruth go unhappy costs a second partner the year after (item 99)
+        if ruth == "go" and y == ruth_y + 1:
+            hc["delivery"][3] -= 1
+            trust -= C["ruth_go_trust"]
+            notes.append("Partner followed Ruth")
+
         # one-off layoffs at the start of a decision year
         laid_off = 0.0
         for f, shares in layoffs.items():
@@ -174,7 +199,8 @@ def simulate(team, future):
         plan_review = {"hr": 1.10, "it": 1.0, "joint": 0.90}[d["planning"]]
         review_rate = {m: (M[m]["review"] + (C["review_strong_extra"] if strong and m != "people" else 0))
                        * (1 - C["review_learning_fall"] * maturity) * plan_review
-                       * (1 - C["mentor_review_cut"] * taught) for m in M}  # RW-D44: taught reviewers check faster
+                       * (1 - C["mentor_review_cut"] * taught)  # RW-D44: taught reviewers check faster
+                       * (1 - (C["ai_check_cut"] if d["ai_check"] else 0)) for m in M}  # item 111: AI checks AI on quick work
         if d["checking"]:
             checking_years += 1
         check_factor = 1 - C["checking_cut"] * min(1.0, checking_years / C["checking_build_years"])
@@ -184,7 +210,8 @@ def simulate(team, future):
             # most units this family can carry: higher levels can do lower-level work, not the reverse
             cap = [hc[f][i] * L[f][i]["work_per_person"] * prod * (kf if i >= 2 else 1)
                    * (1 - (d["mentoring"] * C["mentor_capacity_cost"] if i >= 2 else 0))  # RW-D44: part of teaching happens on client work
-                   * (1 + (C["mentor_productivity"] * taught if i <= 1 else 0)) for i in range(4)]  # RW-D44: people who were taught work better
+                   * (1 + (C["mentor_productivity"] * taught if i <= 1 else 0))  # RW-D44: people who were taught work better
+                   * (1 - (C["promo_engagement_time"] if d["promotion"] == "engagement" and i >= 2 else 0)) for i in range(4)]  # item 95
             need = [mix[i] * (1 - a[f][i]) * scale for i in range(4)]
             need[1] += review_per_unit[f] * C["review_to_l1"] * scale  # checking AI is real work for seniors
             need[2] += review_per_unit[f] * (1 - C["review_to_l1"]) * scale
@@ -216,6 +243,11 @@ def simulate(team, future):
             notes.append(f"Outage cost {lost:.0f} units of work")
 
         revenue = delivered * C["revenue_per_unit"] * fx["price_index"] - ruth_fee_loss  # competitors using AI push prices down
+        # Helen Park's client (2030, RW-D43): a fair discount now, or fees lost the year after
+        if y == int(C["outage_year"]) and d["discount"] == "yes":
+            revenue -= C["discount_now"]
+        if y == int(C["outage_year"]) + 1 and d["discount"] == "no":
+            revenue -= C["discount_lost"]
         salaries = sum(hc[f][i] * L[f][i]["salary"] for f in FAMILIES for i in range(4))
         ai_cost = 0.0
         naive_saving = 0.0
@@ -237,7 +269,9 @@ def simulate(team, future):
         wall_ratio = review_units / max(1e-9, C["wall_share"] * senior_units)
         over = max(0.0, wall_ratio - 1)
         incidents = (fx["incident_rate"] * 100 * risk * (1 + C["strain_errors"] * max(0, strain - 40)) * (1 + C["wall_errors"] * over)
-                     * (0.9 if d["planning"] == "joint" else 1))
+                     * (0.9 if d["planning"] == "joint" else 1)
+                     * {"output": 1 + C["promo_output_errors"], "engagement": 1 - C["promo_engagement_errors"]}.get(d["promotion"], 1.0)
+                     * (1 + C["ai_check_errors"] if d["ai_check"] and not strong else 1))
         incident_cost = incidents * C["incident_cost"] * (1 - C["oversight_cut"] if strong else 1)
         regulation = fx["regulation_cost"] * revenue * ai_share * (0.5 if strong else 1.0)
         bm0 = split["delivery"][1]
@@ -249,7 +283,9 @@ def simulate(team, future):
         extra = ({"people": 0, "firm": C["knowledge_cost_firm"], "vendor": C["knowledge_cost_vendor"]}[d["knowledge"]]
                  + (C["planning_joint_cost"] if d["planning"] == "joint" else 0) + (C["board_report_cost"] if d["board_report"] else 0) + (C["checking_cost"] if d["checking"] else 0)
                  + (C["ruth_stay_cost"] if ruth == "stay" and ruth_here else 0)
-                 + (C["ruth_capture_cost"] if ruth == "capture" and ruth_here else 0))
+                 + (C["ruth_capture_cost"] if ruth == "capture" and ruth_here else 0)
+                 + (C["sofia_redesign_cost"] if d["sofia"] == "redesign" else 0)
+                 + (C["ai_check_cost"] if d["ai_check"] else 0))
         cost += salaries + ai_cost + incident_cost + regulation + tutor_cost + hire_cost + C["overhead"] + extra
         profit = revenue - cost
 
@@ -288,7 +324,8 @@ def simulate(team, future):
                 attr = (L[f][i]["attrition_base"] + C["trust_attrition"] * max(0, 60 - trust)
                         + (0.06 * (1 - reps(0)) if i == 0 else 0)
                         - (C["mentor_retention"] * taught if i <= 1 else 0)  # RW-D44: people who are taught stay
-                        + (C["strain_attrition"] * max(0, strain - 40) if i in (1, 2) else 0))
+                        + (C["strain_attrition"] * max(0, strain - 40) if i in (1, 2) else 0)
+                        + (C["promo_output_attrition"] if d["promotion"] == "output" and i == 2 else 0))
                 out.append(h[i] * (attr + L[f][i]["retire"]))
             out23 += out[2] + out[3]
             h = [h[i] - out[i] for i in range(4)]
@@ -298,6 +335,8 @@ def simulate(team, future):
                 tutor_bonus = C["learn_tutor_bonus"] * tutor_eff * min(1.0, caps[0] / 0.5)
                 lf = C["learn_reps_weight"] * reps(i) + C["learn_mentor_weight"] * ment + (1 - C["learn_reps_weight"] - C["learn_mentor_weight"]) + tutor_bonus
                 ready = h[i] * L[f][i]["promo_base"] * 2.0 * lf
+                if i >= 1:  # how readiness for manager and partner is judged (item 95)
+                    ready *= {"output": C["promo_output_ready"], "engagement": C["promo_engagement_ready"]}.get(d["promotion"], 1.0)
                 gap = max(0.0, next_need[i + 1] - h[i + 1])
                 p = min(ready, gap)
                 h[i] -= p
@@ -317,6 +356,15 @@ def simulate(team, future):
             hc[f] = h
             # pipeline strength: people coming up through levels 0-1, against the senior work they will have to carry
             bench[f] = (0.3 * h[0] + h[1]) / max(1e-9, next_need[2] + next_need[3]) / START_PIPE
+
+        # operations people retrained for client work join it at entry level (item 103)
+        if d["retrain"] > 0:
+            moved = (hc["operations"][0] + hc["operations"][1]) * d["retrain"]
+            for i in (0, 1):
+                hc["operations"][i] -= hc["operations"][i] * d["retrain"]
+            hc["delivery"][0] += moved
+            profit -= moved * C["retrain_cost"]
+            notes.append(f"Retrained {moved:.0f} operations people")
 
         # knowledge leaves with experts unless it was captured; experts at work renew it
         now23 = sum(hc[f][i] for f in FAMILIES for i in (2, 3))

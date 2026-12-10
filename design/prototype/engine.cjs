@@ -5,7 +5,8 @@ function chroEngine(D) {
   const clone = o => JSON.parse(JSON.stringify(o));
   const DEFAULT = { workflows: {}, tutor: 0, intake: { delivery: 1, operations: 1 }, mentoring: 0, layoffs: {},
     share_gains: false, transparency: false, oversight: "light", lateral: 0, knowledge: "people",
-    planning: "hr", board_report: false, checking: false, ruth: "go" };
+    planning: "hr", board_report: false, checking: false, ruth: "go",
+    sofia: "none", discount: "none", promotion: "judgment", retrain: 0, ai_check: false }; // RW-D43, items 95, 103, 111
   const START_PIPE = (0.3 * 520 + 360) / (1180 * 1.04 * (0.165 + 0.0695));
   const C = D.C, L = D.L, M = D.M, T = D.T, W = D.W;
   const modes = Object.keys(M);
@@ -53,6 +54,12 @@ function chroEngine(D) {
       }
       const ruthFeeLoss = ruthLeft && ruth !== null ? C.ruth_fees * C["ruth_fee_loss_" + ruth] : 0;
       const ruthHere = ruth !== null && !ruthLeft;
+      if (y === C.sofia_year && d.sofia !== "none") { // Sofia Lindqvist's request (RW-D43)
+        if (d.sofia === "agree") { hc.delivery[2] -= C.sofia_days_cut; strain -= 1; trust += 1; notes.push("Sofia agree"); }
+        else if (d.sofia === "no") { hc.delivery[2] -= 1; strain += 1; notes.push("Sofia no"); }
+        else { strain -= 1.5; notes.push("Sofia redesign"); }
+      }
+      if (ruth === "go" && y === ruthY + 1) { hc.delivery[3] -= 1; trust -= C.ruth_go_trust; notes.push("Partner followed Ruth"); } // item 99
       let laid = 0;
       for (const f in layoffs) layoffs[f].forEach((s, i) => { const n = hc[f][i] * s; hc[f][i] -= n; laid += n; cost += n * L[f][i].salary * C.severance_months / 12; });
       const totalStart = sum(FAM.map(f => sum(hc[f])));
@@ -71,12 +78,12 @@ function chroEngine(D) {
       const mix = C.level_mix;
       const maturity = clamp((caps[0] - 0.20) / 0.75, 0, 1);
       const planReview = { hr: 1.10, it: 1.0, joint: 0.90 }[d.planning];
-      const reviewRate = {}; modes.forEach(m => reviewRate[m] = (M[m].review + (strong && m !== "people" ? C.review_strong_extra : 0)) * (1 - C.review_learning_fall * maturity) * planReview * (1 - C.mentor_review_cut * taught));
+      const reviewRate = {}; modes.forEach(m => reviewRate[m] = (M[m].review + (strong && m !== "people" ? C.review_strong_extra : 0)) * (1 - C.review_learning_fall * maturity) * planReview * (1 - C.mentor_review_cut * taught) * (1 - (d.ai_check ? C.ai_check_cut : 0)));
       if (d.checking) checkingYears += 1;
       const checkFactor = 1 - C.checking_cut * Math.min(1, checkingYears / C.checking_build_years);
       const rpu = {}; FAM.forEach(f => { let s = 0; modes.forEach(m => { for (let i = 0; i < 3; i++) s += mix[i] * split[f][3][m][i] * reviewRate[m]; }); rpu[f] = checkFactor * s; });
       function units(f, scale) {
-        const cap = [0, 1, 2, 3].map(i => hc[f][i] * L[f][i].work_per_person * prod * (i >= 2 ? kf : 1) * (1 - (i >= 2 ? d.mentoring * C.mentor_capacity_cost : 0)) * (1 + (i <= 1 ? C.mentor_productivity * taught : 0)));
+        const cap = [0, 1, 2, 3].map(i => hc[f][i] * L[f][i].work_per_person * prod * (i >= 2 ? kf : 1) * (1 - (i >= 2 ? d.mentoring * C.mentor_capacity_cost : 0)) * (1 + (i <= 1 ? C.mentor_productivity * taught : 0)) * (1 - (d.promotion === "engagement" && i >= 2 ? C.promo_engagement_time : 0)));
         const need = [0, 1, 2, 3].map(i => mix[i] * (1 - a[f][i]) * scale);
         need[1] += rpu[f] * C.review_to_l1 * scale; need[2] += rpu[f] * (1 - C.review_to_l1) * scale;
         let u = Infinity;
@@ -96,7 +103,9 @@ function chroEngine(D) {
         const lost = C.outage_loss * spread * aiShareO * delivered * Math.max(0, 1 - spare / Math.max(aiShareO, 1e-9));
         delivered -= lost; notes.push("Outage cost " + lost.toFixed(0) + " units of work");
       }
-      const revenue = delivered * C.revenue_per_unit * fx.price_index - ruthFeeLoss;
+      let revenue = delivered * C.revenue_per_unit * fx.price_index - ruthFeeLoss;
+      if (y === C.outage_year && d.discount === "yes") revenue -= C.discount_now; // Helen Park's client (RW-D43)
+      if (y === C.outage_year + 1 && d.discount === "no") revenue -= C.discount_lost;
       const salaries = sum(FAM.map(f => sum([0, 1, 2, 3].map(i => hc[f][i] * L[f][i].salary))));
       let aiCost = 0, naive = 0, aiUnits = 0;
       [["delivery", 1], ["operations", C.ops_support_ratio]].forEach(([f, sc]) => { for (let i = 0; i < 3; i++) { const u = delivered * sc * mix[i] * a[f][i]; aiCost += u * fx.ai_cost_per_unit * L[f][i].salary / L[f][i].work_per_person; naive += u * L[f][i].salary / L[f][i].work_per_person; aiUnits += u; } });
@@ -107,7 +116,8 @@ function chroEngine(D) {
       const seniorUnits = sum([1, 2].map(i => capD[i] + capO[i]));
       const wallRatio = reviewUnits / Math.max(1e-9, C.wall_share * seniorUnits);
       const over = Math.max(0, wallRatio - 1);
-      const incidents = fx.incident_rate * 100 * risk * (1 + C.strain_errors * Math.max(0, strain - 40)) * (1 + C.wall_errors * over) * (d.planning === "joint" ? 0.9 : 1);
+      const incidents = fx.incident_rate * 100 * risk * (1 + C.strain_errors * Math.max(0, strain - 40)) * (1 + C.wall_errors * over) * (d.planning === "joint" ? 0.9 : 1)
+        * ({ output: 1 + C.promo_output_errors, engagement: 1 - C.promo_engagement_errors }[d.promotion] ?? 1) * (d.ai_check && !strong ? 1 + C.ai_check_errors : 1);
       const incidentCost = incidents * C.incident_cost * (strong ? 1 - C.oversight_cut : 1);
       const regulation = fx.regulation_cost * revenue * aiShare * (strong ? 0.5 : 1);
       const bm0 = split.delivery[1], entryAi = a.delivery[0];
@@ -115,7 +125,7 @@ function chroEngine(D) {
       const tutorCost = 8000 * hc.delivery[0] * coached;
       const hires = {}; FAM.forEach(f => hires[f] = baseIntake[f] * d.intake[f]);
       const hireCost = (hires.delivery + hires.operations) * 5000;
-      const extra = { people: 0, firm: C.knowledge_cost_firm, vendor: C.knowledge_cost_vendor }[d.knowledge] + (d.planning === "joint" ? C.planning_joint_cost : 0) + (d.board_report ? C.board_report_cost : 0) + (d.checking ? C.checking_cost : 0) + (ruth === "stay" && ruthHere ? C.ruth_stay_cost : 0) + (ruth === "capture" && ruthHere ? C.ruth_capture_cost : 0);
+      const extra = { people: 0, firm: C.knowledge_cost_firm, vendor: C.knowledge_cost_vendor }[d.knowledge] + (d.planning === "joint" ? C.planning_joint_cost : 0) + (d.board_report ? C.board_report_cost : 0) + (d.checking ? C.checking_cost : 0) + (ruth === "stay" && ruthHere ? C.ruth_stay_cost : 0) + (ruth === "capture" && ruthHere ? C.ruth_capture_cost : 0) + (d.sofia === "redesign" ? C.sofia_redesign_cost : 0) + (d.ai_check ? C.ai_check_cost : 0);
       cost += salaries + aiCost + incidentCost + regulation + tutorCost + hireCost + C.overhead + extra;
       let profit = revenue - cost;
       const seniors = sum(FAM.map(f => hc[f][1] + hc[f][2]));
@@ -133,7 +143,7 @@ function chroEngine(D) {
         const reps = i => { let lost = 0; modes.forEach(m => lost += bm[m][i] * M[m].lost); lost -= bm.draft_check[i] * d.tutor; let r = 1 - lost * C.substitute_penalty; if (i === 1) r -= C.check_deskill * (bm.draft_check[1] + bm.draft_check[0]); return r; };
         let h = hc[f].slice(); const out = [];
         for (let i = 0; i < 4; i++) {
-          const attr = L[f][i].attrition_base + C.trust_attrition * Math.max(0, 60 - trust) + (i === 0 ? 0.06 * (1 - reps(0)) : 0) + ((i === 1 || i === 2) ? C.strain_attrition * Math.max(0, strain - 40) : 0) - (i <= 1 ? C.mentor_retention * taught : 0);
+          const attr = L[f][i].attrition_base + C.trust_attrition * Math.max(0, 60 - trust) + (i === 0 ? 0.06 * (1 - reps(0)) : 0) + ((i === 1 || i === 2) ? C.strain_attrition * Math.max(0, strain - 40) : 0) - (i <= 1 ? C.mentor_retention * taught : 0) + (d.promotion === "output" && i === 2 ? C.promo_output_attrition : 0);
           out.push(h[i] * (attr + L[f][i].retire));
         }
         out23 += out[2] + out[3];
@@ -143,7 +153,7 @@ function chroEngine(D) {
           const tutorEff = a[f][i] > 0 ? clamp(assistShare + (1 - assistShare) * d.tutor, 0, 1) : 0;
           const tutorBonus = C.learn_tutor_bonus * tutorEff * Math.min(1, caps[0] / 0.5);
           const lf = C.learn_reps_weight * reps(i) + C.learn_mentor_weight * ment + (1 - C.learn_reps_weight - C.learn_mentor_weight) + tutorBonus;
-          const ready = h[i] * L[f][i].promo_base * 2 * lf;
+          const ready = h[i] * L[f][i].promo_base * 2 * lf * (i >= 1 ? ({ output: C.promo_output_ready, engagement: C.promo_engagement_ready }[d.promotion] ?? 1) : 1); // item 95
           const gap = Math.max(0, nextNeed[i + 1] - h[i + 1]);
           const p = Math.min(ready, gap); h[i] -= p; h[i + 1] += p;
           const still = Math.max(0, nextNeed[i + 1] - h[i + 1]);
@@ -152,6 +162,11 @@ function chroEngine(D) {
         for (const i of [0, 1]) { const surplus = Math.max(0, h[i] - nextNeed[i] * (1 + C.surplus_slack)); stalled += surplus * C.up_or_out; h[i] -= surplus * C.up_or_out; } // up or out (RW-D33)
         h[0] += hires[f]; hc[f] = h;
         bench[f] = (0.3 * h[0] + h[1]) / Math.max(1e-9, nextNeed[2] + nextNeed[3]) / START_PIPE;
+      }
+      if (d.retrain > 0) { // item 103
+        const moved = (hc.operations[0] + hc.operations[1]) * d.retrain;
+        for (const i of [0, 1]) hc.operations[i] -= hc.operations[i] * d.retrain;
+        hc.delivery[0] += moved; profit -= moved * C.retrain_cost; notes.push("Retrained " + moved.toFixed(0) + " operations people");
       }
       const now23 = sum(FAM.map(f => hc[f][2] + hc[f][3]));
       const capture = C["knowledge_capture_" + d.knowledge];

@@ -29,6 +29,11 @@ final class AshbyEngine
         'board_report' => false,
         'checking' => false,
         'ruth' => 'go',
+        'sofia' => 'none',
+        'discount' => 'none',
+        'promotion' => 'judgment',
+        'retrain' => 0.0,
+        'ai_check' => false,
     ];
 
     public function __construct(private readonly ModelData $data) {}
@@ -119,6 +124,32 @@ final class AshbyEngine
             $ruthFeeLoss = $ruthLeft && $ruth !== null ? $D->c('ruth_fees') * $D->c('ruth_fee_loss_'.$ruth) : 0.0;
             $ruthHere = $ruth !== null && ! $ruthLeft;
 
+            // Sofia Lindqvist's request (2028, RW-D43): one person, so small effects on figures the team sees.
+            $sofia = (string) $d['sofia'];
+            if ($y === (int) $D->c('sofia_year') && $sofia !== 'none') {
+                if ($sofia === 'agree') {
+                    $hc['delivery'][2] -= $D->c('sofia_days_cut');
+                    $strain -= 1;
+                    $trust += 1;
+                    $notes[] = 'Sofia agree';
+                } elseif ($sofia === 'no') {
+                    $hc['delivery'][2] -= 1;
+                    $strain += 1;
+                    $notes[] = 'Sofia no';
+                } else {
+                    $strain -= 1.5;
+                    $notes[] = 'Sofia redesign';
+                }
+            }
+            // Letting Ruth go unhappy costs a second partner the year after (item 99).
+            if ($ruth === 'go' && $y === $ruthYear + 1) {
+                $hc['delivery'][3] -= 1;
+                $trust -= $D->c('ruth_go_trust');
+                $notes[] = 'Partner followed Ruth';
+            }
+            $promotion = (string) $d['promotion'];
+            $aiCheck = (bool) $d['ai_check'];
+
             // One-off layoffs at the start of a decision year.
             $laid = 0.0;
             foreach ($layoffs as $f => $shares) {
@@ -169,7 +200,8 @@ final class AshbyEngine
             foreach ($modes as $m) {
                 $reviewRate[$m] = ($D->modes[$m]['review'] + ($strong && $m !== 'people' ? $D->c('review_strong_extra') : 0))
                     * (1 - $D->c('review_learning_fall') * $maturity) * $planReview
-                    * (1 - $D->c('mentor_review_cut') * $taught); // RW-D48: taught reviewers check faster
+                    * (1 - $D->c('mentor_review_cut') * $taught) // RW-D48: taught reviewers check faster
+                    * (1 - ($aiCheck ? $D->c('ai_check_cut') : 0)); // item 111: AI checks AI on quick work
             }
             if ($d['checking']) {
                 $checkingYears++;
@@ -186,13 +218,14 @@ final class AshbyEngine
                 $rpu[$f] = $checkFactor * $s;
             }
 
-            $units = function (string $f, float $scale) use ($hc, $D, $prod, $kf, $d, $mix, $a, $rpu, $taught): array {
+            $units = function (string $f, float $scale) use ($hc, $D, $prod, $kf, $d, $mix, $a, $rpu, $taught, $promotion): array {
                 $cap = [];
                 $need = [];
                 for ($i = 0; $i < 4; $i++) {
                     $cap[$i] = $hc[$f][$i] * $D->level($f, $i, 'work_per_person') * $prod * ($i >= 2 ? $kf : 1)
                         * (1 - ($i >= 2 ? (float) $d['mentoring'] * $D->c('mentor_capacity_cost') : 0)) // RW-D48: part of teaching happens on client work
-                        * (1 + ($i <= 1 ? $D->c('mentor_productivity') * $taught : 0)); // RW-D48: people who were taught work better
+                        * (1 + ($i <= 1 ? $D->c('mentor_productivity') * $taught : 0)) // RW-D48: people who were taught work better
+                        * (1 - ($promotion === 'engagement' && $i >= 2 ? $D->c('promo_engagement_time') : 0)); // item 95
                     $need[$i] = $mix[$i] * (1 - $a[$f][$i]) * $scale;
                 }
                 $need[1] += $rpu[$f] * $D->c('review_to_l1') * $scale;
@@ -237,6 +270,13 @@ final class AshbyEngine
             }
 
             $revenue = $delivered * $D->c('revenue_per_unit') * $fx['price_index'] - $ruthFeeLoss;
+            // Helen Park's client (2030, RW-D43): a fair discount now, or fees lost the year after.
+            if ($y === (int) $D->c('outage_year') && $d['discount'] === 'yes') {
+                $revenue -= $D->c('discount_now');
+            }
+            if ($y === (int) $D->c('outage_year') + 1 && $d['discount'] === 'no') {
+                $revenue -= $D->c('discount_lost');
+            }
             $salaries = 0.0;
             foreach ($families as $f) {
                 for ($i = 0; $i < 4; $i++) {
@@ -269,7 +309,9 @@ final class AshbyEngine
             $wallRatio = $reviewUnits / max(1e-9, $D->c('wall_share') * $seniorUnits);
             $over = max(0.0, $wallRatio - 1);
             $incidents = $fx['incident_rate'] * 100 * $risk * (1 + $D->c('strain_errors') * max(0, $strain - 40)) * (1 + $D->c('wall_errors') * $over)
-                * ($planning === 'joint' ? 0.9 : 1);
+                * ($planning === 'joint' ? 0.9 : 1)
+                * (['output' => 1 + $D->c('promo_output_errors'), 'engagement' => 1 - $D->c('promo_engagement_errors')][$promotion] ?? 1.0)
+                * ($aiCheck && ! $strong ? 1 + $D->c('ai_check_errors') : 1);
             $incidentCost = $incidents * $D->c('incident_cost') * ($strong ? 1 - $D->c('oversight_cut') : 1);
             $regulation = $fx['regulation_cost'] * $revenue * $aiShare * ($strong ? 0.5 : 1.0);
             $bm0 = $split['delivery']['by'];
@@ -286,7 +328,9 @@ final class AshbyEngine
                 + ($planning === 'joint' ? $D->c('planning_joint_cost') : 0) + ($d['board_report'] ? $D->c('board_report_cost') : 0)
                 + ($d['checking'] ? $D->c('checking_cost') : 0)
                 + ($ruth === 'stay' && $ruthHere ? $D->c('ruth_stay_cost') : 0)
-                + ($ruth === 'capture' && $ruthHere ? $D->c('ruth_capture_cost') : 0);
+                + ($ruth === 'capture' && $ruthHere ? $D->c('ruth_capture_cost') : 0)
+                + ($sofia === 'redesign' ? $D->c('sofia_redesign_cost') : 0)
+                + ($aiCheck ? $D->c('ai_check_cost') : 0);
             $cost += $salaries + $aiCost + $incidentCost + $regulation + $tutorCost + $hireCost + $D->c('overhead') + $extra;
             $profit = $revenue - $cost;
 
@@ -338,7 +382,8 @@ final class AshbyEngine
                     $attr = $D->level($f, $i, 'attrition_base') + $D->c('trust_attrition') * max(0, 60 - $trust)
                         + ($i === 0 ? 0.06 * (1 - $reps(0)) : 0)
                         + (($i === 1 || $i === 2) ? $D->c('strain_attrition') * max(0, $strain - 40) : 0)
-                        - ($i <= 1 ? $D->c('mentor_retention') * $taught : 0); // RW-D48: people who are taught stay
+                        - ($i <= 1 ? $D->c('mentor_retention') * $taught : 0) // RW-D48: people who are taught stay
+                        + ($promotion === 'output' && $i === 2 ? $D->c('promo_output_attrition') : 0);
                     $out[$i] = $h[$i] * ($attr + $D->level($f, $i, 'retire'));
                 }
                 $out23 += $out[2] + $out[3];
@@ -352,6 +397,9 @@ final class AshbyEngine
                     $lf = $D->c('learn_reps_weight') * $reps($i) + $D->c('learn_mentor_weight') * $ment
                         + (1 - $D->c('learn_reps_weight') - $D->c('learn_mentor_weight')) + $tutorBonus;
                     $ready = $h[$i] * $D->level($f, $i, 'promo_base') * 2.0 * $lf;
+                    if ($i >= 1) { // how readiness for manager and partner is judged (item 95)
+                        $ready *= ['output' => $D->c('promo_output_ready'), 'engagement' => $D->c('promo_engagement_ready')][$promotion] ?? 1.0;
+                    }
                     $gap = max(0.0, $nextNeed[$i + 1] - $h[$i + 1]);
                     $p = min($ready, $gap);
                     $h[$i] -= $p;
@@ -372,6 +420,18 @@ final class AshbyEngine
                 $h[0] += $hires[$f];
                 $hc[$f] = $h;
                 $bench[$f] = (0.3 * $h[0] + $h[1]) / max(1e-9, $nextNeed[2] + $nextNeed[3]) / $startPipe;
+            }
+
+            // Operations people retrained for client work join it at entry level (item 103).
+            $retrain = (float) $d['retrain'];
+            if ($retrain > 0) {
+                $moved = ($hc['operations'][0] + $hc['operations'][1]) * $retrain;
+                foreach ([0, 1] as $i) {
+                    $hc['operations'][$i] -= $hc['operations'][$i] * $retrain;
+                }
+                $hc['delivery'][0] += $moved;
+                $profit -= $moved * $D->c('retrain_cost');
+                $notes[] = sprintf('Retrained %.0f operations people', $moved);
             }
 
             // Knowledge leaves with experts unless it was captured; experts at work renew it.
