@@ -8,8 +8,10 @@ use App\Ashby\Ai\Replies;
 use App\Ashby\Ai\TableVoices;
 use App\Ashby\Ai\Writer;
 use App\Ashby\Content\ContentPack;
+use App\Ashby\Engine\ModelData;
 use App\Ashby\Game\Cards;
 use App\Ashby\Game\Decisions;
+use App\Ashby\Game\Ending;
 use App\Ashby\Game\Forecast;
 use App\Ashby\Game\PlayState;
 use App\Ashby\Game\Seats;
@@ -283,6 +285,12 @@ class PlayController extends Controller
             $rows = $this->state->rows($team, PlayState::shownThrough($team->section, $year));
             $ran = array_values(array_filter($rows, fn (array $r): bool => $r['year'] >= $year));
             $results = ['years' => array_map(fn (array $r): array => $this->figures($r), $ran)];
+            $future = (string) $team->section->future;
+            $last = $ran[count($ran) - 1];
+            // RW-D45: the firm's own evidence; RW-D46: the board's answer, read from the 2034 figures.
+            $results['evidence'] = $future !== '' ? Ending::evidence(app(ModelData::class), $future, (int) $last['year']) + ['year' => (int) $last['year']] : null;
+            $y2034 = collect($ran)->firstWhere('year', 2034);
+            $results['board'] = $team->section->length === 'full' && is_array($y2034) ? Ending::board($y2034) : null;
         }
 
         return [
@@ -296,8 +304,8 @@ class PlayController extends Controller
             'words' => [
                 'common' => $this->content->file('common'),
                 'brief' => $this->brief($team, $year, $years),
-                'signals_title' => $years['signals_title'],
-                'signals' => $years['signals'][(string) $year],
+                'signals_title' => count($signals = Ending::signals(array_values((array) $years['signals'][(string) $year]), array_values((array) ($years['signal_futures'][(string) $year] ?? [])), $team->section->future, $year)) === 2 ? $years['signals_title_two'] : $years['signals_title'],
+                'signals' => $signals,
                 'moment' => $this->momentFor($team, $year, $years),
                 'cards' => $this->content->file('cards'),
                 'results' => $this->content->file('results'),
@@ -561,6 +569,7 @@ class PlayController extends Controller
         }
 
         return view('ashby.replay', [
+            'ending' => $this->ending($team, $checking),
             'forecast' => Forecast::score($odds, (string) $team->section->future),
             'checking' => $checking,
             'decisions' => $decisions,
@@ -568,8 +577,42 @@ class PlayController extends Controller
             'future' => $team->section->future,
             'replay' => $this->state->replay($team),
             'paragraphs' => $paragraphs,
-            'words' => ['common' => $this->content->file('common'), 'replay' => $replayWords],
+            'words' => ['common' => $this->content->file('common'), 'replay' => $replayWords, 'results' => $this->content->file('results')],
         ]);
+    }
+
+    /**
+     * What the replay's ending reads from the team's own record (RW-D47).
+     *
+     * @param  array{checked: int, years: int, sound_years: int, sound_minutes: int, flawed_years: int, found: int}  $checking
+     * @return array<string, mixed>
+     */
+    private function ending(Team $team, array $checking): array
+    {
+        $rows = $this->state->rows($team, 2035);
+        $replay = $this->state->replay($team);
+        $last = $rows[count($rows) - 1];
+        $cards = TeamYear::query()->where('team_id', $team->id)->whereNotNull('confirmed_at')->orderBy('year')->pluck('cards', 'year')->all();
+        $told = array_map(fn ($c): bool => (bool) (((array) $c)['transparency'] ?? false) && (bool) (((array) $c)['share_gains'] ?? false), $cards);
+        $neither = array_map(fn ($c): bool => ! (((array) $c)['transparency'] ?? false) && ! (((array) $c)['share_gains'] ?? false), $cards);
+        $judgments = collect($replay['reference'])->put('you', $replay['judgment'])->sortDesc()->keys()->all();
+        $full = $team->section->length === 'full';
+        $y2034 = collect($rows)->firstWhere('year', 2034);
+
+        return [
+            'full' => $full,
+            'years' => array_map(fn (array $r): array => ['year' => (int) $r['year'], 'profit' => (float) $r['profit'], 'trust' => (float) $r['trust'],
+                'strain' => (float) $r['strain'], 'bench' => (float) $r['expert_bench'], 'incidents' => (float) $r['incidents']], $rows),
+            'standing' => Ending::standing(array_map('floatval', (array) $replay['shortfall'])),
+            'weakest_happened' => Ending::weakestHappened($replay['futures'], (string) $team->section->future),
+            'found' => $checking['found'], 'flawed' => $checking['flawed_years'],
+            'experienced' => (int) round((float) ((array) $last['delivery_levels'])[1]), 'strain' => (int) round((float) $last['strain']),
+            'bench' => number_format((float) $last['expert_bench'], 2), 'trust' => (int) round((float) $last['trust']), 'last' => (int) $last['year'],
+            'trust_kind' => ! in_array(false, $told, true) ? 'trust_both' : (! in_array(false, $neither, true) ? 'trust_neither' : 'trust_some'),
+            'ruth' => $full ? (string) (((array) ($cards[2032] ?? []))['ruth'] ?? 'go') : null,
+            'judgment' => number_format((float) $replay['judgment'], 1), 'position' => (int) array_search('you', $judgments, true),
+            'board' => $full && is_array($y2034) ? Ending::board($y2034) : null,
+        ];
     }
 
     /**

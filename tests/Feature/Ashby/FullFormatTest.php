@@ -52,6 +52,11 @@ class FullFormatTest extends TestCase
             $this->get('/play/2034')->assertPage(fn (AssertableJson $p) => $p->has('results.years', 2)->where('results.years.1.year', 2035));
             $this->get('/play')->assertRedirect('/play/replay');
             $this->get('/play/replay')->assertViewIs('ashby.replay')->assertSee('Your decisions, year by year')->assertSee('AI works alone on')->assertSee('Graduate offers in client work:')->assertPage(fn (AssertableJson $p) => $p->where('replay.judgment', fn ($j) => abs((float) $j - (float) $fixture['judgment']) < 1e-6));
+            // RW-D45 to RW-D47: two signals a year, the evidence and the board's answer on Results, and the ending.
+            $this->get('/play/2028?step=0')->assertSee('Two signals this year');
+            $this->get('/play/2034')->assertSee("The board's answer")->assertSee('In 2035 AI could do');
+            $this->get('/play/replay')->assertSee('Your eight years in one view')->assertSee('What your plan did in each future')
+                ->assertSee('What this simulation teaches')->assertSee("The board's answer")->assertSee('The CHRO of the future')->assertSee('Take it back to your own organization');
         }
     }
 

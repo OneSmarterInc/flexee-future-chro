@@ -18,6 +18,13 @@
     },
     "partner": "{year}: a second senior partner followed Ruth Adeyemi out of the firm.",
     "retrain": "{year}: {amount} operations people moved into client work.",
+    "evidence": "In {year} AI could do {entry}% of entry-level work and {mid}% of mid-level work, and fees for the same work were {fees}% of 2027's.",
+    "board_title": "The board's answer",
+    "board": {
+        "declined": "The board turned down the offer. Grace Holloway: \"The people you built are worth more to us than the price.\"",
+        "for_now": "The board turned down the offer, for now. Grace Holloway: \"Your numbers are good. Your bench worries me. We'll look again in two years.\"",
+        "accepted": "The board accepted the offer. Grace Holloway: \"The firm is worth more to a buyer than it is to us. That's a judgment on the people as much as on the profit.\""
+    },
     "figures": {
         "profit": "profit",
         "revenue": "fees",
