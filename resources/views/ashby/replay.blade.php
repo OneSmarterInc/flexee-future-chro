@@ -4,12 +4,43 @@
     $t = fn (string $text, array $vars = []): string => strtr($text, collect($vars)->mapWithKeys(fn ($v, $k) => ['{'.$k.'}' => (string) $v])->all());
     $money = fn (float $m): string => ($m < 0 ? '−$' : '$').number_format(abs($m), 1).'M';
     $bars = collect($replay['reference'])->put('you', $replay['judgment'])->sortDesc();
+    $E = $W['ending'];
+    $F = $E['firm'];
+    $lightClass = ['green' => 'text-[#2f7d32]', 'amber' => 'text-[#a86400]', 'red' => 'text-[#c62828]'];
+    $firm = [
+        $t($ending['flawed'] > 0 && $ending['found'] * 2 < $ending['flawed'] ? $F['found_few'] : $F['found'], ['found' => $ending['found'], 'flawed' => $ending['flawed']]),
+        $ending['experienced'] >= 300 ? $t($F['middle_held'], ['end' => $ending['experienced'], 'last' => $ending['last']]) : $t($F['middle_fell'], ['end' => $ending['experienced'], 'strain' => $ending['strain']]),
+        $t($F['pipeline'], ['bench' => $ending['bench']]),
+        $t($F['trust'], ['trust' => $ending['trust']]).' '.$F[$ending['trust_kind']],
+        $ending['ruth'] !== null ? $F['ruth'][$ending['ruth']] : null,
+        $t($F['judgment'], ['judgment' => $ending['judgment'], 'position' => $F['positions'][$ending['position']]]),
+    ];
     $copyText = collect($paragraphs)->map(fn ($p, $y) => $y.': '.($p ?? ''))->join("\n\n");
 @endphp
 <x-site :title="$W['title']" :sub="$C['company'].' · '.$team['name']">
     <div class="play">
         <h1>{{ $W['title'] }}</h1>
         <p>{{ $t($W['happened'], ['future' => $W['futures'][$future]]) }}</p>
+        <h2>{{ $E['view_title'] }}</h2>
+        <p>{{ $E['view_lead'] }}</p>
+        <div class="overflow-x-auto" data-test="ending-view">
+            <table class="play-table">
+                <thead><tr>@foreach ($E['view_columns'] as $i => $c)<th @class(['n' => $i > 0])>{{ $c }}</th>@endforeach</tr></thead>
+                <tbody>
+                    @foreach ($ending['years'] as $r)
+                        <tr>
+                            <td>{{ $r['year'] }}</td>
+                            <td class="n {{ $lightClass[\App\Ashby\Game\Ending::light('profit', $r['profit'])] }}">{{ $money($r['profit'] / 1e6) }}</td>
+                            <td class="n {{ $lightClass[\App\Ashby\Game\Ending::light('trust', $r['trust'])] }}">{{ round($r['trust']) }}</td>
+                            <td class="n {{ $lightClass[\App\Ashby\Game\Ending::light('strain', $r['strain'])] }}">{{ round($r['strain']) }}</td>
+                            <td class="n {{ $lightClass[\App\Ashby\Game\Ending::light('bench', $r['bench'])] }}">{{ number_format($r['bench'], 2) }}</td>
+                            <td class="n {{ $lightClass[\App\Ashby\Game\Ending::light('incidents', $r['incidents'])] }}">{{ $r['incidents'] < 0.05 ? $words['results']['incidents_none'] : ($r['incidents'] < 1 ? $words['results']['incidents_under'] : round($r['incidents'])) }}</td>
+                        </tr>
+                    @endforeach
+                </tbody>
+            </table>
+        </div>
+        <p class="soft text-[13px]">{{ $E['view_note'] }}</p>
         <div class="overflow-x-auto">
             <table class="play-table">
                 <thead><tr>@foreach ($W['columns'] as $i => $c)<th @class(['n' => $i > 0])>{{ $c }}</th>@endforeach</tr></thead>
@@ -74,6 +105,43 @@
                 </details>
             @endforeach
         </div>
+        <h2>{{ $E['futures_title'] }}</h2>
+        <div data-test="ending-futures">
+            @foreach ($ending['standing'] as $f => $kind)
+                <p>{{ $E['futures'][$f][$kind] }}</p>
+            @endforeach
+            <p><b>{{ $ending['weakest_happened'] ? $E['weakest_happened'] : $E['weakest_other'] }}</b></p>
+        </div>
+        <h2>{{ $E['lessons_title'] }}</h2>
+        <div data-test="ending-lessons">
+            @foreach ($E['lessons'] as $i => $lesson)
+                <div class="card mb-2">
+                    <p class="font-bold">{{ $i + 1 }}. {{ $lesson['title'] }}</p>
+                    <p>{{ $lesson['body'] }}</p>
+                    @if ($firm[$i] !== null)
+                        <p class="soft"><b>{{ $E['firm_label'] }}</b> {{ $firm[$i] }}</p>
+                    @endif
+                </div>
+            @endforeach
+        </div>
+        @if ($ending['board'] !== null)
+            <h2>{{ $words['results']['board_title'] }}</h2>
+            <p data-test="ending-board">{{ $words['results']['board'][$ending['board']] }}</p>
+        @endif
+        @if ($ending['full'])
+            <h2>{{ $E['vision_title'] }}</h2>
+            <div data-test="ending-vision">
+                @foreach ($E['vision'] as $para)
+                    <p>{{ $para }}</p>
+                @endforeach
+            </div>
+        @endif
+        <h2>{{ $E['questions_title'] }}</h2>
+        <ol class="list-decimal pl-6" data-test="ending-questions">
+            @foreach ($E['questions'] as $q)
+                <li>{{ $q }}</li>
+            @endforeach
+        </ol>
         <h2>{{ $W['paragraphs_title'] }}</h2>
         @foreach ($paragraphs as $y => $p)
             <p><b>{{ $y }}:</b> {{ $p ?: $W['none_written'] }}</p>

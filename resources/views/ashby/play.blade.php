@@ -375,6 +375,13 @@
                     <div class="play-kpi"><b>{{ $k[0] }}</b><span>{{ $k[1] }}</span></div>
                 @endforeach
             </div>
+            @if (! empty($results['evidence']))
+                <p data-test="evidence">{{ $t($R['evidence'], $results['evidence']) }}</p>
+            @endif
+            @if (! empty($results['board']))
+                <h2>{{ $R['board_title'] }}</h2>
+                <p data-test="board-answer">{{ $R['board'][$results['board']] }}</p>
+            @endif
             <h2>{{ $t($R['levels_title'], ['year' => $last['year']]) }}</h2>
             <div class="overflow-x-auto">
                 <table class="play-table">

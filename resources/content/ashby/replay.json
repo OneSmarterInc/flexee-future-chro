@@ -79,5 +79,102 @@
     "checking_title": "How you used the plan checks",
     "checking_line": "You checked the firm's AI plan in {checked} of {years} years.",
     "checking_sound": "In the years the plan was sound, you spent {minutes} minutes checking it.",
-    "checking_found": "You found what was wrong in {found} of the {flawed} years it was wrong."
+    "checking_found": "You found what was wrong in {found} of the {flawed} years it was wrong.",
+    "ending": {
+        "view_title": "Your eight years in one view",
+        "view_lead": "Each row is where your firm stood at the end of a year. Read down a column to see what you built and what wore thin.",
+        "view_columns": [
+            "Year",
+            "Profit",
+            "Trust",
+            "Strain",
+            "Future managers",
+            "AI errors that reached a client"
+        ],
+        "view_note": "Green, amber and red: profit under $30 million is amber and a loss is red; trust under 60 is amber and under 50 red; strain above 40 is amber and above 45 red; future managers under 0.95 is amber and under 0.80 red; one AI error a year is amber and three or more red.",
+        "futures_title": "What your plan did in each future",
+        "futures": {
+            "rapid": {
+                "led": "When AI moved fast, your plan did as well as any team's. You moved work to AI as fast as people could check it, and no faster.",
+                "close": "When AI moved fast, your plan came close to the best. You gave up some profit to check AI's work and keep people learning. That cost showed in this future and protected you in the others.",
+                "far": "When AI moved fast, your plan fell well short. Firms that moved sooner and checked carefully pulled ahead on cost, and the gap grew every year."
+            },
+            "complement": {
+                "led": "When AI helped people, your plan did as well as any team's. People who learned to work with AI got more done, and you'd kept them.",
+                "close": "When AI helped people, your plan came close to the best. The teams ahead of you kept more people learning the work themselves.",
+                "far": "When AI helped people, your plan fell well short. You'd let go or stopped training people this future needed most."
+            },
+            "constrained": {
+                "led": "When AI was held back, your plan did as well as any team's. You hadn't bet the firm on AI, and your people could do the work.",
+                "close": "When AI was held back, your plan came close to the best. Some of what you spent on AI paid back slowly in this future.",
+                "far": "When AI was held back, your plan fell well short. You'd moved work to AI that the rules and the tools couldn't support, and the people who could do it were gone."
+            }
+        },
+        "weakest_happened": "Your weakest result came in the future that happened. Ask what you would have needed to believe in 2027 to plan for it.",
+        "weakest_other": "Your weakest result came in a future that didn't happen. You were lucky in the draw; the replay shows what that luck covered.",
+        "lessons_title": "What this simulation teaches",
+        "firm_label": "In your firm:",
+        "lessons": [
+            {
+                "title": "AI's gains show up where the work is done. Its costs show up where it's checked.",
+                "body": "Every year the firm's AI documents counted the visible thing: savings, an average, output, topics covered, hours billed. Each time the cost sat with the people checking the work, and the headline hid them."
+            },
+            {
+                "title": "AI takes the middle of the ladder first.",
+                "body": "AI does first drafts, so the work that used to train people is the work it takes. The people in the middle check more and learn less, and they are the only way to the top."
+            },
+            {
+                "title": "A pipeline is decided years before you need it.",
+                "body": "The graduates hired in 2027 became the experienced people of 2031 and the candidates of 2034. Cutting them showed up in the numbers four years later, and nothing bought them back quickly."
+            },
+            {
+                "title": "Trust follows what you do, not what you say.",
+                "body": "Telling people early, sharing gains and answering the people who asked kept trust rising. Layoffs and surprises spent it, and it came back slowly."
+            },
+            {
+                "title": "Judgment that isn't written down leaves with the person.",
+                "body": "A playbook can hold rules. It can't hold when to set a rule aside, and clients pay for that. Only people pass it on, and only while they're still there."
+            },
+            {
+                "title": "A plan that holds in every future beats a plan that wins in one.",
+                "body": "Nobody knew in 2027 which future was coming. The teams with the best judgment didn't guess right; they built a firm that could live with being wrong."
+            }
+        ],
+        "firm": {
+            "found": "You found what was wrong in {found} of the {flawed} years the plan was wrong.",
+            "found_few": "You found what was wrong in {found} of the {flawed} years the plan was wrong. The plans you didn't check were the ones that hid the checking.",
+            "middle_fell": "Your experienced people in client work went from 360 to {end}, and strain went from 30 to {strain}.",
+            "middle_held": "You held your experienced people in client work at {end}, against 360 in 2027, and they carried the firm to {last}.",
+            "pipeline": "Future managers coming up went from 1.00 to {bench}.",
+            "trust": "Trust went from 60 to {trust}.",
+            "trust_both": "You told people early and shared the gains every year.",
+            "trust_neither": "You never told people early or shared the gains.",
+            "trust_some": "You told people early or shared the gains in some years, not all.",
+            "ruth": {
+                "stay": "You kept Ruth Adeyemi two years, and her judgment went into the people she taught.",
+                "capture": "You spent a year capturing what Ruth Adeyemi knew. The playbook kept her rules; her judgment left with her.",
+                "go": "Ruth Adeyemi left in June, and the hard cases went with her."
+            },
+            "judgment": "Your judgment was {judgment}, {position} of five.",
+            "positions": ["first", "second", "third", "fourth", "fifth"]
+        },
+        "vision_title": "The CHRO of the future",
+        "vision": [
+            "For eight years you ran the people side of a firm while AI changed what work is. You found that the hard part wasn't the technology. It was deciding who does what, who checks it, who learns from it, and who is still there when it fails.",
+            "The CHRO this decade needs isn't a keeper of policies. It's the person who designs work for people and AI together, and answers for how it turns out.",
+            "That CHRO knows the firm's work well enough to say which parts AI should draft, which parts people must check, and which parts only people should do. They know that each choice is also a choice about how people learn, and they plan the learning with the work.",
+            "They read the firm's own record before the forecast. When an AI document says savings are on plan, ratings are high or knowledge is captured, they ask what it counted and what it left out. They found, as you did, that the answer is usually the people doing the checking.",
+            "They protect the middle of the firm. The experienced people who check AI's work are the people who will lead the firm, and they are the first to wear out. A strong CHRO watches the strain on them as closely as the CFO watches cash.",
+            "They keep judgment in people. They know which people carry the firm's judgment, they give them time to teach, and they don't let a playbook stand in for them.",
+            "They earn trust by what they do: telling people early, sharing what AI saves, and answering the people who ask before they hear it from a screen.",
+            "And they plan for more than one future. They don't need to know how fast AI will move. They build a firm that can live with being wrong.",
+            "That is the job. You've practised it for eight years."
+        ],
+        "questions_title": "Take it back to your own organization",
+        "questions": [
+            "Where does AI already draft work in your organization, and who checks it? How many hours does that checking take, and is it in anyone's budget?",
+            "Who are your experienced people today, and where will your managers come from in 2032?",
+            "Which person's judgment would walk out the door if they left tomorrow, and what are you doing about it this year?"
+        ]
+    }
 }

@@ -61,6 +61,16 @@
         }
     },
     "signals_title": "Three signals this year",
+    "signals_title_two": "Two signals this year",
+    "signal_futures": {
+        "2028": ["rapid", "constrained", "complement"],
+        "2029": ["complement", "constrained", "rapid"],
+        "2030": ["rapid", "complement", "constrained"],
+        "2031": ["rapid", "complement", "constrained"],
+        "2032": ["rapid", "complement", "constrained"],
+        "2033": ["rapid", "constrained", "complement"],
+        "2034": ["complement", "rapid", "constrained"]
+    },
     "signals": {
         "2027": [
             "A large competitor says it will hire 40% fewer graduates next year.",
