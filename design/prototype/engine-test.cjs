@@ -15,5 +15,16 @@ for (const t of ["builder", "middle", "cutter", "waiter"]) {
     });
   }
 }
+const variants = JSON.parse(fs.readFileSync(path.join(root, "fixtures", "variants.json")));
+for (const name in variants) {
+  for (const fut of ["rapid", "complement", "constrained"]) {
+    eng.simulate(variants[name].team, fut).forEach((r, i) => {
+      for (const k of ["revenue", "profit", "strain", "trust", "headcount", "incidents", "knowledge"]) {
+        const b = variants[name].futures[fut][i][k];
+        worst = Math.max(worst, Math.abs(r[k] - b) / Math.max(1, Math.abs(b))); n++;
+      }
+    });
+  }
+}
 console.log(`${n} values compared, worst relative gap ${worst.toExponential(2)}`);
 process.exit(worst < 1e-9 ? 0 : 1);

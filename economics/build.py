@@ -21,6 +21,21 @@ for n in ("builder", "middle", "cutter", "waiter"):
     out = {"team": n, "judgment": judgment(t)[0], "regret": regret(t)[0],
            "futures": {f: {"rows": simulate(t, f), "summary": summary(simulate(t, f))} for f in FUTURES}}
     files[os.path.join(HERE, "fixtures", n + ".json")] = json.dumps(out, indent=1, sort_keys=True)
+# Variants that walk the choices no reference team makes (RW-D43, items 95, 99, 103, 111), so the PHP and
+# prototype engines are held to them too.
+import copy  # noqa: E402
+VARIANTS = {"sofia_agree": {"2028": {"sofia": "agree"}}, "sofia_no": {"2028": {"sofia": "no"}}, "sofia_redesign": {"2028": {"sofia": "redesign"}},
+            "discount_yes": {"2030": {"discount": "yes"}}, "discount_no": {"2030": {"discount": "no"}},
+            "promotion_output": {"2031": {"promotion": "output"}}, "promotion_engagement": {"2031": {"promotion": "engagement"}},
+            "retrain": {"2033": {"retrain": 0.1}}, "ai_check": {"2034": {"ai_check": True}},
+            "ruth_go": {"2032": {"ruth": "go"}}, "ruth_stay": {"2032": {"ruth": "stay"}}, "ruth_capture": {"2032": {"ruth": "capture"}}}
+variants = {}
+for name, changes in VARIANTS.items():
+    t = copy.deepcopy(team("middle"))
+    for y, v in changes.items():
+        t.setdefault(y, {}).update(v)
+    variants[name] = {"team": t, "futures": {f: simulate(t, f) for f in FUTURES}}
+files[os.path.join(HERE, "fixtures", "variants.json")] = json.dumps(variants, indent=1, sort_keys=True)
 C, L, F = load()
 W, M, T = load_work()
 data = {"C": C, "L": L, "F": {f"{k[0]}|{k[1]}": v for k, v in F.items()}, "W": W, "M": M, "T": {str(k): v for k, v in T.items()}}

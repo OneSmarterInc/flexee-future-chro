@@ -14,6 +14,26 @@ class EngineFixtureTest extends TestCase
 {
     public const TEAMS = ['builder', 'middle', 'cutter', 'waiter'];
 
+    /** The choices no reference team makes (RW-D43, items 95, 99, 103, 111), held to `fixtures/variants.json`. */
+    public function test_the_engine_reproduces_the_choice_variants(): void
+    {
+        $engine = new AshbyEngine(new ModelData);
+        $variants = json_decode((string) file_get_contents(dirname(__DIR__, 3).'/economics/fixtures/variants.json'), true);
+        $this->assertIsArray($variants);
+        foreach ($variants as $name => $variant) {
+            foreach (ModelData::FUTURES as $future) {
+                $rows = $engine->play($variant['team'], $future);
+                foreach ($variant['futures'][$future] as $i => $expected) {
+                    foreach (['revenue', 'profit', 'strain', 'trust', 'headcount', 'incidents', 'knowledge'] as $field) {
+                        $difference = abs((float) $rows[$i][$field] - (float) $expected[$field]);
+                        $this->assertTrue($difference <= 1e-4 || $difference <= 1e-6 * abs((float) $expected[$field]), "{$name} {$future} {$expected['year']} {$field}");
+                    }
+                    $this->assertSame($expected['notes'], $rows[$i]['notes'], "{$name} {$future} {$expected['year']} notes");
+                }
+            }
+        }
+    }
+
     public function test_the_engine_reproduces_every_fixture_value(): void
     {
         $engine = new AshbyEngine(new ModelData);

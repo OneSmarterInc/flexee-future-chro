@@ -257,6 +257,10 @@
                         @include('ashby.play-seg', ['name' => 'checking', 'label' => $K['governance']['checking_label'], 'hint' => $K['governance']['checking_hint'], 'options' => $yesNo])
                         @php $shown[] = 'checking'; @endphp
                     @endif
+                    @if ($year >= 2034)
+                        @include('ashby.play-seg', ['name' => 'ai_check', 'label' => $K['governance']['ai_check_label'], 'hint' => $K['governance']['ai_check_hint'], 'options' => $yesNo])
+                        @php $shown[] = 'ai_check'; @endphp
+                    @endif
 
                     <h2>{{ $K['learning']['title'] }}</h2>
                     @include('ashby.play-range', ['name' => 'tutor', 'label' => $K['learning']['tutor_label'], 'hint' => $K['learning']['tutor_hint'], 'step' => 10])
@@ -281,6 +285,14 @@
                     @include('ashby.play-seg', ['name' => 'lay_delivery', 'label' => $K['talent']['lay_delivery_label'], 'hint' => $K['talent']['lay_hint'], 'options' => $K['talent']['lay']])
                     @include('ashby.play-seg', ['name' => 'lay_ops', 'label' => $K['talent']['lay_ops_label'], 'hint' => null, 'options' => $K['talent']['lay']])
                     @php array_push($shown, 'lateral', 'lay_delivery', 'lay_ops'); @endphp
+                    @if ($year >= 2031)
+                        @include('ashby.play-seg', ['name' => 'promotion', 'label' => $K['talent']['promotion_label'], 'hint' => $K['talent']['promotion_hint'], 'options' => $K['talent']['promotion']])
+                        @php $shown[] = 'promotion'; @endphp
+                    @endif
+                    @if ($year >= 2033)
+                        @include('ashby.play-seg', ['name' => 'retrain', 'label' => $K['talent']['retrain_label'], 'hint' => $K['talent']['retrain_hint'], 'options' => $K['talent']['retrain']])
+                        @php $shown[] = 'retrain'; @endphp
+                    @endif
                     <h2>{{ $K['chro']['title'] }}</h2>
                     @include('ashby.play-seg', ['name' => 'transparency', 'label' => $K['chro']['transparency_label'], 'hint' => null, 'options' => $yesNo])
                     @include('ashby.play-seg', ['name' => 'share_gains', 'label' => $K['chro']['gains_label'], 'hint' => $K['chro']['gains_hint'], 'options' => $yesNo])
@@ -327,6 +339,9 @@
                             str_starts_with($n, 'Outage') => $R['outage'],
                             str_starts_with($n, 'Vendor') => $R['vendor'],
                             str_starts_with($n, 'Ruth') => $R['ruth'],
+                            str_starts_with($n, 'Sofia') => $R['sofia'][substr($n, 6)] ?? null,
+                            str_starts_with($n, 'Partner') => $R['partner'],
+                            str_starts_with($n, 'Retrained') => $R['retrain'],
                             default => null,
                         };
                         if ($line !== null) {

@@ -1,18 +1,18 @@
 {
  "base": {
-  "builder": 74.00320898884841,
-  "cutter": 20.26871025665543,
-  "middle": 59.82555666753082,
-  "waiter": 59.25341539645531
+  "builder": 73.44748667051019,
+  "cutter": 19.799161794884615,
+  "middle": 58.94890331682452,
+  "waiter": 58.29920782012395
  },
  "rows": [
   {
    "best_high": "builder",
    "best_low": "builder",
-   "builder_high": 52.83252841146605,
-   "builder_low": 75.85385410408175,
+   "builder_high": 52.06406860784637,
+   "builder_low": 75.29653381589712,
    "key": "ops_support_ratio",
-   "move": 32.37810273380867,
+   "move": 32.51464880178975,
    "source": "Assumption",
    "unit": "units of operations work per unit of delivery work",
    "value": 0.7
@@ -20,10 +20,10 @@
   {
    "best_high": "builder",
    "best_low": "builder",
-   "builder_high": 75.9344697954113,
-   "builder_low": 69.36936443594425,
+   "builder_high": 75.37478130861415,
+   "builder_low": 68.55095440132932,
    "key": "trust_start",
-   "move": 15.892871467136189,
+   "move": 16.190866894666954,
    "source": "Assumption",
    "unit": "points",
    "value": 60.0
@@ -31,10 +31,10 @@
   {
    "best_high": "builder",
    "best_low": "builder",
-   "builder_high": 69.6832089888484,
-   "builder_low": 78.32320898884842,
+   "builder_high": 69.12748667051018,
+   "builder_low": 77.7674866705102,
    "key": "overhead",
-   "move": 8.640000000000015,
+   "move": 8.640000000000022,
    "source": "Assumption",
    "unit": "dollars per year",
    "value": 60000000.0
@@ -42,10 +42,10 @@
   {
    "best_high": "builder",
    "best_low": "builder",
-   "builder_high": 73.62487524983479,
-   "builder_low": 74.30293892891594,
+   "builder_high": 73.06637266894877,
+   "builder_low": 73.78794193011106,
    "key": "strain_start",
-   "move": 7.696045703434365,
+   "move": 7.854004657730705,
    "source": "Assumption",
    "unit": "points (0-100)",
    "value": 30.0
@@ -53,10 +53,10 @@
   {
    "best_high": "builder",
    "best_low": "builder",
-   "builder_high": 75.4624371512471,
-   "builder_low": 71.54071540139341,
+   "builder_high": 74.64411389673492,
+   "builder_low": 70.97414671648654,
    "key": "demand_growth",
-   "move": 4.979546678449424,
+   "move": 4.996438886873385,
    "source": "Assumption",
    "unit": "per year",
    "value": 0.04
@@ -64,10 +64,10 @@
   {
    "best_high": "builder",
    "best_low": "builder",
-   "builder_high": 73.88716021918924,
-   "builder_low": 74.09115884781905,
+   "builder_high": 73.30046334382416,
+   "builder_low": 73.58343274568249,
    "key": "strain_per_stretch",
-   "move": 4.297058264776489,
+   "move": 4.290342233069474,
    "source": "Assumption",
    "unit": "strain points per unit of work above 95% of capacity",
    "value": 150.0
@@ -75,10 +75,10 @@
   {
    "best_high": "builder",
    "best_low": "builder",
-   "builder_high": 74.10258045291815,
-   "builder_low": 73.86555965542686,
+   "builder_high": 73.57103641411969,
+   "builder_low": 73.29534903404875,
    "key": "strain_recovery",
-   "move": 3.4389163952805433,
+   "move": 3.434085908378634,
    "source": "Assumption",
    "unit": "share of strain above the start that fades each year",
    "value": 0.35
@@ -86,10 +86,10 @@
   {
    "best_high": "builder",
    "best_low": "builder",
-   "builder_high": 74.56072141778908,
-   "builder_low": 72.84867604968555,
+   "builder_high": 74.05774467499697,
+   "builder_low": 72.2857139967568,
    "key": "wall_share",
-   "move": 2.7725125653023426,
+   "move": 2.5320296630383012,
    "source": "Assumption",
    "unit": "most of senior associates' and managers' time that can go to checking before the wall",
    "value": 0.07
@@ -97,10 +97,10 @@
   {
    "best_high": "builder",
    "best_low": "builder",
-   "builder_high": 73.96668588482952,
-   "builder_low": 74.0513685869048,
+   "builder_high": 73.4067046793679,
+   "builder_low": 73.50504462909225,
    "key": "mentor_full",
-   "move": 2.360011015170116,
+   "move": 2.364242023596816,
    "source": "Assumption",
    "unit": "share of expert time that gives full mentoring credit",
    "value": 0.1
@@ -108,21 +108,10 @@
   {
    "best_high": "builder",
    "best_low": "builder",
-   "builder_high": 74.83663862045798,
-   "builder_low": 72.86146491987452,
-   "key": "review_learning_fall",
-   "move": 2.2654502356921853,
-   "source": "Assumption",
-   "unit": "share of review time saved as AI tools mature from 2027 to their 2035 level",
-   "value": 0.5
-  },
-  {
-   "best_high": "builder",
-   "best_low": "builder",
-   "builder_high": 74.20907122363647,
-   "builder_low": 73.61702563642639,
+   "builder_high": 73.68658332337594,
+   "builder_low": 73.05696011721683,
    "key": "strain_trust_from",
-   "move": 2.2393354429382697,
+   "move": 2.2317256204384535,
    "source": "Assumption",
    "unit": "strain level above which trust starts to fall (RW-D34)",
    "value": 45.0
@@ -130,10 +119,21 @@
   {
    "best_high": "builder",
    "best_low": "builder",
-   "builder_high": 74.00320898884841,
-   "builder_low": 74.00320898884841,
+   "builder_high": 74.3562796664029,
+   "builder_low": 72.30239877474666,
+   "key": "review_learning_fall",
+   "move": 2.0538808916562346,
+   "source": "Assumption",
+   "unit": "share of review time saved as AI tools mature from 2027 to their 2035 level",
+   "value": 0.5
+  },
+  {
+   "best_high": "builder",
+   "best_low": "builder",
+   "builder_high": 73.44748667051019,
+   "builder_low": 73.44748667051019,
    "key": "layoff_trust_hit",
-   "move": 2.072927820391641,
+   "move": 2.03561137355279,
    "source": "Assumption",
    "unit": "points per 10% of the firm laid off",
    "value": 15.0
@@ -141,10 +141,10 @@
   {
    "best_high": "builder",
    "best_low": "builder",
-   "builder_high": 73.84436278746365,
-   "builder_low": 74.16205519023316,
+   "builder_high": 73.28506773981836,
+   "builder_low": 73.609905601202,
    "key": "incident_cost",
-   "move": 1.8458020184215727,
+   "move": 1.8457345300109154,
    "source": "Assumption",
    "unit": "dollars per incident at full AI dependence with no oversight",
    "value": 4000000.0
@@ -152,10 +152,10 @@
   {
    "best_high": "builder",
    "best_low": "builder",
-   "builder_high": 74.41949501412135,
-   "builder_low": 73.58623205412668,
+   "builder_high": 73.86519889246091,
+   "builder_low": 73.02892389792395,
    "key": "transparency_trust",
-   "move": 1.7305948823258603,
+   "move": 1.7318922449735226,
    "source": "Assumption",
    "unit": "points per year with open communication",
    "value": 1.0
@@ -163,10 +163,10 @@
   {
    "best_high": "builder",
    "best_low": "builder",
-   "builder_high": 74.29539860587714,
-   "builder_low": 73.26861044200413,
+   "builder_high": 73.77026927294743,
+   "builder_low": 72.65730527424037,
    "key": "knowledge_renew",
-   "move": 1.5975191478617177,
+   "move": 1.5969588173496803,
    "source": "Assumption",
    "unit": "knowledge added a year by experts at full strength (share of start)",
    "value": 0.09
@@ -174,10 +174,10 @@
   {
    "best_high": "builder",
    "best_low": "builder",
-   "builder_high": 74.00320898884841,
-   "builder_low": 74.00320898884841,
+   "builder_high": 73.44748667051019,
+   "builder_low": 73.44748667051019,
    "key": "lateral_cost_mult",
-   "move": 0.16511284658771075,
+   "move": 0.16595102387210403,
    "source": "Assumption",
    "unit": "cost of an outside hire relative to salary",
    "value": 1.6
@@ -185,8 +185,8 @@
   {
    "best_high": "builder",
    "best_low": "builder",
-   "builder_high": 74.00320898884841,
-   "builder_low": 74.00320898884841,
+   "builder_high": 73.44748667051019,
+   "builder_low": 73.44748667051019,
    "key": "severance_months",
    "move": 0.01730066528990193,
    "source": "Assumption",

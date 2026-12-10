@@ -45,6 +45,11 @@ final class Cards
             'planning' => 'hr',
             'board_report' => false,
             'ruth' => 'go',
+            'sofia' => 'none',
+            'discount' => 'none',
+            'promotion' => 'judgment',
+            'retrain' => 0,
+            'ai_check' => false,
         ];
     }
 
@@ -75,6 +80,11 @@ final class Cards
             'planning' => ['required', 'in:hr,it,joint'],
             'board_report' => ['required', 'boolean'],
             'ruth' => ['sometimes', 'in:go,stay,capture'],
+            'sofia' => ['sometimes', 'in:none,agree,no,redesign'],
+            'discount' => ['sometimes', 'in:none,yes,no'],
+            'promotion' => ['sometimes', 'in:output,judgment,engagement'],
+            'retrain' => ['sometimes', 'numeric', 'between:0,10'],
+            'ai_check' => ['sometimes', 'boolean'],
         ];
         foreach (self::WORKFLOWS as $key) {
             $rules['workflows.'.$key] = ['required', 'in:'.implode(',', self::MODES)];
@@ -117,6 +127,11 @@ final class Cards
             'board_report' => (bool) $c['board_report'],
             'checking' => (bool) $c['checking'],
             'ruth' => (string) $c['ruth'],
+            'sofia' => (string) $c['sofia'],
+            'discount' => (string) $c['discount'],
+            'promotion' => (string) $c['promotion'],
+            'retrain' => (float) $c['retrain'] / 100,
+            'ai_check' => (bool) $c['ai_check'],
         ];
     }
 }

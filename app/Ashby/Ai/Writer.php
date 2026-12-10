@@ -88,7 +88,16 @@ final class Writer
         $d = $lv('delivery_levels');
         $o = $lv('operations_levels');
         $stalled = round((float) ($row['stalled'] ?? 0));
-        $notes = array_map(fn ($n): string => (string) preg_replace('/^Outage cost (\d+) units of work$/', "The outage cost about $1 people's worth of work", (string) $n), (array) ($row['notes'] ?? []));
+        $notes = array_map(fn ($n): string => strtr((string) preg_replace(
+            ['/^Outage cost (\d+) units of work$/', '/^Retrained (\d+) operations people$/'],
+            ["The outage cost about $1 people's worth of work", '$1 operations people moved into client work'],
+            (string) $n,
+        ), [
+            'Sofia agree' => 'Sofia Lindqvist moved to four days and stayed',
+            'Sofia no' => 'Sofia Lindqvist left for another firm',
+            'Sofia redesign' => 'Sofia Lindqvist moved from reviewing to advisory work and stayed',
+            'Partner followed Ruth' => 'A second senior partner followed Ruth Adeyemi out of the firm',
+        ]), (array) ($row['notes'] ?? []));
 
         return "In {$y}: profit ".self::money((float) $row['profit']).', fees '.self::money((float) $row['revenue'])
             .', '.number_format((float) $row['headcount']).' people, trust '.round((float) $row['trust']).' out of 100, strain '.round((float) $row['strain']).' out of 100, '

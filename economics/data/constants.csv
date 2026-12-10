@@ -68,7 +68,7 @@ ruth_fee_loss_go,0.25,share of Ruth's clients' fees lost from the year she leave
 ruth_fee_loss_capture,0.10,share lost after a capture year,Assumption
 ruth_fee_loss_stay,0.05,share lost after she stays two years and hands over,Assumption
 ruth_capture_share,0.70,share of Ruth's knowledge a one-year capture project keeps,Assumption
-ruth_stay_capture,0.50,share of Ruth's knowledge kept after two years of teaching,Assumption
+ruth_stay_capture,0.85,share of Ruth's knowledge kept after two years teaching the hard cases (item 99),Assumption
 ruth_stay_cost,900000,dollars a year to keep Ruth on judgment and teaching (2032 and 2033),Assumption
 ruth_capture_cost,600000,dollars for the one-year capture project (2032),Assumption
 ruth_stay_mentor,0.02,mentoring share Ruth adds while she stays,Assumption
@@ -82,3 +82,19 @@ mentor_build,0.2,share of the gap to the teaching level closed each year (RW-D48
 mentor_productivity,0.15,extra output of levels 0-1 at full teaching (RW-D48),Assumption
 mentor_review_cut,0.3,cut in checking time at full teaching (RW-D48),Assumption
 mentor_retention,0.03,fall in yearly leaving at levels 0-1 at full teaching (RW-D48),Assumption
+ruth_go_trust,2,trust points lost when a second partner follows Ruth out the year after she goes (item 99),Assumption
+sofia_year,2028,year Sofia Lindqvist asks for four days (RW-D43),year
+sofia_days_cut,0.2,managers' worth of capacity lost when Sofia moves to four days (RW-D43),Assumption
+sofia_redesign_cost,100000,dollars a year to move Sofia from reviewing to advisory work (RW-D43),Assumption
+discount_now,1000000,dollars off 2030 fees for a fair discount to Helen Park's client (RW-D43),Assumption
+discount_lost,2000000,dollars of 2031 fees lost from clients who leave when no discount is given (RW-D43),Assumption
+promo_output_ready,1.3,readiness for manager and partner when promotion goes by output rating (item 95),Assumption
+promo_output_errors,0.10,extra AI errors reaching clients when promotion goes by output rating (item 95),Assumption
+promo_output_attrition,0.02,extra yearly leaving among managers when promotion goes by output rating (item 95),Assumption
+promo_engagement_ready,0.8,readiness for manager and partner when people run an engagement first (item 95),Assumption
+promo_engagement_errors,0.05,fewer AI errors reaching clients when people run an engagement first (item 95),Assumption
+promo_engagement_time,0.01,share of manager and partner time spent supervising people who run an engagement first (item 95),Assumption
+retrain_cost,15000,dollars to retrain one operations person for client work (item 103),Assumption
+ai_check_cut,0.15,cut in checking time when AI checks AI's drafts on quick-to-check work (a quarter of about 60% of it) (item 111),Assumption
+ai_check_cost,1500000,dollars a year for AI that checks AI's drafts (item 111),Assumption
+ai_check_errors,0.25,extra AI errors reaching clients when AI checks AI and people check only samples (item 111),Assumption

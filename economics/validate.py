@@ -174,3 +174,33 @@ check("The 2030 outage is set by the year before: moving every kind of work to A
       abs(lostm(simulate(mo, "rapid")) - lostm(R[("middle", "rapid")])) < 0.05 * lostm(R[("middle", "rapid")]),
       f"{yr(simulate(mo, 'rapid'), 2030)['notes']} against {yr(R[('middle', 'rapid')], 2030)['notes']}")
 
+
+
+# RW-D49: each new choice moves a reference team's result (a mechanism nothing walks is decoration).
+def with_(base, changes):
+    t = copy.deepcopy(T[base])
+    for y, v in changes.items():
+        t.setdefault(y, {}).update(v)
+    return t
+mr = R[("middle", "rapid")]
+so = {k: simulate(with_("middle", {"2028": {"sofia": k}}), "rapid") for k in ("agree", "no")}
+check("Sofia's request moves the firm: agreeing to four days ends 2028 with more trust than saying no (middle team, rapid) (RW-D43)",
+      yr(so["agree"], 2028)["trust"] > yr(so["no"], 2028)["trust"], f"agree {yr(so['agree'], 2028)['trust']:.1f}, no {yr(so['no'], 2028)['trust']:.1f}")
+hd = {k: simulate(with_("middle", {"2030": {"discount": k}}), "rapid") for k in ("yes", "no")}
+check("Helen's client: a fair discount costs fees in 2030, and none costs more in 2031 (middle team, rapid) (RW-D43)",
+      yr(hd["yes"], 2030)["revenue"] < yr(hd["no"], 2030)["revenue"] and yr(hd["no"], 2031)["revenue"] < yr(hd["yes"], 2031)["revenue"])
+po = {k: simulate(with_("middle", {"2031": {"promotion": k}}), "rapid") for k in ("output", "judgment", "engagement")}
+check("Promoting on output lets more errors reach clients than running an engagement first (middle team, rapid, 2033) (item 95)",
+      yr(po["output"], 2033)["incidents"] > yr(po["judgment"], 2033)["incidents"] > yr(po["engagement"], 2033)["incidents"],
+      ", ".join(f"{k} {yr(v, 2033)['incidents']:.2f}" for k, v in po.items()))
+rt = simulate(with_("middle", {"2033": {"retrain": 0.10}}), "rapid")
+check("Retraining operations people adds them to client work: more people at entry level in client work by 2035 (middle team, rapid) (item 103)",
+      yr(rt, 2035)["delivery_levels"][0] > yr(mr, 2035)["delivery_levels"][0] + 30,
+      f"{yr(rt, 2035)['delivery_levels'][0]:.0f} against {yr(mr, 2035)['delivery_levels'][0]:.0f}")
+ac = {f: simulate(with_("middle", {"2034": {"ai_check": True}}), f) for f in ("rapid", "complement")}
+check("AI checking AI's drafts eases strain when AI moves fast, and with samples only lets more errors through when AI helps people (middle team, 2034-2035) (item 111)",
+      yr(ac["rapid"], 2035)["strain"] < yr(mr, 2035)["strain"] and yr(ac["complement"], 2034)["incidents"] > yr(R[("middle", "complement")], 2034)["incidents"],
+      f"rapid strain {yr(ac['rapid'], 2035)['strain']:.0f} against {yr(mr, 2035)['strain']:.0f}; complement errors {yr(ac['complement'], 2034)['incidents']:.1f} against {yr(R[('middle', 'complement')], 2034)['incidents']:.1f}")
+kn = {k: yr(simulate(with_("middle", {"2032": {"ruth": k}}), "rapid"), 2035)["knowledge"] for k in ("go", "capture", "stay")}
+check("Keeping Ruth two years keeps the most of what she knows (middle team, rapid, 2035) (item 99)",
+      kn["stay"] > kn["capture"] > kn["go"], ", ".join(f"{k} {v:.1f}" for k, v in kn.items()))
