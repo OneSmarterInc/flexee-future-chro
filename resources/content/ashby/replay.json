@@ -46,6 +46,12 @@
         "gains": "Shared what AI saves with people: {value}",
         "board": "Sent the board a people and skills report: {value}",
         "planning": "AI work planned by {who}",
+        "sofia": "Sofia Lindqvist's request: {value}",
+        "sofia_names": {"agree": "agreed to four days", "no": "said no", "redesign": "kept her full time with less reviewing"},
+        "discount": "A discount for Helen Park's client: {value}",
+        "promotion": "Who's ready to be a manager: {value}",
+        "retrain": "Operations people retrained for client work each year: {n}%",
+        "ai_check": "AI checks AI's drafts where checking is quick: {value}",
         "ruth": "Ruth Adeyemi's terms: {value}",
         "ruth_names": {
             "go": "let her go in June",

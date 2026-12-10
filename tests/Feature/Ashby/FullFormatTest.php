@@ -10,6 +10,7 @@ use App\Ashby\Game\PlayState;
 use App\Ashby\Game\ReferenceTeams;
 use App\Models\Section;
 use App\Models\Team;
+use App\Models\TeamYear;
 use App\Models\User;
 use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -52,6 +53,31 @@ class FullFormatTest extends TestCase
             $this->get('/play')->assertRedirect('/play/replay');
             $this->get('/play/replay')->assertViewIs('ashby.replay')->assertSee('Your decisions, year by year')->assertSee('AI works alone on')->assertSee('Graduate offers in client work:')->assertPage(fn (AssertableJson $p) => $p->where('replay.judgment', fn ($j) => abs((float) $j - (float) $fixture['judgment']) < 1e-6));
         }
+    }
+
+    public function test_the_new_choices_reach_the_engine_the_results_and_the_record(): void
+    {
+        // RW-D49: Sofia's request, the promotion card and the record at the end.
+        ['team' => $team, 'seats' => $seats] = $this->makeClass('rapid', 2034, 'full');
+        $this->actingAs($seats['chro']);
+        $cards = ReferenceTeams::cards('middle', PlayState::FULL_YEARS);
+        $this->post('/play/2027/confirm', $cards[2027])->assertRedirect();
+        $this->post('/play/2028/moment', ['sofia' => 'agree', 'text' => 'Sofia, four days it is.'])->assertSessionHasNoErrors();
+        $this->post('/play/2028/moment', ['text' => 'No choice made.'])->assertSessionHasErrors('sofia');
+        $saved = TeamYear::query()->where('team_id', $team->id)->where('year', 2028)->firstOrFail();
+        $this->assertSame('agree', $saved->cards['sofia']);
+        $this->post('/play/2028/confirm', array_merge($cards[2028], ['sofia' => 'agree']))->assertRedirect();
+        $this->get('/play/2028')->assertSee('Sofia Lindqvist moved to four days and stayed.');
+        $played = app(PlayState::class)->decisions(Team::query()->findOrFail($team->id));
+        $this->assertSame('agree', $played['2028']['sofia']);
+        foreach ([2029, 2030] as $year) {
+            $this->post("/play/{$year}/confirm", array_merge($cards[$year], $year === 2030 ? ['discount' => 'yes'] : []))->assertRedirect();
+        }
+        $this->get('/play/2031?step=3')->assertSee("How you decide who's ready to be a manager")->assertDontSee('Retrain operations people');
+        $this->post('/play/2031/confirm', array_merge($cards[2031], ['promotion' => 'engagement']))->assertRedirect();
+        $played = app(PlayState::class)->decisions(Team::query()->findOrFail($team->id));
+        $this->assertSame('engagement', $played['2031']['promotion']);
+        $this->assertSame('yes', $played['2030']['discount']);
     }
 
     public function test_the_faculty_replay_lists_each_teams_decisions_and_the_page_has_a_quiet_refresh(): void

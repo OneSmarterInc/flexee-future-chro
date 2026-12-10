@@ -57,6 +57,21 @@ final class Decisions
             $planning = (array) $cardWords['chro']['planning_names'];
             $lines[] = $t('planning', ['who' => (string) ($planning[(string) ($cards['planning'] ?? 'hr')] ?? '')]);
         }
+        if ($year >= 2028 && (string) ($cards['sofia'] ?? 'none') !== 'none') {
+            $lines[] = $t('sofia', ['value' => (string) (((array) $words['sofia_names'])[(string) $cards['sofia']] ?? '')]);
+        }
+        if ($year >= 2030 && (string) ($cards['discount'] ?? 'none') !== 'none') {
+            $lines[] = $t('discount', ['value' => $yes($cards['discount'] === 'yes')]);
+        }
+        if ($year >= 2031) {
+            $lines[] = $t('promotion', ['value' => mb_strtolower($pick((array) $cardWords['talent']['promotion'], $cards['promotion'] ?? 'judgment'))]);
+        }
+        if ($year >= 2033) {
+            $lines[] = $t('retrain', ['n' => (int) round((float) ($cards['retrain'] ?? 0))]);
+        }
+        if ($year >= 2034) {
+            $lines[] = $t('ai_check', ['value' => $yes($cards['ai_check'] ?? false)]);
+        }
         if ($year >= 2032) {
             $lines[] = $t('ruth', ['value' => (string) (((array) $words['ruth_names'])[(string) ($cards['ruth'] ?? 'go')] ?? '')]);
         }

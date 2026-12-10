@@ -1208,15 +1208,30 @@
             "title": "Sofia Lindqvist asks to step back",
             "who": "Sofia Lindqvist, tax manager",
             "says": "I'm the best reviewer you have, and I'm reviewing more than I'm thinking. I'd like to step back to four days, or I'll look elsewhere.",
+            "choice_label": "What do you offer Sofia?",
+            "choice_hint": "Keeping her full time with less reviewing costs about $0.1 million a year.",
+            "choices": [
+                ["agree", "Agree to four days"],
+                ["no", "Say no"],
+                ["redesign", "Keep her full time, with less reviewing and more advisory work"]
+            ],
             "text_label": "What do you tell Sofia?",
-            "text_placeholder": "Sofia, ..."
+            "text_placeholder": "Sofia, ...",
+            "sets": "sofia"
         },
         "2030": {
             "title": "Helen Park's call",
             "who": "Helen Park, audit partner",
             "says": "My opinion will be three weeks late. Tell me what I say to my client.",
+            "choice_label": "Do you offer Helen's client a discount?",
+            "choice_hint": "A fair discount costs about $1 million of this year's fees. With none, you keep this year's fees but may lose clients next year.",
+            "choices": [
+                ["yes", "Offer a fair discount now"],
+                ["no", "No discount"]
+            ],
             "text_label": "What does Helen tell her client?",
-            "text_placeholder": "Helen, tell them..."
+            "text_placeholder": "Helen, tell them...",
+            "sets": "discount"
         },
         "2032": {
             "title": "Ruth Adeyemi's terms",

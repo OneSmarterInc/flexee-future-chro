@@ -64,6 +64,8 @@
         ],
         "checking_label": "Spend on checking capacity",
         "checking_hint": "Reviewer training and checking tools: $2.5 million a year, cutting checking time by up to 30% over two years.",
+        "ai_check_label": "Use AI to check AI's drafts where checking is quick",
+        "ai_check_hint": "About $1.5 million a year. It cuts checking time. Where people check only samples, more errors reach clients.",
         "guided_note": "This year you set two kinds of work: audit testing, which is quick to check, and advisory research, which can't be checked without doing it again. The other six stay with people. All eight open in 2028.",
         "guided_plan": "The plan covers all eight kinds of work. This year you set two of them; the other six stay with people."
     },
@@ -101,6 +103,12 @@
         ],
         "lay_delivery_label": "Let analysts go this year",
         "lay_hint": "Severance is four months' pay.",
+        "promotion_label": "How you decide who's ready to be a manager",
+        "promotion_hint": "An output rating promotes the most people quickly. Managers' judgment is how the firm has always done it. Running an engagement first promotes fewer people and takes some senior time.",
+        "promotion": [["output", "By output rating"], ["judgment", "By managers' judgment"], ["engagement", "After they run an engagement"]],
+        "retrain_label": "Retrain operations people for client work, each year",
+        "retrain_hint": "About $15,000 each. They join client work at entry level.",
+        "retrain": [[0, "None"], [5, "5%"], [10, "10%"]],
         "lay_ops_label": "Let operations associates go this year",
         "lay": [
             [0, "None"],

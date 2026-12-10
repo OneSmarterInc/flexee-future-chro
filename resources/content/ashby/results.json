@@ -11,6 +11,9 @@
     "outage": "{year}: the outage cost about {amount} people's worth of work.",
     "vendor": "{year}: the vendor's new terms cost {amount} points of firm knowledge.",
     "ruth": "{year}: Ruth Adeyemi retired, and you kept {amount}% of what she knew.",
+    "sofia": {"agree": "{year}: Sofia Lindqvist moved to four days and stayed.", "no": "{year}: Sofia Lindqvist left for another firm.", "redesign": "{year}: Sofia Lindqvist moved from reviewing to advisory work and stayed."},
+    "partner": "{year}: a second senior partner followed Ruth Adeyemi out of the firm.",
+    "retrain": "{year}: {amount} operations people moved into client work.",
     "figures": {
         "profit": "profit",
         "revenue": "fees",
