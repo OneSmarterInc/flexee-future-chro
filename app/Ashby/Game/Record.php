@@ -24,7 +24,7 @@ final class Record
     {
         $rows = TeamYear::query()->where('team_id', $team->id)->where('year', '<', $year)->whereNotNull('confirmed_at')->orderBy('year')->get();
 
-        return self::from($rows->map(fn (TeamYear $r): array => (array) ($r->cards ?? []))->values()->all());
+        return self::from(array_values($rows->map(fn (TeamYear $r): array => (array) ($r->cards ?? []))->all()));
     }
 
     /**

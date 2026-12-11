@@ -150,7 +150,7 @@ class FullFormatTest extends TestCase
         $this->post('/play/2027/confirm', ReferenceTeams::cards('builder', PlayState::FULL_YEARS)[2027])->assertRedirect();
         $this->get('/play/2028?step=3')->assertSee('aria-label="Billing"', false)->assertDontSee('data-test="primer"', false)
             ->assertDontSee('hold for two years');
-        $this->get('/play/2027?step=4')->assertSee('Client work, start of 2027')->assertDontSee('two years.');
+        $this->get('/play/2027?step=4')->assertSee('Start of 2027')->assertSee('Heads of function')->assertDontSee('over the two years');
 
         $this->actingAs($admin)->post("/faculty/{$section->id}/guided", ['guided' => 0])->assertSessionHasErrors('board');
     }

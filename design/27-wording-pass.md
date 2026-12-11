@@ -132,3 +132,13 @@ Rewritten as what happened. Speech by a person (Maya, Ruth, the voices) and erro
 ## What happens after your approval
 
 One pull request for B, C and D's words, and W2. A second for A, E and W1, which touch the screens as well as the words. Both run the content-words test, and the manual log is updated for every section that changes.
+
+## As built (10 Dec)
+
+Part 1 is PR 60 (B, C and D's words, W2). Part 2 is PR 61: A, E, W1 and the screen items 36, 37, 39, 52, 55, 56 and 86.
+
+- W1 took option 1: the Results table has a block per family with its own titles, and Daniel's figures use them.
+- Item 96: `Story::pick` chooses one of ten stories from profit against the year before the decision, errors that reached clients, strain up by more than 2, and trust down by more than 2.
+- RW-D41: `Record` reads the team's confirmed years (told, shared, taught, graduates kept, which work stayed with people). A text in `years.json` can be `{"by", "yes", "no"}`; the page and the colleagues' AI answers both read the resolved version. Built for Tomas 2028 (told, shared), Tomas 2033 (scheduling kept, then told), Helen's 2030 fact (kept teaching) and the 2028 opening (taught). `RecordTest` holds two contrasting teams to each.
+- Found on the way: the kept-work check named two kinds of work wrongly (`client_reports`, `staff_scheduling`), so every team read Kenji's 2033 version for a firm that kept scheduling with people. Fixed. The 2028 and 2029 document versions now follow client work, not all eight kinds.
+- Item 56: sharing gains has no money cost in the model, so its line names trust and strain only, not a cost.
