@@ -88,7 +88,7 @@ final class BoardView
      * the AI-written document and whether one of them found the flaw, and whether it answered the colleague's request.
      *
      * @param  array<string, mixed>  $years
-     * @return array{facts: list<array{person: string, says: string}>, facts_total: int, checks: list<string>, checks_total: int, flaw: string, answered: bool, who: string}|null
+     * @return array{choice: string|null, facts: list<array{person: string, says: string}>, facts_total: int, checks: list<string>, checks_total: int, flaw: string, answered: bool, who: string}|null
      */
     private function found(Team $team, ?TeamYear $row, int $year, array $years): ?array
     {
@@ -124,8 +124,21 @@ final class BoardView
             $flaw = ! empty($plan['sound']) ? 'sound' : ($found ? 'found' : 'missed');
         }
         $moment = (array) ($resolved['moments'][(string) $year] ?? []);
+        // Walk 11 Dec item 13: a team that set the number or the choice but wrote nothing has still answered.
+        $cards = (array) ($row->cards ?? []);
+        $choice = null;
+        if (isset($moment['sets']) && isset($cards[(string) $moment['sets']])) {
+            foreach ((array) ($moment['choices'] ?? []) as [$value, $label]) {
+                if ($value === $cards[(string) $moment['sets']]) {
+                    $choice = (string) $label;
+                }
+            }
+        } elseif ($year === $team->section->years()[0] && isset($cards['offers']) && trim((string) $row->moment) === '' && $row->confirmed_at !== null) {
+            $choice = (string) round((float) $cards['offers']);
+        }
 
         return [
+            'choice' => trim((string) $row->moment) === '' ? $choice : null,
             'facts' => $facts, 'facts_total' => $total, 'checks' => $checks, 'checks_total' => count((array) ($plan['checks'] ?? [])),
             'flaw' => $flaw, 'answered' => trim((string) $row->moment) !== '', 'who' => (string) preg_replace('/,.*$/', '', (string) ($moment['who'] ?? '')),
         ];

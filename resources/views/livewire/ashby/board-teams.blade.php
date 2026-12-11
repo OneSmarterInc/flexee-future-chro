@@ -99,7 +99,7 @@
                         <td>{{ $t($FD['of'], ['n' => count($fd['facts']), 'total' => $fd['facts_total']]) }}</td>
                         <td>{{ $t($FD['of'], ['n' => count($fd['checks']), 'total' => $fd['checks_total']]) }}</td>
                         <td>{{ $FD['flaw'][$fd['flaw']] }}</td>
-                        <td>{{ $t($fd['answered'] ? $FD['answered'] : $FD['not_answered'], ['who' => $fd['who']]) }}</td>
+                        <td>@if ($fd['answered']){{ $t($FD['answered'], ['who' => $fd['who']]) }}@elseif ($fd['choice'] !== null){{ $t($FD['no_message'], ['choice' => is_numeric($fd['choice']) ? $t($FD['offers'], ['n' => $fd['choice']]) : $fd['choice']]) }}@else{{ $t($FD['not_answered'], ['who' => $fd['who']]) }}@endif</td>
                     </tr>
                     <tr x-show="open" x-cloak>
                         <td colspan="5" class="text-[13px]">

@@ -15,7 +15,7 @@
                 <form wire:submit="ask" class="flex flex-wrap items-start gap-2">
                     <textarea wire:model="question" rows="2" maxlength="500" class="min-w-0 flex-1" placeholder="{{ $W['placeholder'] }}" aria-label="{{ $W['label'] }}" data-test="ask-question"></textarea>
                     <button type="submit" wire:loading.attr="disabled" class="btn btn-main" data-test="ask-send">{{ $W['send'] }}</button>
-                    <span wire:loading class="soft text-sm">{{ $W['loading'] }}</span>
+                    <span wire:loading class="soft text-sm"><x-wait-dots :label="$W['loading']" /></span>
                 </form>
                 <div class="mt-3 flex flex-col gap-1" data-test="ask-starters">
                     @foreach ($starters as $i => $s)

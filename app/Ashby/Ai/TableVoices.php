@@ -77,6 +77,14 @@ final class TableVoices
         $notes = array_map('strval', array_values($fill));
         if ($mustSay !== []) {
             $system .= Writer::fill((string) $spec['must_say'], ['fact' => implode(' ', $mustSay)]);
+        } else {
+            // Walk 11 Dec item 27: a suggested question with an approved answer keeps that answer's point.
+            foreach ((array) ($talk['answers'] ?? []) as $asked => $approved) {
+                if (TableTalk::same((string) $asked, $question)) {
+                    $system .= Writer::fill((string) $spec['approved'], ['answer' => (string) $approved]);
+                    $notes[] = (string) $approved;
+                }
+            }
         }
 
         $messages = [];

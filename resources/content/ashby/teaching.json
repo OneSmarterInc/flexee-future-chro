@@ -20,6 +20,7 @@
         "middle": "Middle of your class",
         "reference": "Reference teams",
         "range": "{low} to {high}",
+        "next": "Next: {title}, after you close {year}. Until then, the one below is still yours to use.",
         "none": "No team has a confirmed year yet.",
         "not_yet": "This reading opens at the debrief, so the panel shows it once the replay is ready.",
         "print": "Print for teams",

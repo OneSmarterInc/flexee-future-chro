@@ -30,12 +30,10 @@
         <h2>{{ $T['parts']['questions'] }}</h2>
         <ol class="list-decimal pl-6">@foreach ($questions as $q)<li>{{ $q }}</li>@endforeach</ol>
         @if ($length !== '15')
-            <h2>{{ $T['parts']['pair'] }}</h2>
-            <p>{{ $S['pair'] }}</p>
+            <div class="teach-ex"><h3>{{ $T['parts']['pair'] }}</h3><p class="mb-0">{{ $S['pair'] }}</p></div>
         @endif
         @if ($length === '45')
-            <h2>{{ $T['parts']['team'] }}</h2>
-            <p>{{ $S['team'] }}</p>
+            <div class="teach-ex"><h3>{{ $T['parts']['team'] }}</h3><p class="mb-0">{{ $S['team'] }}</p></div>
         @endif
         @if ($withFigures)
             <h2>{{ $T['parts']['goal'] }}</h2>
@@ -43,7 +41,7 @@
             <p><b>{{ $T['parts']['summary'] }}:</b> {{ $S['summary'] }}</p>
             <p><b>{{ $T['parts']['look'] }}:</b> {{ $S['look'] }}</p>
             <h2>{{ $T['parts']['figures'] }}</h2>
-            <table class="play-table" data-test="teach-print-figures">
+            <table class="play-table teach-figures" data-test="teach-print-figures">
                 <thead><tr><th></th>@foreach ($teach['keys'] as $k)<th class="n">{{ $T['figures'][$k] }}</th>@endforeach</tr></thead>
                 <tbody>
                     @foreach ($FG['teams'] as $row)
