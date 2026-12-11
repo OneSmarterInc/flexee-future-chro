@@ -25,7 +25,7 @@ class AppServiceProvider extends ServiceProvider
         $this->app->singleton(AshbyEngine::class, fn ($app): AshbyEngine => new AshbyEngine($app->make(ModelData::class)));
         // The real AI service when a key is set; otherwise the stand-in, which AI features use only off production.
         $this->app->singleton(LlmClient::class, fn (): LlmClient => (string) config('ashby.ai.anthropic_key') !== ''
-            ? new AnthropicClient((string) config('ashby.ai.anthropic_key'), (string) config('ashby.ai.model'))
+            ? new AnthropicClient((string) config('ashby.ai.anthropic_key'), (string) config('ashby.ai.model'), (int) config('ashby.ai.timeout', 25))
             : new StubClient);
     }
 

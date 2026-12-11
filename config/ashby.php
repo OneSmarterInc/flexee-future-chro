@@ -11,6 +11,8 @@ return [
         // On when the key is set. ASHBY_AI_ENABLED=false turns every AI feature off for the whole server.
         'enabled' => filter_var(env('ASHBY_AI_ENABLED', env('ANTHROPIC_API_KEY', '') !== ''), FILTER_VALIDATE_BOOL),
         'model' => env('ASHBY_AI_MODEL', 'claude-sonnet-5-5'),
+        // Seconds one AI call may take, a retry included, so a slow answer fails before the web request does.
+        'timeout' => (int) env('ASHBY_AI_TIMEOUT', 25),
         'usd_per_million_input' => (float) env('ASHBY_AI_USD_PER_MILLION_INPUT', 3.0),
         'usd_per_million_output' => (float) env('ASHBY_AI_USD_PER_MILLION_OUTPUT', 15.0),
     ],
