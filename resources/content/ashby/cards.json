@@ -85,6 +85,7 @@
         "title": "Head of Learning: how people learn alongside AI",
         "tutor_label": "Where AI drafts and analysts check: what share of analysts should write their own first draft, with AI coaching them?",
         "tutor_hint": "About $8,000 per analyst a year. It keeps them learning the work. Work where people draft and AI helps is coached already.",
+        "tutor_idle": "No client work is AI-drafted, so this has no effect this year.",
         "mentoring_label": "Managers' and partners' time spent teaching others",
         "mentoring": [
             [0, "None"],
@@ -160,6 +161,8 @@
     "confirm_only_chro": "Only the Chief HR Officer can confirm the cards. Your role is {seat}.",
     "saved": "Saved.",
     "forecast": {
+        "hint_later": "Update your odds if this year changed your mind. They must add up to 100.",
+        "more": "More",
         "title": "Your odds on the three futures",
         "hint": "Your class is playing in one of these three futures. Each year's signals and your own results hint at which one. Base your odds only on what you see and hear at Ashby Calder. Your three numbers must add up to 100. Anyone on your team can change them, and they stay private until the replay.",
         "total": "Total: {total}",

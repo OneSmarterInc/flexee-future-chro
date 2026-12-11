@@ -15,6 +15,9 @@ final class Record
     /** The four kinds of client work. */
     public const CLIENT = ['audit_testing', 'tax_returns', 'advisory_research', 'client_reporting'];
 
+    /** Walk 11 Dec item 17: a checking load at or above this share of senior checking time counts as checking a lot. */
+    public const CHECKS_A_LOT = 0.25;
+
     /**
      * The facts for a team before the given year, read from every year it has confirmed.
      *
@@ -23,8 +26,14 @@ final class Record
     public static function facts(Team $team, int $year): array
     {
         $rows = TeamYear::query()->where('team_id', $team->id)->where('year', '<', $year)->whereNotNull('confirmed_at')->orderBy('year')->get();
+        // Walk 11 Dec item 17: how much checking the team carried at the end of last year, from the engine's record.
+        $wall = null;
+        if ($rows->isNotEmpty() && $team->section->future !== null) {
+            $ran = app(PlayState::class)->rows($team, $year - 1);
+            $wall = $ran === [] ? null : (float) $ran[count($ran) - 1]['wall_ratio'];
+        }
 
-        return self::from(array_values($rows->map(fn (TeamYear $r): array => (array) ($r->cards ?? []))->all()));
+        return self::from(array_values($rows->map(fn (TeamYear $r): array => (array) ($r->cards ?? []))->all()), $wall);
     }
 
     /**
@@ -33,7 +42,7 @@ final class Record
      * @param  list<array<string, mixed>>  $years
      * @return array<string, bool>
      */
-    public static function from(array $years): array
+    public static function from(array $years, ?float $wall = null): array
     {
         $last = $years === [] ? [] : $years[count($years) - 1];
         $facts = [
@@ -43,6 +52,12 @@ final class Record
             'graduates' => $years !== [] && (float) ($years[0]['offers'] ?? Cards::USUAL_OFFERS) >= 200,
         ];
         $facts['kept_teaching'] = $facts['taught'] && $facts['graduates'];
+        // Walk 11 Dec item 17: whether the team has made savings, carries a lot of checking, and has AI drafting client work.
+        $facts['saved'] = collect($years)->contains(fn (array $c): bool => (float) ($c['lay_delivery'] ?? 0) > 0 || (float) ($c['lay_ops'] ?? 0) > 0
+            || (isset($c['delivery_intake']) && (float) $c['delivery_intake'] < 90) || (float) ($c['ops_intake'] ?? 100) < 90)
+            || ($years !== [] && (float) ($years[0]['offers'] ?? Cards::USUAL_OFFERS) < 0.9 * Cards::USUAL_OFFERS);
+        $facts['checks'] = $wall !== null && $wall >= self::CHECKS_A_LOT;
+        $facts['drafts:client'] = collect(self::CLIENT)->contains(fn (string $w): bool => in_array((string) (((array) ($last['workflows'] ?? []))[$w] ?? 'people'), ['draft_check', 'alone'], true));
         $facts['kept:any'] = self::kept($years, null);
         $facts['kept:client'] = self::kept($years, self::CLIENT);
         foreach (Cards::WORKFLOWS as $w) {

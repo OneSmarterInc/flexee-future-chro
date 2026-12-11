@@ -1,9 +1,12 @@
 @php
     $id = $sectionId;
     $pages = $id === null ? [] : [
+        // RW-D62: numbered in the order an instructor takes them.
         ['start', '/faculty/'.$id],
         ['setup', '/faculty/'.$id.'/setup'],
+        ['roster', '/faculty/'.$id.'/roster'],
         ['run', '/faculty/'.$id.'/'.$runYear],
+        ['teach', '/faculty/'.$id.'/teach'],
         ['after', '/faculty/'.$id.'/after'],
         ['replay', '/faculty/'.$id.'/replay'],
     ];
@@ -34,7 +37,6 @@
             @endforeach
             @if ($id !== null)
                 <hr class="my-2">
-                <a href="/faculty/{{ $id }}/roster" @class([$item, $on => $here === 'roster']) @if ($here === 'roster') aria-current="page" @endif>{{ $N['roster'] }}</a>
                 <p class="soft mt-2 px-3 text-[13px] font-semibold">{{ $N['files'] }}</p>
                 <a href="/faculty/{{ $id }}/export/results.csv" class="{{ $item }}">{{ $N['results'] }}</a>
                 <a href="/faculty/{{ $id }}/export/gradebook.csv" class="{{ $item }}">{{ $N['gradebook'] }}</a>

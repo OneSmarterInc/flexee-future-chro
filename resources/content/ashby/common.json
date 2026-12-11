@@ -1,5 +1,8 @@
 {
     "waiting": "Waiting for a reply",
+    "offers_line": "{n} offers, {p}% of a usual year",
+    "offers_where": "Your number becomes the graduate offers on the Head of Talent card.",
+    "moment_length": "Two or three sentences.",
     "product": "The Future CHRO",
     "company": "Ashby Calder",
     "sign_out": "Sign out",
@@ -62,7 +65,12 @@
     "year_of": "Year {n} of {total}. Read the year, hold the meeting, answer your colleague, decide, then see the results.",
     "table": {
         "title": "The annual HR strategy meeting",
-        "lead": "{count} colleagues want time with you this year, and you have {minutes} minutes. Spend them two ways: ask questions (1 minute each; each person answers up to eight and remembers what you tell them) and check the AI-written document (a few minutes a check, up to {checking} of your {minutes} minutes). Each check comes out of your meeting time, so every check is a question you don't ask.",
+        "lead_lines": [
+            "{count} colleagues want time with you this year. You have {minutes} minutes.",
+            "Ask questions: one minute each. Each person answers up to eight and remembers what you tell them.",
+            "Check the AI-written document: a few minutes a check, up to {checking} of your minutes. Every check is a question you don't ask."
+        ],
+        "time_bar": "Meeting time: {used} of {minutes} minutes · checks: {checked} of up to {checking}",
         "three": "Three",
         "five": "Five",
         "ask_placeholder": "Ask {name} anything",

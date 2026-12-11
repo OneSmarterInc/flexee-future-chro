@@ -3,10 +3,13 @@
 namespace App\Ashby\Ai;
 
 use App\Ashby\Content\ContentPack;
+use App\Ashby\Engine\ModelData;
 use App\Ashby\Faculty\BoardView;
 use App\Ashby\Game\Decisions;
+use App\Ashby\Game\Ending;
 use App\Ashby\Game\Forecast;
 use App\Ashby\Game\PlayState;
+use App\Ashby\Game\ProfitWhy;
 use App\Models\Section;
 use App\Models\SectionYear;
 use App\Models\Team;
@@ -83,6 +86,7 @@ final class Replies
             'year' => $row->year,
             'decisions' => $this->decisions($row),
             'figures' => implode("\n", array_map(fn (array $r): string => Writer::figures($r), $rows)),
+            'seen' => $this->seen($team, $row->year, $rows),
         ]);
         try {
             $result = $this->writer->write($system, [['role' => 'user', 'content' => $paragraph]], (int) $spec['max_tokens'], [], [$paragraph], (int) $spec['words_min'], (int) $spec['words_max']);
@@ -115,6 +119,7 @@ final class Replies
             'year' => $row->year,
             'decisions' => $this->decisions($row),
             'figures' => implode("\n", array_map(fn (array $r): string => Writer::figures($r), $rows)),
+            'seen' => $this->seen($team, $row->year, $rows),
         ]);
         $result = $this->writer->write(
             $system, [['role' => 'user', 'content' => $paragraph]], (int) $spec['max_tokens'], [], [$paragraph],
@@ -201,6 +206,34 @@ final class Replies
      * the moment's choice and the odds (item 61). "Every piece of client work" is the checking card, kept apart from
      * how each kind of work is done.
      */
+    /**
+     * Walk 11 Dec item 26: what the team saw on its results, so Daniel never says it isn't there.
+     *
+     * @param  list<array<string, mixed>>  $rows
+     */
+    private function seen(Team $team, int $year, array $rows): string
+    {
+        $lines = [];
+        $last = $rows === [] ? null : $rows[count($rows) - 1];
+        $future = (string) $team->section->future;
+        if ($last !== null && $future !== '') {
+            $e = Ending::evidence(app(ModelData::class), $future, (int) $last['year']);
+            $lines[] = "In {$last['year']} AI could do {$e['entry']}% of entry-level work and {$e['mid']}% of mid-level work, and fees for the same work were {$e['fees']}% of 2027's.";
+        }
+        $years = (array) $this->content->file('years');
+        // The same signals the team was shown, never the ones for the other futures.
+        foreach (Ending::signals(array_values((array) ($years['signals'][(string) $year] ?? [])), array_values((array) ($years['signal_futures'][(string) $year] ?? [])), $team->section->future, $year) as $signal) {
+            $lines[] = 'Signal this year: '.$signal;
+        }
+        if ($last !== null && count($rows) > 1) {
+            $m = ProfitWhy::money($last, $rows[count($rows) - 2]);
+            $lines[] = 'Where the money moved against the year before: fees '.Writer::money($m['fees']).', people '.Writer::money($m['people']).', AI tools '.Writer::money($m['ai'])
+                .', errors and rules on AI '.Writer::money($m['errors']).', other programmes '.Writer::money($m['other']).'.';
+        }
+
+        return implode("\n", $lines);
+    }
+
     private function decisions(TeamYear $row): string
     {
         $c = (array) ($row->cards ?? []);

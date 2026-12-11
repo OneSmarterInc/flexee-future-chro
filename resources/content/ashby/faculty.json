@@ -289,13 +289,13 @@
         "not_archived": "Archive the class first. Only archived classes can be deleted for good."
     },
     "nav": {
-        "start": "Get this class ready",
-        "setup": "Set up",
-        "run": "Run the year",
-        "after": "After the year",
-        "replay": "Replay",
-        "roster": "People and teams",
-        "files": "Files",
+        "start": "1. Get ready",
+        "setup": "2. Set up",
+        "run": "4. Run the year",
+        "after": "6. After the year",
+        "replay": "7. Replay and debrief",
+        "roster": "3. People and teams",
+        "files": "Downloads",
         "results": "Results (CSV)",
         "gradebook": "Gradebook (CSV)",
         "admin": "Classes",
@@ -305,7 +305,8 @@
         "classes": "Your classes",
         "help": "Instructor manual",
         "menu": "Menu",
-        "class": "Class"
+        "class": "Class",
+        "teach": "5. Teach this now"
     },
     "calendar": {
         "title": "Calendar",
@@ -574,7 +575,9 @@
             "all_confirmed": "Every team has confirmed {year}. Close it to move on.",
             "between": "{year} is closed. Open {next} when your teams are ready.",
             "finished": "Every year is closed. The replay is ready.",
-            "no_calendar": "Set when each year opens and closes, or open each year yourself on Run the year."
+            "no_calendar": "Set when each year opens and closes, or open each year yourself on Run the year.",
+            "between_mark": "{year} is closed. Mark the paragraphs, then open {next}.",
+            "segment": "{year}'s results are out. Your teaching plan is ready: {title}"
         },
         "go": "Go there"
     },
@@ -600,6 +603,10 @@
         "replay": {
             "title": "Replay",
             "lead": "Each team's result in all three futures, and your debrief note."
+        },
+        "teach": {
+            "title": "Teach this now",
+            "lead": "The teaching plan for where your class is, with your class's own figures. Earlier plans are below it."
         }
     },
     "notice": {
@@ -966,5 +973,36 @@
         "turn_off": "Turn it off",
         "locked": "The guided first year can't change once a team has confirmed 2027."
     },
-    "teams_count_one": "1 team"
+    "teams_count_one": "1 team",
+    "next_step": {
+        "title": "Next step",
+        "go": {
+            "setup": "Set up",
+            "roster": "People and teams",
+            "run": "Run the year",
+            "teach": "Teach this now",
+            "after": "After the year",
+            "replay": "Replay and debrief"
+        }
+    },
+    "run_teach_link": "A teaching plan is ready for this point: {title}.",
+    "contents": {
+        "label": "On this page",
+        "setup": [
+            ["future", "The future"],
+            ["guided", "Guided first year"],
+            ["calendar", "Calendar"],
+            ["ai-help", "AI help"],
+            ["readings", "Readings"]
+        ],
+        "run": [
+            ["open-close", "Open and close"],
+            ["teams", "Teams"]
+        ],
+        "replay": [
+            ["futures", "All three futures"],
+            ["decisions", "Decisions"],
+            ["debrief", "Debrief note"]
+        ]
+    }
 }

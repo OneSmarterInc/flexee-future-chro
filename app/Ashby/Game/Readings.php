@@ -15,7 +15,13 @@ use RuntimeException;
  */
 final class Readings
 {
-    public const LISTS = ['before', 'debrief', 'class'];
+    public const LISTS = ['before', 'year', 'debrief', 'class'];
+
+    /** The lists an instructor can add to; the year list is one reading a year from the content pack (RW-D63). */
+    public const ADDABLE = ['before', 'debrief', 'class'];
+
+    /** RW-D59: the Internet Archive's latest copy of a page. */
+    public const ARCHIVE = 'https://web.archive.org/web/';
 
     /** The points of the course, in order. */
     public const POINTS = ['start', '2029', '2031', 'debrief'];
@@ -25,7 +31,7 @@ final class Readings
     /**
      * Every reading for the class, in its order, each with `hidden` and `added`.
      *
-     * @return list<array{id: string, list: string, safe_from: string, title: string, source: string, when: string, why: string, url: string, hidden: bool, added: bool}>
+     * @return list<array{id: string, list: string, year: int|null, safe_from: string, title: string, source: string, when: string, why: string, url: string, summary: string, saved: string, hidden: bool, added: bool}>
      */
     public function forClass(Section $section): array
     {
@@ -54,11 +60,12 @@ final class Readings
     /**
      * What a team sees: the "before" list, and the debrief list once the replay is open. Hidden ones are left out.
      *
-     * @return array{before: list<array<string, mixed>>, debrief: list<array<string, mixed>>}
+     * @return array{before: list<array<string, mixed>>, year: list<array<string, mixed>>, debrief: list<array<string, mixed>>}
      */
-    public function forTeam(Section $section, bool $replayOpen): array
+    public function forTeam(Section $section, bool $replayOpen, int $throughYear = 0): array
     {
         $before = [];
+        $year = [];
         $debrief = [];
         foreach ($this->forClass($section) as $item) {
             if ($item['hidden']) {
@@ -66,12 +73,31 @@ final class Readings
             }
             if ($item['list'] === 'before') {
                 $before[] = $item;
+            } elseif ($item['list'] === 'year' && (int) $item['year'] <= $throughYear) {
+                // Up to the latest year the team has opened, so a slice class also gets the readings for the years it skips.
+                $year[] = $item;
             } elseif ($item['list'] === 'debrief' && $replayOpen) {
                 $debrief[] = $item;
             }
         }
 
-        return ['before' => $before, 'debrief' => $debrief];
+        return ['before' => $before, 'year' => $year, 'debrief' => $debrief];
+    }
+
+    /**
+     * RW-D63: the year's own reading, shown in its brief, unless the instructor hid it.
+     *
+     * @return array<string, mixed>|null
+     */
+    public function forYear(Section $section, int $year): ?array
+    {
+        foreach ($this->forClass($section) as $item) {
+            if ($item['list'] === 'year' && $item['year'] === $year && ! $item['hidden']) {
+                return $item;
+            }
+        }
+
+        return null;
     }
 
     /**
@@ -174,14 +200,18 @@ final class Readings
 
     /**
      * @param  array<mixed>  $item
-     * @return array{id: string, list: string, safe_from: string, title: string, source: string, when: string, why: string, url: string, hidden: bool, added: bool}
+     * @return array{id: string, list: string, year: int|null, safe_from: string, title: string, source: string, when: string, why: string, url: string, summary: string, saved: string, hidden: bool, added: bool}
      */
     private static function item(array $item, bool $added): array
     {
+        $url = (string) $item['url'];
+
         return [
-            'id' => (string) $item['id'], 'list' => (string) $item['list'], 'safe_from' => (string) ($item['safe_from'] ?? 'start'),
+            'id' => (string) $item['id'], 'list' => (string) $item['list'], 'year' => isset($item['year']) ? (int) $item['year'] : null, 'safe_from' => (string) ($item['safe_from'] ?? 'start'),
             'title' => (string) $item['title'], 'source' => (string) $item['source'], 'when' => (string) ($item['when'] ?? ''),
-            'why' => (string) $item['why'], 'url' => (string) $item['url'], 'hidden' => false, 'added' => $added,
+            'why' => (string) $item['why'], 'url' => $url, 'summary' => (string) ($item['summary'] ?? ''),
+            // RW-D59: the Internet Archive's copy, for when the publisher's page moves.
+            'saved' => self::ARCHIVE.$url, 'hidden' => false, 'added' => $added,
         ];
     }
 }

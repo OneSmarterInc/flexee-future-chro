@@ -33,9 +33,20 @@
                 <b>{{ $fmt($d) }} <span class="play-dial-arrow" aria-hidden="true">{{ $d['trend'] ? $arrow[$d['trend']] : '' }}</span></b>
                 <span>{{ $label }}</span>
                 @unless ($mini)
-                    <small class="soft block">{{ $D['lights'][$d['light']] }}. {{ $D[$d['key']]['marks'] }}</small>
+                    <small class="soft block text-center">{{ $D['lights'][$d['light']] }}</small>
                 @endunless
             </div>
         @endforeach
     </div>
+    @unless ($mini)
+        {{-- Walk 11 Dec item 16b: the colour rules sit behind one link instead of under every dial. --}}
+        <details class="mt-2 text-[14px]" data-test="dials-how">
+            <summary class="cursor-pointer font-semibold">{{ $D['how'] }}</summary>
+            <ul class="mt-1 grid gap-1 pl-5">
+                @foreach (\App\Ashby\Game\Dials::all($now, $before ?? null) as $d)
+                    <li class="list-disc"><b>{{ $D[$d['key']]['label'] }}:</b> {{ $D[$d['key']]['marks'] }}</li>
+                @endforeach
+            </ul>
+        </details>
+    @endunless
 </section>

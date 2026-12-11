@@ -66,7 +66,8 @@ class WalkElevenTest extends TestCase
         $this->post('/play/2027/confirm', array_merge(ReferenceTeams::cards('builder')[2027], ['offers' => 200]))->assertRedirect();
         $section->update(['closed_through' => 2027]);
         $this->actingAs($instructor)->get("/faculty/{$section->id}/2027")->assertOk()
-            ->assertSee('200 offers · no message written')
+            ->assertSee('200 offers · no message written');
+        $this->get("/faculty/{$section->id}/teach")->assertOk()
             ->assertSee('Next: Who checks the work?, after you close 2029.')
             ->assertSee('data-test="teach-exercise"', false);
     }

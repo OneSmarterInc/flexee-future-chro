@@ -20,7 +20,12 @@
         "2029": {
             "title": "January 2029",
             "paragraphs": [
-                "Two years have passed since your first decisions. The savings from AI arrived, but smaller than the plan. The CIO wants to run the firm's AI agents himself, and the board wants to hear about your people. This year you also decide four new things: how much to spend on checking AI's work, where the firm's knowledge is kept, whether to send the board a people and skills report, and who plans the work of AI agents."
+                {
+                    "by": "saved",
+                    "yes": "Two years have passed since your first decisions. The savings from AI arrived, but smaller than the plan. The CIO wants to run the firm's AI agents himself, and the board wants to hear about your people. This year you also decide four new things: how much to spend on checking AI's work, where the firm's knowledge is kept, whether to send the board a people and skills report, and who plans the work of AI agents.",
+                    "no": "Two years have passed since your first decisions. You've put AI on some work but kept your people, so costs went up before they came down. The CIO wants to run the firm's AI agents himself, and the board wants to hear about your people. This year you also decide four new things: how much to spend on checking AI's work, where the firm's knowledge is kept, whether to send the board a people and skills report, and who plans the work of AI agents."
+                },
+                "Arjun Mehta has sent Daniel a memo proposing that IT plan and run the firm's AI agents. You'll answer it after the meeting."
             ]
         },
         "2031": {
@@ -313,10 +318,18 @@
                 }
             },
             "claire": {
-                "opens": "Checking now takes real hours every week. I need to know what it costs us, and who's paying for it.",
+                "opens": {
+                    "by": "checks",
+                    "yes": "Checking now takes real hours every week. I need to know what it costs us, and who's paying for it.",
+                    "no": "We pay for AI and for the same people. I need to know when one starts paying for the other."
+                },
                 "says": [
                     "AI costs are coming down a little each year.",
-                    "Our hiring costs fell with the smaller intake.",
+                    {
+                        "by": "saved",
+                        "yes": "Our hiring costs fell with the smaller intake.",
+                        "no": "We hired a full intake again, so hiring costs held."
+                    },
                     "The planning tool has a new forecast for you. It's on the right."
                 ],
                 "holds_back": [
@@ -329,7 +342,11 @@
                             "rest",
                             "budget"
                         ],
-                        "says": "The biggest cost nobody budgeted is checking time. Our seniors spend a real share of their week on AI drafts, and it's not on any line."
+                        "says": {
+                            "by": "checks",
+                            "yes": "The biggest cost nobody budgeted is checking time. Our seniors spend a real share of their week on AI drafts, and it's not on any line.",
+                            "no": "The biggest cost nobody budgeted is the AI bill on work people still do in full. On some work we're paying twice."
+                        }
                     }
                 ],
                 "suggested": [
@@ -401,7 +418,11 @@
             "tomas": {
                 "opens": "People want to know whether their jobs are changing, and whether anyone will tell them before it happens.",
                 "says": [
-                    "Analysts like the AI when it helps them. They don't like being told to check its work all day.",
+                    {
+                        "by": "checks",
+                        "yes": "Analysts like the AI when it helps them. They don't like being told to check its work all day.",
+                        "no": "Analysts like the AI when it helps them. Most haven't been asked to check its work yet."
+                    },
                     "People talk. They know what other firms are doing.",
                     "If you tell us early, most of us will work with you."
                 ],
@@ -418,7 +439,11 @@
                             "feel",
                             "want from us"
                         ],
-                        "says": "The people most likely to leave are senior associates who spend their days checking drafts. They say they've stopped learning the work."
+                        "says": {
+                            "by": "checks",
+                            "yes": "The people most likely to leave are senior associates who spend their days checking drafts. They say they've stopped learning the work.",
+                            "no": "The people most likely to leave are senior associates carrying the heaviest client loads. They say there's no time left to learn."
+                        }
                     }
                 ],
                 "suggested": [
@@ -506,7 +531,11 @@
                             "check",
                             "keep up"
                         ],
-                        "says": "Our AI now drafts far more than two years ago. I'm worried our checkers can't keep up if it grows again."
+                        "says": {
+                            "by": "drafts:client",
+                            "yes": "Our AI now drafts far more than two years ago. I'm worried our checkers can't keep up if it grows again.",
+                            "no": "Our AI still drafts very little of our work. If we move fast now, our checkers will have had no practice."
+                        }
                     }
                 ],
                 "suggested": [
@@ -568,7 +597,11 @@
                             "saying",
                             "trust"
                         ],
-                        "says": "Senior associates know the promotion ratings count AI work they only checked. They don't believe them."
+                        "says": {
+                            "by": "drafts:client",
+                            "yes": "Senior associates know the promotion ratings count AI work they only checked. They don't believe them.",
+                            "no": "Senior associates say the promotion ratings measure speed, not judgment. They don't believe them."
+                        }
                     }
                 ],
                 "suggested": [
@@ -580,10 +613,22 @@
         },
         "2028": {
             "claire": {
-                "opens": "The savings came in under the plan. I'd like to know where the rest went before I report it.",
+                "opens": {
+                    "by": "saved",
+                    "yes": "The savings came in under the plan. I'd like to know where the rest went before I report it.",
+                    "no": "We took no savings from AI last year. The partners will ask why our costs held while competitors say theirs fell."
+                },
                 "says": [
-                    "Salaries are down a little, and the AI bill is what the vendor said it would be.",
-                    "I don't want to report a saving we can't explain.",
+                    {
+                        "by": "saved",
+                        "yes": "Salaries are down a little, and the AI bill is what the vendor said it would be.",
+                        "no": "Salaries are where they were, and now there's an AI bill on top."
+                    },
+                    {
+                        "by": "saved",
+                        "yes": "I don't want to report a saving we can't explain.",
+                        "no": "I don't want to tell the partners we spent on AI and saved nothing."
+                    },
                     "If you can show me where the hours went, I'll put it in front of the partners."
                 ],
                 "holds_back": [
@@ -597,7 +642,11 @@
                             "where it went",
                             "the rest"
                         ],
-                        "says": "I've been through the timesheets. Senior associates and managers spent about one hour in eight checking drafts, the same as the pilot said. Nobody budgeted for those hours."
+                        "says": {
+                            "by": "kept:client",
+                            "yes": "I've been through the timesheets. Nobody is checking drafts, because there are none. Every senior hour went into client work, the way it always has.",
+                            "no": "I've been through the timesheets. Senior associates and managers spent about one hour in eight checking drafts, the same as the pilot said. Nobody budgeted for those hours."
+                        }
                     }
                 ],
                 "suggested": [
@@ -606,11 +655,19 @@
                     "What will you tell the partners?"
                 ],
                 "answers": {
-                    "What will you tell the partners?": "That the savings were real but smaller than the plan said, and that the gap is checking time. I'd like your view before I say it."
+                    "What will you tell the partners?": {
+                        "by": "saved",
+                        "yes": "That the savings were real but smaller than the plan said, and that the gap is checking time. I'd like your view before I say it.",
+                        "no": "That we haven't saved anything yet, and why. I'd like your view before I say it."
+                    }
                 }
             },
             "arjun": {
-                "opens": "Usage is up in every workflow. People like the tools.",
+                "opens": {
+                    "by": "kept:client",
+                    "yes": "The tools are ready, and hardly anyone uses them. Most work is still done by hand.",
+                    "no": "Usage is up in every workflow. People like the tools."
+                },
                 "says": [
                     "The tools haven't had a serious failure this year.",
                     "Analysts use them most, partners least.",
@@ -627,7 +684,11 @@
                             "least",
                             "quick"
                         ],
-                        "says": "Usage is highest where checking is quickest, in billing and scheduling. It's lowest in advisory research, where checking takes longest. People avoid the drafts they'd have to redo."
+                        "says": {
+                            "by": "kept:client",
+                            "yes": "Where people have tried the tools, it's on billing and scheduling, where checking is quickest. Nobody has tried them on advisory research.",
+                            "no": "Usage is highest where checking is quickest, in billing and scheduling. It's lowest in advisory research, where checking takes longest. People avoid the drafts they'd have to redo."
+                        }
                     }
                 ],
                 "suggested": [
@@ -668,7 +729,11 @@
                             "tired",
                             "want from us"
                         ],
-                        "says": "Managers say they review more than they think. Two have asked me quietly about part-time roles, and one is talking to a competitor."
+                        "says": {
+                            "by": "checks",
+                            "yes": "Managers say they review more than they think. Two have asked me quietly about part-time roles, and one is talking to a competitor.",
+                            "no": "Managers say client work leaves them no time to think. Two have asked me quietly about part-time roles, and one is talking to a competitor."
+                        }
                     }
                 ],
                 "suggested": [
@@ -1295,7 +1360,6 @@
             "who": "Arjun Mehta, CIO, to the Managing Partner",
             "says": "I propose that IT plan and run our AI agents as a digital workforce: which work they take, how they're checked, and what they cost. One owner, faster decisions, lower cost.",
             "choice_label": "Who plans the work of AI agents?",
-            "choice_hint": "Planning together costs about $1 million a year.",
             "choices": [
                 ["hr", "People team"],
                 ["it", "IT"],
@@ -1303,7 +1367,12 @@
             ],
             "text_label": "Your reply to Arjun",
             "text_placeholder": "Dear Arjun...",
-            "sets": "planning"
+            "sets": "planning",
+            "choice_effects": {
+                "hr": "Checking AI work takes a little longer. HR keeps a little more say.",
+                "it": "AI tools cost 5% less. Strain rises each year, and HR loses say.",
+                "joint": "About $1 million a year. Checking is faster, fewer errors reach clients, and HR gains the most say."
+            }
         },
         "2031": {
             "title": "Helen Park needs an answer",
@@ -1318,41 +1387,55 @@
         "2028": {
             "title": "Sofia Lindqvist asks to step back",
             "who": "Sofia Lindqvist, tax manager",
-            "says": "I'm the best reviewer you have, and I'm reviewing more than I'm thinking. I'd like to step back to four days, or I'll look elsewhere.",
+            "says": {
+                "by": "checks",
+                "yes": "I'm the best reviewer you have, and I'm reviewing more than I'm thinking. I'd like to step back to four days, or I'll look elsewhere.",
+                "no": "I've carried the hardest returns for three years. I'd like to step back to four days, or I'll look elsewhere."
+            },
             "choice_label": "What do you offer Sofia?",
-            "choice_hint": "Keeping her full time with less reviewing costs about $0.1 million a year.",
             "choices": [
                 ["agree", "Agree to four days"],
                 ["no", "Say no"],
                 [
                     "redesign",
-                    "Keep her full time, with less reviewing and more advisory work"
+                    {
+                        "by": "checks",
+                        "yes": "Keep her full time, with less reviewing and more advisory work",
+                        "no": "Keep her full time, with lighter cases and more advisory work"
+                    }
                 ]
             ],
             "text_label": "What do you tell Sofia?",
             "text_placeholder": "Sofia, ...",
-            "sets": "sofia"
+            "sets": "sofia",
+            "choice_effects": {
+                "agree": "You lose a fifth of her time. Strain eases a little and trust rises a little.",
+                "no": "She leaves: one manager fewer. Strain rises a little.",
+                "redesign": "About $0.1 million a year. She stays, and strain eases the most."
+            }
         },
         "2030": {
             "title": "Helen Park's call",
             "who": "Helen Park, audit partner",
             "says": "My opinion will be three weeks late. Tell me what I say to my client.",
             "choice_label": "Do you offer Helen's client a discount?",
-            "choice_hint": "A fair discount costs about $1 million of this year's fees. With none, you keep this year's fees but may lose clients next year.",
             "choices": [
                 ["yes", "Offer a fair discount now"],
                 ["no", "No discount"]
             ],
             "text_label": "What does Helen tell her client?",
             "text_placeholder": "Helen, tell them...",
-            "sets": "discount"
+            "sets": "discount",
+            "choice_effects": {
+                "yes": "About $1 million of this year's fees. Clients stay.",
+                "no": "You keep this year's fees, but some clients may leave next year."
+            }
         },
         "2032": {
             "title": "Ruth Adeyemi's terms",
             "who": "Ruth Adeyemi, senior tax partner",
             "says": "I'll stay two more years if the work is judging problems and teaching people, not checking drafts. Otherwise I'll go in June.",
             "choice_label": "What do you offer Ruth?",
-            "choice_hint": "Keeping her costs about $0.9 million a year for two years. A one-year capture project costs about $0.6 million.",
             "choices": [
                 ["go", "Let her go in June"],
                 ["stay", "Keep her two years on judgment and teaching"],
@@ -1360,7 +1443,12 @@
             ],
             "sets": "ruth",
             "text_label": "Your reply to Ruth",
-            "text_placeholder": "Ruth, ..."
+            "text_placeholder": "Ruth, ...",
+            "choice_effects": {
+                "go": "No cost. She takes most of what she knows, trust falls, and another partner is likely to follow next year.",
+                "stay": "About $0.9 million a year for two years. She teaches the hard cases, and the firm keeps the most of what she knows.",
+                "capture": "About $0.6 million for one year. You keep much of what's in her files; her hardest cases go with her."
+            }
         },
         "2033": {
             "title": "Kenji Watanabe's question",
@@ -1391,7 +1479,12 @@
         "2029": {
             "title": "January 2029",
             "paragraphs": [
-                "Two years in. The savings from AI are real but smaller than the plan, because senior people spend their hours checking drafts. Now the CIO wants to run the firm's AI agents himself, and the board wants to hear about your people. This year you also decide four new things: how much to spend on checking AI's work, where the firm's knowledge is kept, whether to send the board a people and skills report, and who plans the work of AI agents."
+                {
+                    "by": "saved",
+                    "yes": "Two years in. The savings from AI are real but smaller than the plan, because senior people spend their hours checking drafts. Now the CIO wants to run the firm's AI agents himself, and the board wants to hear about your people. This year you also decide four new things: how much to spend on checking AI's work, where the firm's knowledge is kept, whether to send the board a people and skills report, and who plans the work of AI agents.",
+                    "no": "Two years in. You've put AI on some work but kept your people, so costs went up before they came down. Now the CIO wants to run the firm's AI agents himself, and the board wants to hear about your people. This year you also decide four new things: how much to spend on checking AI's work, where the firm's knowledge is kept, whether to send the board a people and skills report, and who plans the work of AI agents."
+                },
+                "Arjun Mehta has sent Daniel a memo proposing that IT plan and run the firm's AI agents. You'll answer it after the meeting."
             ]
         },
         "2031": {
@@ -1421,7 +1514,8 @@
         "2029": {
             "title": "January 2029",
             "paragraphs": [
-                "Two years have passed since your first decisions. You've kept most work with people, so the firm has seen little of the savings competitors talk about, and none of the hours their senior people now spend checking drafts. The CIO wants to run the firm's AI agents himself, and the board wants to hear about your people. This year you also decide four new things: how much to spend on checking AI's work, where the firm's knowledge is kept, whether to send the board a people and skills report, and who plans the work of AI agents."
+                "Two years have passed since your first decisions. You've kept most work with people, so the firm has seen little of the savings competitors talk about, and none of the hours their senior people now spend checking drafts. The CIO wants to run the firm's AI agents himself, and the board wants to hear about your people. This year you also decide four new things: how much to spend on checking AI's work, where the firm's knowledge is kept, whether to send the board a people and skills report, and who plans the work of AI agents.",
+                "Arjun Mehta has sent Daniel a memo proposing that IT plan and run the firm's AI agents. You'll answer it after the meeting."
             ]
         }
     },

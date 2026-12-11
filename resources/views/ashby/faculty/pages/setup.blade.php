@@ -7,7 +7,7 @@
     $threads = array_values(array_filter($F['threads']['list'], fn ($x) => $x['from'] <= $year));
 @endphp
     <div class="card">
-        <h2 class="mb-1 text-xl font-bold">{{ $F['future']['title'] }}</h2>
+        <h2 id="future" class="mb-1 scroll-mt-24 text-xl font-bold">{{ $F['future']['title'] }}</h2>
         <p class="soft mb-2">{{ $F['future']['lead'] }}</p>
         @if ($section['future'] && ! $section['show_future'])
             <p class="mb-2" data-test="future-hidden"><b>{{ $F['future']['drawn_hidden'] }}</b></p>
@@ -52,7 +52,7 @@
     </div>
 
     <div class="card" data-test="guided">
-        <h2 class="mb-1 text-xl font-bold">{{ $F['guided']['title'] }}</h2>
+        <h2 id="guided" class="mb-1 scroll-mt-24 text-xl font-bold">{{ $F['guided']['title'] }}</h2>
         <p class="soft mb-2">{{ $F['guided']['lead'] }}</p>
         <p class="mb-2 text-[14px]">{{ $F['guided']['use_for'] }}</p>
         <p class="mb-2"><b>{{ $section['guided'] ? $F['guided']['on'] : $F['guided']['off'] }}</b></p>
@@ -67,7 +67,7 @@
     </div>
 
     <div class="card">
-        <h2 class="mb-1 text-xl font-bold">{{ $F['calendar']['title'] }} · {{ $F['calendar']['format'][$section['format']] }}</h2>
+        <h2 id="calendar" class="mb-1 scroll-mt-24 text-xl font-bold">{{ $F['calendar']['title'] }} · {{ $F['calendar']['format'][$section['format']] }}</h2>
         <p class="soft mb-3 text-[13px]">{{ $t($F['calendar']['lead'], ['timezone' => $section['timezone']]) }}</p>
         <form method="POST" action="{{ $base }}/calendar/fill" class="mb-3 flex flex-wrap items-end gap-2">
             @csrf
@@ -100,7 +100,7 @@
     </div>
 
     <div class="card">
-        <h2 class="mb-1 text-xl font-bold">{{ $F['ai']['title'] }}</h2>
+        <h2 id="ai-help" class="mb-1 scroll-mt-24 text-xl font-bold">{{ $F['ai']['title'] }}</h2>
         <p class="soft mb-2 text-[13px]">{{ $ai['available'] ? $F['ai']['lead'] : $F['ai']['server_off'] }}</p>
         <div class="flex flex-wrap gap-2">
             @foreach ($ai['features'] as $f)
@@ -117,7 +117,7 @@
     @php($RS = $words['readings']['setup'])
     @php($RL = $words['readings']['lists'])
     <div class="card" data-test="setup-readings">
-        <h2 class="mb-1 text-xl font-bold">{{ $RS['title'] }}</h2>
+        <h2 id="readings" class="mb-1 scroll-mt-24 text-xl font-bold">{{ $RS['title'] }}</h2>
         <p class="soft mb-3">{{ $RS['lead'] }}</p>
         @foreach (\App\Ashby\Game\Readings::LISTS as $list)
             <h3 class="mt-3 mb-1 font-bold">{{ $RL[$list]['title'] }}</h3>
@@ -128,7 +128,7 @@
                             <a href="{{ $r['url'] }}" target="_blank" rel="noopener noreferrer" @class(['font-semibold underline', 'opacity-50' => $r['hidden']])>{{ $r['title'] }}</a>
                             @if ($r['hidden'])<span class="pill">{{ $RS['hidden'] }}</span>@endif
                             @if ($r['added'])<span class="pill">{{ $RS['added'] }}</span>@endif
-                            <div class="soft text-[13px]">{{ $r['source'] }}@if ($r['when'] !== '') · {{ $r['when'] }}@endif · {{ $words['readings']['points'][$r['safe_from']] ?? '' }}</div>
+                            <div class="soft text-[13px]">{{ $r['source'] }}@if ($r['when'] !== '') · {{ $r['when'] }}@endif · {{ $r['year'] ? $r['year'] : ($words['readings']['points'][$r['safe_from']] ?? '') }}</div>
                             <div class="text-[13px]">{{ $r['why'] }}</div>
                         </div>
                         <form method="POST" action="{{ $base }}/readings" class="flex flex-wrap gap-1">
@@ -153,7 +153,7 @@
             <label class="field">{{ $RS['fields']['url'] }}<input name="url" type="url" required maxlength="500" placeholder="https://"></label>
             <label class="field">{{ $RS['fields']['why'] }}<input name="why" required maxlength="300"></label>
             <label class="field">{{ $RS['fields']['list'] }}
-                <select name="list">@foreach (\App\Ashby\Game\Readings::LISTS as $list)<option value="{{ $list }}">{{ $RL[$list]['title'] }}</option>@endforeach</select>
+                <select name="list">@foreach (\App\Ashby\Game\Readings::ADDABLE as $list)<option value="{{ $list }}">{{ $RL[$list]['title'] }}</option>@endforeach</select>
             </label>
             <button class="btn btn-main">{{ $RS['add'] }}</button>
         </form>

@@ -6,8 +6,17 @@
 @endphp
 <x-site :title="$section['name']" :sub="$title.' · '.$section['name']">
     <x-staff :section-id="$section['id']" :here="$page">
+        @include('ashby.faculty._next-step', ['F' => $F])
         <h1 class="mb-1 text-3xl font-extrabold">{{ $title }}</h1>
         <p class="soft mb-3">{{ $lead }}</p>
+        @if (! empty($F['contents'][$page]))
+            {{-- RW-D62: the page's sections, as a line of links. --}}
+            <p class="soft mb-4 text-[14px]" data-test="page-contents">{{ $F['contents']['label'] }}:
+                @foreach ($F['contents'][$page] as [$anchor, $label])
+                    <a class="underline" href="#{{ $anchor }}">{{ $label }}</a>@if (! $loop->last) · @endif
+                @endforeach
+            </p>
+        @endif
         @error('board') <p class="error" role="alert">{{ $message }}</p> @enderror
 
         @include('ashby.faculty.pages.'.$page)

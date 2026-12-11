@@ -495,7 +495,7 @@ final class AshbyEngine
                 'delivery_levels' => array_map(fn (float $x): float => round($x, 1), $hc['delivery']),
                 'operations_levels' => array_map(fn (float $x): float => round($x, 1), $hc['operations']),
                 'expert_bench' => $bench['delivery'], 'ops_bench' => $bench['operations'],
-                'met_demand' => $delivered / $demand, 'stalled' => $stalled, 'notes' => $notes,
+                'met_demand' => $delivered / $demand, 'stalled' => $stalled, 'taught' => $taught, 'notes' => $notes,
             ];
         }
 

@@ -9,6 +9,11 @@
         <h2>{{ $R['lists']['before']['title'] }}</h2>
         <p>{{ $R['lists']['before']['lead'] }}</p>
         @include('ashby.readings-list', ['items' => $lists['before'], 'list' => 'before'])
+        @if ($lists['year'] !== [])
+            <h2>{{ $R['lists']['year']['title'] }}</h2>
+            <p>{{ $R['lists']['year']['lead'] }}</p>
+            @include('ashby.readings-list', ['items' => $lists['year'], 'list' => 'year'])
+        @endif
         @if ($replayOpen && $lists['debrief'] !== [])
             <h2>{{ $R['lists']['debrief']['title'] }}</h2>
             <p>{{ $R['lists']['debrief']['lead'] }}</p>
