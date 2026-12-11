@@ -278,6 +278,7 @@ The audit is `claude/future-chro-pedagogy-audit.md` in the project. It found tha
 - **RW-D61 (1, Vikram, 11 Dec 2026).** The Decide step. The odds and each card get their own panel with a coloured header band naming the role, and a pinned jump bar with a tick per saved section. Options were (1) panels and a jump bar on one page, **Claude's pick and Vikram's**; (2) tabs with a review-and-confirm tab; (3) panels only. Built at the end of the walk of 11 Dec.
 - **RW-D62 (1, Vikram, 11 Dec 2026).** Faculty pages in a clear order: a numbered class menu in course order with Teach this now as its own page, a "Next step" card on every class page, and a contents line on each page. Options were (1) menu in course order with a next-step card, **Claude's pick and Vikram's**; (2) one class home with a checklist per year; (3) next-step card and contents lines only. A map of every faculty option goes to Vikram before the build.
 - **RW-D63 (Vikram, 11 Dec 2026).** A reading for each year, 2028 to 2034, on a lasting CHRO idea that is not tied to the year's decision and says nothing about how fast AI moves, shown in the year's brief and on the Readings page. Adds to RW-D56. The seven picks and their words are in `35-year-readings.md`, waiting for approval.
+- **RW-D63 approved (Vikram, 11 Dec 2026).** The seven year readings and their words in `35-year-readings.md` are approved as written; built at the end of the walk of 11 Dec.
 
 The full list of the walk's 118 items is `21-walk-9-dec-change-list.md`.
 
