@@ -425,7 +425,7 @@
             "archive": "Archive",
             "unarchive": "Bring back",
             "archived": "Archived",
-            "rule": "Delete is for a class that hasn't opened a year. Archive hides a class from every list and keeps its record.",
+            "rule": "Delete is for a class that hasn't opened a year. Archive hides a class from every list and keeps its record. To remove an archived class, show archived classes and press Delete for good.",
             "show_archived": "Show archived classes ({count})",
             "hide_archived": "Hide archived classes",
             "delete_on": "Comes up for deletion on {date}",
