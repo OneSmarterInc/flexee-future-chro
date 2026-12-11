@@ -74,6 +74,7 @@ class RosterController extends Controller
             ->map(fn (User $u): array => ['name' => $u->name, 'email' => $u->email, 'lead' => $u->pivot?->getAttribute('role') === 'owner'])->all();
 
         return view('ashby.faculty.roster', [
+            'nextStep' => app(FacultyController::class)->nextStep($section),
             'section' => ['id' => $section->id, 'name' => $section->name, 'capacity' => $section->capacity],
             'isAdmin' => $user->isAdmin(),
             'teams' => $teams,

@@ -93,6 +93,7 @@ class ReadingsTeachingTest extends TestCase
             ->assertDontSee('The bottom rung returns');
         $this->get("/faculty/{$section->id}/teach?teach=start")->assertSee("Teach this now: The job you're stepping into");
         $this->get("/faculty/{$section->id}/teach?teach=debrief")->assertSee('Teach this now: Who checks the work?');
+        $section->update(['open_through' => 2029]);
         $this->get("/faculty/{$section->id}/2029")->assertSee('data-test="next-step"', false)->assertSee('Your teaching plan is ready: Who checks the work?');
         $this->get("/faculty/{$section->id}/teach/2029?figures=1&length=45")->assertOk()->assertSee('Your teams')->assertSee('Team exercise');
         $this->get("/faculty/{$section->id}/teach/2029?length=15")->assertOk()->assertDontSee('Your teams')->assertDontSee('Pair exercise');
@@ -137,6 +138,6 @@ class ReadingsTeachingTest extends TestCase
         $this->post('/play/2027/confirm', ReferenceTeams::cards('builder')[2027])->assertRedirect();
         $this->get('/play/2029')->assertOk()->assertSee('data-test="year-reading"', false)->assertSee("This year's reading");
         $this->get('/play/readings')->assertOk()->assertSee('Year by year')
-            ->assertSee("Don't Overcomplicate It", false)->assertSee('Saved copy')->assertSee('https://web.archive.org/web/', false)->assertDontSee('Piecing Together the Talent Puzzle');
+            ->assertSee("Don't Overcomplicate It")->assertSee('Saved copy')->assertSee('https://web.archive.org/web/', false)->assertDontSee('Piecing Together the Talent Puzzle');
     }
 }

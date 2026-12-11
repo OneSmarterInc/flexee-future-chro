@@ -112,10 +112,12 @@ final class StaffBar
         $current = $sectionId === null ? null : $classes->firstWhere('id', $sectionId);
 
         if ($current instanceof Section) {
-            $pages = [['start', ''], ['setup', '/setup'], ['run', '/'.$current->currentYear()], ['after', '/after'], ['replay', '/replay'], ['roster', '/roster']];
+            $pages = [['start', ''], ['setup', '/setup'], ['roster', '/roster'], ['run', '/'.$current->currentYear()], ['teach', '/teach'], ['after', '/after'], ['replay', '/replay']];
             foreach ($pages as [$key, $path]) {
-                if ($has((string) $nav[$key])) {
-                    $hits[] = ['group' => (string) $w['pages'], 'label' => $nav[$key].' · '.$current->name, 'href' => '/faculty/'.$current->id.$path];
+                // RW-D62: the menu numbers its pages; a search result shows the name alone.
+                $name = (string) preg_replace('/^\d+\.\s*/', '', (string) $nav[$key]);
+                if ($has($name)) {
+                    $hits[] = ['group' => (string) $w['pages'], 'label' => $name.' · '.$current->name, 'href' => '/faculty/'.$current->id.$path];
                 }
             }
         }

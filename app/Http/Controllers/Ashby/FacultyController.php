@@ -89,6 +89,18 @@ class FacultyController extends Controller
         return $this->render($request, $section, 'run', $year);
     }
 
+    /**
+     * RW-D62: the Next step card for pages this controller does not draw (People and teams).
+     *
+     * @return array{key: string, vars: array<string, int|string>, href: string}
+     */
+    public function nextStep(Section $section): array
+    {
+        $states = array_map(fn (int $y): array => ['year' => $y, 'state' => $this->board->state($section, $y)], $section->years());
+
+        return $this->startData($section, $states, $this->calendar->localTimes($section))['now'];
+    }
+
     /** RW-D62: Teach this now, on its own page. */
     public function teach(Request $request, Section $section): View
     {
@@ -123,9 +135,9 @@ class FacultyController extends Controller
 
         return view('ashby.faculty.board', [
             'page' => $page,
-            'start' => $startData = $this->startData($section, $states, $calendar),
+            'start' => $page === 'start' ? $this->startData($section, $states, $calendar) : null,
             // RW-D62: the one thing that needs the instructor now, on every class page.
-            'nextStep' => $page === 'start' ? null : $startData['now'],
+            'nextStep' => $page === 'start' ? null : $this->startData($section, $states, $calendar)['now'],
             'section' => [
                 'id' => $section->id, 'name' => $section->name, 'future' => $section->future, 'future_drawn' => $section->future_drawn,
                 'future_locked' => $this->board->anyConfirmed($section), 'format' => $section->format, 'timezone' => $section->timezone,

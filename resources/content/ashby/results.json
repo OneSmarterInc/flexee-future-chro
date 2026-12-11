@@ -82,7 +82,7 @@
         "tiny": "less than $0.1M",
         "teaching": "Teaching: the analysts you've taught produce {output}% more, check AI work {faster}% faster, and about {stayed} more of them stayed this year than without it.",
         "reasons": {
-            "board_report": "costs $0.5 million; trust rose a little and fewer people left",
+            "board_report": "costs $0.5\u00a0million; trust rose a little and fewer people left",
             "transparency": "trust rose and fewer people left",
             "share_gains": "strain eased and fewer senior people left",
             "checking": "checking got faster and fewer errors reached clients",
