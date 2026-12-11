@@ -194,9 +194,12 @@ check("Promoting on output lets more errors reach clients than running an engage
       yr(po["output"], 2033)["incidents"] > yr(po["judgment"], 2033)["incidents"] > yr(po["engagement"], 2033)["incidents"],
       ", ".join(f"{k} {yr(v, 2033)['incidents']:.2f}" for k, v in po.items()))
 rt = simulate(with_("middle", {"2033": {"retrain": 0.10}}), "rapid")
-check("Retraining operations people adds them to client work: more people at entry level in client work by 2035 (middle team, rapid) (item 103)",
-      yr(rt, 2035)["delivery_levels"][0] > yr(mr, 2035)["delivery_levels"][0] + 30,
-      f"{yr(rt, 2035)['delivery_levels'][0]:.0f} against {yr(mr, 2035)['delivery_levels'][0]:.0f}")
+check("Retraining moves only people operations can spare: client demand met holds and trust rises (middle team, rapid, 2035) (item 103, RW-D54)",
+      yr(rt, 2035)["delivery_levels"][0] > yr(mr, 2035)["delivery_levels"][0] + 30 and yr(rt, 2035)["met_demand"] >= yr(mr, 2035)["met_demand"] - 1e-6 and yr(rt, 2035)["trust"] > yr(mr, 2035)["trust"],
+      f"analysts {yr(rt, 2035)['delivery_levels'][0]:.0f} against {yr(mr, 2035)['delivery_levels'][0]:.0f}; trust {yr(rt, 2035)['trust']:.1f} against {yr(mr, 2035)['trust']:.1f}")
+rw = simulate(with_("waiter", {"2033": {"retrain": 0.10}}), "rapid")
+check("Where operations needs everyone it has, retraining moves nobody and costs nothing (waiter, rapid) (RW-D54)",
+      abs(yr(rw, 2035)["profit"] - yr(R[("waiter", "rapid")], 2035)["profit"]) < 1 and "Retrained nobody: operations needs everyone it has" in yr(rw, 2033)["notes"])
 ac = {f: simulate(with_("middle", {"2034": {"ai_check": True}}), f) for f in ("rapid", "complement")}
 check("AI checking AI's drafts eases strain when AI moves fast, and with samples only lets more errors through when AI helps people (middle team, 2034-2035) (item 111)",
       yr(ac["rapid"], 2035)["strain"] < yr(mr, 2035)["strain"] and yr(ac["complement"], 2034)["incidents"] > yr(R[("middle", "complement")], 2034)["incidents"],

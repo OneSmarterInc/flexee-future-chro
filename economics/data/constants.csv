@@ -95,6 +95,7 @@ promo_engagement_ready,0.8,readiness for manager and partner when people run an 
 promo_engagement_errors,0.05,fewer AI errors reaching clients when people run an engagement first (item 95),Assumption
 promo_engagement_time,0.01,share of manager and partner time spent supervising people who run an engagement first (item 95),Assumption
 retrain_cost,15000,dollars to retrain one operations person for client work (item 103),Assumption
+retrain_trust,1.5,trust points earned for every 100 operations people retrained rather than left without work (RW-D54),Assumption
 ai_check_cut,0.15,cut in checking time when AI checks AI's drafts on quick-to-check work (a quarter of about 60% of it) (item 111),Assumption
 ai_check_cost,1500000,dollars a year for AI that checks AI's drafts (item 111),Assumption
 ai_check_errors,0.25,extra AI errors reaching clients when AI checks AI and people check only samples (item 111),Assumption

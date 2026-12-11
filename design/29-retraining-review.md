@@ -55,3 +55,7 @@ I tried the obvious fix first: move only people operations can spare, into seats
 ## Also decided with this review
 
 RW-D53: the promotion card stays as built. Judging readiness by running one engagement first never pays in money (about −$17.5M over five years for the walk's team), and judging by output pays a little except where AI is held back. The faculty insights already say so, and the debrief teaches it: the honest choice often costs money.
+
+## As built (11 Dec 2026)
+
+Option 1, in PR 69. 43 of 43 checks pass; the PHP engine and the JavaScript copy reproduce every fixture value, including the retraining variant. The card hint reads: "Only people operations no longer needs are retrained, about $15,000 each. They join client work at entry level, and trust rises a little for each person you keep this way." Results says how many moved and that trust rose, or that nobody was retrained because operations needs everyone it has.

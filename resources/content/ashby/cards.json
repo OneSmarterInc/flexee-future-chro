@@ -113,7 +113,7 @@
             ["engagement", "After they run an engagement"]
         ],
         "retrain_label": "Retrain operations people for client work, each year",
-        "retrain_hint": "About $15,000 each. They join client work at entry level.",
+        "retrain_hint": "Only people operations no longer needs are retrained, about $15,000 each. They join client work at entry level, and trust rises a little for each person you keep this way.",
         "retrain": [
             [0, "None"],
             [5, "5%"],
