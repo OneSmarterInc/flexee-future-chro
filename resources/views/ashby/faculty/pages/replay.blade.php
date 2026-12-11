@@ -79,8 +79,9 @@
             <p class="soft mb-2 text-[13px]" data-test="debrief-wait">{{ $F['replay']['debrief_wait'] }}</p>
         @endunless
         @if ($replay && $ai['available'] && $aiOn('debrief'))
-            <form method="POST" action="{{ $base }}/debrief">
+            <form method="POST" action="{{ $base }}/debrief" x-data="{ sending: false }" x-on:submit="sending = true">
                 @csrf
+                <span x-show="sending" x-cloak class="mr-2"><x-wait-dots /></span>
                 <button class="btn">{{ $ai['debrief']['text'] ? $F['ai']['debrief_again'] : $F['ai']['debrief_button'] }}</button>
             </form>
         @endif

@@ -27,6 +27,7 @@
                     @endif
                 </p>
             @endforeach
+            <p class="play-msg" wire:loading.block wire:target="ask" data-test="table-wait"><x-wait-dots /></p>
         </div>
         <form class="play-ask" wire:submit="ask">
             <input wire:model="question" placeholder="{{ $placeholder }}" aria-label="{{ $placeholder }}" autocomplete="off" maxlength="500" @disabled($locked)>
@@ -62,6 +63,7 @@
                 </button>
             @endif
         @endforeach
+        <p wire:loading.block wire:target="check"><x-wait-dots /></p>
         @error('check') <p class="error">{{ $message }}</p> @enderror
     </div>
 </div>

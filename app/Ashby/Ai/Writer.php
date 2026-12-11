@@ -37,6 +37,10 @@ final class Writer
     {
         $reply = new LlmReply('');
         try {
+            if ($banned === null) {
+                // Walk 11 Dec item 30: say the banned phrases up front, so a reply doesn't fall back for one.
+                $system .= "\n\n".self::NEVER_SAY;
+            }
             $reply = $this->llm->complete($system, $messages, $maxTokens);
             $text = trim($reply->text);
             $reason = $reply->cutOff ? 'The reply was cut off before it finished.' : null;
@@ -61,6 +65,9 @@ final class Writer
             'model' => $reply->model === '' ? null : $reply->model,
         ];
     }
+
+    /** Appended to every team-facing instruction (walk 11 Dec item 30). */
+    public const NEVER_SAY = 'Never write "the AI" (write "AI" or "the firm\'s AI"), "the model" or "the engine". Never mention a course, a class, a student, a score, a rank, a round, or this week or next week.';
 
     /** @param  array<string, string|int|float>  $vars */
     public static function fill(string $text, array $vars): string

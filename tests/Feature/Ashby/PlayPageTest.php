@@ -118,12 +118,12 @@ class PlayPageTest extends TestCase
         $this->post('/play/2027/paragraph', ['paragraph' => 'We watch the reviewers.', 'to_step' => 3]);
         $this->get('/play/2027?step=4')->assertOk()
             ->assertSee('Senior associates')->assertSee('Heads of function')->assertDontSee('>Experienced<', false)
-            ->assertSee('future managers coming up')->assertSee('Above 40 they start to leave')
+            ->assertSee('Future managers coming up')->assertSee('when they start to leave')->assertSee('data-test="fact-line"', false)
             ->assertSee('over the two years')->assertSee('Your paragraph saves when you press any button below.')->assertSee('Saved.');
         $this->get('/play/2029')->assertOk()->assertSee('Year 2 of 3.');
         // RW-D42: the full dials on the brief and Results, the slim strip on the steps between.
         $this->get('/play/2029')->assertSee('data-test="dials"', false)->assertSee('Where the firm stands, start of 2029')->assertSee('Checking load');
-        $this->get('/play/2029?step=1')->assertSee('data-test="dials-mini"', false)->assertDontSee('data-test="dials"', false);
+        $this->get('/play/2029?step=1')->assertSee('data-test="dials-mini"', false)->assertDontSee('data-test="dials"', false)->assertSee('data-test="dials-pin"', false);
         $this->get('/play/2027?step=4')->assertSee('How the firm is doing, end of 2028')->assertSee('Green at 60 or more')
             ->assertSee('Why profit moved')->assertSee('(the firm as you found it) to')->assertSee('Where the money moved:')->assertSee('What your choices did:')->assertSee('The parts don&#039;t add exactly', false);
         $this->get('/play/2027?step=0')->assertSee('No year before to compare');

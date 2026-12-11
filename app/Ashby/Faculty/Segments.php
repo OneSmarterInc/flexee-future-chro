@@ -71,6 +71,7 @@ final class Segments
 
         return [
             'point' => $point,
+            'next' => $this->next($section, $point),
             'reached' => $reached,
             'segment' => $segment,
             'readings' => $usable,
@@ -78,6 +79,33 @@ final class Segments
             'keys' => $keys,
             'figures' => $this->figures($section, $point, $keys),
         ];
+    }
+
+    /**
+     * Walk 11 Dec item 14: between segments, the panel names the next one and when it opens.
+     *
+     * @return array{title: string, year: int}|null
+     */
+    private function next(Section $section, string $point): ?array
+    {
+        if ($point !== self::current($section)) {
+            return null;
+        }
+        $after = ['start' => ['2029', 2029], '2029' => ['2031', 2031], '2031' => ['debrief', $section->lastYear()]][$point] ?? null;
+        $since = $point === 'start' ? $section->years()[0] : (int) $point;
+        if ($after === null || $section->closed_through < $since || $section->closed_through === 0) {
+            return null;
+        }
+        if ($point !== 'start' && $section->closed_through <= (int) $point) {
+            return null;
+        }
+        foreach ((array) $this->content->file('teaching')['segments'] as $s) {
+            if ($s['point'] === $after[0]) {
+                return ['title' => (string) $s['title'], 'year' => (int) $after[1]];
+            }
+        }
+
+        return null;
     }
 
     /**

@@ -137,17 +137,22 @@
     .play-panel {
         @apply bg-[#f6f7f8];
     }
+    /* Walk 11 Dec item 6: colleagues as equal cards in a grid, the chosen one readable, the conversation growing with its answers. */
     .play-who {
-        @apply mb-2.5 flex flex-wrap gap-2;
+        @apply mb-2.5 grid [grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr))] gap-2;
     }
     .play-who button {
-        @apply min-h-11 cursor-pointer rounded-lg border border-[#e3e6ea] bg-white px-3.5 py-2.5 text-left font-semibold;
+        @apply h-full min-h-11 cursor-pointer rounded-lg border border-[#e3e6ea] bg-white px-3.5 py-2.5 text-left font-semibold;
     }
     .play-who button.on {
         @apply border-[#101418] bg-[#101418] text-white;
     }
+    .play-who button.on small,
+    .play-who button.on .soft {
+        @apply text-[#e8eaed];
+    }
     .play-chat {
-        @apply h-[340px] overflow-y-auto rounded-[10px] border border-[#e3e6ea] bg-[#f6f7f8] p-3;
+        @apply max-h-[70vh] min-h-[96px] overflow-y-auto rounded-[10px] border border-[#e3e6ea] bg-[#f6f7f8] p-3;
     }
     .play .play-msg {
         @apply mb-2.5 max-w-[85%] rounded-[10px] border border-[#e3e6ea] bg-white px-3 py-2;
@@ -222,6 +227,9 @@
     .play-table .btn {
         @apply whitespace-nowrap;
     }
+    .play-facts {
+        @apply my-3 text-[17px] font-semibold;
+    }
     .play-kpis {
         @apply my-4 grid [grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr))] gap-3;
     }
@@ -276,6 +284,105 @@
     .play-dials.mini .play-dial > span {
         @apply text-[10px] leading-tight;
     }
+    /* RW-D60: the pinned strip; on a phone each dial becomes a coloured dot, its value and its name. */
+    .play-dials-pin {
+        @apply sticky z-[5] -mx-1 bg-white px-1 py-0.5;
+    }
+    @media (max-width: 639px) {
+        .play-dials-pin .play-dial svg {
+            @apply hidden;
+        }
+        .play-dials-pin .play-dial b::before {
+            @apply mr-1 inline-block h-2 w-2 rounded-full align-middle;
+            content: '';
+            background: #9aa1a9;
+        }
+        .play-dials-pin .play-dial[data-light='green'] b::before {
+            background: #2f7d32;
+        }
+        .play-dials-pin .play-dial[data-light='amber'] b::before {
+            background: #e0a100;
+        }
+        .play-dials-pin .play-dial[data-light='red'] b::before {
+            background: #c62828;
+        }
+        .play-dials-pin .play-dial > span {
+            @apply line-clamp-2 text-[9px];
+        }
+    }
+    /* Walk 11 Dec item 25: waiting dots in the brand colours. */
+    .wait-dots {
+        @apply inline-flex items-center gap-1.5 py-1 align-middle;
+    }
+    .wait-dots > span:not(.sr-only) {
+        @apply inline-block h-2.5 w-2.5 rounded-full;
+        animation: wait-bounce 1.1s infinite ease-in-out;
+    }
+    .wait-dots > span:nth-child(1) {
+        background: #ffd84a;
+    }
+    .wait-dots > span:nth-child(2) {
+        background: #e4002b;
+        animation-delay: 0.15s;
+    }
+    .wait-dots > span:nth-child(3) {
+        background: #101418;
+        animation-delay: 0.3s;
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .wait-dots > span:not(.sr-only) {
+            animation: none;
+        }
+    }
+    /* RW-D57, walk 11 Dec items 4 and 14: Teach this now, part by part, the exercise in a tinted box. */
+    .teach-part {
+        @apply mt-3;
+    }
+    .teach-part h3,
+    .teach-ex h3 {
+        @apply mb-1 text-[13px] font-bold tracking-wide text-[#5b6470] uppercase;
+    }
+    .teach-part p {
+        @apply mb-1;
+    }
+    .teach-ex {
+        @apply my-3 rounded-lg border border-l-4 border-[#f0e2a8] border-l-[#ffd84a] bg-[#fff8db] px-4 py-3;
+    }
+    .teach-figures {
+        @apply w-auto min-w-[50%];
+    }
+    /* RW-D61: each card in its own panel with a coloured band, and the jump bar under the meter. */
+    .decide-panel {
+        @apply my-5 rounded-[10px] border border-[#e3e6ea] px-4 pt-0 pb-3;
+        scroll-margin-top: 220px;
+    }
+    .decide-card {
+        scroll-margin-top: 220px;
+    }
+    .play .decide-band {
+        @apply -mx-4 mt-0 mb-3 rounded-t-[10px] border-b border-[#e3e6ea] px-4 py-2.5 text-[19px];
+    }
+    .decide-governance .decide-band {
+        @apply bg-[#e8f0fb];
+    }
+    .decide-learning .decide-band {
+        @apply bg-[#e7f4ea];
+    }
+    .decide-talent .decide-band {
+        @apply bg-[#f1eafa];
+    }
+    .decide-chro .decide-band {
+        @apply bg-[#fff6d6];
+    }
+    .decide-jump {
+        @apply mt-1 flex flex-wrap gap-1.5 pb-1;
+    }
+    .decide-jump a {
+        @apply rounded-full border border-[#e3e6ea] bg-white px-3 py-1 text-[13px] font-semibold text-[#101418] no-underline;
+    }
+    .saved-here {
+        @apply ml-2 text-[12px] font-semibold text-[#2f7d32];
+    }
     .play-big {
         @apply text-[clamp(34px,5vw,52px)] leading-tight font-extrabold;
     }
@@ -306,5 +413,18 @@
     .fields select,
     .fields textarea {
         @apply min-h-10 w-full rounded-lg border border-[#c9ced4] bg-white px-2.5 py-2 text-[15px] font-normal text-[#101418];
+    }
+}
+
+@keyframes wait-bounce {
+    0%,
+    80%,
+    100% {
+        transform: translateY(0);
+        opacity: 0.6;
+    }
+    40% {
+        transform: translateY(-6px);
+        opacity: 1;
     }
 }

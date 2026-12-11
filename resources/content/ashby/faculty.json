@@ -97,6 +97,8 @@
         },
         "answered": "Answered {who}",
         "not_answered": "No answer to {who} yet",
+        "no_message": "{choice} · no message written",
+        "offers": "{n} offers",
         "none": "Nothing yet",
         "facts_title": "What they heard",
         "checks_title": "What they checked",

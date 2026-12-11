@@ -70,6 +70,21 @@ class AiVoicesTest extends TestCase
         $this->assertStringContainsString('Claire Whitman, CFO of Ashby Calder', $this->stub->calls[0]['system']);
     }
 
+    public function test_a_suggested_question_with_an_approved_answer_keeps_its_point(): void
+    {
+        ['seats' => $seats] = $this->makeClass();
+        $this->actingAs($seats['chro']);
+        $this->post('/play/2027/confirm', ReferenceTeams::cards('builder')[2027])->assertRedirect();
+        $this->stub->queue('The pay figures in it are right. I would look at which years it learned from before I trusted it.');
+        $this->post('/play/2029/ask', ['person' => 'claire', 'question' => 'Can we trust the new forecast?'])->assertSessionHasNoErrors();
+        $system = $this->stub->calls[0]['system'];
+        $this->assertStringContainsString('This question has a known answer', $system);
+        $this->assertStringContainsString('which years it learned from, because our work has changed since', $system);
+        $this->assertStringContainsString('in one to three plain sentences', $system);
+        $this->assertStringContainsString('Never write "the AI"', $system);
+        $this->assertSame('ai', TableMessage::query()->orderByDesc('id')->firstOrFail()->source);
+    }
+
     public function test_a_held_back_fact_is_never_given_to_the_writer_until_its_trigger_is_met(): void
     {
         ['seats' => $seats] = $this->makeClass();
@@ -133,7 +148,7 @@ class AiVoicesTest extends TestCase
             'A made-up percentage' => ['About 40% of the analysts could go this year and nobody outside the firm would notice the difference at all.', 'It quoted a percentage that is not in the record (40%).'],
             'Advice' => ['You should take the plan as written and cut the graduate intake this year, because the numbers are clear enough.', 'It told the team what to choose ("you should").'],
             'A list' => ["Three things:\n- the savings\n- the timing\n- the partners, who will want to see this before anything moves forward", 'It used a list or heading.'],
-            'Too short' => ['No.', 'It was the wrong length (1 words (allowed 12 to 110)).'],
+            'Too short' => ['No.', 'It was the wrong length (1 words (allowed 12 to 75)).'],
             'The writer itself' => ['As an AI I cannot say, but the language model behind this suggests the plan is broadly right in what it claims.', 'It used a word teams may not see ("language model").'],
         ];
         foreach ($bad as $what => [$text, $note]) {

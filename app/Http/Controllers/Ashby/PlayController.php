@@ -435,19 +435,22 @@ class PlayController extends Controller
             'text' => ['nullable', 'string', 'max:4000'],
             'offers' => [$year === 2027 ? 'required' : 'nullable', 'numeric', 'between:0,'.Cards::USUAL_OFFERS],
         ];
+        // Walk 11 Dec item 28: a choice is needed to move on, not to step back to the meeting.
+        $forward = ! $request->filled('to_step') || (int) $request->input('to_step') > 2;
         if ($sets !== null) {
-            $rules[$sets] = ['required', 'in:'.implode(',', $options)];
+            $rules[$sets] = [$forward ? 'required' : 'nullable', 'in:'.implode(',', $options)];
         }
         $data = $request->validate($rules);
         $cards = $row->cards ?? Cards::defaults();
         if ($year === 2027) {
             $cards['offers'] = (float) $data['offers'];
         }
-        if ($sets !== null) {
+        if ($sets !== null && isset($data[$sets])) {
             $cards[$sets] = (string) $data[$sets];
         }
         $row->cards = $cards;
-        $row->moment = $data['text'] ?? null;
+        // Saved as '' when nothing was written, so the page knows the request has been answered.
+        $row->moment = $sets !== null && ! isset($data[$sets]) ? $row->moment : (string) ($data['text'] ?? '');
         $row->save();
 
         return $this->onwards($request, $year);

@@ -61,7 +61,7 @@ final class TableTalk
         return false;
     }
 
-    private static function same(string $a, string $b): bool
+    public static function same(string $a, string $b): bool
     {
         $norm = fn (string $x): string => trim((string) preg_replace('/[^\p{L}\p{N}]+/u', ' ', mb_strtolower($x)));
 

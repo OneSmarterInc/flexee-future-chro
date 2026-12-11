@@ -1,4 +1,12 @@
 {
+    "jump": {
+        "label": "Go to a card",
+        "forecast": "Odds",
+        "governance": "Governance",
+        "learning": "Learning",
+        "talent": "Talent",
+        "chro": "Chief HR Officer"
+    },
     "title": "Decide {year}",
     "lead_first": "Four cards, one for each role. Anyone on the team can talk about any card; the person in that role sets it. Your choices hold for two years. The Chief HR Officer confirms all four.",
     "lead_later": "Four cards, one for each role. Anyone on the team can talk about any card; the person in that role sets it. Your choices from before are already set; change what you want to change. They hold for two years. The Chief HR Officer confirms all four.",

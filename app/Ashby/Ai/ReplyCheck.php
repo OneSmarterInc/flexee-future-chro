@@ -13,9 +13,15 @@ final class ReplyCheck
     /** Words AI text for a team never uses, on top of the screen list. Matched as whole words. */
     public const NEVER = [
         'levers', 'tiers', 'segments', 'cohorts', 'rounds', 'score', 'scores', 'rank', 'ranks', 'ranking', 'course', 'class',
-        'classes', 'student', 'students', 'week', 'weeks', 'simulation', 'professor', 'instructor', 'participant', 'participants',
+        'classes', 'student', 'students', 'simulation', 'professor', 'instructor', 'participant', 'participants',
         'the model', 'the engine', 'the ai', 'language model', 'as an ai', 'delve', 'synergy', 'paradigm', 'tapestry', 'moat', 'leverage',
     ];
+
+    /**
+     * Walk 11 Dec item 30: "week" is banned only where it means class time. A working week ("a real share of their
+     * week", "every week") and an outage that lasted three weeks are the firm's own words.
+     */
+    public const CLASS_TIME = '/\b(this|next|last|coming|final)\s+weeks?\b|\bweeks?\s+\d+\b|\bweeks?\s+(left|to go|remaining)\b/iu';
 
     /** For text only an instructor reads: it may say class or team, never name what writes it. */
     public const STAFF_NEVER = ['the model', 'the engine', 'language model', 'as an ai', 'delve', 'synergy', 'paradigm', 'tapestry', 'moat', 'leverage', 'room', 'commit'];
@@ -48,6 +54,9 @@ final class ReplyCheck
             if (preg_match($pattern, $text) === 1 && preg_match($pattern, $team) !== 1) {
                 return "Banned word: \"{$word}\".";
             }
+        }
+        if (($banned === null || in_array('class', $banned, true)) && preg_match(self::CLASS_TIME, $text, $m) === 1 && preg_match(self::CLASS_TIME, $team) !== 1) {
+            return 'Banned word: "'.mb_strtolower($m[0]).'".';
         }
         $source = implode("\n", $sources);
         if (($raw = self::unsupported($text, [$source])) !== null) {

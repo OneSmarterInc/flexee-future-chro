@@ -25,8 +25,9 @@
         <p class="soft mb-2 text-[13px]">{{ $t($F['ai']['dropped'], ['note' => $ai['reading']['reading_note']]) }}</p>
     @endif
     @if ($ai['available'] && $aiOn('reading'))
-        <form method="POST" action="{{ $base }}/years/{{ $year }}/reading">
+        <form method="POST" action="{{ $base }}/years/{{ $year }}/reading" x-data="{ sending: false }" x-on:submit="sending = true">
             @csrf
+            <span x-show="sending" x-cloak class="mr-2"><x-wait-dots /></span>
             <button class="btn" title="{{ $t($F['ai']['reading_wait'], ['year' => $year]) }}" @disabled(collect($teams)->contains(fn ($r) => $r['status'] !== 'confirmed'))>
                 {{ ($ai['reading']['reading'] ?? null) ? $F['ai']['reading_again'] : $F['ai']['reading_button'] }}</button>
         </form>
@@ -44,7 +45,7 @@
             @forelse ($withParagraph as $r)
                 @php $w = $r['writing']; @endphp
                 <form method="POST" action="{{ $base }}/teams/{{ $r['id'] }}/years/{{ $year }}/mark" class="card mb-3" data-test="mark-{{ $r['id'] }}"
-                    x-data="{ score: @js($w['score'] === null ? '' : (string) $w['score']), note: @js((string) $w['note']) }">
+                    x-data="{ score: @js($w['score'] === null ? '' : (string) $w['score']), note: @js((string) $w['note']) }" x-data="{ sending: false }" x-on:submit="sending = true">
                     @csrf
                     <h3 class="mb-1 font-bold">{{ $r['name'] }}
                         <span class="soft ml-2 text-[13px] font-normal">{{ $w['mark'] === null ? $M['unmarked'] : $t($M['mark_line'], ['mark' => $w['mark']]) }}</span></h3>
@@ -65,6 +66,7 @@
                         <button class="btn btn-main" data-test="save-{{ $r['id'] }}">{{ $M['save'] }}</button>
                         @if ($ai['available'] && $aiOn('marking'))
                             <button class="btn" formaction="{{ $base }}/teams/{{ $r['id'] }}/years/{{ $year }}/mark/draft" formnovalidate data-test="draft-{{ $r['id'] }}">{{ $w['draft'] || $w['draft_note'] ? $M['draft_again'] : $M['draft_button'] }}</button>
+                            <span x-show="sending" x-cloak><x-wait-dots /></span>
                         @endif
                     </div>
                     @if ($w['draft'])
