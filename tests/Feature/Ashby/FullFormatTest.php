@@ -164,7 +164,7 @@ class FullFormatTest extends TestCase
         $this->get('/play/2028?step=0')->assertSee('You kept the work with people')->assertDontSee('The savings from AI arrived')
             ->assertSee('This year is one week');
         $this->get('/play/2027?step=4')->assertSee("I'm learning the work the old way")->assertDontSee('Half my friends');
-        $this->get('/play/2028?step=1')->assertSee('Staff say their workload is about right')->assertSee('You have 12 minutes')->assertSee('of 8 minutes');
+        $this->get('/play/2028?step=1')->assertSee('Staff say their workload is about right')->assertSee('you have 12 minutes')->assertSee('up to 8 of your 12 minutes');
     }
 
     public function test_a_retirement_is_not_told_as_a_vendor_loss(): void
