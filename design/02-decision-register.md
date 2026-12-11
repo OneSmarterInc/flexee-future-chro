@@ -267,6 +267,7 @@ The audit is `claude/future-chro-pedagogy-audit.md` in the project. It found tha
 - **RW-D55 (open).** "Why profit moved" on Results (items 58 and 90), in `30-why-profit-moved.md`. Options: (1) where the money moved and what this year's choices did, **Claude's pick**; (2) the choices only; (3) the money lines only. Waiting for Vikram.
 - **RW-D55 (1, Vikram, 11 Dec 2026: "Your pick").** Built as `30-why-profit-moved.md` describes, with its "As built" notes.
 - **Built 11 Dec 2026 (walk items under Vikram's "1").** Items 43 (one question draws out up to two facts), 44 and 101 (a voice that adds a name or a counting word its notes don't hold is dropped; a planted invention is tested), 45 (drawing out the matching fact finds the flaw too, on the replay and the board), 57 (the analyst's line looks at client work only), 62 (a year not yet open shows a plain page; the button says when it opens), 69 (cards save as they change, with "Saved" beside the card), 71 (a dropped AI reply is marked on the team's line), 76 (triggers match word forms; 29 suggested questions now draw out a fact). Items 100 and 112 wait for the 14 written replies in `31-meeting-replies.md`.
+- **Items 100 and 112 (Vikram, 11 Dec 2026: "Approved").** The 14 written replies in `31-meeting-replies.md` are in the content pack as each person's `answers`; the test now requires every suggested question to draw out a fact or get a written reply, with no exceptions.
 
 The full list of the walk's 118 items is `21-walk-9-dec-change-list.md`.
 

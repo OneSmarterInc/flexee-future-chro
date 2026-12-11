@@ -307,7 +307,10 @@
                     "Are we on track with the board?",
                     "What do you think of Arjun's memo?",
                     "What worries you most?"
-                ]
+                ],
+                "answers": {
+                    "What do you think of Arjun's memo?": "He's right that someone has to own the agents. I'd rather you and he settle who than have me pick for you."
+                }
             },
             "claire": {
                 "opens": "Checking now takes real hours every week. I need to know what it costs us, and who's paying for it.",
@@ -333,7 +336,10 @@
                     "Where did the rest of the savings go?",
                     "What does checking cost us?",
                     "Can we trust the new forecast?"
-                ]
+                ],
+                "answers": {
+                    "Can we trust the new forecast?": "The pay figures in it are right. What I'd look at is which years it learned from, because our work has changed since."
+                }
             },
             "arjun": {
                 "opens": "I've sent Daniel a memo. I think IT should plan and run our AI agents as a digital workforce. It's faster, and it's cheaper.",
@@ -447,7 +453,10 @@
                     "Can we promote enough managers?",
                     "What are the partners saying?",
                     "What do clients expect now?"
-                ]
+                ],
+                "answers": {
+                    "What do clients expect now?": "They expect AI-drafted work to cost less, with a partner's name on it. They pay us for judgment, not for drafts."
+                }
             },
             "claire": {
                 "opens": "The vendor sent new terms. Prices are up, and the contract now says they keep what their tools learn from our work.",
@@ -474,7 +483,11 @@
                     "What do the vendor's new terms mean for us?",
                     "What do outside hires cost?",
                     "Can we trust the promotion ratings?"
-                ]
+                ],
+                "answers": {
+                    "What do outside hires cost?": "About 60% more than someone we grew ourselves, and they don't know how we work yet.",
+                    "Can we trust the promotion ratings?": "The arithmetic adds up. I'd ask the managers whether the names on it match who they'd trust with a client."
+                }
             },
             "arjun": {
                 "opens": "Here's how far the outage spread last year, and what we've changed since.",
@@ -500,7 +513,11 @@
                     "What did the outage teach us?",
                     "Can our checkers keep up?",
                     "Should we add a second vendor?"
-                ]
+                ],
+                "answers": {
+                    "What did the outage teach us?": "That work people still checked came back first. Work AI ran alone took longest, because its mistakes had to be redone.",
+                    "Should we add a second vendor?": "I priced one back in 2027 and never asked for the money. It would cost us, but the new terms make one supplier a bigger risk."
+                }
             },
             "grace": {
                 "opens": "If you've been sending me the people report, I've read it. If not, I'd like to know why.",
@@ -528,7 +545,10 @@
                     "What will the board judge us on?",
                     "Who could lead in 2035?",
                     "What does the board want next?"
-                ]
+                ],
+                "answers": {
+                    "What will the board judge us on?": "Whether we can name the people who'll lead this firm, and whether clients still trust our work."
+                }
             },
             "tomas": {
                 "opens": "People have watched the last two years closely. Here's what they're saying.",
@@ -584,7 +604,10 @@
                     "Where did the rest of the savings go?",
                     "How many hours went on checking?",
                     "What will you tell the partners?"
-                ]
+                ],
+                "answers": {
+                    "What will you tell the partners?": "That the savings were real but smaller than the plan said, and that the gap is checking time. I'd like your view before I say it."
+                }
             },
             "arjun": {
                 "opens": "Usage is up in every workflow. People like the tools.",
@@ -611,7 +634,10 @@
                     "Which workflows use it most?",
                     "Where is it used least, and why?",
                     "What failures have you seen?"
-                ]
+                ],
+                "answers": {
+                    "What failures have you seen?": "No outages. The mistakes we catch are in drafts people check. The ones I worry about are in work nobody looks at twice."
+                }
             },
             "tomas": {
                 "opens": "People are faster. Some of them are also more tired, and they're not the ones you'd guess.",
@@ -711,7 +737,10 @@
                     "Who did the work while it was down?",
                     "What will you tell the client?",
                     "What would have helped most?"
-                ]
+                ],
+                "answers": {
+                    "What will you tell the client?": "The truth: the opinion is late because the vendor failed, and we tested by hand rather than sign something we hadn't checked. What I can offer them is up to you."
+                }
             },
             "claire": {
                 "opens": "Clients want a discount for the delay. I need to know how big a hole this is.",
@@ -740,7 +769,10 @@
                     "How much are clients asking for?",
                     "What does the vendor pay us?",
                     "Which clients matter most?"
-                ]
+                ],
+                "answers": {
+                    "What does the vendor pay us?": "Not enough to cover it. Most of what the outage cost is ours to carry, and the discounts clients want come on top."
+                }
             }
         },
         "2032": {
@@ -769,7 +801,10 @@
                     "Who else is watching this?",
                     "Why does Ruth want to go?",
                     "What can we offer her?"
-                ]
+                ],
+                "answers": {
+                    "Why does Ruth want to go?": "She's given this firm 25 years and wants her evenings back. She'd stay for work that uses her judgment, not for more of the same."
+                }
             },
             "grace": {
                 "opens": "The board will want to know what leaves with her.",
@@ -795,7 +830,10 @@
                     "What leaves with her?",
                     "How much of her work is hers alone?",
                     "What does the board want?"
-                ]
+                ],
+                "answers": {
+                    "What does the board want?": "A plan for Ruth's clients and what she knows, not a farewell party. And a sign the next Ruth is already in the building."
+                }
             },
             "arjun": {
                 "opens": "We can capture a lot of what she knows. We can't capture all of it.",
