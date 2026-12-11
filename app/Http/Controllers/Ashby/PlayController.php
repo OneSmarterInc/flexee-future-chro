@@ -264,9 +264,11 @@ class PlayController extends Controller
         ], $plan['checks']);
 
         $standing = null;
+        $standingBefore = null; // the year before $standing, for the dials' arrows (RW-D42)
         if ($year > 2027) {
             $rows = $this->state->rows($team, $year - 1);
             $standing = $this->figures($rows[count($rows) - 1]);
+            $standingBefore = count($rows) > 1 ? $this->figures($rows[count($rows) - 2]) : null;
         }
         $results = null;
         if ($row->confirmed_at !== null) {
@@ -318,6 +320,7 @@ class PlayController extends Controller
             'feedback' => ['on' => $this->writer->on($team->section, 'paragraph'), 'text' => $row->feedback, 'tried' => $row->feedback !== null, 'dropped' => $row->feedback === null && $row->feedback_note !== null && ! Replies::writing($row->feedback_note)],
             'confirmed' => $row->confirmed_at !== null,
             'standing' => $standing,
+            'standingBefore' => $standingBefore,
             'results' => $results,
         ];
     }
@@ -755,7 +758,7 @@ class PlayController extends Controller
     {
         return [
             'year' => $row['year'], 'profit' => $row['profit'], 'revenue' => $row['revenue'], 'headcount' => $row['headcount'],
-            'trust' => $row['trust'], 'strain' => $row['strain'], 'incidents' => $row['incidents'], 'bench' => $row['expert_bench'], 'stalled' => $row['stalled'] ?? 0.0,
+            'trust' => $row['trust'], 'strain' => $row['strain'], 'incidents' => $row['incidents'], 'bench' => $row['expert_bench'], 'stalled' => $row['stalled'] ?? 0.0, 'checking' => $row['wall_ratio'] ?? 0.0,
             'delivery_levels' => $row['delivery_levels'], 'operations_levels' => $row['operations_levels'], 'notes' => $row['notes'],
         ];
     }

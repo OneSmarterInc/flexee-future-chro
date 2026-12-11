@@ -39,7 +39,7 @@
                     "list": [
                         "The year in brief: what has happened, where the firm stands and three signals about what's coming.",
                         "The strategy meeting: talk with the people around you and check the plan the firm's AI tool wrote.",
-                        "One moment: someone needs an answer from you, in writing.",
+                        "A colleague needs an answer: someone at the firm needs your answer now, in writing.",
                         "Decide: set the four cards, one for each role. Only the Chief HR Officer (CHRO) confirms them.",
                         "Results: what your decisions did, and a paragraph on what you expect next."
                     ]
@@ -88,20 +88,20 @@
         },
         {
             "id": "moment",
-            "title": "One moment",
+            "title": "A colleague needs an answer",
             "for": "participant",
             "covers": ["step:moment"],
             "body": [
-                "Each year someone asks your team for an answer in writing.",
+                "Each year someone at the firm comes to you with a request that needs an answer now. You answer in writing.",
                 {
-                    "title": "Moments that set a card",
+                    "title": "Requests that set a card",
                     "list": [
                         "2027: how many graduate offers go out.",
                         "2029: who plans the work of AI agents.",
                         "2032: Ruth Adeyemi's terms."
                     ]
                 },
-                "Other moments set no card."
+                "Other requests set no card."
             ]
         },
         {
@@ -147,9 +147,9 @@
                     "title": "What you see",
                     "list": [
                         "Profit, fees and people.",
-                        "Trust and strain.",
-                        "AI errors that reached clients.",
-                        "The senior bench: the people coming up who will carry senior work."
+                        "Six dials: profit against the year before, strain, trust, future managers coming up, the checking load and AI errors that reached clients. Each is green, amber or red, with the marks written under it and an arrow for the change on the year before.",
+                        "The same dials sit at the top of every step of the year, as the year starts.",
+                        "People at each level, in client work and in operations, by their titles."
                     ]
                 },
                 {

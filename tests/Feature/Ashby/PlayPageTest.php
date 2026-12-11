@@ -117,6 +117,11 @@ class PlayPageTest extends TestCase
             ->assertSee('future managers coming up')->assertSee('Above 40 they start to leave')
             ->assertSee('over the two years')->assertSee('Your paragraph saves when you press any button below.')->assertSee('Saved.');
         $this->get('/play/2029')->assertOk()->assertSee('Year 2 of 3.');
+        // RW-D42: the full dials on the brief and Results, the slim strip on the steps between.
+        $this->get('/play/2029')->assertSee('data-test="dials"', false)->assertSee('Where the firm stands, start of 2029')->assertSee('Checking load');
+        $this->get('/play/2029?step=1')->assertSee('data-test="dials-mini"', false)->assertDontSee('data-test="dials"', false);
+        $this->get('/play/2027?step=4')->assertSee('How the firm is doing, end of 2028')->assertSee('Green at 60 or more');
+        $this->get('/play/2027?step=0')->assertSee('No year before to compare');
     }
 
     public function test_the_table_turns_away_other_teams_staff_and_a_confirmed_year(): void
