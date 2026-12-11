@@ -8,7 +8,7 @@
 @endphp
     @include('ashby.faculty.pages._strip', ['to' => ''])
 
-    <div class="card flex flex-wrap items-center gap-3">
+    <div id="open-close" class="card flex scroll-mt-24 flex-wrap items-center gap-3">
         @if ($state === 'not_open')
             <form method="POST" action="{{ $base }}/years/{{ $year }}/open">
                 @csrf
@@ -29,8 +29,10 @@
         @endif
     </div>
 
-    @if (! empty($teach))
-        @include('ashby.faculty.pages._teach')
+    @if (! empty($teachLink))
+        {{-- RW-D62: the segment has its own page now; Run the year keeps a link to it. --}}
+        <p class="mt-4" data-test="run-teach-link"><a class="underline" href="/faculty/{{ $section['id'] }}/teach">{{ $t($F['run_teach_link'], ['title' => $teachLink]) }}</a></p>
     @endif
 
+    <div id="teams" class="scroll-mt-24"></div>
     <livewire:ashby.board-teams :section-id="$section['id']" :year="$year" show="teams" />

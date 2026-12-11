@@ -26,6 +26,7 @@
     "retrain": "{year}: {amount} operations people moved into client work, and trust rose a little.",
     "retrain_none": "{year}: nobody was retrained. Operations needs everyone it has.",
     "evidence": "In {year} AI could do {entry}% of entry-level work and {mid}% of mid-level work, and fees for the same work were {fees}% of 2027's.",
+    "evidence_held": "In {year} AI could do {entry}% of entry-level work and {mid}% of mid-level work, and fees for the same work held at 2027's level.",
     "board_title": "The board's answer",
     "board": {
         "declined": "The board turned down the offer. Grace Holloway: \"The people you built are worth more to us than the price.\"",
@@ -48,6 +49,10 @@
         "strain": "How stretched senior people are. Above 40 they start to leave; above 45 trust falls."
     },
     "levels_title": "People at each level, end of {year}",
+    "ahead_note": "Before you leave: write your Looking ahead paragraph at the bottom of this page, and wait for Daniel's reply.",
+    "ahead_note_off": "Before you leave: write your Looking ahead paragraph at the bottom of this page.",
+    "ahead_wait": "Write your paragraph and get Daniel's reply first",
+    "ahead_wait_off": "Write your paragraph first",
     "levels_year_start": "Start of {year}",
     "levels_columns": ["Level", "End of {year}", "Start of 2027"],
     "families": { "delivery": "Client work", "operations": "Operations" },
@@ -74,6 +79,15 @@
             "other": "Other programmes"
         },
         "no_change": "no change",
+        "tiny": "less than $0.1M",
+        "teaching": "Teaching: the analysts you've taught produce {output}% more, check AI work {faster}% faster, and about {stayed} more of them stayed this year than without it.",
+        "reasons": {
+            "board_report": "costs $0.5 million; trust rose a little and fewer people left",
+            "transparency": "trust rose and fewer people left",
+            "share_gains": "strain eased and fewer senior people left",
+            "checking": "checking got faster and fewer errors reached clients",
+            "planning_joint": "checking got faster and fewer errors reached clients"
+        },
         "choices_title": "What your choices this year did:",
         "choices_title_term": "What your choices did:",
         "none": "You changed nothing this year that moved profit.",
@@ -111,6 +125,7 @@
         }
     },
     "dials": {
+        "how": "How to read these",
         "title_start": "Where the firm stands, start of {year}",
         "title_end": "How the firm is doing, end of {year}",
         "profit": {
@@ -186,6 +201,7 @@
             "stretched": "We're stretched thin. Something has to give.",
             "planned": "Checking takes time, but we've planned for it.",
             "checking_load": "Checking AI drafts takes a day of my week, and nobody planned those hours.",
+            "light_checking": "We check a few AI drafts now. It's manageable so far.",
             "teaching": "I spend part of every week teaching. It's slow, but my team is getting better.",
             "right_busy": "We're busy, but it's the right kind of busy."
         },
@@ -194,6 +210,7 @@
             "fees_falling": "Clients pay less every year. We can't keep working the way we did in 2027.",
             "fees_rising": "Clients are giving us more work. They trust what we hand them.",
             "savings": "The savings were real, but smaller than we were told.",
+            "no_savings": "We're paying for AI and for the same people. The savings haven't shown up yet.",
             "clients_see": "Clients see the difference."
         }
     },

@@ -76,6 +76,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::post('future', [FacultyController::class, 'future'])->name('faculty.future');
         Route::post('future/show', [FacultyController::class, 'showFuture'])->name('faculty.future.show');
         Route::post('readings', [FacultyController::class, 'readings'])->name('faculty.readings');
+        Route::get('teach', [FacultyController::class, 'teach'])->name('faculty.teach.page');
         Route::get('teach/{point}', [FacultyController::class, 'teachPrint'])->whereIn('point', ['start', '2029', '2031', 'debrief'])->name('faculty.teach');
         Route::post('guided', [FacultyController::class, 'guided'])->name('faculty.guided');
         Route::post('rehearsal', [FacultyController::class, 'rehearse'])->name('faculty.rehearsal');

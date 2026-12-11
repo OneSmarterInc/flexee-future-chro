@@ -75,7 +75,7 @@ class ReadingsTeachingTest extends TestCase
     {
         ['section' => $section, 'team' => $team, 'seats' => $seats] = $this->makeClass('rapid');
         $instructor = $this->instructorOf($section);
-        $this->actingAs($instructor)->get("/faculty/{$section->id}/2027")->assertOk()
+        $this->actingAs($instructor)->get("/faculty/{$section->id}/teach")->assertOk()
             ->assertSee("Teach this now: The job you're stepping into")->assertSee('The Reinvention of the CHRO');
 
         $this->actingAs($seats['chro']);
@@ -85,14 +85,15 @@ class ReadingsTeachingTest extends TestCase
         $section->update(['closed_through' => 2029]);
         $row = app(PlayState::class)->shownRow($team->fresh() ?? $team, 2029);
 
-        $this->actingAs($instructor)->get("/faculty/{$section->id}/2029")->assertOk()
+        $this->actingAs($instructor)->get("/faculty/{$section->id}/teach")->assertOk()
             ->assertSee('Teach this now: Who checks the work?')
             ->assertSee('The hidden cost of AI workslop')
             ->assertSee(round(100 * (float) $row['wall_ratio']).'%')
             ->assertSee('Reference teams')
             ->assertDontSee('The bottom rung returns');
-        $this->get("/faculty/{$section->id}/2029?teach=start")->assertSee("Teach this now: The job you're stepping into");
-        $this->get("/faculty/{$section->id}/2029?teach=debrief")->assertSee('Teach this now: Who checks the work?');
+        $this->get("/faculty/{$section->id}/teach?teach=start")->assertSee("Teach this now: The job you're stepping into");
+        $this->get("/faculty/{$section->id}/teach?teach=debrief")->assertSee('Teach this now: Who checks the work?');
+        $this->get("/faculty/{$section->id}/2029")->assertSee('data-test="next-step"', false)->assertSee('Your teaching plan is ready: Who checks the work?');
         $this->get("/faculty/{$section->id}/teach/2029?figures=1&length=45")->assertOk()->assertSee('Your teams')->assertSee('Team exercise');
         $this->get("/faculty/{$section->id}/teach/2029?length=15")->assertOk()->assertDontSee('Your teams')->assertDontSee('Pair exercise');
         $this->get("/faculty/{$section->id}/teach/debrief")->assertNotFound();
@@ -127,5 +128,15 @@ class ReadingsTeachingTest extends TestCase
         $this->get('/admin/archived')->assertOk()->assertSee('Archived classes')->assertSee('Ran last spring')->assertDontSee('Running now')
             ->assertSee('Delete for good')->assertDontSee('Make the class and open it');
         $this->actingAs(User::factory()->create(['role' => User::ROLE_FACULTY]))->get('/admin/archived')->assertForbidden();
+    }
+
+    public function test_a_year_reading_shows_in_its_brief_and_the_readings_open_with_the_years(): void
+    {
+        ['seats' => $seats] = $this->makeClass('complement', 2029);
+        $this->actingAs($seats['chro'])->get('/play/2027')->assertOk()->assertDontSee('data-test="year-reading"', false);
+        $this->post('/play/2027/confirm', ReferenceTeams::cards('builder')[2027])->assertRedirect();
+        $this->get('/play/2029')->assertOk()->assertSee('data-test="year-reading"', false)->assertSee("This year's reading");
+        $this->get('/play/readings')->assertOk()->assertSee('Year by year')
+            ->assertSee("Don't Overcomplicate It", false)->assertSee('Saved copy')->assertSee('https://web.archive.org/web/', false)->assertDontSee('Piecing Together the Talent Puzzle');
     }
 }

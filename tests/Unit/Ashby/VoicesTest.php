@@ -33,7 +33,9 @@ class VoicesTest extends TestCase
         $cards['mentoring'] = 10;
         $this->assertSame(['analyst' => 'taught', 'manager' => 'teaching', 'partner' => 'fees_rising'], Voices::pick($cards, ['strain' => 35, 'revenue' => 420_000_000]));
         $cards['workflows']['audit_testing'] = 'draft_check';
-        $this->assertSame('checking_load', Voices::pick($cards, ['strain' => 40])['manager']);
+        $this->assertSame('checking_load', Voices::pick($cards, ['strain' => 40, 'wall_ratio' => 0.4])['manager']);
+        // Walk 11 Dec item 22: a light checking load gets its own line.
+        $this->assertSame('light_checking', Voices::pick($cards, ['strain' => 40, 'wall_ratio' => 0.08])['manager']);
         $cards['checking'] = true;
         $this->assertSame('planned', Voices::pick($cards, ['strain' => 40])['manager']);
     }
@@ -48,5 +50,15 @@ class VoicesTest extends TestCase
         $this->assertSame('old_way', Voices::pick($cards, ['strain' => 35])['analyst']);
         $cards['workflows']['tax_returns'] = 'assist';
         $this->assertSame('assisted', Voices::pick($cards, ['strain' => 35])['analyst']);
+    }
+
+    public function test_the_partner_talks_about_savings_only_when_there_were_some(): void
+    {
+        $cards = Cards::defaults();
+        $cards['workflows']['billing'] = 'draft_check';
+        $this->assertSame('no_savings', Voices::pick($cards, ['strain' => 35])['partner']);
+        $this->assertSame('savings', Voices::pick($cards, ['strain' => 35], true)['partner']);
+        $cards['lay_ops'] = 10;
+        $this->assertSame('savings', Voices::pick($cards, ['strain' => 35])['partner']);
     }
 }

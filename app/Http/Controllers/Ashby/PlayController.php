@@ -207,11 +207,38 @@ class PlayController extends Controller
     {
         $moment = (array) $years['moments'][(string) $year];
         $when = (array) ($years['no_ai']['when']['moments'] ?? []);
-        if (isset($when[(string) $year]) && $this->keptWithPeople($team, $year, (string) $when[(string) $year])) {
+        // Walk 11 Dec item 17: Ruth's no-checking terms also fit a team that doesn't check a lot.
+        $lightChecking = $year === 2032 && ! (Record::facts($team, $year)['checks'] ?? false);
+        if (isset($when[(string) $year]) && ($lightChecking || $this->keptWithPeople($team, $year, (string) $when[(string) $year]))) {
             $moment = array_merge($moment, (array) $years['no_ai']['moments'][(string) $year]);
         }
 
         return $moment;
+    }
+
+    /**
+     * Walk 11 Dec item 24: what teaching gave back this year, from the engine's own teaching level.
+     *
+     * @param  array<string, mixed>  $last
+     * @param  array<string, mixed>  $cards
+     * @return array{output: int, faster: int, stayed: int}|null
+     */
+    private function teachingGave(array $last, array $cards): ?array
+    {
+        $taught = (float) ($last['taught'] ?? 0);
+        if ((float) ($cards['mentoring'] ?? 0) <= 0 || $taught < 0.01) {
+            return null;
+        }
+        $data = app(ModelData::class);
+        $early = (float) $last['delivery_levels'][0] + (float) $last['delivery_levels'][1] + (float) $last['operations_levels'][0] + (float) $last['operations_levels'][1];
+
+        $gave = [
+            'output' => (int) round(100 * $data->c('mentor_productivity') * $taught),
+            'faster' => (int) round(100 * $data->c('mentor_review_cut') * $taught),
+            'stayed' => (int) round($early * $data->c('mentor_retention') * $taught),
+        ];
+
+        return $gave['output'] >= 1 && $gave['stayed'] >= 1 ? $gave : null;
     }
 
     /**
@@ -285,8 +312,9 @@ class PlayController extends Controller
                 $results['why'] = [
                     'from' => (float) $before['profit'], 'to' => (float) $last['profit'], 'before_year' => $year > 2027 ? $year - 1 : null,
                     'money' => ProfitWhy::money($last, $before),
-                    'changes' => array_map(fn (array $c): array => ['label' => ProfitWhy::label($c, $labels, $cardWords, $years), 'effect' => $c['effect']], $shown),
+                    'changes' => array_map(fn (array $c): array => ['label' => ProfitWhy::label($c, $labels, $cardWords, $years), 'effect' => $c['effect'], 'reason' => ProfitWhy::reason($c, (array) $this->content->file('results')['why']['reasons'])], $shown),
                     'total' => $choices['total'], 'rest' => $choices['rest'],
+                    'teaching' => $this->teachingGave($last, (array) ($row->cards ?? [])),
                 ];
             }
         }
@@ -300,6 +328,8 @@ class PlayController extends Controller
             'person' => ['name' => (string) auth()->user()?->name, 'class' => $team->section->name],
             'seen' => self::saved($row),
             'readingsCount' => count($this->readings->forTeam($team->section, false)['before']),
+            'yearReading' => $this->readings->forYear($team->section, $year),
+            'savedSoFar' => (bool) (Record::facts($team, $year + 1)['saved'] ?? false),
             'words' => [
                 'common' => $this->content->file('common'),
                 'brief' => $this->brief($team, $year, $years),
@@ -602,8 +632,10 @@ class PlayController extends Controller
         abort_if($team === null || $this->paused($request, $team), 403);
         $replayOpen = count($this->state->confirmedYears($team)) >= count($team->section->years());
 
+        $opened = (int) collect($this->state->years($team))->where('open', true)->max('year');
+
         return view('ashby.readings', [
-            'lists' => $this->readings->forTeam($team->section, $replayOpen),
+            'lists' => $this->readings->forTeam($team->section, $replayOpen, $opened),
             'replayOpen' => $replayOpen,
             'words' => ['common' => $this->content->file('common'), 'readings' => $this->content->file('readings')],
         ]);

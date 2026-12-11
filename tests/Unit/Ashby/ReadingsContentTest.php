@@ -24,7 +24,7 @@ class ReadingsContentTest extends TestCase
             $this->assertStringStartsWith('https://', (string) $r['url'], (string) $r['id']);
             $this->assertContains($r['list'], Readings::LISTS, (string) $r['id']);
             $this->assertContains($r['safe_from'], Readings::POINTS, (string) $r['id']);
-            foreach (['title', 'source', 'why'] as $field) {
+            foreach (['title', 'source', 'why', 'summary'] as $field) {
                 $this->assertNotSame('', trim((string) $r[$field]), "{$r['id']} has no {$field}.");
             }
             $this->assertNotContains($r['id'], $ids, 'Two readings share an id.');
@@ -66,5 +66,20 @@ class ReadingsContentTest extends TestCase
         $this->assertFalse(Readings::safeAt('2029', 'start'));
         $this->assertFalse(Readings::safeAt('debrief', '2031'));
         $this->assertFalse(Readings::safeAt('later', 'debrief'));
+    }
+
+    public function test_one_reading_for_each_year_from_2028_and_none_on_the_debrief_list(): void
+    {
+        $years = [];
+        foreach ((array) $this->pack()->file('readings')['items'] as $r) {
+            if ($r['list'] === 'year') {
+                $this->assertArrayHasKey('year', $r, (string) $r['id']);
+                $this->assertNotSame('debrief', $r['safe_from'], "{$r['id']} is shown in its year's brief.");
+                $years[] = (int) $r['year'];
+            }
+        }
+        sort($years);
+        $this->assertSame(range(2028, 2034), $years, 'RW-D63: one reading for each year from 2028 to 2034.');
+        $this->assertNotContains('year', Readings::ADDABLE, 'The year list comes from the content pack only.');
     }
 }

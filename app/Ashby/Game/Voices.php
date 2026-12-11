@@ -14,9 +14,10 @@ final class Voices
     /**
      * @param  array<string, mixed>  $cards  The team's cards for the year.
      * @param  array<string, mixed>  $figures  The year's figures (incidents, strain, stalled, revenue).
+     * @param  bool|null  $saved  Whether the team has made savings so far (walk 11 Dec item 22); null reads this year's cards only.
      * @return array{analyst: string, manager: string, partner: string}
      */
-    public static function pick(array $cards, array $figures): array
+    public static function pick(array $cards, array $figures, ?bool $saved = null): array
     {
         $startFees = self::START_FEES;
         $modes = array_values((array) ($cards['workflows'] ?? []));
@@ -32,6 +33,9 @@ final class Voices
         $incidents = (float) ($figures['incidents'] ?? 0);
         $stalled = (float) ($figures['stalled'] ?? 0);
         $fees = (float) ($figures['revenue'] ?? $startFees);
+        // Walk 11 Dec item 22: a line about checking or savings shows only when the figures back it.
+        $checksALot = (float) ($figures['wall_ratio'] ?? 0) >= Record::CHECKS_A_LOT;
+        $saved ??= $laidOff || (float) ($cards['lay_ops'] ?? 0) > 0 || (float) ($cards['delivery_intake'] ?? 100) < 90 || (float) ($cards['ops_intake'] ?? 100) < 90;
 
         $analyst = match (true) {
             $laidOff => 'laid_off',
@@ -46,7 +50,8 @@ final class Voices
             $strain >= 55 && $drafts => 'evenings',
             $strain >= 55 => 'stretched',
             $drafts && $checkingStaffed => 'planned',
-            $drafts => 'checking_load',
+            $drafts && $checksALot => 'checking_load',
+            $drafts => 'light_checking',
             $teaches => 'teaching',
             default => 'right_busy',
         };
@@ -54,7 +59,8 @@ final class Voices
             $incidents >= 1 => 'errors',
             $fees < 0.95 * $startFees => 'fees_falling',
             $fees > 1.05 * $startFees => 'fees_rising',
-            $usesAi => 'savings',
+            $usesAi && $saved => 'savings',
+            $usesAi => 'no_savings',
             default => 'clients_see',
         };
 

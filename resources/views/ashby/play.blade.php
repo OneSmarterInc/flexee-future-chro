@@ -174,6 +174,13 @@
                     <li>{{ $s }}</li>
                 @endforeach
             </ol>
+            @if (! empty($yearReading))
+                {{-- RW-D63: one reading for the year, on an idea from the job. --}}
+                <div class="card mt-4 max-w-[70ch]" data-test="year-reading">
+                    <p class="mb-1 font-semibold">{{ $words['readings']['year_reading'] }}</p>
+                    @include('ashby.readings-list', ['items' => [$yearReading], 'list' => 'year-brief'])
+                </div>
+            @endif
             @if (! empty($words['brief']['team']))
                 <h2>{{ $words['brief']['team_title'] }}</h2>
                 <p>{{ $words['brief']['team'] }}</p>
@@ -185,7 +192,12 @@
         @elseif ($step === 1)
             {{-- 2. The table --}}
             <h1>{{ $C['table']['title'] }}</h1>
-            <p>{{ $t($C['table']['lead'], ['count' => count($people) > 3 ? $C['table']['five'] : $C['table']['three'], 'minutes' => $tableMinutes, 'checking' => $checkingMinutes]) }}</p>
+            {{-- Walk 11 Dec item 6e: the rules as three short lines. --}}
+            <ul class="mb-3 grid gap-1 pl-5" data-test="table-lead">
+                @foreach ($C['table']['lead_lines'] as $line)
+                    <li class="list-disc">{{ $t($line, ['count' => count($people) > 3 ? $C['table']['five'] : $C['table']['three'], 'minutes' => $tableMinutes, 'checking' => $checkingMinutes]) }}</li>
+                @endforeach
+            </ul>
             <livewire:ashby.table :team-id="$teamId" :year="$year" :view-only="$viewOnly" :person="(string) request('person', '')" />
             <div class="play-foot">
                 <a href="{{ $stepUrl(0) }}" class="btn">{{ $C['back'] }}</a>
@@ -201,30 +213,42 @@
                     $staffed = ! empty($M['says_staffed']) && $standing && (float) $standing['delivery_levels'][2] >= 210;
                     $offersAll = round((float) ($cards['offers'] ?? 230)) >= 230 && ! empty($M['context_all']);
                 @endphp
-                <div class="play-quote"><p><b>{{ $M['who'] }}:</b> "{{ $staffed ? $M['says_staffed'] : $M['says'] }}"</p></div>
+                {{-- Walk 11 Dec item 7: the title is in the line above, so the quote carries the name only. --}}
+                <div class="play-quote"><p><b>{{ preg_replace('/,.*$/', '', (string) $M['who']) }}:</b> "{{ $staffed ? $M['says_staffed'] : $M['says'] }}"</p></div>
                 @if (! empty($M['context']) && $standing)
                     <p>{{ $t($offersAll ? $M['context_all'] : $M['context'], ['offers' => round((float) ($cards['offers'] ?? 230)), 'seniors' => round((float) $standing['delivery_levels'][1]), 'managers' => round((float) $standing['delivery_levels'][2])]) }}</p>
                 @endif
                 <fieldset @disabled($locked)>
                     @if ($year === 2027)
-                        <div class="play-row">
-                            <label for="offers"><b>{{ $M['number_label'] }}</b> <span class="soft">{{ $M['number_hint'] }}</span></label>
-                            <input id="offers" name="offers" type="number" min="0" max="230" step="5" class="play-short" value="{{ old('offers', $cards['offers'] ?? 230) }}">
+                        @php $offersNow = (int) round((float) old('offers', $cards['offers'] ?? 230)); @endphp
+                        <div class="play-row" x-data="{ n: {{ $offersNow }} }" data-test="offers-slider">
+                            <label for="offers" class="play-label"><b>{{ $M['number_label'] }}</b></label>
+                            <input id="offers" name="offers" type="range" min="0" max="230" step="5" class="play-short" x-model.number="n" value="{{ $offersNow }}">
+                            <output class="font-semibold" x-text="@js($C['offers_line']).replace('{n}', n).replace('{p}', Math.round(n / 230 * 100))">{{ $t($C['offers_line'], ['n' => $offersNow, 'p' => round($offersNow / 230 * 100)]) }}</output>
                         </div>
+                        <p class="soft text-[14px]" data-test="offers-where">{{ $C['offers_where'] }}</p>
                         @error('offers') <p class="error">{{ $message }}</p> @enderror
                     @endif
                     @if (! empty($M['choices']))
                         <div class="play-row">
-                            <div class="play-label"><b>{{ $M['choice_label'] }}</b><br><small class="soft">{{ $M['choice_hint'] }}</small></div>
+                            <div class="play-label"><b>{{ $M['choice_label'] }}</b>@if (! empty($M['choice_hint']))<br><small class="soft">{{ $M['choice_hint'] }}</small>@endif</div>
                             <div class="play-seg" data-test="moment-choices">
                                 @foreach ($M['choices'] as $c)
                                     <label><input type="radio" name="{{ $sets }}" value="{{ $c[0] }}" @checked(old($sets, $choice) === $c[0]) x-on:change="picked = true"><span>{{ $c[1] }}</span></label>
                                 @endforeach
                             </div>
                         </div>
+                        @if (! empty($M['choice_effects']))
+                            {{-- Walk 11 Dec item 18: what each choice does, from the model. --}}
+                            <ul class="mb-3 grid gap-1 pl-0 text-[14px]" data-test="choice-effects">
+                                @foreach ($M['choices'] as $c)
+                                    @if (isset($M['choice_effects'][$c[0]]))<li class="list-none"><b>{{ $c[1] }}:</b> {{ $M['choice_effects'][$c[0]] }}</li>@endif
+                                @endforeach
+                            </ul>
+                        @endif
                         @error($sets) <p class="error">{{ $message }}</p> @enderror
                     @endif
-                    <label for="moment" class="mt-3 block"><b>{{ $M['text_label'] }}</b></label>
+                    <label for="moment" class="mt-3 block"><b>{{ $M['text_label'] }}</b> <span class="soft text-[14px]">{{ $C['moment_length'] }}</span></label>
                     <textarea id="moment" name="text" placeholder="{{ $M['text_placeholder'] }}">{{ old('text', $moment) }}</textarea>
                 </fieldset>
                 <div class="play-foot">
@@ -276,7 +300,13 @@
                     @php $odds = old('forecast', $forecast); @endphp
                     <div class="card decide-card mb-4 max-w-[70ch]" id="card-forecast" data-test="forecast" x-data="{ o: @js(array_map('intval', $odds)) }">
                         <h2 class="mt-0">{{ $K['forecast']['title'] }}</h2>
-                        <p class="soft">{{ $K['forecast']['hint'] }}</p>
+                        @if ($year === 2027)
+                            <p class="soft">{{ $K['forecast']['hint'] }}</p>
+                        @else
+                            {{-- Walk 11 Dec item 19: after the first year, one line with the full text behind More. --}}
+                            <p class="soft mb-1" data-test="odds-later">{{ $K['forecast']['hint_later'] }}</p>
+                            <details class="mb-3 text-[14px]"><summary class="soft cursor-pointer">{{ $K['forecast']['more'] }}</summary><p class="soft mt-1">{{ $K['forecast']['hint'] }}</p></details>
+                        @endif
                         <div class="flex flex-wrap gap-4">
                             @foreach ($futureNames as $f => $name)
                                 <label class="field">{{ $name }}
@@ -336,6 +366,10 @@
                     <section class="decide-panel decide-learning" id="card-learning" data-test="panel-learning">
                     <h2 class="decide-band">{{ $K['learning']['title'] }} @if ($autosave)<span class="soft text-[13px] font-normal" data-test="saved" x-show="done.learning" x-cloak>{{ $K['saved'] }}</span><span class="error text-[13px] font-normal" x-show="failed === 'learning'" x-cloak>{{ $K['not_saved'] }}</span>@endif</h2>
                     @include('ashby.play-range', ['name' => 'tutor', 'label' => $K['learning']['tutor_label'], 'hint' => $K['learning']['tutor_hint'], 'step' => 10])
+                    @if (! collect(\App\Ashby\Game\Record::CLIENT)->contains(fn ($w) => in_array((string) ($cards['workflows'][$w] ?? 'people'), ['draft_check', 'alone'], true)))
+                        {{-- Walk 11 Dec item 20 --}}
+                        <p class="soft -mt-2 text-[14px]" data-test="tutor-idle">{{ $K['learning']['tutor_idle'] }}</p>
+                    @endif
                     @php $shown[] = 'tutor'; @endphp
                     @include('ashby.play-seg', ['name' => 'mentoring', 'label' => $K['learning']['mentoring_label'], 'hint' => null, 'options' => $K['learning']['mentoring']])
                     @php $shown[] = 'mentoring'; @endphp
@@ -410,7 +444,9 @@
                 $ran = $results['years'];
                 $last = end($ran);
                 $p = (float) $last['profit'];
-                $story = $t($R['stories'][\App\Ashby\Game\Story::pick($last, $standing)], ['period' => $R['period'][count($ran) === 1 ? 'one' : 'two']]);
+                // Walk 11 Dec item 11: the story, the dials and Why profit moved all start from the same place.
+                $opening = $standing ?? array_merge(\App\Ashby\Game\Dials::START, isset($results['why']) ? ['profit' => (float) $results['why']['from']] : []);
+                $story = $t($R['stories'][\App\Ashby\Game\Story::pick($last, $opening)], ['period' => $R['period'][count($ran) === 1 ? 'one' : 'two']]);
                 $notes = [];
                 foreach ($ran as $y) {
                     foreach ($y['notes'] as $n) {
@@ -433,6 +469,9 @@
                 $start = ['delivery' => [520, 360, 210, 90], 'operations' => [364, 252, 147, 63]];
             @endphp
             <h1>{{ $t($R['title'], ['years' => collect($ran)->pluck('year')->join(' and ')]) }}</h1>
+            @if (! $viewOnly && ! (trim((string) ($paragraph ?? '')) !== '' && (! $feedback['on'] || $feedback['text'])))
+                <p class="notice" data-test="ahead-note"><a href="#looking-ahead">{{ $feedback['on'] ? $R['ahead_note'] : $R['ahead_note_off'] }}</a></p>
+            @endif
             <div class="play-two">
                 <div>
                     <p class="soft">{{ $t($R['profit_in'], ['year' => $last['year']]) }}</p>
@@ -452,9 +491,10 @@
                 </div>
             </div>
             <p class="play-facts" data-test="fact-line">{{ $factLine($last, false) }}</p>
-            @include('ashby.dials', ['now' => $last, 'before' => count($ran) > 1 ? $ran[count($ran) - 2] : ($standing ?? \App\Ashby\Game\Dials::START), 'mini' => false, 'title' => $t($R['dials']['title_end'], ['year' => $last['year']])])
+            @include('ashby.dials', ['now' => $last, 'before' => count($ran) > 1 ? $ran[count($ran) - 2] : $opening, 'mini' => false, 'title' => $t($R['dials']['title_end'], ['year' => $last['year']])])
             @if (! empty($results['evidence']))
-                <p data-test="evidence">{{ $t($R['evidence'], $results['evidence']) }}</p>
+                {{-- Walk 11 Dec item 11: fees that haven't moved read as held, not "100% of 2027's". --}}
+                <p data-test="evidence">{{ $t((int) round((float) $results['evidence']['fees']) === 100 ? $R['evidence_held'] : $R['evidence'], $results['evidence']) }}</p>
             @endif
             @if (! empty($results['board']))
                 <h2>{{ $R['board_title'] }}</h2>
@@ -469,7 +509,7 @@
                 @endphp
                 <section class="mt-4" data-test="why">
                     <h2>{{ $W['title'] }}</h2>
-                    <p>{{ $t($change < 0 ? $W['line_down'] : $W['line_up'], ['from' => $money($why['from']), 'to' => $money($why['to']), 'before' => $why['before_year'] ?? $W['first_before'], 'year' => $last['year'], 'change' => $money(abs($change))]) }}</p>
+                    <p>{{ $t($change < 0 ? $W['line_down'] : $W['line_up'], ['from' => $money($why['from']), 'to' => $money($why['to']), 'before' => $why['before_year'] ?? $W['first_before'], 'year' => $last['year'], 'change' => abs($change) < 50000 ? $W['tiny'] : $money(abs($change))]) }}</p>
                     <p class="mb-1">{{ $W['money_title'] }}</p>
                     <table class="play-table mb-3">
                         <tbody>
@@ -484,9 +524,12 @@
                     @else
                         <ul class="mb-2 list-disc pl-6">
                             @foreach ($why['changes'] as $c)
-                                <li>{{ $c['label'] }}: {{ $signed((float) $c['effect']) }}</li>
+                                <li>{{ $c['label'] }}: {{ $signed((float) $c['effect']) }}@if (! empty($c['reason'])) <span class="soft" data-test="why-reason">({{ $c['reason'] }})</span>@endif</li>
                             @endforeach
                         </ul>
+                    @endif
+                    @if (! empty($why['teaching']))
+                        <p data-test="teaching-gave">{{ $t($W['teaching'], $why['teaching']) }}</p>
                     @endif
                     <p class="soft text-[14px]">{{ $t($W['total'], ['total' => $signed((float) $why['total']), 'rest' => $signed((float) $why['rest'])]) }}</p>
                 </section>
@@ -518,13 +561,15 @@
                 </table>
             </div>
             <h2>{{ $R['people_title'] }}</h2>
-            @foreach (\App\Ashby\Game\Voices::pick((array) $cards, (array) $last) as $role => $key)
+            @foreach (\App\Ashby\Game\Voices::pick((array) $cards, (array) $last, $savedSoFar ?? null) as $role => $key)
                 <div class="play-quote" data-test="voice-{{ $role }}"><b>{{ $R['voices']['names'][$role] }}:</b> "{{ $R['voices'][$role][$key] }}"</div>
             @endforeach
 
-            <form method="POST" action="{{ url("/play/{$year}/paragraph") }}" x-data="{ text: @js(old('paragraph', $paragraph ?? '')), sending: false }" x-on:submit="sending = true">
+            @php $replyDone = ! $feedback['on'] || $feedback['text'] || $feedback['tried'] || ($feedback['dropped'] ?? false); @endphp
+            {{-- Walk 11 Dec item 10: Looking ahead in its own highlighted panel, and the next year waits for it. --}}
+            <form method="POST" action="{{ url("/play/{$year}/paragraph") }}" class="play-ahead" id="looking-ahead" data-test="looking-ahead" x-data="{ text: @js(old('paragraph', $paragraph ?? '')), sending: false }" x-on:submit="sending = true">
                 @csrf
-                <h2>{{ $handover ? $R['handover_title'] : $R['ahead_title'] }}</h2>
+                <h2 class="mt-0">{{ $handover ? $R['handover_title'] : $R['ahead_title'] }}</h2>
                 <p>{{ $handover ? $R['handover_question'] : $t($R['ahead_question'], ['when' => $nextDecision ? $t($R['ahead_when_next'], ['year' => $nextDecision]) : $R['ahead_when_last']]) }}</p>
                 @unless ($handover)
                     <p class="soft text-[14px]" data-test="ahead-parts">{{ $R['ahead_parts'] }}</p>
@@ -558,7 +603,14 @@
                         <a href="{{ $stepUrl(3) }}" class="btn">{{ $C['back'] }}</a>
                     @else
                         <button name="to_step" value="3" class="btn">{{ $C['back'] }}</button>
-                        <button name="after" value="next" class="btn btn-main">{{ $nextDecision ? $t($nextOpen ? $R['next_year'] : $R['next_year_closed'], ['year' => $nextDecision]) : $R['to_replay'] }}</button>
+                        @if ($replyDone)
+                            <button name="after" value="next" class="btn btn-main" x-bind:disabled="text.trim() === ''" data-test="next-year">
+                                <span x-show="text.trim() !== ''">{{ $nextDecision ? $t($nextOpen ? $R['next_year'] : $R['next_year_closed'], ['year' => $nextDecision]) : $R['to_replay'] }}</span>
+                                <span x-show="text.trim() === ''" x-cloak>{{ $R['ahead_wait_off'] }}</span>
+                            </button>
+                        @else
+                            <button type="button" class="btn btn-main" disabled data-test="next-year-wait">{{ $R['ahead_wait'] }}</button>
+                        @endif
                     @endif
                 </div>
             </form>

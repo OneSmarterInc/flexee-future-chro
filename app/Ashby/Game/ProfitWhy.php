@@ -83,6 +83,24 @@ final class ProfitWhy
     }
 
     /**
+     * Walk 11 Dec item 29: a short reason after a choice that costs money but shows a gain.
+     *
+     * @param  array<string, mixed>  $change
+     * @param  array<string, mixed>  $reasons
+     */
+    public static function reason(array $change, array $reasons): ?string
+    {
+        if ((float) $change['effect'] <= 0) {
+            return null;
+        }
+        $key = (string) $change['key'];
+        $on = $change['value'] === true || $change['value'] === 1 || $change['value'] === '1' || ($key === 'planning' && $change['value'] === 'joint');
+        $reason = $reasons[$key === 'planning' ? 'planning_joint' : $key] ?? null;
+
+        return $on && is_string($reason) ? $reason : null;
+    }
+
+    /**
      * The plain line for one change, from the content pack's words.
      *
      * @param  array{key: string, item: string|null, value: mixed, effect: float}  $change

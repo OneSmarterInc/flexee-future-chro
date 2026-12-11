@@ -412,7 +412,7 @@ def simulate(team, future):
             "delivery_levels": [round(x, 1) for x in hc["delivery"]],
             "operations_levels": [round(x, 1) for x in hc["operations"]],
             "expert_bench": bench["delivery"], "ops_bench": bench["operations"],
-            "met_demand": delivered / demand, "stalled": stalled, "notes": notes,
+            "met_demand": delivered / demand, "stalled": stalled, "taught": taught, "notes": notes,
         })
     return rows
 

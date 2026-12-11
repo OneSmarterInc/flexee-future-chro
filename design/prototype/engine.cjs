@@ -184,7 +184,7 @@ function chroEngine(D) {
       prevOutage = [aiShare, sum(FAM.map(f => sum(split[f][1].alone))) / Math.max(sum(FAM.map(f => sum(split[f][0]))), 1e-9)];
       trust = clamp(trust, 0, 100);
       trust += 0.10 * (60 - trust);
-      rows.push({ year: y, demand, delivered, revenue, cost, profit, ai_cost: aiCost, cost_people: costPeople, cost_errors: costErrors, cost_other: costOther, naive_saving: naive, ai_units: aiUnits, review_units: reviewUnits, wall_ratio: wallRatio, strain, knowledge: know.people + know.held, influence, ai_share: aiShare, incidents, trust, headcount: sum(FAM.map(f => sum(hc[f]))), delivery_levels: hc.delivery.slice(), operations_levels: hc.operations.slice(), expert_bench: bench.delivery, met_demand: delivered / demand, stalled, notes });
+      rows.push({ year: y, demand, delivered, revenue, cost, profit, ai_cost: aiCost, cost_people: costPeople, cost_errors: costErrors, cost_other: costOther, naive_saving: naive, ai_units: aiUnits, review_units: reviewUnits, wall_ratio: wallRatio, strain, knowledge: know.people + know.held, influence, ai_share: aiShare, incidents, trust, headcount: sum(FAM.map(f => sum(hc[f]))), delivery_levels: hc.delivery.slice(), operations_levels: hc.operations.slice(), expert_bench: bench.delivery, met_demand: delivered / demand, stalled, taught, notes });
     }
     return rows;
   }

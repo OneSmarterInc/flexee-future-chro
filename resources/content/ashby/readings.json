@@ -15,6 +15,10 @@
         "class": {
             "title": "For class discussion",
             "lead": "Your instructor may hand these out during the course."
+        },
+        "year": {
+            "title": "Year by year",
+            "lead": "One short reading for each year, on an idea from the job. They open as the years do."
         }
     },
     "debrief_later": "More readings open here once your replay is ready.",
@@ -36,7 +40,8 @@
             "source": "Boston Consulting Group",
             "when": "February 2026",
             "why": "What the CHRO's job is turning into when people and AI agents share the work. It's the job you hold at Ashby Calder.",
-            "url": "https://www.bcg.com/publications/2026/reinvention-of-the-chro-in-an-ai-driven-enterprise"
+            "url": "https://www.bcg.com/publications/2026/reinvention-of-the-chro-in-an-ai-driven-enterprise",
+            "summary": "BCG argues the CHRO is becoming the designer of a workforce of people and AI agents together. The job now takes in redesigning the organisation, building skills across the firm and changing how people work, so HR itself has to be reorganised to keep up."
         },
         {
             "id": "wef-entry",
@@ -46,7 +51,8 @@
             "source": "World Economic Forum with PwC",
             "when": "June 2026",
             "why": "Why the first step of a career matters to a firm's future, and the choices leaders face about it.",
-            "url": "https://www.weforum.org/publications/artificial-intelligence-and-the-future-of-entry-level-work-a-framework-for-safeguarding-and-reinventing-early-career-pathways/"
+            "url": "https://www.weforum.org/publications/artificial-intelligence-and-the-future-of-entry-level-work-a-framework-for-safeguarding-and-reinventing-early-career-pathways/",
+            "summary": "The report treats entry-level jobs as a board question, because they're where a firm builds its future talent. It sets out choices leaders face as AI takes early tasks, and argues the firms that do well will keep investing in new starters on purpose."
         },
         {
             "id": "tr-judgment",
@@ -56,7 +62,8 @@
             "source": "Thomson Reuters Institute",
             "when": "September 2026",
             "why": "How audit, tax and advisory people have always learned their judgment, and what changes when AI does the early work. Ashby Calder is that kind of firm.",
-            "url": "https://www.thomsonreuters.com/en/institute/articles/accountant-judgment"
+            "url": "https://www.thomsonreuters.com/en/institute/articles/accountant-judgment",
+            "summary": "Accountants have long learned judgment through years of routine work. The piece asks how firms can still build that judgment when AI does the routine, and describes what leading firms are trying. It notes the US profession has far fewer licensed accountants than in 2019."
         },
         {
             "id": "workslop",
@@ -66,7 +73,8 @@
             "source": "BetterUp with the Stanford Social Media Lab",
             "when": "2025",
             "why": "Research on the time people spend fixing AI work that looks finished. Compare it with your checking load.",
-            "url": "https://www.betterup.com/blog/hidden-costs-workslop"
+            "url": "https://www.betterup.com/blog/hidden-costs-workslop",
+            "summary": "Researchers found that AI work that looks finished but isn't costs colleagues real time to spot and fix, close to two hours for each case. They argue the cost is hidden because it shows up as other people's time."
         },
         {
             "id": "ibm-entry",
@@ -76,7 +84,8 @@
             "source": "IBM Think",
             "when": "2026",
             "why": "One large employer chose to hire more people at entry level, to keep its pipeline. Compare it with your graduate choices.",
-            "url": "https://www.ibm.com/think/news/entry-level-roles-get-reset-ai"
+            "url": "https://www.ibm.com/think/news/entry-level-roles-get-reset-ai",
+            "summary": "IBM's CHRO explains why the company chose to triple its US entry-level hiring: without new starters, the pipeline of future experienced people dries up in a few years."
         },
         {
             "id": "bloomberg-audit",
@@ -86,7 +95,8 @@
             "source": "Bloomberg Tax",
             "when": "April 2026",
             "why": "What happens to the path from junior auditor to partner when AI does the routine testing. Your future managers came from that path.",
-            "url": "https://news.bgov.com/financial-accounting/ai-is-taking-over-audit-functions-accounting-needs-to-get-ready"
+            "url": "https://news.bgov.com/financial-accounting/ai-is-taking-over-audit-functions-accounting-needs-to-get-ready",
+            "summary": "As AI takes over routine audit testing, the article asks how firms will grow the next generation of partners, since auditors have always built judgment by seeing many small errors before signing off on a big one."
         },
         {
             "id": "icaew-juniors",
@@ -96,7 +106,8 @@
             "source": "ICAEW Insights",
             "when": "April 2026",
             "why": "The other side: why firms still hire juniors, and how the role is changing.",
-            "url": "https://www.icaew.com/insights/viewpoints-on-the-news/2026/apr-2026/why-we-still-need-junior-accountants-and-how-their-role-might-change"
+            "url": "https://www.icaew.com/insights/viewpoints-on-the-news/2026/apr-2026/why-we-still-need-junior-accountants-and-how-their-role-might-change",
+            "summary": "Big firms have hired fewer juniors, but they're still hiring, and the article argues junior roles are changing rather than disappearing, with new skills and different training."
         },
         {
             "id": "gartner-chro",
@@ -106,7 +117,92 @@
             "source": "Gartner",
             "when": "2026",
             "why": "How CHROs are preparing managers to lead people, people working with AI, and AI working alone. Map your governance choices onto it.",
-            "url": "https://emt.gartnerweb.com/ngw/globalassets/en/human-resources/documents/q4-chro-report.pdf"
+            "url": "https://emt.gartnerweb.com/ngw/globalassets/en/human-resources/documents/q4-chro-report.pdf",
+            "summary": "Gartner looks at how CHROs are getting managers ready to lead three kinds of work: people, people working with AI, and AI working alone."
+        },
+        {
+            "id": "gallup-coaching",
+            "list": "year",
+            "year": 2028,
+            "safe_from": "start",
+            "title": "Don't Overcomplicate It: The Best Management Practice Is Coaching",
+            "source": "Gallup",
+            "when": "",
+            "why": "What good coaching by a manager looks like in a ten-minute conversation. Your managers and partners are the people your juniors learn from.",
+            "url": "https://www.gallup.com/workplace/354758/don-overcomplicate-best-management-practice-coaching.aspx",
+            "summary": "Gallup argues coaching is a short, regular habit, not a training course, and describes the few conversations that matter most for how people perform and grow."
+        },
+        {
+            "id": "gallup-burnout",
+            "list": "year",
+            "year": 2029,
+            "safe_from": "start",
+            "title": "Employee Burnout: Causes and Cures",
+            "source": "Gallup",
+            "when": "",
+            "why": "The five causes of burnout that sit inside a firm's control. Compare them with the strain on your senior people.",
+            "url": "https://www.gallup.com/workplace/313160/employee-burnout-causes-and-cures.aspx",
+            "summary": "Gallup names five causes of burnout that sit inside a firm's control, led by unfair treatment and workloads people can't manage, and shows what managers can do about each."
+        },
+        {
+            "id": "mckinsey-redeploy",
+            "list": "year",
+            "year": 2030,
+            "safe_from": "start",
+            "title": "Piecing Together the Talent Puzzle: How to Bring a Redeployment or Skilling Program to Life",
+            "source": "McKinsey & Company",
+            "when": "",
+            "why": "Four steps for moving people into new work rather than hiring from outside. Useful when you have people in one place and gaps in another.",
+            "url": "https://www.mckinsey.com/capabilities/people-and-organization/our-insights/the-organization-blog/piecing-together-the-talent-puzzle-how-to-bring-a-redeployment-or-skilling-program-to-life",
+            "summary": "McKinsey sets out four steps for moving people into new work: find the gaps, plan, build the skills and follow through. It notes leaders now prefer building skills to hiring by a wide margin."
+        },
+        {
+            "id": "kornferry-swp",
+            "list": "year",
+            "year": 2031,
+            "safe_from": "start",
+            "title": "Strategic Workforce Planning: A Guide for HR Leaders",
+            "source": "Korn Ferry",
+            "when": "",
+            "why": "How HR leaders plan the people a firm will need in three to five years: build, buy, borrow or automate. Hold it up against your own hiring.",
+            "url": "https://www.kornferry.com/insights/featured-topics/workforce-management/strategic-workforce-planning",
+            "summary": "A guide to planning the people a firm will need in three to five years, including the build, buy, borrow or automate choice for each gap."
+        },
+        {
+            "id": "hbs-safety",
+            "list": "year",
+            "year": 2032,
+            "safe_from": "start",
+            "title": "Four Steps to Building the Psychological Safety That High-Performing Teams Need",
+            "source": "Harvard Business School Working Knowledge",
+            "when": "",
+            "why": "Why the teams that report the most mistakes are often the best ones. Think about who at Ashby Calder would tell you something had gone wrong.",
+            "url": "https://www.library.hbs.edu/working-knowledge/four-steps-to-build-the-psychological-safety-that-high-performing-teams-need-today",
+            "summary": "Amy Edmondson explains why teams that feel safe to speak up report more mistakes, and are better for it, and gives four steps leaders can take to build that safety."
+        },
+        {
+            "id": "gallup-trust",
+            "list": "year",
+            "year": 2033,
+            "safe_from": "start",
+            "title": "Why Trust in Leaders Is Faltering and How to Gain It Back",
+            "source": "Gallup",
+            "when": "",
+            "why": "What builds trust in leadership and what wears it down, especially during change. Compare it with your trust figure.",
+            "url": "https://www.gallup.com/workplace/473738/why-trust-leaders-faltering-gain-back.aspx",
+            "summary": "Gallup finds trust in leadership has fallen, and argues clear, two-way communication and managers who support change are what bring it back."
+        },
+        {
+            "id": "imd-skills",
+            "list": "year",
+            "year": 2034,
+            "safe_from": "start",
+            "title": "How to Create a Skills-Powered Organization",
+            "source": "IMD",
+            "when": "January 2026",
+            "why": "How one bank moved from fixed job titles to people's skills, and what that asked of its line managers. A way to think about the firm you're handing on.",
+            "url": "https://www.imd.org/ibyimd/brain-circuits/how-to-create-a-skills-powered-organization/",
+            "summary": "Standard Chartered's talent chief describes moving from fixed job titles to people's skills, and how that changed what line managers do."
         }
     ],
     "setup": {
@@ -130,5 +226,8 @@
         },
         "add": "Add it",
         "saved": "Readings saved."
-    }
+    },
+    "year_reading": "This year's reading (about 10 minutes):",
+    "saved_copy": "Saved copy",
+    "saved_copy_hint": "If the link doesn't open, try the saved copy."
 }

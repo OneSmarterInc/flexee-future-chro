@@ -89,6 +89,12 @@ class FacultyController extends Controller
         return $this->render($request, $section, 'run', $year);
     }
 
+    /** RW-D62: Teach this now, on its own page. */
+    public function teach(Request $request, Section $section): View
+    {
+        return $this->render($request, $section, 'teach', null);
+    }
+
     /** After the year: across the class, the class reading and the threads. */
     public function after(Request $request, Section $section, ?int $year = null): View
     {
@@ -117,7 +123,9 @@ class FacultyController extends Controller
 
         return view('ashby.faculty.board', [
             'page' => $page,
-            'start' => $page === 'start' ? $this->startData($section, $states, $calendar) : null,
+            'start' => $startData = $this->startData($section, $states, $calendar),
+            // RW-D62: the one thing that needs the instructor now, on every class page.
+            'nextStep' => $page === 'start' ? null : $startData['now'],
             'section' => [
                 'id' => $section->id, 'name' => $section->name, 'future' => $section->future, 'future_drawn' => $section->future_drawn,
                 'future_locked' => $this->board->anyConfirmed($section), 'format' => $section->format, 'timezone' => $section->timezone,
@@ -128,7 +136,8 @@ class FacultyController extends Controller
                 'show_future' => ! $section->future_drawn || (bool) session('show_future'),
             ],
             'readings' => $page === 'setup' ? $this->readings->forClass($section) : null,
-            'teach' => $page === 'run' ? $this->segments->panel($section, is_string($request->query('teach')) ? $request->query('teach') : null) : null,
+            'teach' => $page === 'teach' ? $this->segments->panel($section, is_string($request->query('teach')) ? $request->query('teach') : null) : null,
+            'teachLink' => $page === 'run' ? (string) ($this->segments->panel($section)['segment']['title'] ?? '') : '',
             'calendar' => $calendar,
             'ai' => [
                 'available' => $this->writer->available(),
@@ -184,7 +193,7 @@ class FacultyController extends Controller
             'when' => ['nullable', 'string', 'max:40'],
             'why' => ['required_if:action,add', 'nullable', 'string', 'max:300'],
             'url' => ['required_if:action,add', 'nullable', 'url:https', 'max:500'],
-            'list' => ['required_if:action,add', 'nullable', 'in:'.implode(',', Readings::LISTS)],
+            'list' => ['required_if:action,add', 'nullable', 'in:'.implode(',', Readings::ADDABLE)],
         ]);
 
         return $this->attempt(fn () => $this->readings->change($section, (string) $data['action'], isset($data['id']) ? (string) $data['id'] : null, $data), notice: 'readings_saved');
@@ -469,8 +478,12 @@ class FacultyController extends Controller
             $now = $done === count($rows)
                 ? ['key' => 'all_confirmed', 'vars' => ['year' => $current], 'href' => $run]
                 : ['key' => 'waiting', 'vars' => ['year' => $current, 'done' => $done, 'total' => count($rows)], 'href' => $run];
+        } elseif (in_array($section->closed_through, [2029, 2031], true)) {
+            // RW-D62: a class segment is ready for the results just closed.
+            $segment = $this->segments->panel($section)['segment'];
+            $now = ['key' => 'segment', 'vars' => ['year' => $section->closed_through, 'title' => (string) ($segment['title'] ?? '')], 'href' => $base.'/teach'];
         } elseif ($section->closed_through >= $first) {
-            $now = ['key' => 'between', 'vars' => ['year' => $section->closed_through, 'next' => $current], 'href' => $run];
+            $now = ['key' => 'between_mark', 'vars' => ['year' => $section->closed_through, 'next' => $current], 'href' => $base.'/after'];
         } elseif (! $steps[3]['done']) {
             $now = ['key' => 'no_calendar', 'vars' => [], 'href' => $base.'/setup'];
         } else {

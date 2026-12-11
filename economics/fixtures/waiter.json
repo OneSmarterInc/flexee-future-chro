@@ -40,6 +40,7 @@
      "review_units": 0.0,
      "stalled": 0.0,
      "strain": 37.48500000000001,
+     "taught": 0.0,
      "trust": 60.0,
      "wall_ratio": 0.0,
      "year": 2027
@@ -82,6 +83,7 @@
      "review_units": 0.0,
      "stalled": 0.0,
      "strain": 42.36525000000001,
+     "taught": 0.0,
      "trust": 60.0,
      "wall_ratio": 0.0,
      "year": 2028
@@ -124,6 +126,7 @@
      "review_units": 0.0,
      "stalled": 0.0,
      "strain": 45.537412500000016,
+     "taught": 0.0,
      "trust": 59.9758164375,
      "wall_ratio": 0.0,
      "year": 2029
@@ -168,6 +171,7 @@
      "review_units": 0.0,
      "stalled": 0.0,
      "strain": 47.59931812500002,
+     "taught": 0.0,
      "trust": 59.861265478125,
      "wall_ratio": 0.0,
      "year": 2030
@@ -210,6 +214,7 @@
      "review_units": 0.0,
      "stalled": 0.0,
      "strain": 48.93955678125002,
+     "taught": 0.0,
      "trust": 59.69785887515625,
      "wall_ratio": 0.0,
      "year": 2031
@@ -254,6 +259,7 @@
      "review_units": 0.0,
      "stalled": 0.0,
      "strain": 49.81071190781252,
+     "taught": 0.0,
      "trust": 59.51159095178906,
      "wall_ratio": 0.0,
      "year": 2032
@@ -298,6 +304,7 @@
      "review_units": 0.0,
      "stalled": 0.0,
      "strain": 50.37696274007814,
+     "taught": 0.0,
      "trust": 57.51846853330664,
      "wall_ratio": 0.0,
      "year": 2033
@@ -340,6 +347,7 @@
      "review_units": 0.0,
      "stalled": 0.0,
      "strain": 50.7450257810508,
+     "taught": 0.0,
      "trust": 57.508095519828686,
      "wall_ratio": 0.0,
      "year": 2034
@@ -382,6 +390,7 @@
      "review_units": 0.0,
      "stalled": 0.0,
      "strain": 50.98426675768303,
+     "taught": 0.0,
      "trust": 57.48799396375008,
      "wall_ratio": 0.0,
      "year": 2035
@@ -438,6 +447,7 @@
      "review_units": 0.0,
      "stalled": 0.0,
      "strain": 37.48500000000001,
+     "taught": 0.0,
      "trust": 60.0,
      "wall_ratio": 0.0,
      "year": 2027
@@ -480,6 +490,7 @@
      "review_units": 0.0,
      "stalled": 0.0,
      "strain": 42.36525000000001,
+     "taught": 0.0,
      "trust": 60.0,
      "wall_ratio": 0.0,
      "year": 2028
@@ -522,6 +533,7 @@
      "review_units": 0.0,
      "stalled": 0.0,
      "strain": 45.537412500000016,
+     "taught": 0.0,
      "trust": 59.9758164375,
      "wall_ratio": 0.0,
      "year": 2029
@@ -566,6 +578,7 @@
      "review_units": 0.0,
      "stalled": 0.0,
      "strain": 47.59931812500002,
+     "taught": 0.0,
      "trust": 59.861265478125,
      "wall_ratio": 0.0,
      "year": 2030
@@ -608,6 +621,7 @@
      "review_units": 0.0,
      "stalled": 0.0,
      "strain": 48.93955678125002,
+     "taught": 0.0,
      "trust": 59.69785887515625,
      "wall_ratio": 0.0,
      "year": 2031
@@ -652,6 +666,7 @@
      "review_units": 0.0,
      "stalled": 0.0,
      "strain": 49.81071190781252,
+     "taught": 0.0,
      "trust": 59.51159095178906,
      "wall_ratio": 0.0,
      "year": 2032
@@ -696,6 +711,7 @@
      "review_units": 0.0,
      "stalled": 0.0,
      "strain": 50.37696274007814,
+     "taught": 0.0,
      "trust": 57.51846853330664,
      "wall_ratio": 0.0,
      "year": 2033
@@ -738,6 +754,7 @@
      "review_units": 0.0,
      "stalled": 0.0,
      "strain": 50.7450257810508,
+     "taught": 0.0,
      "trust": 57.508095519828686,
      "wall_ratio": 0.0,
      "year": 2034
@@ -780,6 +797,7 @@
      "review_units": 0.0,
      "stalled": 0.0,
      "strain": 50.98426675768303,
+     "taught": 0.0,
      "trust": 57.48799396375008,
      "wall_ratio": 0.0,
      "year": 2035
@@ -836,6 +854,7 @@
      "review_units": 0.0,
      "stalled": 0.0,
      "strain": 37.48500000000001,
+     "taught": 0.0,
      "trust": 60.0,
      "wall_ratio": 0.0,
      "year": 2027
@@ -878,6 +897,7 @@
      "review_units": 0.0,
      "stalled": 0.0,
      "strain": 42.36525000000001,
+     "taught": 0.0,
      "trust": 60.0,
      "wall_ratio": 0.0,
      "year": 2028
@@ -920,6 +940,7 @@
      "review_units": 0.0,
      "stalled": 0.0,
      "strain": 45.537412500000016,
+     "taught": 0.0,
      "trust": 59.9758164375,
      "wall_ratio": 0.0,
      "year": 2029
@@ -964,6 +985,7 @@
      "review_units": 0.0,
      "stalled": 0.0,
      "strain": 47.59931812500002,
+     "taught": 0.0,
      "trust": 59.861265478125,
      "wall_ratio": 0.0,
      "year": 2030
@@ -1006,6 +1028,7 @@
      "review_units": 0.0,
      "stalled": 0.0,
      "strain": 48.93955678125002,
+     "taught": 0.0,
      "trust": 59.69785887515625,
      "wall_ratio": 0.0,
      "year": 2031
@@ -1050,6 +1073,7 @@
      "review_units": 0.0,
      "stalled": 0.0,
      "strain": 49.81071190781252,
+     "taught": 0.0,
      "trust": 59.51159095178906,
      "wall_ratio": 0.0,
      "year": 2032
@@ -1094,6 +1118,7 @@
      "review_units": 0.0,
      "stalled": 0.0,
      "strain": 50.37696274007814,
+     "taught": 0.0,
      "trust": 57.51846853330664,
      "wall_ratio": 0.0,
      "year": 2033
@@ -1136,6 +1161,7 @@
      "review_units": 0.0,
      "stalled": 0.0,
      "strain": 50.7450257810508,
+     "taught": 0.0,
      "trust": 57.508095519828686,
      "wall_ratio": 0.0,
      "year": 2034
@@ -1178,6 +1204,7 @@
      "review_units": 0.0,
      "stalled": 0.0,
      "strain": 50.98426675768303,
+     "taught": 0.0,
      "trust": 57.48799396375008,
      "wall_ratio": 0.0,
      "year": 2035

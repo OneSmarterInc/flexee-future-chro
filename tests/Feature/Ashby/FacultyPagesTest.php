@@ -35,17 +35,31 @@ class FacultyPagesTest extends TestCase
     {
         [$section, $instructor] = $this->aClass();
         $id = $section->id;
-        $pages = ['' => 'Get this class ready', '/setup' => 'Set up', '/2027' => 'Run the year', '/after' => 'After the year', '/replay' => 'Replay', '/roster' => 'People and teams'];
+        // RW-D62: the class menu, numbered in course order.
+        $pages = ['' => '1. Get ready', '/setup' => '2. Set up', '/roster' => '3. People and teams', '/2027' => '4. Run the year', '/teach' => '5. Teach this now', '/after' => '6. After the year', '/replay' => '7. Replay and debrief'];
         $this->actingAs($instructor);
         foreach ($pages as $path => $name) {
             $html = $this->get("/faculty/{$id}{$path}")->assertOk()->getContent();
             $this->assertStringContainsString('aria-current="page"', (string) $html);
             $this->assertMatchesRegularExpression('/aria-current="page"[^>]*>'.preg_quote($name, '/').'</', (string) $html, $name);
-            foreach (['Get this class ready', 'Set up', 'Run the year', 'After the year', 'Replay', 'People and teams', 'Your classes', 'Instructor manual'] as $item) {
+            foreach (array_merge(array_values($pages), ['Downloads', 'Your classes', 'Instructor manual']) as $item) {
                 $this->assertStringContainsString($item, (string) $html);
             }
         }
         $this->get('/faculty')->assertOk()->assertSee('Your classes');
+    }
+
+    public function test_every_class_page_but_get_ready_shows_the_next_step_and_its_contents(): void
+    {
+        [$section, $instructor] = $this->aClass();
+        $id = $section->id;
+        $this->actingAs($instructor);
+        $this->get("/faculty/{$id}")->assertOk()->assertDontSee('data-test="next-step"', false);
+        foreach (['/setup', '/roster', '/2027', '/teach', '/after', '/replay'] as $path) {
+            $this->get("/faculty/{$id}{$path}")->assertOk()->assertSee('data-test="next-step"', false);
+        }
+        $this->get("/faculty/{$id}/setup")->assertSee('data-test="page-contents"', false)->assertSee('href="#readings"', false)->assertSee('id="readings"', false);
+        $this->get("/faculty/{$id}/2027")->assertSee('href="#teams"', false)->assertSee('data-test="run-teach-link"', false)->assertDontSee('data-test="teach-exercise"', false);
     }
 
     public function test_the_menu_for_an_instructor_has_no_admin_page_and_the_admin_has_one(): void

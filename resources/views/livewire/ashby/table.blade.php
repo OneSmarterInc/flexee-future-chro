@@ -6,7 +6,10 @@
     $canAsk = ! $locked && $asked < $questionsPerPerson && $minutesLeft >= 1;
     $placeholder = strtr($C['table']['ask_placeholder'], ['{name}' => $first]);
 @endphp
-<div class="play-two" wire:poll.15s>
+{{-- Walk 11 Dec item 6d: one bar for meeting time and checking time. --}}
+<div wire:poll.15s>
+<p class="play-timebar" data-test="time-bar">{{ strtr($C['table']['time_bar'], ['{used}' => max(0, $tableMinutes - $minutesLeft), '{minutes}' => $tableMinutes, '{checked}' => $checkingUsed, '{checking}' => $checkingMinutes]) }}</p>
+<div class="play-two">
     <div>
         <h3 class="mb-1.5 text-[17px] font-bold">{{ $C['table']['talk_title'] }}</h3>
         <div class="play-who" role="tablist">
@@ -40,7 +43,6 @@
             @endforeach
         </div>
         <p class="play-note">{{ strtr($C['table']['left'], ['{count}' => max(0, $questionsPerPerson - $asked), '{name}' => $first]) }}</p>
-        <p class="play-note" data-test="time-used">{{ strtr($C['table']['time_used'], ['{used}' => max(0, $tableMinutes - $minutesLeft), '{minutes}' => $tableMinutes]) }}</p>
     </div>
     <div class="card play-panel">
         <p class="soft mb-1 text-[13px] font-bold uppercase">{{ $C['table']['check_title'] }}</p>
@@ -52,7 +54,6 @@
             <p class="soft mb-3 text-[14px]" data-test="guided-plan">{{ $words['cards']['governance']['guided_plan'] }}</p>
         @endif
         <p class="soft mb-2 text-[14px]" data-test="doc-note">{{ $C['table']['doc_note'] }}</p>
-        <p class="soft mb-2">{{ strtr($C['table']['checking_used'], ['{used}' => $checkingUsed, '{checking}' => $checkingMinutes]) }}</p>
         @foreach ($plan['checks'] as $k)
             @if ($k['found'])
                 <div class="play-found"><b>{{ $k['label'] }}.</b> {{ $k['found'] }}</div>
@@ -66,4 +67,5 @@
         <p wire:loading.block wire:target="check"><x-wait-dots /></p>
         @error('check') <p class="error">{{ $message }}</p> @enderror
     </div>
+</div>
 </div>

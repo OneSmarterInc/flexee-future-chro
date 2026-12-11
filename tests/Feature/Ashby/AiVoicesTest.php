@@ -222,6 +222,13 @@ class AiVoicesTest extends TestCase
         $this->assertDoesNotMatchRegularExpression('/reached a client: \d+\.\d/', $system, 'Errors are rounded as the screens show them.');
         $this->assertDoesNotMatchRegularExpression('/\b[a-z]+_[a-z]+\b/', $system, 'No code word reaches the writer.');
         $this->assertStringContainsString('(changed this year)', $system);
+        // Walk 11 Dec item 26: Daniel sees what the team saw, and replies in his own voice.
+        $this->assertStringContainsString('What else they saw on their results', $system);
+        $this->assertStringContainsString('% of entry-level work', $system);
+        $this->assertStringContainsString('checking load', $system);
+        $this->assertStringContainsString('Signal this year:', $system);
+        $this->assertStringContainsString('Where the money moved against the year before', $system);
+        $this->assertStringContainsString('End with one question', $system);
         $this->assertStringContainsString('Graduate offers in client work:', implode(' ', Decisions::lines(ReferenceTeams::cards('builder')[2027], app(ContentPack::class)->file('cards'), (array) app(ContentPack::class)->file('replay')['decisions'], 2027)));
     }
 
@@ -239,7 +246,7 @@ class AiVoicesTest extends TestCase
         $this->post('/play/2027/feedback')->assertSessionHasNoErrors();
         $this->assertStringStartsWith('Your note says', (string) $row->fresh()?->feedback);
         $this->post('/play/2027/feedback')->assertSessionHasErrors('feedback');
-        $this->assertStringContainsString('under 140 words', $this->stub->calls[0]['system']);
+        $this->assertStringContainsString('under 120 words', $this->stub->calls[0]['system']);
     }
 
     public function test_a_reply_left_half_written_does_not_block_asking_again(): void
