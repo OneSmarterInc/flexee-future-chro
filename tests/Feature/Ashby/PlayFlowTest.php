@@ -26,14 +26,15 @@ class PlayFlowTest extends TestCase
         ['seats' => $seats] = $this->makeClass(openThrough: 2026);
         $this->actingAs($seats['chro'])->get('/play')->assertOk()
             ->assertViewIs('ashby.message')->assertViewHas('message', "Your instructor hasn't opened 2027 yet.");
-        $this->get('/play/2027')->assertNotFound();
+        // Item 62: a plain page, not a missing-page error.
+        $this->get('/play/2027')->assertOk()->assertViewIs('ashby.message')->assertViewHas('message', "2027 isn't open yet. Your instructor opens each year.");
     }
 
     public function test_nothing_opens_without_a_future(): void
     {
         ['section' => $section, 'seats' => $seats] = $this->makeClass();
         $section->update(['future' => null]);
-        $this->actingAs($seats['chro'])->get('/play/2027')->assertNotFound();
+        $this->actingAs($seats['chro'])->get('/play/2027')->assertOk()->assertViewIs('ashby.message');
     }
 
     public function test_a_team_starts_in_2027_and_cannot_skip_ahead(): void
@@ -47,7 +48,9 @@ class PlayFlowTest extends TestCase
             ->where('confirmed', false)
             ->where('results', null)
             ->has('people', 3));
-        $this->get('/play/2029')->assertNotFound();
+        $this->get('/play/2029')->assertOk()->assertViewIs('ashby.message');
+        $this->get('/play/2031')->assertOk()->assertViewIs('ashby.message');
+        $this->get('/play/2030')->assertNotFound();
         $this->get('/play/replay')->assertRedirect('/play');
     }
 
@@ -114,7 +117,7 @@ class PlayFlowTest extends TestCase
     {
         ['seats' => $seats] = $this->makeClass(openThrough: 2027);
         $this->actingAs($seats['chro'])->post('/play/2027/confirm', $this->cards())->assertRedirect();
-        $this->get('/play/2029')->assertNotFound();
+        $this->get('/play/2029')->assertOk()->assertViewIs('ashby.message'); // item 62
     }
 
     public function test_layoffs_happen_once_and_are_not_carried_forward(): void

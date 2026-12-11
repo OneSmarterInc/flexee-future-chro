@@ -28,28 +28,85 @@ final class TableTalk
 
     public const QUESTIONS_PER_PERSON = 8;
 
+    /** The most held-back facts one question can draw out (item 43). */
+    public const FACTS_PER_QUESTION = 2;
+
+    /**
+     * Whether a question touches a trigger. A one-word trigger matches its word forms (item 76): worry, worries and
+     * worried; check, checks and checking. A phrase must appear as written.
+     */
+    public static function touches(string $question, string $trigger): bool
+    {
+        $low = mb_strtolower($question);
+        $trigger = mb_strtolower(trim($trigger));
+        if ($trigger === '') {
+            return false;
+        }
+        if (str_contains($low, $trigger)) {
+            return true;
+        }
+        if (str_contains($trigger, ' ')) {
+            return false;
+        }
+        $stem = self::stem($trigger);
+        if (mb_strlen($stem) < 4) {
+            return false;
+        }
+        foreach (preg_split('/[^\p{L}]+/u', $low) ?: [] as $word) {
+            if ($word !== '' && self::stem($word) === $stem) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private static function same(string $a, string $b): bool
+    {
+        $norm = fn (string $x): string => trim((string) preg_replace('/[^\p{L}\p{N}]+/u', ' ', mb_strtolower($x)));
+
+        return $norm($a) === $norm($b);
+    }
+
+    private static function stem(string $word): string
+    {
+        return (string) preg_replace('/(ies|ied|ying|ing|ed|es|s|y|e)$/u', '', $word);
+    }
+
     /**
      * @param  array<string, mixed>  $person  The person's entry for this year in years.json.
      * @param  list<string>  $revealed  Facts this team has already been told.
      * @param  int  $answered  How many questions this person has answered this year.
-     * @return array{answer: string, revealed: string|null}
+     * @return array{answer: string, revealed: list<string>}
      */
     public static function answer(array $person, string $question, array $revealed, int $answered): array
     {
-        $low = mb_strtolower($question);
         $held = is_array($person['holds_back'] ?? null) ? $person['holds_back'] : [];
+        $found = [];
+        $says = [];
         foreach ($held as $fact) {
-            if (! is_array($fact) || in_array($fact['id'], $revealed, true)) {
+            if (! is_array($fact) || in_array($fact['id'], $revealed, true) || count($found) >= self::FACTS_PER_QUESTION) {
                 continue;
             }
             foreach ((array) $fact['when_asked_about'] as $trigger) {
-                if (str_contains($low, mb_strtolower((string) $trigger))) {
-                    return ['answer' => (string) $fact['says'], 'revealed' => (string) $fact['id']];
+                if (self::touches($question, (string) $trigger)) {
+                    $found[] = (string) $fact['id'];
+                    $says[] = (string) $fact['says'];
+                    break;
                 }
             }
         }
-        $says = is_array($person['says'] ?? null) ? array_values($person['says']) : [''];
+        if ($found !== []) {
+            return ['answer' => implode(' ', $says), 'revealed' => $found];
+        }
+        // Items 100 and 112: a suggested question with no fact behind it gets a written reply that answers it.
+        foreach ((array) ($person['answers'] ?? []) as $asked => $reply) {
+            if (self::same((string) $asked, $question)) {
+                return ['answer' => (string) $reply, 'revealed' => []];
+            }
+        }
+        $lines = is_array($person['says'] ?? null) ? array_values($person['says']) : [''];
 
-        return ['answer' => (string) $says[$answered % max(1, count($says))], 'revealed' => null];
+        return ['answer' => (string) $lines[$answered % max(1, count($lines))], 'revealed' => []];
     }
 }

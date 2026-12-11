@@ -110,6 +110,10 @@ class PlayPageTest extends TestCase
         Livewire::test(Table::class, ['teamId' => $team->id, 'year' => 2027])
             ->assertSee('Talk to your colleagues')->assertSee('Check the document')->assertSee('Cares about: savings she can show this year.')
             ->call('ask', 'What do the graduates think?')->assertSee('Time used: 1 of 15 minutes.');
+        // Item 69: each change saves as it's made.
+        $this->get('/play/2027?step=3')->assertSee('data-test="saved"', false);
+        $this->postJson('/play/2027/cards', $this->cards())->assertOk()->assertJson(['saved' => true]);
+        $this->postJson('/play/2027/cards', array_merge($this->cards(), ['forecast' => ['rapid' => 90, 'complement' => 30, 'constrained' => 30]]))->assertStatus(422);
         $this->post('/play/2027/confirm', $this->cards())->assertRedirect();
         $this->post('/play/2027/paragraph', ['paragraph' => 'We watch the reviewers.', 'to_step' => 3]);
         $this->get('/play/2027?step=4')->assertOk()

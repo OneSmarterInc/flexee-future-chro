@@ -20,7 +20,7 @@
                 <tbody x-data="{ open: false }" wire:key="team-{{ $row['id'] }}">
                     <tr>
                         <td><button type="button" class="btn" x-on:click="open = ! open" x-bind:aria-expanded="open">{{ $row['name'] }}</button></td>
-                        <td>{{ $status }}</td>
+                        <td>{{ $status }}@php($droppedCount = count($row['ai_notes']) + ($row['feedback_note'] && ! $row['feedback'] ? 1 : 0))@if ($droppedCount > 0)<br><span class="error text-[12px]" data-test="ai-dropped" title="{{ collect($row['ai_notes'])->pluck('note')->push($row['feedback'] ? null : $row['feedback_note'])->filter()->join(' · ') }}">{{ $t($droppedCount === 1 ? $F['ai']['dropped_one'] : $F['ai']['dropped_many'], ['n' => $droppedCount]) }}</span>@endif</td>
                         <td class="n">{{ $row['minutes'] }}</td>
                         <td class="n">{{ $row['checks'] }}</td>
                         <td class="n">{{ $row['figures'] ? $money((float) $row['figures']['profit']) : '—' }}</td>

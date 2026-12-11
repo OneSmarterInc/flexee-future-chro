@@ -119,6 +119,8 @@ final class BoardView
                     $found = $found || ! empty($c['reveals']);
                 }
             }
+            // Item 45: drawing out the matching fact finds the flaw too.
+            $found = $found || array_intersect(array_map('strval', (array) ($plan['flaw_facts'] ?? [])), $revealed) !== [];
             $flaw = ! empty($plan['sound']) ? 'sound' : ($found ? 'found' : 'missed');
         }
         $moment = (array) ($resolved['moments'][(string) $year] ?? []);

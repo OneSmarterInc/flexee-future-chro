@@ -22,7 +22,9 @@
     $action = $step === 2 ? url("/play/{$year}/moment") : url("/play/{$year}/cards");
     $sets = $M['sets'] ?? null;
     $choice = $sets ? (string) ($cards[$sets] ?? ($M['choices'][0][0] ?? '')) : '';
-    $nextDecision = collect($years)->first(fn ($y) => $y['year'] > $year)['year'] ?? null;
+    $nextEntry = collect($years)->first(fn ($y) => $y['year'] > $year);
+    $nextDecision = $nextEntry['year'] ?? null;
+    $nextOpen = (bool) ($nextEntry['open'] ?? false);
     $lastYear = collect($years)->last()['year'] ?? $year;
     $handover = $year === $lastYear && count($years) > 3;
     $yesNo = $K['chro']['yes_no'];
@@ -227,7 +229,26 @@
         @elseif ($step === 3)
             {{-- 4. Decide --}}
             @php $shown = []; @endphp
-            <form id="step-form" method="POST" action="{{ $action }}">
+            @php
+                $cardOf = ['workflows' => 'governance', 'oversight' => 'governance', 'checking' => 'governance', 'ai_check' => 'governance',
+                    'tutor' => 'learning', 'mentoring' => 'learning', 'knowledge' => 'learning', 'transparency' => 'chro', 'share_gains' => 'chro',
+                    'board_report' => 'chro', 'planning' => 'chro', 'forecast' => 'forecast'];
+                $autosave = ! $locked && ! $viewOnly;
+            @endphp
+            <form id="step-form" method="POST" action="{{ $action }}"
+                @if ($autosave)
+                    x-data="{ saved: null, failed: null, timer: null, async save(e) {
+                        const name = (e.target.name || '').replace(/\[.*$/, '');
+                        const card = @js($cardOf)[name] || 'talent';
+                        try {
+                            const r = await fetch($el.action, { method: 'POST', headers: { Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest' }, body: new FormData($el) });
+                            this.saved = r.ok ? card : null; this.failed = r.ok ? null : card;
+                            clearTimeout(this.timer); this.timer = setTimeout(() => { this.saved = null }, 4000);
+                        } catch (err) { this.failed = card; }
+                    } }"
+                    x-on:change="save($event)"
+                @endif
+            >
                 @csrf
                 <h1>{{ $t($K['title'], ['year' => $year]) }}</h1>
                 <p>{{ $year === 2027 ? ($full ? $K['lead_first_one'] : $K['lead_first']) : ($full ? $K['lead_later_one'] : $K['lead_later']) }}</p>
@@ -246,8 +267,9 @@
                         <p class="mt-2 text-[13px]"><span class="soft" x-text="@js($K['forecast']['total']).replace('{total}', o.rapid + o.complement + o.constrained)"></span>
                             <span class="error font-bold" x-show="(o.rapid + o.complement + o.constrained) !== 100" x-cloak>{{ $K['forecast']['wrong'] }}</span></p>
                         @error('forecast') <p class="error">{{ $message }}</p> @enderror
+                        @if ($autosave)<p class="text-[13px]"><span class="soft" x-show="saved === 'forecast'" x-cloak>{{ $K['saved'] }}</span><span class="error" x-show="failed === 'forecast'" x-cloak>{{ $K['not_saved_odds'] }}</span></p>@endif
                     </div>
-                    <h2>{{ $K['governance']['title'] }}</h2>
+                    <h2>{{ $K['governance']['title'] }} @if ($autosave)<span class="soft text-[13px] font-normal" data-test="saved" x-show="saved === 'governance'" x-cloak>{{ $K['saved'] }}</span><span class="error text-[13px] font-normal" x-show="failed === 'governance'" x-cloak>{{ $K['not_saved'] }}</span>@endif</h2>
                     <p class="soft">{{ $K['governance']['hint'] }}</p>
                     @if ($guided)
                         <p data-test="guided-note">{{ $K['governance']['guided_note'] }}</p>
@@ -289,7 +311,7 @@
                         @php $shown[] = 'ai_check'; @endphp
                     @endif
 
-                    <h2>{{ $K['learning']['title'] }}</h2>
+                    <h2>{{ $K['learning']['title'] }} @if ($autosave)<span class="soft text-[13px] font-normal" data-test="saved" x-show="saved === 'learning'" x-cloak>{{ $K['saved'] }}</span><span class="error text-[13px] font-normal" x-show="failed === 'learning'" x-cloak>{{ $K['not_saved'] }}</span>@endif</h2>
                     @include('ashby.play-range', ['name' => 'tutor', 'label' => $K['learning']['tutor_label'], 'hint' => $K['learning']['tutor_hint'], 'step' => 10])
                     @php $shown[] = 'tutor'; @endphp
                     @include('ashby.play-seg', ['name' => 'mentoring', 'label' => $K['learning']['mentoring_label'], 'hint' => null, 'options' => $K['learning']['mentoring']])
@@ -299,7 +321,7 @@
                         @php $shown[] = 'knowledge'; @endphp
                     @endif
 
-                    <h2>{{ $K['talent']['title'] }}</h2>
+                    <h2>{{ $K['talent']['title'] }} @if ($autosave)<span class="soft text-[13px] font-normal" data-test="saved" x-show="saved === 'talent'" x-cloak>{{ $K['saved'] }}</span><span class="error text-[13px] font-normal" x-show="failed === 'talent'" x-cloak>{{ $K['not_saved'] }}</span>@endif</h2>
                     @if ($year === 2027)
                         <p>{{ $t($K['talent']['offers_line'], ['offers' => $cards['offers'] ?? 230]) }}</p>
                     @else
@@ -324,7 +346,7 @@
                         @include('ashby.play-seg', ['name' => 'retrain', 'label' => $K['talent']['retrain_label'], 'hint' => $K['talent']['retrain_hint'], 'options' => $K['talent']['retrain']])
                         @php $shown[] = 'retrain'; @endphp
                     @endif
-                    <h2>{{ $K['chro']['title'] }}</h2>
+                    <h2>{{ $K['chro']['title'] }} @if ($autosave)<span class="soft text-[13px] font-normal" data-test="saved" x-show="saved === 'chro'" x-cloak>{{ $K['saved'] }}</span><span class="error text-[13px] font-normal" x-show="failed === 'chro'" x-cloak>{{ $K['not_saved'] }}</span>@endif</h2>
                     @include('ashby.play-seg', ['name' => 'transparency', 'label' => $K['chro']['transparency_label'], 'hint' => $K['chro']['transparency_hint'], 'options' => $yesNo])
                     @include('ashby.play-seg', ['name' => 'share_gains', 'label' => $K['chro']['gains_label'], 'hint' => $K['chro']['gains_hint'], 'options' => $yesNo])
                     @php array_push($shown, 'transparency', 'share_gains'); @endphp
@@ -503,7 +525,7 @@
                         <a href="{{ $stepUrl(3) }}" class="btn">{{ $C['back'] }}</a>
                     @else
                         <button name="to_step" value="3" class="btn">{{ $C['back'] }}</button>
-                        <button name="after" value="next" class="btn btn-main">{{ $nextDecision ? $t($R['next_year'], ['year' => $nextDecision]) : $R['to_replay'] }}</button>
+                        <button name="after" value="next" class="btn btn-main">{{ $nextDecision ? $t($nextOpen ? $R['next_year'] : $R['next_year_closed'], ['year' => $nextDecision]) : $R['to_replay'] }}</button>
                     @endif
                 </div>
             </form>

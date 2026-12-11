@@ -92,6 +92,7 @@
     },
     "no_team": "You're not on a team yet. Your instructor will place you on one.",
     "waiting": "Your instructor hasn't opened {year} yet.",
+    "not_open": "{year} isn't open yet. Your instructor opens each year.",
     "waiting_at": "Your instructor opens {year} at {time}.",
     "paused": "Your place in this class is paused. Ask your instructor.",
     "join": {

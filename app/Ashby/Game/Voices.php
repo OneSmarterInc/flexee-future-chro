@@ -22,6 +22,9 @@ final class Voices
         $modes = array_values((array) ($cards['workflows'] ?? []));
         $usesAi = collect($modes)->contains(fn ($m): bool => $m !== 'people');
         $drafts = collect($modes)->contains(fn ($m): bool => in_array($m, ['draft_check', 'alone'], true));
+        // Item 57: analysts do client work, so their line looks at client work only.
+        $clientDrafts = collect(Record::CLIENT)->contains(fn (string $w): bool => in_array((string) ($cards['workflows'][$w] ?? 'people'), ['draft_check', 'alone'], true));
+        $clientAi = collect(Record::CLIENT)->contains(fn (string $w): bool => (string) ($cards['workflows'][$w] ?? 'people') !== 'people');
         $laidOff = (float) ($cards['lay_delivery'] ?? 0) > 0 || (float) ($cards['lay_delivery_experienced'] ?? 0) > 0;
         $teaches = (float) ($cards['mentoring'] ?? 0) >= 5;
         $checkingStaffed = (bool) ($cards['checking'] ?? false);
@@ -33,10 +36,10 @@ final class Voices
         $analyst = match (true) {
             $laidOff => 'laid_off',
             $stalled >= 1 => 'no_seat',
-            $drafts && (int) ($cards['tutor'] ?? 0) >= 50 => 'coached',
+            $clientDrafts && (int) ($cards['tutor'] ?? 0) >= 50 => 'coached',
             $teaches => 'taught',
-            $drafts => 'reviewing',
-            $usesAi => 'assisted',
+            $clientDrafts => 'reviewing',
+            $clientAi => 'assisted',
             default => 'old_way',
         };
         $manager = match (true) {

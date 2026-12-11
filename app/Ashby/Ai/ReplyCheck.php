@@ -164,6 +164,34 @@ final class ReplyCheck
         return null;
     }
 
+    /** Counting words a voice may only say when its notes say them (item 101). */
+    private const NUMBER_WORDS = ['two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'twenty', 'thirty', 'forty', 'fifty', 'hundred', 'dozen'];
+
+    /**
+     * A fact the text adds that its notes don't hold (item 101): a name, or a counting word, that appears nowhere in
+     * the sources. A name is a capitalised word that doesn't start a sentence. Returns the word, or null.
+     *
+     * @param  list<string>  $sources  Everything the writer was given, the team's own words included.
+     */
+    public static function invented(string $text, array $sources): ?string
+    {
+        $known = mb_strtolower(implode("\n", $sources));
+        $has = fn (string $w): bool => preg_match('/\b'.preg_quote(mb_strtolower($w), '/').'\b/u', $known) === 1;
+        foreach (self::NUMBER_WORDS as $n) {
+            if (preg_match('/\b'.$n.'\b/iu', $text) === 1 && ! $has($n)) {
+                return $n;
+            }
+        }
+        preg_match_all('/(?<![.!?:]\s)(?<!^)(?<=\s)(\p{Lu}[\p{Ll}]+)\b/u', $text, $m);
+        foreach ($m[1] as $word) {
+            if (! $has($word)) {
+                return $word;
+            }
+        }
+
+        return null;
+    }
+
     /**
      * A failure in plain words for the instructor.
      */

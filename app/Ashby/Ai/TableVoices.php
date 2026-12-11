@@ -40,11 +40,11 @@ final class TableVoices
             $fixed = TableTalk::answer($talk, $question, $locked->revealed ?? [], $asked);
             $message = TableMessage::query()->create([
                 'team_id' => $locked->team_id, 'user_id' => $user->id, 'year' => $locked->year, 'person' => $person,
-                'question' => $question, 'answer' => $fixed['answer'], 'revealed' => $fixed['revealed'], 'source' => 'fixed',
+                'question' => $question, 'answer' => $fixed['answer'], 'revealed' => $fixed['revealed'] === [] ? null : implode(',', $fixed['revealed']), 'source' => 'fixed',
             ]);
             $locked->minutes_used += 1;
-            if ($fixed['revealed'] !== null) {
-                $locked->revealed = array_merge($locked->revealed ?? [], [$fixed['revealed']]);
+            if ($fixed['revealed'] !== []) {
+                $locked->revealed = array_merge($locked->revealed ?? [], $fixed['revealed']);
             }
             $locked->save();
 
@@ -58,22 +58,25 @@ final class TableVoices
         $spec = (array) $this->content->file('ai')['voices'];
         $character = (array) $spec['characters'][$person];
         $facts = [(string) $talk['opens'], ...array_map('strval', (array) $talk['says'])];
-        $mustSay = null;
+        $mustSay = [];
         foreach ((array) ($talk['holds_back'] ?? []) as $held) {
             if (in_array($held['id'], $revealed, true)) {
                 $facts[] = (string) $held['says'];
             }
-            if ($held['id'] === $revealedNow) {
-                $mustSay = (string) $held['says'];
+            if (in_array($held['id'], $revealedNow, true)) {
+                $mustSay[] = (string) $held['says'];
             }
         }
-        $system = Writer::fill((string) $spec['rules'], [
+        $fill = [
             'name' => (string) $years['people'][$person]['name'], 'role' => (string) $years['people'][$person]['role'], 'year' => $row->year,
             'who' => (string) $character['who'], 'wants' => (string) $character['wants'], 'manner' => (string) $character['manner'],
             'facts' => implode("\n", $facts), 'figures' => $this->figures($team, $row->year, $years), 'table' => $this->table($row, $years),
-        ]);
-        if ($mustSay !== null) {
-            $system .= Writer::fill((string) $spec['must_say'], ['fact' => $mustSay]);
+        ];
+        $system = Writer::fill((string) $spec['rules'], $fill);
+        // Item 101: what the person knows, without the instructions, so a counting word in the rules doesn't excuse one in the answer.
+        $notes = array_map('strval', array_values($fill));
+        if ($mustSay !== []) {
+            $system .= Writer::fill((string) $spec['must_say'], ['fact' => implode(' ', $mustSay)]);
         }
 
         $messages = [];
@@ -87,7 +90,18 @@ final class TableVoices
         $messages[] = ['role' => 'user', 'content' => $question];
 
         $result = $this->writer->write($system, $messages, (int) $spec['max_tokens'], [], $teamText, (int) $spec['words_min'], (int) $spec['words_max'],
-            extra: fn (string $text): ?string => $mustSay !== null && ($missing = ReplyCheck::missingFrom($text, $mustSay)) !== null ? "Left out: {$missing}." : null);
+            extra: function (string $text) use ($mustSay, $notes, $teamText): ?string {
+                if (($new = ReplyCheck::invented($text, [...$notes, ...$teamText])) !== null) {
+                    return "Added something its notes don't hold: {$new}.";
+                }
+                foreach ($mustSay as $fact) {
+                    if (($missing = ReplyCheck::missingFrom($text, $fact)) !== null) {
+                        return "Left out: {$missing}.";
+                    }
+                }
+
+                return null;
+            });
 
         $message->update([
             'answer' => $result['text'] ?? $message->answer,

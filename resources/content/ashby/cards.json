@@ -2,6 +2,9 @@
     "title": "Decide {year}",
     "lead_first": "Four cards, one for each role. Anyone on the team can talk about any card; the person in that role sets it. Your choices hold for two years. The Chief HR Officer confirms all four.",
     "lead_later": "Four cards, one for each role. Anyone on the team can talk about any card; the person in that role sets it. Your choices from before are already set; change what you want to change. They hold for two years. The Chief HR Officer confirms all four.",
+    "saved": "Saved",
+    "not_saved": "Not saved yet. Check your odds add up to 100.",
+    "not_saved_odds": "Not saved yet: the odds must add up to 100.",
     "governance": {
         "title": "Head of AI and Workforce Governance: who does each piece of work",
         "hint": "AI can only do as much as this year's tools allow. If you choose more, AI does what it can and people do the rest.",

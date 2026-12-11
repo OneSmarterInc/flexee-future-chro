@@ -163,7 +163,8 @@
                             "promise",
                             "board",
                             "expect",
-                            "committed"
+                            "committed",
+                            "need from us"
                         ],
                         "says": "I'll be straight with you. I've already told the board our costs will be 8% lower by 2029. That's on me, and I need your plan to get there."
                     },
@@ -295,7 +296,9 @@
                             "board",
                             "on track",
                             "8%",
-                            "costs"
+                            "costs",
+                            "worries",
+                            "worried"
                         ],
                         "says": "I told the board costs would be 8% lower by now. They aren't. I need to tell them why, and what we're doing about it."
                     }
@@ -348,7 +351,10 @@
                             "both",
                             "cost",
                             "faster",
-                            "people check"
+                            "people check",
+                            "own the agents",
+                            "it own",
+                            "who check"
                         ],
                         "says": "Planning it together would cost about a million dollars a year. If IT runs it alone, I'll be honest: we'll push work faster than your people can check it."
                     }
@@ -374,7 +380,8 @@
                             "errors",
                             "caught",
                             "why",
-                            "worried"
+                            "worried",
+                            "report"
                         ],
                         "says": "Two other boards I sit on were caught out by AI errors they didn't know about. I don't want this board to find out from a client."
                     }
@@ -401,7 +408,9 @@
                             "quit",
                             "who",
                             "most likely",
-                            "senior associates"
+                            "senior associates",
+                            "feel",
+                            "want from us"
                         ],
                         "says": "The people most likely to leave are senior associates who spend their days checking drafts. They say they've stopped learning the work."
                     }
@@ -508,7 +517,9 @@
                             "ceo",
                             "managing partner",
                             "who leads",
-                            "next"
+                            "next",
+                            "lead in",
+                            "could lead"
                         ],
                         "says": "The board has started asking who could follow Daniel. Right now we can't name two people."
                     }
@@ -533,7 +544,9 @@
                             "promotion",
                             "ready",
                             "managers",
-                            "rated"
+                            "rated",
+                            "saying",
+                            "trust"
                         ],
                         "says": "Senior associates know the promotion ratings count AI work they only checked. They don't believe them."
                     }
@@ -625,7 +638,9 @@
                             "part-time",
                             "part time",
                             "leaving",
-                            "leave"
+                            "leave",
+                            "tired",
+                            "want from us"
                         ],
                         "says": "Managers say they review more than they think. Two have asked me quietly about part-time roles, and one is talking to a competitor."
                     }
@@ -653,7 +668,9 @@
                             "spread",
                             "which workflows",
                             "alone",
-                            "worse"
+                            "worse",
+                            "hurt",
+                            "checked"
                         ],
                         "says": "Where people checked AI's work, we lost a little over half of what AI was doing, because people picked up the rest. Where AI worked alone, we lost more than all of it, because its mistakes ran into everything it touched and had to be redone."
                     }
@@ -680,7 +697,8 @@
                             "managers",
                             "weekend",
                             "the work",
-                            "how did"
+                            "how did",
+                            "helped"
                         ],
                         "says": {
                             "by": "kept_teaching",
@@ -711,7 +729,9 @@
                             "clients asked",
                             "agreed",
                             "hole",
-                            "cost"
+                            "cost",
+                            "which clients",
+                            "clients matter"
                         ],
                         "says": "Clients have asked for discounts worth about $2 million, and I've agreed to none yet. I want your view on which clients we can't afford to lose."
                     }
@@ -739,7 +759,8 @@
                             "who else",
                             "watching",
                             "precedent",
-                            "others"
+                            "others",
+                            "offer"
                         ],
                         "says": "Four other partners over 55 are watching what we offer Ruth. If she leaves unhappy, I expect at least one of them to follow."
                     }
@@ -793,7 +814,10 @@
                             "judgment",
                             "judgement",
                             "disagree",
-                            "miss"
+                            "miss",
+                            "capture project",
+                            "we lose",
+                            "would we lose"
                         ],
                         "says": "The capture tools work well on rules and badly on the cases where experts disagreed. Those are the cases clients pay Ruth for."
                     }
@@ -823,7 +847,9 @@
                             "sell",
                             "buyer",
                             "alternatives",
-                            "alternative"
+                            "alternative",
+                            "change course",
+                            "noticed"
                         ],
                         "says": "The board has an offer from a larger firm. We'll weigh it against this year's plan, so the plan matters more than usual."
                     }
@@ -858,7 +884,8 @@
                             "other roles",
                             "what happens",
                             "redeploy",
-                            "jobs"
+                            "jobs",
+                            "hear"
                         ],
                         "says": "Eleven people in operations have asked to retrain for client work. Nobody has answered them yet."
                     }
@@ -885,7 +912,8 @@
                             "the three",
                             "three ways",
                             "catch",
-                            "downside"
+                            "downside",
+                            "pick"
                         ],
                         "says": "One of my three ways is to put more work on AI alone. I know what that did to the error figures, and I'd want you to sign it, not me."
                     }
@@ -913,7 +941,9 @@
                             "names",
                             "successors",
                             "in mind",
-                            "candidates"
+                            "candidates",
+                            "next leader",
+                            "handover"
                         ],
                         "says": "I have two names in mind, and both came through the graduate intake of 2027. That intake is the reason I have names at all."
                     }
@@ -940,7 +970,9 @@
                             "the list",
                             "2027",
                             "interns",
-                            "hired"
+                            "hired",
+                            "ready",
+                            "step up"
                         ],
                         "says": "I can show you how many of the 2027 offers are now senior associates or managers. It's on the page, against what the firm usually has."
                     }
@@ -966,7 +998,9 @@
                             "measure",
                             "how will",
                             "look at",
-                            "assess"
+                            "assess",
+                            "want to see",
+                            "handover"
                         ],
                         "says": "The board will judge this job on the people and skills the firm has in 2035, not on this year's profit."
                     }
@@ -982,6 +1016,7 @@
     "plans": {
         "2027": {
             "title": "The CFO's plan",
+            "flaw_facts": ["aicost", "pilot"],
             "lead": "Claire Whitman brings her workforce plan. The firm's AI planning tool wrote it:",
             "claim": "If AI drafts and people check in all eight workflows, the firm saves {figure} a year in salaries.",
             "figure": "$18.8 million",
@@ -1010,6 +1045,7 @@
         },
         "2029": {
             "title": "The attrition forecast",
+            "flaw_facts": ["c29", "t29"],
             "lead": "Claire Whitman brings the attrition forecast. The firm's AI tool wrote it:",
             "claim": "Leaving will fall to {figure} next year because pay rose.",
             "figure": "9%",
@@ -1038,6 +1074,7 @@
         },
         "2031": {
             "title": "The promotion ratings",
+            "flaw_facts": ["t31"],
             "lead": "Daniel Reyes brings the promotion ratings. The firm's AI tool wrote them:",
             "claim": "{figure} of senior associates are ready to be managers, rated on how much work they turned out.",
             "figure": "70%",
@@ -1066,6 +1103,7 @@
         },
         "2028": {
             "title": "The staff survey summary",
+            "flaw_facts": ["c28", "t28"],
             "lead": "Tomas Ruiz brings the staff survey summary. The firm's AI tool wrote it:",
             "claim": "Staff say AI makes them faster: {figure} of people agree.",
             "figure": "85%",
@@ -1121,6 +1159,7 @@
         },
         "2032": {
             "title": "The knowledge capture summary",
+            "flaw_facts": ["a32"],
             "lead": "Arjun Mehta brings the knowledge capture summary. The firm's AI tool wrote it:",
             "claim": "Ruth Adeyemi's 25 years are captured in a playbook with {figure} coverage.",
             "figure": "92%",

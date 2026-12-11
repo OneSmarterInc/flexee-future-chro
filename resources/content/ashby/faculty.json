@@ -487,6 +487,8 @@
         "debrief_button": "Write the debrief note",
         "debrief_again": "Write it again",
         "dropped": "Not shown: {note}",
+        "dropped_one": "1 AI reply fell back; open the row for why",
+        "dropped_many": "{n} AI replies fell back; open the row for why",
         "table_notes": "Answers that fell back to the fixed reply",
         "feedback": "Daniel's reply"
     },
