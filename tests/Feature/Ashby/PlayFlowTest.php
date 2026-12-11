@@ -117,7 +117,7 @@ class PlayFlowTest extends TestCase
     {
         ['seats' => $seats] = $this->makeClass(openThrough: 2027);
         $this->actingAs($seats['chro'])->post('/play/2027/confirm', $this->cards())->assertRedirect();
-        $this->get('/play/2029')->assertNotFound();
+        $this->get('/play/2029')->assertOk()->assertViewIs('ashby.message'); // item 62
     }
 
     public function test_layoffs_happen_once_and_are_not_carried_forward(): void
