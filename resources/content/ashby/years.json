@@ -1371,7 +1371,7 @@
             "choice_effects": {
                 "hr": "Checking AI work takes a little longer. HR keeps a little more say.",
                 "it": "AI tools cost 5% less. Strain rises each year, and HR loses say.",
-                "joint": "About $1 million a year. Checking is faster, fewer errors reach clients, and HR gains the most say."
+                "joint": "About $1 million a year. Checking is faster, fewer errors reach clients, and HR gains the most say."
             }
         },
         "2031": {
@@ -1411,7 +1411,7 @@
             "choice_effects": {
                 "agree": "You lose a fifth of her time. Strain eases a little and trust rises a little.",
                 "no": "She leaves: one manager fewer. Strain rises a little.",
-                "redesign": "About $0.1 million a year. She stays, and strain eases the most."
+                "redesign": "About $0.1 million a year. She stays, and strain eases the most."
             }
         },
         "2030": {
@@ -1427,7 +1427,7 @@
             "text_placeholder": "Helen, tell them...",
             "sets": "discount",
             "choice_effects": {
-                "yes": "About $1 million of this year's fees. Clients stay.",
+                "yes": "About $1 million of this year's fees. Clients stay.",
                 "no": "You keep this year's fees, but some clients may leave next year."
             }
         },
@@ -1446,8 +1446,8 @@
             "text_placeholder": "Ruth, ...",
             "choice_effects": {
                 "go": "No cost. She takes most of what she knows, trust falls, and another partner is likely to follow next year.",
-                "stay": "About $0.9 million a year for two years. She teaches the hard cases, and the firm keeps the most of what she knows.",
-                "capture": "About $0.6 million for one year. You keep much of what's in her files; her hardest cases go with her."
+                "stay": "About $0.9 million a year for two years. She teaches the hard cases, and the firm keeps the most of what she knows.",
+                "capture": "About $0.6 million for one year. You keep much of what's in her files; her hardest cases go with her."
             }
         },
         "2033": {

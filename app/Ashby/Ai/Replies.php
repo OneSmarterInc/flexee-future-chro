@@ -223,7 +223,7 @@ final class Replies
         $years = (array) $this->content->file('years');
         // The same signals the team was shown, never the ones for the other futures.
         foreach (Ending::signals(array_values((array) ($years['signals'][(string) $year] ?? [])), array_values((array) ($years['signal_futures'][(string) $year] ?? [])), $team->section->future, $year) as $signal) {
-            $lines[] = 'Signal this year: '.(is_string($signal) ? $signal : (string) json_encode($signal));
+            $lines[] = 'Signal this year: '.$signal;
         }
         if ($last !== null && count($rows) > 1) {
             $m = ProfitWhy::money($last, $rows[count($rows) - 2]);

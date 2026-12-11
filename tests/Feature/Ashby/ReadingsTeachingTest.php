@@ -5,6 +5,7 @@ namespace Tests\Feature\Ashby;
 use App\Ashby\Game\PlayState;
 use App\Ashby\Game\Readings;
 use App\Ashby\Game\ReferenceTeams;
+use App\Models\Enrolment;
 use App\Models\Section;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -94,6 +95,9 @@ class ReadingsTeachingTest extends TestCase
         $this->get("/faculty/{$section->id}/teach?teach=start")->assertSee("Teach this now: The job you're stepping into");
         $this->get("/faculty/{$section->id}/teach?teach=debrief")->assertSee('Teach this now: Who checks the work?');
         $section->update(['open_through' => 2029]);
+        foreach ($seats as $user) {
+            Enrolment::query()->create(['section_id' => $section->id, 'user_id' => $user->id, 'status' => 'active']);
+        }
         $this->get("/faculty/{$section->id}/2029")->assertSee('data-test="next-step"', false)->assertSee('Your teaching plan is ready: Who checks the work?');
         $this->get("/faculty/{$section->id}/teach/2029?figures=1&length=45")->assertOk()->assertSee('Your teams')->assertSee('Team exercise');
         $this->get("/faculty/{$section->id}/teach/2029?length=15")->assertOk()->assertDontSee('Your teams')->assertDontSee('Pair exercise');
