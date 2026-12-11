@@ -116,8 +116,8 @@ class PlayPageTest extends TestCase
     public function test_the_chro_gives_seats_to_teammates_and_the_chro_seat_never_goes_empty(): void
     {
         ['team' => $team, 'seats' => $seats] = $this->makeClass();
-        $this->actingAs($seats['chro'])->get('/play/2027')->assertOk()->assertSee('Who holds which seat');
-        $this->actingAs($seats['talent'])->get('/play/2027')->assertOk()->assertDontSee('Who holds which seat');
+        $this->actingAs($seats['chro'])->get('/play/2027')->assertOk()->assertSee('Who holds which role');
+        $this->actingAs($seats['talent'])->get('/play/2027')->assertOk()->assertDontSee('Who holds which role');
 
         $this->actingAs($seats['talent'])->post('/play/2027/seats', ['person' => $seats['talent']->id, 'seats' => ['chro']])->assertForbidden();
 

@@ -65,7 +65,7 @@
         "moment": "Their answer in the moment",
         "paragraph": "What they expect next",
         "none": "Nothing written yet.",
-        "members": "Seats",
+        "members": "Roles",
         "members_none": "No people on this team yet.",
         "cards": "Cards",
         "results_note": "Profit, trust and strain are for {through}, the last year the teams see after this decision."
@@ -236,7 +236,7 @@
         "team_name_taken": "Another team in this class has that name.",
         "team_in_use": "Move its people off first. A team that has confirmed a year stays.",
         "only_participants": "Only a participant login can be reset here.",
-        "not_a_seat": "That isn't a seat.",
+        "not_a_seat": "That isn't a role.",
         "not_on_team": "Put them on a team first.",
         "email_taken": "That email already has a login.",
         "needs_instructor": "A class needs an instructor login.",
@@ -321,11 +321,11 @@
             "size_note": "{count} people: teams work best with three to five.",
             "size_note_one": "1 person: teams work best with three to five.",
             "see": "See as a participant",
-            "seat": "Seat"
+            "seat": "Role"
         },
         "people": {
             "title": "Everyone in the class",
-            "columns": ["Name", "Email", "Team", "Seat", "Access", "Paid", ""],
+            "columns": ["Name", "Email", "Team", "Role", "Access", "Paid", ""],
             "paused": "Paused",
             "active": "Active",
             "pause": "Pause",
@@ -616,7 +616,7 @@
         "send": "Ask",
         "loading": "Looking it up…",
         "off": "Ask Claude is off for this class.",
-        "note": "Claude can look at this class's choices and results. It cannot change anything. People are never named; a person is the seat they hold.",
+        "note": "Claude can look at this class's choices and results. It cannot change anything. People are never named; a person is the role they hold.",
         "looked": "Looked at:",
         "checked": "{n} figure(s) checked against what was looked at.",
         "none": "No answer was shown.",
@@ -738,7 +738,7 @@
                     },
                     {
                         "name": "A team's name",
-                        "text": "opens its row: its seats, cards, moment, paragraph and the threads coming back."
+                        "text": "opens its row: its roles, cards, moment, paragraph and the threads coming back."
                     },
                     {
                         "name": "Let them change a year",
@@ -800,7 +800,7 @@
                 ]
             },
             "roster": {
-                "purpose": "It adds people, puts them on teams and gives them seats.",
+                "purpose": "It adds people, puts them on teams and gives them roles.",
                 "buttons": [
                     {
                         "name": "Add",
@@ -815,8 +815,8 @@
                         "text": "forms teams of four."
                     },
                     {
-                        "name": "The seat tick boxes",
-                        "text": "say who holds which seat. One person can hold several."
+                        "name": "The role tick boxes",
+                        "text": "say who holds which role. One person can hold several."
                     },
                     {
                         "name": "Pause, Not paid, New password and Take off the class",
@@ -824,7 +824,7 @@
                     }
                 ],
                 "check": [
-                    "Every team has a Chief HR Officer, since only that seat confirms the year."
+                    "Every team has a Chief HR Officer, since only that role confirms the year."
                 ]
             },
             "classes": {

@@ -254,6 +254,10 @@ The audit is `claude/future-chro-pedagogy-audit.md` in the project. It found tha
 
 - **RW-D49 (Vikram, 10 Dec 2026: "all as proposed").** The rest of `26-economics-review-walk.md` is approved as written: item 99 (keeping Ruth keeps 85% of her knowledge; letting her go costs a second partner a year later and 2 points of trust); RW-D43's colleague choices (Sofia in 2028, Helen in 2030); the promotion card from 2031 (item 95); retraining operations people for client work from 2033 (item 103); AI checking AI's drafts from 2034 (item 111); RW-D45 option 3 (two signals a year, always including the drawn future's, and a line on Results with what AI could do and fees against 2027); RW-D46's marks for the board's answer.
 
+- **As built, 10 Dec 2026.** RW-D48 in PR 57; RW-D49's choices and item 99 in PR 58; RW-D45, RW-D46 and RW-D47 in PR 59. Choices Claude made in the build: AI checking AI raises errors by a quarter where people check only samples (the proposal said "a little"; at a tenth it paid in every future); 2027 keeps all three signals (its own pilot is among them); the eight-year view is a coloured table until the half dials (RW-D42) are built; "The CHRO of the future" shows in the full format only, since it speaks of eight years.
+
+- **RW-D50 (Vikram, 10 Dec 2026: "Approve").** `27-wording-pass.md` approved as written, with W1 option 1 (Claude's pick): every level is called by its family's own title everywhere (client work: analysts, senior associates, managers, partners; operations: associates, specialists, team leads, heads of function). Built in two pull requests: the words and seat to role first, then the opening, Results and the screens.
+
 The full list of the walk's 118 items is `21-walk-9-dec-change-list.md`.
 
 ## Open

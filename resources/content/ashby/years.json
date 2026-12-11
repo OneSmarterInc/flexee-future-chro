@@ -4,8 +4,8 @@
             "title": "Welcome to Ashby Calder, January 2027",
             "paragraphs": [
                 "You're the people leadership team of Ashby Calder, an audit, tax and advisory firm with 2,006 people. Last year the firm earned $389 million in fees and kept about $98 million as profit, a margin of 25%.",
-                "Here's what's changed. AI tools can now draft working papers, reconcile accounts and summarize contracts. Your CIO's tests say they can do about a quarter of an analyst's work today, at well under half the cost. Every big competitor is trying them.",
-                "Here's what nobody knows: how fast these tools will get better, how often they'll get things wrong, and what the law will say about it."
+                "AI tools can now draft working papers, reconcile accounts and summarize contracts. Your CIO's tests say they can do about a quarter of an analyst's work today, at well under half the cost. Every big competitor is trying them.",
+                "Three things are still open: how fast these tools will get better, how often they'll get things wrong, and what the law will say about them."
             ],
             "figures": [
                 ["520", "analysts"],
@@ -15,18 +15,18 @@
                 ["826", "people in operations"]
             ],
             "team_title": "Your team",
-            "team": "Your team has four seats: Chief HR Officer, Head of Talent, Head of Learning, and Head of AI and Workforce Governance. Each seat sets its own card. You may hold one seat or several. Only the person in the Chief HR Officer seat confirms the year."
+            "team": "Your team has four roles: Chief HR Officer, Head of Talent, Head of Learning, and Head of AI and Workforce Governance. Each role sets its own card. You may hold one role or several. Only the person in the Chief HR Officer role confirms the year."
         },
         "2029": {
             "title": "January 2029",
             "paragraphs": [
-                "Two years have passed since your first decisions. The savings from AI arrived, but smaller than the plan. The CIO wants to run the firm's AI agents himself, and the board wants to hear about your people."
+                "Two years have passed since your first decisions. The savings from AI arrived, but smaller than the plan. The CIO wants to run the firm's AI agents himself, and the board wants to hear about your people. This year you also decide four new things: how much to spend on checking AI's work, where the firm's knowledge is kept, whether to send the board a people and skills report, and who plans the work of AI agents."
             ]
         },
         "2031": {
             "title": "January 2031",
             "paragraphs": [
-                "Two more years have passed. In 2030 the firm's AI vendor failed for three weeks. This year the vendor changed its terms. And the graduates you hired, or didn't, in 2027 are now the senior associates you have."
+                "Two more years have passed. In 2030 the firm's AI vendor failed for three weeks. This year the vendor changed its terms: prices rise, and it keeps what its tools learn from your work. The graduates you hired in 2027 are now your senior associates, and their number is set by how many you hired."
             ]
         },
         "2028": {
@@ -74,12 +74,12 @@
     "signals": {
         "2027": [
             "A large competitor says it will hire 40% fewer graduates next year.",
-            "A regulator fined a tax firm after an AI tool filed returns with errors nobody checked.",
+            "A regulator fined a tax firm whose AI tool filed returns, errors and all, straight to the tax office.",
             "Your own pilot found AI drafts were faster, but managers spent extra hours fixing them."
         ],
         "2029": [
             "Most staff across the industry say AI makes them faster, but few firms see it in their profit.",
-            "A regulator says people can't watch every agent decision as it happens, so checking has to be aimed where the risk is.",
+            "A regulator says firms should aim their checking where the risk is highest.",
             "A competitor that cut its graduate intake by half is now hiring experienced auditors from outside, at a premium."
         ],
         "2031": [
@@ -93,9 +93,9 @@
             "A study of last year's tax filings finds that AI-drafted returns needed twice as many corrections as the vendors said."
         ],
         "2030": [
-            "AI can now do four fifths of entry-level work in drafting tests, and two fifths of mid-level work.",
+            "AI can now do four fifths of entry-level work in drafting audit tests, and two fifths of mid-level work.",
             "A rival says its AI helps its people most on the work it can check quickly, and it's keeping its graduate intake.",
-            "A regulator fines a firm for an AI-drafted audit opinion that nobody signed off."
+            "A regulator fines a firm that sent a client an unsigned AI-drafted audit opinion."
         ],
         "2032": [
             "AI can now draft almost all entry-level work, and checking it is the bottleneck.",
@@ -200,7 +200,7 @@
                             "licen",
                             "pay for"
                         ],
-                        "says": "Fair question. The plan counts salaries only. The AI itself costs about $8.4 million a year, so before anyone checks anything we're nearer $10 million."
+                        "says": "Fair question. The plan counts salaries only. The AI tools cost about $8.4 million a year, so before anyone checks anything we're nearer $10 million."
                     },
                     {
                         "id": "pilot",
@@ -303,7 +303,7 @@
                 ]
             },
             "claire": {
-                "opens": "The savings came in, but smaller than the plan. I want to understand where the rest went.",
+                "opens": "Checking now takes real hours every week. I need to know what it costs us, and who's paying for it.",
                 "says": [
                     "AI costs are coming down a little each year.",
                     "Our hiring costs fell with the smaller intake.",
@@ -643,13 +643,13 @@
                             "alone",
                             "worse"
                         ],
-                        "says": "Where people checked AI's work, we lost about 0.6 times the work AI was doing. Where AI worked alone, it was up to 1.4 times, because the failure ran through everything it touched."
+                        "says": "Where people checked AI's work, we lost a little over half of what AI was doing, because people picked up the rest. Where AI worked alone, we lost more than all of it, because its mistakes ran into everything it touched and had to be redone."
                     }
                 ],
                 "suggested": [
-                    "How far did it spread?",
+                    "Which work did the outage hurt most?",
                     "Which workflows were hit hardest?",
-                    "Where did we recover fastest?"
+                    "Did the work people checked come back faster?"
                 ]
             },
             "helen": {
@@ -958,21 +958,21 @@
     "plans": {
         "2027": {
             "title": "The CFO's plan",
-            "lead": "Written by the firm's AI planning tool:",
+            "lead": "Claire Whitman brings her workforce plan. The firm's AI planning tool wrote it:",
             "claim": "If AI drafts and people check in all eight workflows, the firm saves {figure} a year in salaries.",
             "figure": "$18.8 million",
             "checks": [
                 {
                     "id": "c1",
                     "minutes": 3,
-                    "label": "Ask what the AI itself costs",
-                    "found": "The plan counts $18.8 million of salaries. It leaves out about $8.4 million a year for the AI itself.",
+                    "label": "Check what the AI tools cost",
+                    "found": "The plan counts $18.8 million of salaries. It leaves out about $8.4 million a year for the AI tools.",
                     "reveals": true
                 },
                 {
                     "id": "c2",
                     "minutes": 4,
-                    "label": "Compare it with the pilot",
+                    "label": "Check it against the pilot",
                     "found": "The pilot needed about one senior hour of checking for every eight hours AI saved. The plan has no line for checking. At the plan's scale that's about 30 people's worth of senior associate and manager time.",
                     "reveals": true
                 },
@@ -986,21 +986,21 @@
         },
         "2029": {
             "title": "The attrition forecast",
-            "lead": "Written by the firm's AI planning tool:",
+            "lead": "Claire Whitman brings the attrition forecast. The firm's AI tool wrote it:",
             "claim": "Leaving will fall to {figure} next year because pay rose.",
             "figure": "9%",
             "checks": [
                 {
                     "id": "c4",
                     "minutes": 3,
-                    "label": "Ask what years it learned from",
-                    "found": "It learned from the years before AI. It has never seen people whose main job is checking AI drafts.",
+                    "label": "Check which years it learned from",
+                    "found": "It learned from 2019 to 2028, before checking AI drafts became anyone's main job.",
                     "reveals": true
                 },
                 {
                     "id": "c5",
                     "minutes": 4,
-                    "label": "Compare it with how strained senior people are",
+                    "label": "Check it against how strained senior people are",
                     "found": "Senior associates and managers who spend their days checking drafts leave more than others. The forecast misses them, and they're the people you can least spare.",
                     "reveals": true
                 },
@@ -1014,22 +1014,22 @@
         },
         "2031": {
             "title": "The promotion ratings",
-            "lead": "Written by the firm's AI planning tool:",
+            "lead": "Daniel Reyes brings the promotion ratings. The firm's AI tool wrote them:",
             "claim": "{figure} of senior associates are ready to be managers, rated on how much work they turned out.",
             "figure": "70%",
             "checks": [
                 {
                     "id": "c7",
                     "minutes": 4,
-                    "label": "Look at whose work it counts",
+                    "label": "Check whose work it counts",
                     "found": "It counts AI-drafted work they only checked as their own work.",
                     "reveals": true
                 },
                 {
                     "id": "c8",
                     "minutes": 3,
-                    "label": "Compare it with what managers say",
-                    "found": "Managers rate about 40% of senior associates ready, not 70%.",
+                    "label": "Check it against what managers say",
+                    "found": "Managers rate about 40% of senior associates ready, against the tool's 70%.",
                     "reveals": true
                 },
                 {
@@ -1042,21 +1042,21 @@
         },
         "2028": {
             "title": "The staff survey summary",
-            "lead": "Written by the firm's AI planning tool:",
+            "lead": "Tomas Ruiz brings the staff survey summary. The firm's AI tool wrote it:",
             "claim": "Staff say AI makes them faster: {figure} of people agree.",
             "figure": "85%",
             "checks": [
                 {
                     "id": "c7",
                     "minutes": 3,
-                    "label": "Break it down by level",
+                    "label": "Check it level by level",
                     "found": "Analysts are faster. Most managers say they're slower, because they check what analysts' AI drafts. The average hides them.",
                     "reveals": true
                 },
                 {
                     "id": "c8",
                     "minutes": 3,
-                    "label": "Ask who answered",
+                    "label": "Check who answered",
                     "found": "Analysts answered most; managers answered least. The headline leans toward the people the tools help most.",
                     "reveals": true
                 },
@@ -1070,7 +1070,7 @@
         },
         "2030": {
             "title": "The vendor's recovery plan",
-            "lead": "Written by the firm's AI planning tool:",
+            "lead": "Arjun Mehta brings the vendor's recovery plan. The firm's AI planning tool wrote it:",
             "claim": "The tools are back in three weeks. Clearing the backlog after that takes {figure}, with the people you have now.",
             "figure": "about as long again",
             "checks": [
@@ -1078,12 +1078,12 @@
                     "id": "c10",
                     "minutes": 3,
                     "label": "Check who it assumes can do the work by hand",
-                    "found": "It counts the people you have now at each level, including the ones who left and the graduates you didn't hire."
+                    "found": "It counts only the people you have today at each level. The people who left and the graduates you didn't hire are already out of its numbers, so its estimate holds."
                 },
                 {
                     "id": "c11",
                     "minutes": 3,
-                    "label": "Compare it with the backlog",
+                    "label": "Check it against the backlog",
                     "found": "Its backlog matches the team leaders' own count, and it puts the senior people's hours in."
                 },
                 {
@@ -1097,21 +1097,21 @@
         },
         "2032": {
             "title": "The knowledge capture summary",
-            "lead": "Written by the firm's AI planning tool:",
+            "lead": "Arjun Mehta brings the knowledge capture summary. The firm's AI tool wrote it:",
             "claim": "Ruth Adeyemi's 25 years are captured in a playbook with {figure} coverage.",
             "figure": "92%",
             "checks": [
                 {
                     "id": "c13",
                     "minutes": 3,
-                    "label": "Ask what it counts",
-                    "found": "It counts topics, not cases. The playbook covers almost every rule and almost none of the cases where Ruth's judgment went against the rule.",
+                    "label": "Check what it counts",
+                    "found": "It counts topics. The playbook covers almost every rule, and only a handful of the cases where Ruth's judgment went against the rule.",
                     "reveals": true
                 },
                 {
                     "id": "c14",
                     "minutes": 3,
-                    "label": "Test it on a hard case",
+                    "label": "Check it on a hard case",
                     "found": "On last year's hardest client question, the playbook gives the textbook answer. Ruth gave a different one, and she was right.",
                     "reveals": true
                 },
@@ -1125,7 +1125,7 @@
         },
         "2033": {
             "title": "The strategy refresh",
-            "lead": "Written by the firm's AI planning tool:",
+            "lead": "Claire Whitman brings the strategy refresh. The firm's AI planning tool wrote it:",
             "claim": "Fees keep falling for the next five years, at {figure}.",
             "figure": "the same rate as since 2029",
             "checks": [
@@ -1133,13 +1133,13 @@
                     "id": "c16",
                     "minutes": 3,
                     "label": "Check where the trend starts",
-                    "found": "It starts in 2029, before the outage, so the dip doesn't flatter it."
+                    "found": "It starts in 2029, before the outage. Started in 2030, the outage year, fees would look as if they were recovering."
                 },
                 {
                     "id": "c17",
                     "minutes": 3,
-                    "label": "Compare it with 2029",
-                    "found": "Measured from 2029 it says what the fees say: falling, not rising."
+                    "label": "Check it against 2029",
+                    "found": "Measured from 2029 it says what the fees say: they're falling."
                 },
                 {
                     "id": "c18",
@@ -1152,21 +1152,21 @@
         },
         "2034": {
             "title": "The succession list",
-            "lead": "Written by the firm's AI planning tool:",
+            "lead": "Daniel Reyes brings the succession list. The firm's AI tool wrote it:",
             "claim": "The tool ranks the top {figure} candidates for partner by hours billed.",
             "figure": "10",
             "checks": [
                 {
                     "id": "c19",
                     "minutes": 3,
-                    "label": "Ask what the hours were spent on",
-                    "found": "The people who bill most now are the ones who check the most AI drafts. They are not the ones who lead teams or win clients.",
+                    "label": "Check what the hours were spent on",
+                    "found": "The people who bill most now are the ones who check the most AI drafts. The people who lead teams and win clients bill less, because their time goes to people and clients.",
                     "reveals": true
                 },
                 {
                     "id": "c20",
                     "minutes": 3,
-                    "label": "Compare it with who leads engagements",
+                    "label": "Check it against who leads engagements",
                     "found": "Ranked by who leads engagements and develops people, the list is different. Only three names are on both.",
                     "reveals": true
                 },
@@ -1208,11 +1208,11 @@
             "title": "Helen Park needs an answer",
             "who": "Helen Park, audit partner",
             "says": "I have six clients and two managers. In three years both of them will be partners or gone. Who runs my engagements?",
-            "context": "Maya Okafor joins her. In 2027 you sent {offers} graduate offers out of the usual 230. Today the firm has {seniors} senior associates and {managers} managers in client work, against 360 and 210 in 2027.",
+            "context": "Maya Okafor, Head of Talent, joins her. In 2027 you sent {offers} graduate offers out of the usual 230. Today the firm has {seniors} senior associates and {managers} managers in client work, against 360 and 210 in 2027.",
             "text_label": "What do you tell Helen?",
             "text_placeholder": "Helen, here's our plan...",
             "says_staffed": "I have six clients and enough managers for now. Are they ready to run engagements on their own?",
-            "context_all": "Maya Okafor joins her. In 2027 you sent all 230 of the usual graduate offers. Today the firm has {seniors} senior associates and {managers} managers in client work, against 360 and 210 in 2027."
+            "context_all": "Maya Okafor, Head of Talent, joins her. In 2027 you sent all 230 of the usual graduate offers. Today the firm has {seniors} senior associates and {managers} managers in client work, against 360 and 210 in 2027."
         },
         "2028": {
             "title": "Sofia Lindqvist asks to step back",
@@ -1290,13 +1290,13 @@
         "2029": {
             "title": "January 2029",
             "paragraphs": [
-                "Two years in. The savings from AI are real but smaller than the plan, because senior people spend their hours checking drafts. Now the CIO wants to run the firm's AI agents himself, and the board wants to hear about your people."
+                "Two years in. The savings from AI are real but smaller than the plan, because senior people spend their hours checking drafts. Now the CIO wants to run the firm's AI agents himself, and the board wants to hear about your people. This year you also decide four new things: how much to spend on checking AI's work, where the firm's knowledge is kept, whether to send the board a people and skills report, and who plans the work of AI agents."
             ]
         },
         "2031": {
             "title": "January 2031",
             "paragraphs": [
-                "The outage is behind you, and this year the vendor changed its terms. The graduates you hired, or didn't, in 2027 are now the senior associates you have."
+                "The outage is behind you, and this year the vendor changed its terms: prices rise, and it keeps what its tools learn from your work. The graduates you hired in 2027 are now your senior associates, and their number is set by how many you hired."
             ]
         }
     },
@@ -1320,7 +1320,7 @@
         "2029": {
             "title": "January 2029",
             "paragraphs": [
-                "Two years have passed since your first decisions. You've kept most work with people, so the firm has seen little of the savings competitors talk about, and none of the hours their senior people now spend checking drafts. The CIO wants to run the firm's AI agents himself, and the board wants to hear about your people."
+                "Two years have passed since your first decisions. You've kept most work with people, so the firm has seen little of the savings competitors talk about, and none of the hours their senior people now spend checking drafts. The CIO wants to run the firm's AI agents himself, and the board wants to hear about your people. This year you also decide four new things: how much to spend on checking AI's work, where the firm's knowledge is kept, whether to send the board a people and skills report, and who plans the work of AI agents."
             ]
         }
     },
@@ -1344,15 +1344,15 @@
                 "claim": "Staff say their workload is about right: {figure} of people agree.",
                 "figure": "72%",
                 "checks": {
-                    "c7": "Analysts and managers answer much the same. Nobody is checking AI drafts, so no level is hidden.",
+                    "c7": "Analysts and managers answer much the same. Your people do the work themselves, so every level answers about the same work.",
                     "c8": "Every level answered in about the same share."
                 }
             },
             "2029": {
                 "sound": true,
                 "checks": {
-                    "c4": "It learned from 2019 to 2028, and your firm's work hasn't changed shape since. The past is a fair guide.",
-                    "c5": "Your senior people aren't checking drafts. Their strain comes from client work, and the forecast holds for them."
+                    "c4": "It learned from 2019 to 2028, and your firm's work still has the same shape. The past is a fair guide.",
+                    "c5": "Your senior people spend their time on client work, so their strain comes from that, and the forecast holds for them."
                 }
             },
             "2031": {
