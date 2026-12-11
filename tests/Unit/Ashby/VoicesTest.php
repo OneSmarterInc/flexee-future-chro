@@ -26,4 +26,15 @@ class VoicesTest extends TestCase
         $cards['lay_delivery'] = 10;
         $this->assertSame('laid_off', Voices::pick($cards, ['stalled' => 9])['analyst']);
     }
+
+    public function test_teaching_checking_and_fees_pick_their_own_lines(): void
+    {
+        $cards = Cards::defaults();
+        $cards['mentoring'] = 10;
+        $this->assertSame(['analyst' => 'taught', 'manager' => 'teaching', 'partner' => 'fees_rising'], Voices::pick($cards, ['strain' => 35, 'revenue' => 420_000_000]));
+        $cards['workflows']['audit_testing'] = 'draft_check';
+        $this->assertSame('checking_load', Voices::pick($cards, ['strain' => 40])['manager']);
+        $cards['checking'] = true;
+        $this->assertSame('planned', Voices::pick($cards, ['strain' => 40])['manager']);
+    }
 }

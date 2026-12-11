@@ -32,7 +32,11 @@
         "2028": {
             "title": "January 2028",
             "paragraphs": [
-                "A year has passed since your first decisions. The savings from AI arrived, but smaller than the plan said. Senior associates and managers now spend part of every week checking drafts, and those hours came out of client work and out of teaching."
+                {
+                    "by": "taught",
+                    "yes": "A year has passed since your first decisions. The savings from AI arrived, but smaller than the plan said. Senior associates and managers now spend part of every week checking drafts. You kept their time for teaching, so those hours came out of client work.",
+                    "no": "A year has passed since your first decisions. The savings from AI arrived, but smaller than the plan said. Senior associates and managers now spend part of every week checking drafts, and those hours came out of client work and out of teaching."
+                }
             ]
         },
         "2030": {
@@ -600,8 +604,16 @@
                 "opens": "People are faster. Some of them are also more tired, and they're not the ones you'd guess.",
                 "says": [
                     "Analysts like the tools.",
-                    "Nobody has been told what happens to their job if AI keeps getting better.",
-                    "People notice when a saving goes to the firm and none of it comes back to them."
+                    {
+                        "by": "told",
+                        "yes": "People know what's changing, because you told them early. What they still ask is what happens to their job if AI keeps getting better.",
+                        "no": "Nobody has been told what happens to their job if AI keeps getting better."
+                    },
+                    {
+                        "by": "shared",
+                        "yes": "People noticed that some of the savings came back to them. It bought you real goodwill.",
+                        "no": "People notice when a saving goes to the firm and none of it comes back to them."
+                    }
                 ],
                 "holds_back": [
                     {
@@ -670,7 +682,11 @@
                             "the work",
                             "how did"
                         ],
-                        "says": "Two of my managers worked through two weekends doing the testing by hand. One of them was the last person on my team who still knew how."
+                        "says": {
+                            "by": "kept_teaching",
+                            "yes": "My managers did the testing by hand, with the senior associates they've been teaching since 2027. It took a week of late evenings, not a month.",
+                            "no": "Two of my managers worked through two weekends doing the testing by hand. One of them was the last person on my team who still knew how."
+                        }
                     }
                 ],
                 "suggested": [
@@ -819,7 +835,15 @@
                 ]
             },
             "tomas": {
-                "opens": "Kenji's team found out from a screen that an agent now routes their work. Nobody told them.",
+                "opens": {
+                    "by": "kept:scheduling",
+                    "yes": "Kenji's team still does its own scheduling and routing. Other firms have handed theirs to an agent, and his people know it.",
+                    "no": {
+                        "by": "told",
+                        "yes": "Kenji's team was told before an agent took over their scheduling and routing. They still want to know what happens to them.",
+                        "no": "Kenji's team found out from a screen that an agent now routes their work. Nobody told them."
+                    }
+                },
                 "says": [
                     "People can live with change. They can't live with surprises.",
                     "Kenji's team is good, and they know the firm.",
@@ -1327,14 +1351,14 @@
     "no_ai": {
         "when": {
             "plans": {
-                "2028": "any",
-                "2029": "any",
+                "2028": "client",
+                "2029": "client",
                 "2031": "client"
             },
             "moments": {
                 "2030": "any",
                 "2032": "tax_returns",
-                "2033": "staff_scheduling"
+                "2033": "scheduling"
             }
         },
         "plans": {

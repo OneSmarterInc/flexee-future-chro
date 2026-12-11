@@ -104,7 +104,7 @@ final class Writer
             ."AI errors that reached a client: {$errors}"
             .(isset($row['expert_bench']) ? ', future managers coming up (pipeline strength) '.number_format((float) $row['expert_bench'], 2).' (1.00 was the start of 2027)' : '')
             .($stalled >= 1 ? ", {$stalled} people left because no promotion opened" : '').'.'
-            .(count($d) === 4 && count($o) === 4 ? " People at each level at the end of {$y}: in client work {$d[0]} entry, {$d[1]} experienced, {$d[2]} expert and {$d[3]} leaders; in operations {$o[0]} entry, {$o[1]} experienced, {$o[2]} expert and {$o[3]} leaders (at the start of 2027: client work 520, 360, 210 and 90; operations 364, 252, 147 and 63)." : '')
+            .(count($d) === 4 && count($o) === 4 ? " People at each level at the end of {$y}: in client work {$d[0]} analysts, {$d[1]} senior associates, {$d[2]} managers and {$d[3]} partners; in operations {$o[0]} associates, {$o[1]} specialists, {$o[2]} team leads and {$o[3]} heads of function (at the start of 2027: 520 analysts, 360 senior associates, 210 managers and 90 partners; 364 associates, 252 specialists, 147 team leads and 63 heads of function)." : '')
             .($notes === [] ? '' : ' '.implode('. ', $notes).'.');
     }
 }

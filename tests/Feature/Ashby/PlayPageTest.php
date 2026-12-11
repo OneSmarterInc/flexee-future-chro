@@ -98,6 +98,27 @@ class PlayPageTest extends TestCase
         $this->assertSame(6, $row->minutes_used);
     }
 
+    public function test_the_wording_pass_reaches_every_screen(): void
+    {
+        // RW-D50 part 2: the opening, the year line, the colleague's request, the meeting's two halves, the key to
+        // the kinds of work, people beside layoffs, the results story, each family's own titles and the paragraph note.
+        ['team' => $team, 'seats' => $seats] = $this->makeClass();
+        $this->actingAs($seats['chro']);
+        $this->get('/play/2027')->assertOk()->assertSee("The job you're stepping into")->assertSee('Over three years')->assertDontSee('data-test="year-of"', false);
+        $this->get('/play/2027?step=2')->assertSee('needs an answer now. This year it&#039;s Maya Okafor', false)->assertSee('Your answer goes into your decisions');
+        $this->get('/play/2027?step=3')->assertSee('People do it: slow, and people learn.')->assertSee('10% (about 52 people)')->assertSee('Trust falls about 15 points');
+        Livewire::test(Table::class, ['teamId' => $team->id, 'year' => 2027])
+            ->assertSee('Talk to your colleagues')->assertSee('Check the document')->assertSee('Cares about: savings she can show this year.')
+            ->call('ask', 'What do the graduates think?')->assertSee('Time used: 1 of 15 minutes.');
+        $this->post('/play/2027/confirm', $this->cards())->assertRedirect();
+        $this->post('/play/2027/paragraph', ['paragraph' => 'We watch the reviewers.', 'to_step' => 3]);
+        $this->get('/play/2027?step=4')->assertOk()
+            ->assertSee('Senior associates')->assertSee('Heads of function')->assertDontSee('>Experienced<', false)
+            ->assertSee('future managers coming up')->assertSee('Above 40 they start to leave')
+            ->assertSee('over the two years')->assertSee('Your paragraph saves when you press any button below.')->assertSee('Saved.');
+        $this->get('/play/2029')->assertOk()->assertSee('Year 2 of 3.');
+    }
+
     public function test_the_table_turns_away_other_teams_staff_and_a_confirmed_year(): void
     {
         ['team' => $team, 'seats' => $seats] = $this->makeClass();

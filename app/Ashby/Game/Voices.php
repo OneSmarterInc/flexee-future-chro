@@ -4,7 +4,7 @@ namespace App\Ashby\Game;
 
 /**
  * What the analyst, the manager and the partner say on the results page, chosen from the team's own record
- * (item 20 of the walk of 8 Dec) rather than from the profit band, so a line never contradicts the figures.
+ * (item 20 of the walk of 8 Dec; item 89 of the walk of 9 Dec) rather than from the profit band, so a line never contradicts the figures.
  */
 final class Voices
 {
@@ -23,6 +23,8 @@ final class Voices
         $usesAi = collect($modes)->contains(fn ($m): bool => $m !== 'people');
         $drafts = collect($modes)->contains(fn ($m): bool => in_array($m, ['draft_check', 'alone'], true));
         $laidOff = (float) ($cards['lay_delivery'] ?? 0) > 0 || (float) ($cards['lay_delivery_experienced'] ?? 0) > 0;
+        $teaches = (float) ($cards['mentoring'] ?? 0) >= 5;
+        $checkingStaffed = (bool) ($cards['checking'] ?? false);
         $strain = (float) ($figures['strain'] ?? 0);
         $incidents = (float) ($figures['incidents'] ?? 0);
         $stalled = (float) ($figures['stalled'] ?? 0);
@@ -32,6 +34,7 @@ final class Voices
             $laidOff => 'laid_off',
             $stalled >= 1 => 'no_seat',
             $drafts && (int) ($cards['tutor'] ?? 0) >= 50 => 'coached',
+            $teaches => 'taught',
             $drafts => 'reviewing',
             $usesAi => 'assisted',
             default => 'old_way',
@@ -39,12 +42,15 @@ final class Voices
         $manager = match (true) {
             $strain >= 55 && $drafts => 'evenings',
             $strain >= 55 => 'stretched',
-            $drafts => 'planned',
+            $drafts && $checkingStaffed => 'planned',
+            $drafts => 'checking_load',
+            $teaches => 'teaching',
             default => 'right_busy',
         };
         $partner = match (true) {
             $incidents >= 1 => 'errors',
             $fees < 0.95 * $startFees => 'fees_falling',
+            $fees > 1.05 * $startFees => 'fees_rising',
             $usesAi => 'savings',
             default => 'clients_see',
         };

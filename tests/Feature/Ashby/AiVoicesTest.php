@@ -182,7 +182,8 @@ class AiVoicesTest extends TestCase
         foreach (['Audit testing (Client work):', 'Billing (Operations):', "Checking AI's work:", 'Teaching time from managers and partners:', 'Graduate intake in client work:', 'New associates in operations:', 'Firm knowledge kept:', 'AI work planned by', 'Their odds on the three futures:', 'In 2028: profit $', 'in operations', 'at the start of 2027', 'future managers coming up'] as $needle) {
             $this->assertStringContainsString($needle, $system);
         }
-        $this->assertStringNotContainsString('senior associates', $system, 'The screens say "experienced".');
+        $this->assertStringContainsString('senior associates', $system, 'W1: the screens use each family\'s own titles.');
+        $this->assertStringNotContainsString(' experienced,', $system);
         $this->assertStringNotContainsString('units of work', $system);
         $this->assertDoesNotMatchRegularExpression('/reached a client: \d+\.\d/', $system, 'Errors are rounded as the screens show them.');
         $this->assertDoesNotMatchRegularExpression('/\b[a-z]+_[a-z]+\b/', $system, 'No code word reaches the writer.');
