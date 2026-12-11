@@ -590,7 +590,7 @@
                 {
                     "title": "What they do",
                     "list": [
-                        "On Classes: open any class, make classes, set the lead and co-instructors, archive a class that has run, and delete a class before 2027 opens.",
+                        "On Classes: open any class, make classes, set the lead and co-instructors, archive a class that has run, delete a class before 2027 opens, and delete an archived class for good. Three months after a class is archived, Classes asks whether to delete it or keep it three more months; nothing is deleted without your click.",
                         "On Instructors: make instructor sign-ins and give an instructor a new password. Each password shows once, with a Copy button.",
                         "Participants' sign-ins are inside each class, on People and teams."
                     ]
@@ -883,7 +883,7 @@
             },
             {
                 "title": "A class",
-                "text": "Pick a workshop or a term, and three years or eight. Delete a class before 2027 opens; archive one that has run."
+                "text": "Pick a workshop or a term, and three years or eight. Delete a class before 2027 opens; archive one that has run. An archived class can be deleted for good, and Classes asks about it after three months."
             }
         ]
     }

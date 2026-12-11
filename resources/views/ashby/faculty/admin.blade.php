@@ -16,6 +16,27 @@
         <p class="error" role="alert">{{ $e }}</p>
     @endforeach
 
+    @if (count($due) > 0)
+        <dialog id="due-pop" class="pop" data-test="due-pop" x-data x-init="$el.showModal()">
+            <form method="POST" action="/admin/classes/due" class="grid gap-3">
+                @csrf
+                <h2 class="text-lg font-bold">{{ $A['classes']['due_pop']['title'] }}</h2>
+                <p>{{ $t($A['classes']['due_pop']['body'], ['date' => $keepUntil]) }}</p>
+                <ul class="grid gap-1">
+                    @foreach ($due as $d)
+                        <li><label class="flex items-center gap-2"><input type="checkbox" name="ids[]" value="{{ $d['id'] }}" checked> {{ $d['name'] }} <span class="soft text-[13px]">({{ $t($A['classes']['due_pop']['archived'], ['date' => $d['archived']]) }})</span></label></li>
+                    @endforeach
+                </ul>
+                <p class="soft text-[13px]">{{ $A['classes']['due_pop']['warning'] }}</p>
+                <div class="flex flex-wrap justify-end gap-2">
+                    <button type="button" class="btn" onclick="this.closest('dialog').close()">{{ $A['classes']['due_pop']['later'] }}</button>
+                    <button class="btn" name="action" value="keep">{{ $A['classes']['due_pop']['keep'] }}</button>
+                    <button class="btn btn-danger" name="action" value="delete">{{ $A['classes']['due_pop']['delete'] }}</button>
+                </div>
+            </form>
+        </dialog>
+    @endif
+
     @if (count($classes) === 0)
         <p class="soft">{{ $A['classes']['none'] }}</p>
     @else
@@ -28,6 +49,7 @@
                             <td>
                                 <div class="font-semibold">{{ $c['name'] }}@if ($c['archived']) <span class="pill">{{ $A['classes']['archived'] }}</span>@endif</div>
                                 <div class="soft text-[13px]">{{ $F['calendar']['format'][$c['format']] }} · {{ $F['length']['short_'.$c['length']] }}</div>
+                                @if ($c['delete_on'] !== null)<div class="soft text-[13px]">{{ $t($A['classes']['delete_on'], ['date' => $c['delete_on']]) }}</div>@endif
                             </td>
                             <td>{{ $c['lead']['name'] ?? '' }}</td>
                             <td class="text-[13px]">
@@ -56,11 +78,43 @@
                                     @if ($c['can_delete'])
                                         <form method="POST" action="/admin/classes/{{ $c['id'] }}/delete">@csrf<button class="btn btn-danger" title="{{ $A['classes']['delete_note'] }}">{{ $A['classes']['delete'] }}</button></form>
                                     @else
-                                        <form method="POST" action="/admin/classes/{{ $c['id'] }}/archive">
-                                            @csrf
-                                            @if ($c['archived'])<input type="hidden" name="restore" value="1">@endif
-                                            <button class="btn">{{ $c['archived'] ? $A['classes']['unarchive'] : $A['classes']['archive'] }}</button>
-                                        </form>
+                                        @if ($c['archived'])
+                                            <form method="POST" action="/admin/classes/{{ $c['id'] }}/archive">
+                                                @csrf
+                                                <input type="hidden" name="restore" value="1">
+                                                <button class="btn">{{ $A['classes']['unarchive'] }}</button>
+                                            </form>
+                                            <button type="button" class="btn btn-danger" onclick="document.getElementById('purge-{{ $c['id'] }}').showModal()">{{ $A['classes']['purge'] }}</button>
+                                            <dialog id="purge-{{ $c['id'] }}" class="pop text-left" data-test="purge-pop">
+                                                <form method="POST" action="/admin/classes/{{ $c['id'] }}/purge" class="grid gap-3">
+                                                    @csrf
+                                                    <h2 class="text-lg font-bold">{{ $t($A['classes']['purge_pop']['title'], ['name' => $c['name']]) }}</h2>
+                                                    <p>{{ $A['classes']['purge_pop']['body'] }}</p>
+                                                    <p>{{ $A['classes']['purge_pop']['save_first'] }}
+                                                        <a class="underline" href="/faculty/{{ $c['id'] }}/export/results.csv">{{ $A['classes']['purge_pop']['results'] }}</a> ·
+                                                        <a class="underline" href="/faculty/{{ $c['id'] }}/export/gradebook.csv">{{ $A['classes']['purge_pop']['gradebook'] }}</a></p>
+                                                    <label class="grid gap-1">{{ $A['classes']['purge_pop']['type'] }}
+                                                        <input name="name" autocomplete="off" required class="rounded-lg border border-[#c9ced4] p-2"></label>
+                                                    <div class="flex justify-end gap-2">
+                                                        <button type="button" class="btn" onclick="this.closest('dialog').close()">{{ $A['classes']['purge_pop']['no'] }}</button>
+                                                        <button class="btn btn-danger">{{ $A['classes']['purge_pop']['yes'] }}</button>
+                                                    </div>
+                                                </form>
+                                            </dialog>
+                                        @else
+                                            <button type="button" class="btn" onclick="document.getElementById('archive-{{ $c['id'] }}').showModal()">{{ $A['classes']['archive'] }}</button>
+                                            <dialog id="archive-{{ $c['id'] }}" class="pop text-left" data-test="archive-pop">
+                                                <form method="POST" action="/admin/classes/{{ $c['id'] }}/archive" class="grid gap-3">
+                                                    @csrf
+                                                    <h2 class="text-lg font-bold">{{ $t($A['classes']['archive_pop']['title'], ['name' => $c['name']]) }}</h2>
+                                                    <p>{{ $t($A['classes']['archive_pop']['body'], ['date' => $keepUntil]) }}</p>
+                                                    <div class="flex justify-end gap-2">
+                                                        <button type="button" class="btn" onclick="this.closest('dialog').close()">{{ $A['classes']['archive_pop']['no'] }}</button>
+                                                        <button class="btn btn-main">{{ $A['classes']['archive_pop']['yes'] }}</button>
+                                                    </div>
+                                                </form>
+                                            </dialog>
+                                        @endif
                                     @endif
                                 </div>
                             </td>

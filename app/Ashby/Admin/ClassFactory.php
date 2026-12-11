@@ -6,6 +6,8 @@ use App\Ashby\Game\PlayState;
 use App\Models\Section;
 use App\Models\Team;
 use App\Models\User;
+use Carbon\CarbonInterface;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
@@ -17,6 +19,9 @@ use RuntimeException;
 final class ClassFactory
 {
     public const FORMATS = ['workshop', 'term'];
+
+    /** RW-D58: an archived class comes up for deletion this many days after it was archived. */
+    public const KEEP_DAYS = 90;
 
     public function create(string $name, string $format, User $instructor, int $teams = 0, ?int $capacity = null, string $timezone = 'America/New_York', string $length = 'slice'): Section
     {
@@ -96,6 +101,45 @@ final class ClassFactory
         if ($section->open_through >= 2027) {
             throw new RuntimeException('started');
         }
+        $this->remove($section);
+    }
+
+    /** RW-D58: the day an archived class comes up for deletion. */
+    public static function deleteOn(Section $section): ?CarbonInterface
+    {
+        return $section->archived_at?->copy()->addDays(self::KEEP_DAYS);
+    }
+
+    /**
+     * RW-D58: archived classes that have reached their deletion day.
+     *
+     * @return Collection<int, Section>
+     */
+    public function due(): Collection
+    {
+        return Section::query()->whereNotNull('archived_at')->where('archived_at', '<=', now()->subDays(self::KEEP_DAYS))->orderBy('archived_at')->get();
+    }
+
+    /** RW-D58: keep an archived class for another three months. */
+    public function keep(Section $section): void
+    {
+        if ($section->archived_at === null) {
+            throw new RuntimeException('not_archived');
+        }
+        $section->forceFill(['archived_at' => now()])->save();
+    }
+
+    /** RW-D58: delete an archived class for good, on the admin's word. */
+    public function purge(Section $section): void
+    {
+        if ($section->archived_at === null) {
+            throw new RuntimeException('not_archived');
+        }
+        $this->remove($section);
+    }
+
+    private function remove(Section $section): void
+    {
         DB::transaction(function () use ($section): void {
             foreach (Team::query()->where('section_id', $section->id)->get() as $team) {
                 $team->members()->detach();

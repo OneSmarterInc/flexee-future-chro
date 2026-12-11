@@ -46,6 +46,13 @@
     .card {
         @apply my-2.5 rounded-[10px] border border-[#e3e6ea] p-4;
     }
+    /* RW-D58: pop-ups on the Classes page. */
+    .pop {
+        @apply m-auto w-[min(32rem,92vw)] rounded-[10px] border border-[#e3e6ea] p-5 text-left text-[#101418];
+    }
+    .pop::backdrop {
+        background: rgb(16 20 24 / 0.45);
+    }
     .btn {
         @apply inline-flex min-h-10 cursor-pointer items-center justify-center rounded-lg border border-[#c9ced4] bg-white px-3.5 py-2 font-semibold text-[#101418] no-underline disabled:opacity-45;
     }
