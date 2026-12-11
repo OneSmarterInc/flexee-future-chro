@@ -1,0 +1,119 @@
+{
+    "title": "Teach this now",
+    "lead": "A ready-made piece of class time for where your class is now, with your teams' own figures. Pick a length.",
+    "pick": "Other points in the course",
+    "lengths": {
+        "15": "15 minutes",
+        "30": "30 minutes",
+        "45": "45 minutes"
+    },
+    "parts": {
+        "goal": "Goal",
+        "reading": "Reading",
+        "summary": "In short",
+        "questions": "Questions",
+        "pair": "Pair exercise (5 minutes)",
+        "team": "Team exercise",
+        "look": "What to look for on the board",
+        "close": "Close on",
+        "figures": "Your teams",
+        "middle": "Middle of your class",
+        "reference": "Reference teams",
+        "range": "{low} to {high}",
+        "none": "No team has a confirmed year yet.",
+        "not_yet": "This reading opens at the debrief, so the panel shows it once the replay is ready.",
+        "print": "Print for teams",
+        "print_faculty": "Print with figures",
+        "back": "Back to the board"
+    },
+    "figures": {
+        "seats": "Seats filled",
+        "opened": "Has opened 2027",
+        "checking": "Checking load",
+        "incidents": "AI errors that reached a client",
+        "strain": "Strain",
+        "alone": "Workflows AI runs alone",
+        "intake": "Graduate offers, share of a usual year",
+        "stalled": "People who left because no promotion opened",
+        "bench": "Future managers coming up",
+        "headcount": "People",
+        "profit": "Profit",
+        "trust": "Trust",
+        "judgment": "Held up across the three futures"
+    },
+    "segments": [
+        {
+            "point": "start",
+            "title": "The job you're stepping into",
+            "goal": "Teams see the CHRO's job as designing the work, not only filling seats.",
+            "readings": ["bcg-chro"],
+            "summary": "BCG argues the CHRO now shapes a workforce of people and AI agents together, and leads the redesign of work, skills and culture that comes with it.",
+            "questions": [
+                "What does Ashby Calder lose if it stops hiring graduates for three years?",
+                "Who in your team speaks for the people who aren't hired yet?",
+                "What would make you trust AI with client work?"
+            ],
+            "pair": "Each pair writes down the one figure they'd watch every year at Ashby Calder, and why.",
+            "team": "Each team agrees on its one figure and writes it down. Keep the list for the debrief.",
+            "look": "Who holds which seat in each team, and which teams have opened 2027.",
+            "close": "The firm's partners in 2040 are this decade's graduates.",
+            "figures": ["seats", "opened"]
+        },
+        {
+            "point": "2029",
+            "title": "Who checks the work?",
+            "goal": "Teams see the checking load as a real cost, not a side effect.",
+            "readings": ["workslop", "tr-judgment"],
+            "summary": "BetterUp and Stanford found people spend close to two hours fixing each piece of AI work that looks finished but isn't. Thomson Reuters shows how accountants learn judgment from the early work AI now takes.",
+            "questions": [
+                "Where did your checking load come from?",
+                "Who does the checking at Ashby Calder, and what did they stop doing to make the time?",
+                "Which workflow would you take back from AI, and what would it cost?"
+            ],
+            "pair": "Pairs pick one workflow their team lets AI run alone, and write who would notice first if it went wrong.",
+            "team": "Each team plans next year's checking: who checks, how much of their time, and what they stop doing.",
+            "look": "Teams whose checking load is over 100%, and whether their errors and strain climbed with it.",
+            "close": "Saved hours show up in the budget. Checking hours often don't.",
+            "figures": ["checking", "incidents", "strain", "alone"]
+        },
+        {
+            "point": "2031",
+            "title": "Where will your managers come from?",
+            "goal": "Teams connect this year's hiring to who leads the firm in 2035.",
+            "readings": ["wef-entry"],
+            "summary": "The World Economic Forum and PwC treat entry-level work as a board question: how future talent is built when AI takes the first tasks people used to learn on.",
+            "questions": [
+                "Compared with a usual year, how many graduates did you take on?",
+                "Who teaches them now that AI does the early work?",
+                "What happens to your future managers if your partners retire faster than you grow new ones?"
+            ],
+            "pair": "Pairs name the one person at Ashby Calder in 2035 they'd want to have grown, and what that person needed from 2027 on.",
+            "team": "Each team draws its firm in 2035, level by level, from its own figures, and marks where it's thin.",
+            "look": "Teams with low graduate offers, and whether their future managers figure is falling.",
+            "close": "You can't hire a ten-year audit manager in a hurry.",
+            "figures": ["intake", "stalled", "bench", "headcount"]
+        },
+        {
+            "point": "debrief",
+            "title": "Which future did you plan for?",
+            "goal": "Teams judge their choices against the future that happened and the two that didn't.",
+            "readings": [
+                "ibm-entry",
+                "bloomberg-audit",
+                "icaew-juniors",
+                "gartner-chro"
+            ],
+            "summary": "IBM chose to hire more graduates to keep its pipeline. Bloomberg Tax asks who becomes an audit partner when AI does the testing. ICAEW explains why firms still hire juniors. Gartner sets out how CHROs are getting managers ready for teams of people and AI.",
+            "questions": [
+                "Which of your choices would have held in all three futures?",
+                "Which reading's firm looks most like yours?",
+                "What did the figure you chose at the start tell you, and when?"
+            ],
+            "pair": "Pairs pick one reading and say whether that firm would have done well at Ashby Calder in your class's future.",
+            "team": "Each team names one choice it would keep in every future and one it would change, with the year it should have changed.",
+            "look": "The gap between each team's result in its own future and how its choices held across all three.",
+            "close": "A sound plan is one you'd still defend if the future had gone the other way.",
+            "figures": ["profit", "trust", "strain", "judgment"]
+        }
+    ]
+}

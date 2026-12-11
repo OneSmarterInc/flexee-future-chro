@@ -51,3 +51,7 @@ On the first day of each quarter a scheduled task checks every link, drafts repl
 - The Readings page, the opening link, the replay section, and the Set up section.
 - Tests: the debrief list is hidden before the replay opens; a class's change leaves other classes alone; every entry has a link starting with https; the content-words test covers the "why read it" lines.
 - The scheduled task, created after the build is live.
+
+## As built (11 Dec 2026)
+
+Built as above. Readings also has a link in the top bar of every play page, next to Help. The workslop piece sits in the instructor's "For class discussion" list, safe from 2029 (RW-D57). Instructors hide, show, reorder, add and remove readings on Set up; the class's changes are saved on the class (`sections.readings`).

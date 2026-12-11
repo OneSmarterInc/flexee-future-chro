@@ -30,8 +30,10 @@ use Illuminate\Support\Carbon;
  * @property int $open_through Last decision year the instructor has opened; 2026 means none.
  * @property int $closed_through Last decision year the instructor has closed; 2026 means none.
  * @property Carbon|null $archived_at When an administrator archived the class (RW-D35).
+ * @property array<string, mixed>|null $readings The class's own changes to the readings (RW-D56).
+ * @property Carbon|null $future_seen_at When an instructor chose to see a drawn future (walk 11 Dec item 2).
  */
-#[Fillable(['name', 'format', 'length', 'future', 'future_drawn', 'timezone', 'join_code', 'capacity', 'auto_run', 'guided', 'ai_off', 'debrief', 'debrief_note', 'open_through', 'closed_through'])]
+#[Fillable(['name', 'format', 'length', 'future', 'future_drawn', 'timezone', 'join_code', 'capacity', 'auto_run', 'guided', 'ai_off', 'debrief', 'debrief_note', 'open_through', 'closed_through', 'readings'])]
 class Section extends Model
 {
     /**
@@ -136,6 +138,6 @@ class Section extends Model
 
     protected function casts(): array
     {
-        return ['open_through' => 'integer', 'closed_through' => 'integer', 'future_drawn' => 'boolean', 'capacity' => 'integer', 'auto_run' => 'boolean', 'guided' => 'boolean', 'ai_off' => 'array', 'archived_at' => 'datetime'];
+        return ['open_through' => 'integer', 'closed_through' => 'integer', 'future_drawn' => 'boolean', 'capacity' => 'integer', 'auto_run' => 'boolean', 'guided' => 'boolean', 'ai_off' => 'array', 'archived_at' => 'datetime', 'readings' => 'array', 'future_seen_at' => 'datetime'];
     }
 }

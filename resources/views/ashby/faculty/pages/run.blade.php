@@ -29,4 +29,8 @@
         @endif
     </div>
 
+    @if (! empty($teach))
+        @include('ashby.faculty.pages._teach')
+    @endif
+
     <livewire:ashby.board-teams :section-id="$section['id']" :year="$year" show="teams" />

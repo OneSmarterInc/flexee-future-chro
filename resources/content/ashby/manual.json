@@ -510,6 +510,35 @@
             ]
         },
         {
+            "id": "class-time",
+            "title": "Readings and class time",
+            "for": "instructor",
+            "covers": [],
+            "body": [
+                "Teams see short readings before their first year and more at the debrief. Readings never appear inside the years, so nothing from outside hints at your class's future.",
+                {
+                    "title": "Readings",
+                    "list": [
+                        "Teams find them in the opening of their first year, on the replay, and from Readings at the top of every page.",
+                        "The \"Before you start\" list shows from the first day. The debrief list shows once a team's replay is ready.",
+                        "The \"For class discussion\" list is yours to hand out. Teams don't see it.",
+                        "On Set up, hide a reading, change the order, or add your own. Your changes apply to this class only.",
+                        "Each reading says when it's safe to use. A reading marked for the debrief talks about how fast AI moves, so keep it until the replay."
+                    ]
+                },
+                {
+                    "title": "Teach this now",
+                    "list": [
+                        "On Run the year, above the team rows, a panel offers a ready-made piece of class time for where your class is: before the first year, after the 2029 results, after the 2031 results, and the debrief.",
+                        "Pick fifteen, thirty or forty-five minutes. Each gives the goal, the reading, questions, an exercise, what to look for on the board and a point to close on.",
+                        "The panel shows your teams' own figures beside the class's middle value and the reference teams' range, so you can say \"most of you\" or \"two teams\" without working it out.",
+                        "Print for teams gives a handout without figures. Print with figures is your copy.",
+                        "Earlier segments stay available from the panel. Later ones open as your class reaches them."
+                    ]
+                }
+            ]
+        },
+        {
             "id": "bell-search",
             "title": "The bell and the search",
             "for": "instructor",

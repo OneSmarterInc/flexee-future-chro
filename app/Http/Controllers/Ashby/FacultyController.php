@@ -11,6 +11,8 @@ use App\Ashby\Faculty\Board;
 use App\Ashby\Faculty\BoardView;
 use App\Ashby\Faculty\Rehearsal;
 use App\Ashby\Faculty\SampleClass;
+use App\Ashby\Faculty\Segments;
+use App\Ashby\Game\Readings;
 use App\Ashby\Help\Manual;
 use App\Http\Controllers\Controller;
 use App\Models\Section;
@@ -40,6 +42,8 @@ class FacultyController extends Controller
         private readonly Writer $writer,
         private readonly Replies $replies,
         private readonly Manual $manual,
+        private readonly Readings $readings,
+        private readonly Segments $segments,
     ) {}
 
     public function home(Request $request): View|RedirectResponse
@@ -119,7 +123,12 @@ class FacultyController extends Controller
                 'future_locked' => $this->board->anyConfirmed($section), 'format' => $section->format, 'timezone' => $section->timezone,
                 'auto_run' => $section->auto_run,
                 'guided' => $section->guided,
+                // Walk 11 Dec item 2: a drawn future stays hidden from faculty too, unless an instructor asks to see it.
+                'future_seen' => $section->future_seen_at?->setTimezone($section->timezone)->format('j M Y, g:i a'),
+                'show_future' => ! $section->future_drawn || (bool) session('show_future'),
             ],
+            'readings' => $page === 'setup' ? $this->readings->forClass($section) : null,
+            'teach' => $page === 'run' ? $this->segments->panel($section, is_string($request->query('teach')) ? $request->query('teach') : null) : null,
             'calendar' => $calendar,
             'ai' => [
                 'available' => $this->writer->available(),
@@ -150,6 +159,50 @@ class FacultyController extends Controller
         $data = $request->validate(['future' => ['required', 'in:draw,'.implode(',', ModelData::FUTURES)]]);
 
         return $this->attempt(fn () => $this->board->setFuture($section, (string) $data['future']), notice: 'future_set');
+    }
+
+    /** Walk 11 Dec item 2: show a future that was drawn at random, once, and note that an instructor looked. */
+    public function showFuture(Request $request, Section $section): RedirectResponse
+    {
+        $this->staff($request, $section);
+        if ($section->future_drawn) {
+            $section->forceFill(['future_seen_at' => now()])->save();
+        }
+
+        return back()->with('show_future', true);
+    }
+
+    /** RW-D56: an instructor's change to this class's readings. */
+    public function readings(Request $request, Section $section): RedirectResponse
+    {
+        $this->staff($request, $section);
+        $data = $request->validate([
+            'action' => ['required', 'in:hide,show,up,down,remove,add'],
+            'id' => ['nullable', 'string', 'max:40'],
+            'title' => ['required_if:action,add', 'nullable', 'string', 'max:200'],
+            'source' => ['required_if:action,add', 'nullable', 'string', 'max:120'],
+            'when' => ['nullable', 'string', 'max:40'],
+            'why' => ['required_if:action,add', 'nullable', 'string', 'max:300'],
+            'url' => ['required_if:action,add', 'nullable', 'url:https', 'max:500'],
+            'list' => ['required_if:action,add', 'nullable', 'in:'.implode(',', Readings::LISTS)],
+        ]);
+
+        return $this->attempt(fn () => $this->readings->change($section, (string) $data['action'], isset($data['id']) ? (string) $data['id'] : null, $data), notice: 'readings_saved');
+    }
+
+    /** RW-D57: a teaching segment as a one-page handout, with the class's figures for the instructor's copy. */
+    public function teachPrint(Request $request, Section $section, string $point): View
+    {
+        $this->staff($request, $section);
+        abort_unless(in_array($point, Segments::reached($section), true), 404);
+
+        return view('ashby.faculty.teach-print', [
+            'teach' => $this->segments->panel($section, $point),
+            'withFigures' => $request->boolean('figures'),
+            'length' => in_array($request->query('length'), ['15', '30', '45'], true) ? (string) $request->query('length') : '30',
+            'section' => ['id' => $section->id, 'name' => $section->name],
+            'words' => $this->words(),
+        ]);
     }
 
     /** PA-7: the guided first year, for MBA classes. It can change until a team confirms 2027. */
@@ -458,6 +511,7 @@ class FacultyController extends Controller
     /** @return array<string, mixed> */
     private function words(): array
     {
-        return ['faculty' => $this->content->file('faculty'), 'common' => $this->content->file('common'), 'replay' => $this->content->file('replay')];
+        return ['faculty' => $this->content->file('faculty'), 'common' => $this->content->file('common'), 'replay' => $this->content->file('replay'),
+            'readings' => $this->content->file('readings'), 'teaching' => $this->content->file('teaching')];
     }
 }

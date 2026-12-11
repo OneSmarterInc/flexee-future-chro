@@ -1,0 +1,10 @@
+# Walk of 11 Dec 2026: change list
+
+Vikram's notes from the walk. Items 1 and 2 were built on 11 Dec with the readings and teaching segments, before the walk resumed.
+
+| # | Screen | Note | Change |
+|---|---|---|---|
+| 1 | Admin, Classes | Archived classes should be a submenu, not a link under the list. | Add "Archived classes" under Classes in the left menu, with its own page listing archived classes, Bring back, Delete for good and the date each comes up for deletion. |
+| 2 | Class setup, The future for this class | "Draw one at random" says you won't see which future until the replay, but once drawn the page names it ("drawn at random. AI stays costly and limited…") and ticks its button. The words promise one thing and the page does another. | When the future was drawn, hide it: say "This class runs in a future drawn at random. You'll see which at the replay, like your teams", tick "Draw one at random", and keep the drawn future off every faculty screen (board, notes, insights) until the replay. Add "Show me the future" behind a pop-up for an instructor who needs to know, and log it on the board. |
+
+Items 1 and 2: built 11 Dec.

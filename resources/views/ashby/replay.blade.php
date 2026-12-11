@@ -142,6 +142,11 @@
                 <li>{{ $q }}</li>
             @endforeach
         </ol>
+        @if ($readings !== [])
+            <h2>{{ $words['readings']['lists']['debrief']['title'] }}</h2>
+            <p>{{ $words['readings']['lists']['debrief']['lead'] }}</p>
+            @include('ashby.readings-list', ['items' => $readings, 'list' => 'debrief'])
+        @endif
         <h2>{{ $W['paragraphs_title'] }}</h2>
         @foreach ($paragraphs as $y => $p)
             <p><b>{{ $y }}:</b> {{ $p ?: $W['none_written'] }}</p>
