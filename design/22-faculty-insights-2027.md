@@ -1,12 +1,12 @@
 # Faculty insights: 2027
 
-For the instructor only. It shows what each part of 2027 is built to teach, what teams can find, where their thinking should go, and how to run the discussion. It reveals answers, so it never goes on a participant route. Written from Vikram's slow walk of 9 December 2026; the other seven years follow this pattern.
+For the instructor only. It shows what each part of 2027 is built to teach, what teams can find, where their thinking should go, and how to run the discussion. It reveals answers, so it never goes on a participant route. Written from Vikram's slow walk of 9 December 2026 and refreshed on 10 December against the model after RW-D48 and RW-D49 (teaching as insurance, checking staffed, the new colleague choices). 2028 is in `23-faculty-insights-2028.md` and 2029 to 2035 in `24-faculty-insights-2029-2035.md`.
 
 ## 1. What's in play
 
 Ashby Calder, January 2027: 2,006 people, $389 million in fees, about $98 million profit (25%). AI tools can now do about a quarter of an analyst's work at well under half the cost. Teams are the HR leadership team, with four roles: Chief HR Officer, Head of Talent, Head of Learning, and Head of AI and Workforce Governance.
 
-The three signals are balanced on purpose, one for each future (Y1-D3):
+In 2027 every class sees all three signals, balanced on purpose, one for each future (Y1-D3). From 2028 a class sees two each year, always including the one for its own future (RW-D45), so the signals start to carry evidence:
 
 | Signal | Points to |
 |---|---|
@@ -66,13 +66,13 @@ A strong answer keeps most offers (around 200 is defensible: AI already does a q
 | Who does each kind of work (Governance) | How easy work is to check decides how far AI can go. Quick to check (billing, scheduling): safe first. Checking takes time (audit, tax, client reports): every eight hours saved costs one senior hour. Advisory research can't be checked: AI there is a blind bet. AI alone on client work is what makes the three partners leave. | Take the savings everywhere, or start where checking is cheap. Settle it row by row: "If AI gets this wrong, who notices, and how long does it take?" |
 | How closely people check (Governance) | Every piece of client work costs more senior hours and 4% more on AI, and cuts errors reaching clients by three quarters. It matters only where AI drafts client work. | Cost now against the regulator's kind of fine later. |
 | AI coaching for analysts (Learning) | Analysts who only check AI never learn the work they will later check. About $8,000 each keeps them drafting with AI coaching, and they learn about a third faster. Applies only where AI drafts and analysts check. | "We bought AI so analysts don't draft" against "If they never draft, they can't check in 2031." |
-| Teaching time (Learning) | 10% gives juniors the full benefit of being taught; 5% about half. It is the most expensive choice in year one (about $13 million at 10%, as hours taught aren't billed) and adds strain. In the model as it stands it gives no return later (found on the walk of 10 Dec); RW-D44 gives it one, and this row is rewritten with that fix. | "Every hour a partner teaches is an hour not billed" against "Who becomes a partner in 2034 if nobody teaches now?" |
+| Teaching time (Learning) | 10% gives juniors the full benefit of being taught; 5% about half. Half the hours taught are spent on live work, so in 2027 it costs almost nothing in profit while the firm has people to spare; it adds about 3 points of strain. People who are taught become more productive, check faster and stay longer, and the effect builds over years (RW-D48). Held from 2027 to 2035 in the walk's plan, 10% teaching costs about $28 million in the two futures where AI is strong and earns about $155 million where AI is held back. It is insurance, not a saving. | "Every hour a partner teaches is an hour not billed" against "Who becomes a partner in 2034 if nobody teaches now?" |
 | Graduate offers (Talent) | Set by the answer to Maya. | Already argued at step 3. |
 | New operations associates (Talent) | If AI drafts operations work, a full intake of about 140 creates surplus people, who later leave because no promotion opens. Hiring fewer shrinks operations without layoffs. | Match hiring to the work AI takes, or hire as usual and decide later. |
 | Outside hiring (Talent) | Outside hires cost 60% more. In the fast-AI future the outside market thins as other firms cut juniors. | "We'll hire seniors later" meets that cost and scarcity. |
 | Letting people go (Talent) | Four months' pay each, and trust falls about 15 points for each tenth of the firm let go. Analysts let go now are missing seniors in 2031. Daniel's board promise is the pressure. | The hardest one: the board promise against the pipeline and trust. |
 | Telling people early (Chief HR Officer) | Trust rises a little each year it's done, and falls in years AI takes more work and people weren't told. | "We don't know enough to say anything" against "Staff already know competitors are cutting." |
-| Sharing the gains (Chief HR Officer) | Builds trust and eases strain on the people checking. In 2027 it more than paid for itself (+$2 million). | The CFO against the people checking late at night. |
+| Sharing the gains (Chief HR Officer) | Builds trust and eases strain on the people checking. In 2027 it costs nothing in profit, adds about 1.4 points of trust and takes about 5 points off strain. | The CFO against the people checking late at night. |
 
 Where the disagreements will be this week: AI on client work and advisory research (the partners), layoffs to meet the board promise, teaching and coaching against this year's savings, and telling people before the plan is settled.
 
@@ -80,34 +80,35 @@ How a team should reach a conclusion: agree the odds first, settle the two bigge
 
 ## 7. Reading the results: a worked example
 
-Vikram's walk plan: AI drafting in all four kinds of operations work; client work as "people draft, AI helps"; advisory research with people; samples only; no coaching; teaching 10%; 200 graduates; operations hiring at half; no outside hires; nobody let go; told people early; shared the gains. In the fast-AI future it gave $74.0 million profit, $376.0 million fees, trust 62, strain 34, pipeline 1.07.
+Vikram's walk plan: AI drafting in all four kinds of operations work; client work as "people draft, AI helps", except advisory research, kept with people; samples only; no coaching; teaching 10%; 200 graduates; operations hiring at half; no outside hires; nobody let go; told people early; shared the gains. In the fast-AI future it gave $87.2 million profit, $389.4 million fees, trust 62, strain 32, future managers coming up 1.07.
 
-Profit fell about $24 million against doing nothing ($97.8 million). Switching each choice off one at a time:
+Profit fell about $10.6 million against doing nothing ($97.8 million). Almost all of it is AI paying before it saves. Switching each choice off one at a time:
 
 | Choice | Effect on 2027 profit |
 |---|---|
-| AI drafting in operations | −$18 million (fees −$7 million while people adjusted, AI tools $5 million, checking hours, no salary saved yet) |
-| Teaching 10% | −$13 million (hours taught aren't billed; strain +5.5) |
-| Sharing the gains | +$2 million (trust +1.4, strain −4) |
-| Telling people early | +$1.5 million (trust +1.8) |
+| AI helping people with client work | −$6.1 million (AI tools and the hours spent learning them; fees hold) |
+| AI drafting in operations | −$2.9 million (AI tools and checking hours, no salary saved yet) |
+| Teaching 10% | none in profit this year; strain +3.4 |
+| Sharing the gains | none in profit; trust +1.4, strain −4.9 |
+| Telling people early | none in profit; trust +1.8 |
 | 200 graduates, not 230 | +$0.1 million |
 | Operations hiring at half | +$0.3 million |
 
-The parts don't add exactly, because choices interact. AI in operations, against the same plan with all work done by people:
+The parts don't add exactly, because choices interact. AI in operations, against the same plan with operations done by people:
 
 | Future | 2027 | 2028 | 2029 | 2030 | 2031 | 2035 |
 |---|---|---|---|---|---|---|
-| AI moved fast | −$18M | −$21M | −$1M | +$14M | +$49M | +$86M |
-| AI helped people | −$17M | −$20M | +$3M | +$17M | +$45M | +$112M |
-| AI was held back | −$15M | −$18M | +$6M | +$25M | +$38M | +$42M |
+| AI moved fast | −$3M | −$2M | +$14M | +$30M | +$46M | +$86M |
+| AI helped people | −$3M | −$3M | +$17M | +$33M | +$50M | +$110M |
+| AI was held back | −$2M | −$1M | +$17M | +$35M | +$53M | +$62M |
 
-What to draw out with the class: AI costs before it pays (two years of losses, then large gains in every future; the 2028 signal about gains that don't reach profit is the same lesson); teaching is the most expensive choice in year one (and, until RW-D44 is built, buys nothing back later); cutting graduates saves almost nothing now; and being decent to staff isn't a cost in this model.
+What to draw out with the class: AI costs before it pays (two years of small losses, then large gains in every future; the 2028 signal about gains that don't reach profit is the same lesson); teaching costs little now and is the choice that protects the firm if AI stalls; cutting graduates saves almost nothing now; and being decent to staff isn't a cost in this model.
 
 ## 8. The paragraph: a strong example and a weak one
 
 A strong paragraph for the plan above:
 
-> We now believe it's too early to tell how fast AI is coming. This year's signals pointed three ways: a competitor cutting graduate hiring by 40%, a regulator fining a firm for unchecked AI work, and our own pilot showing faster drafts but long hours spent fixing them. So we kept our odds even. Claire's plan claimed $18.8 million in savings, but it left out about $8.4 million a year for the AI tools and the senior hours needed to check the drafts. We put AI only where checking is quick, in operations, and kept client work with people. The trade-off we accepted was a hard year: profit fell to $74.0 million, mostly because we spent 10% of senior time teaching and because AI cost us before it saved us. In return, trust rose to 62, strain stayed at 34, and our pipeline is stronger than when we started. In 2028 we will keep client work as it is and watch the checking load in operations. We'd change our minds if competitors cutting graduates start winning clients from us, or if checking hours fall as the tools improve.
+> We now believe it's too early to tell how fast AI is coming. This year's signals pointed three ways: a competitor cutting graduate hiring by 40%, a regulator fining a firm for unchecked AI work, and our own pilot showing faster drafts but long hours spent fixing them. So we kept our odds even. Claire's plan claimed $18.8 million in savings, but it left out about $8.4 million a year for the AI tools and the senior hours needed to check the drafts. We let AI draft only where checking is quick, in operations, and in client work AI helps our people rather than drafting for them. The trade-off we accepted was a smaller year: profit fell to $87.2 million, because AI cost us about $10 million before it saved us anything. We also set aside 10% of senior time for teaching. In return, trust rose to 62, strain stayed at 32, and we have more future managers coming up than when we started. In 2028 we will keep client work as it is and watch the checking load in operations. We'd change our minds if competitors cutting graduates start winning clients from us, or if checking hours fall as the tools improve.
 
 It meets all four parts of the rubric: evidence (the signals, the missing costs, its own results), a trade-off named, a belief about the future with reasons, and what would change its mind.
 

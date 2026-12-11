@@ -120,7 +120,7 @@ The same for every team. Draft (about 290 words):
 
 ## For faculty
 
-The instructor's replay page shows the same parts with a discussion prompt under each lesson, drawn from `24-faculty-insights-2029-2035-notes.md`, and the class's spread on each record line ("4 of 6 teams kept their experienced people above 250"). The full-class debrief in the manual ("Running the debrief") gets a closing section that reads the vision aloud and asks each team to answer question 2 for its own organization. The AI debrief note (AI5) stays as it is.
+The instructor's replay page shows the same parts with a discussion prompt under each lesson, drawn from `24-faculty-insights-2029-2035.md`, and the class's spread on each record line ("4 of 6 teams kept their experienced people above 250"). The full-class debrief in the manual ("Running the debrief") gets a closing section that reads the vision aloud and asks each team to answer question 2 for its own organization. The AI debrief note (AI5) stays as it is.
 
 ## Checks before it ships
 
