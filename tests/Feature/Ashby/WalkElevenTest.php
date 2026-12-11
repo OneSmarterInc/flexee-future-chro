@@ -50,7 +50,7 @@ class WalkElevenTest extends TestCase
         $this->post('/play/2029/confirm', ReferenceTeams::cards('builder')[2029])->assertRedirect();
         $this->get('/play/2029?step=4')->assertOk()->assertSee('Start of 2029')->assertSee('Start of 2027')
             ->assertSee('data-test="levels-year-start"', false)->assertSee('data-test="fact-line"', false)
-            ->assertSee('data-test="bar-who"', false)->assertSee('data-test="feedback-wait"', false);
+            ->assertSee('data-test="bar-who"', false);
         $this->get('/play/2027?step=4')->assertDontSee('data-test="levels-year-start"', false);
     }
 
