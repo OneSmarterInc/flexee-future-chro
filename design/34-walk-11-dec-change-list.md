@@ -25,5 +25,8 @@ Vikram's notes from the walk. Items 1 and 2 were built on 11 Dec with the readin
 | 19 | Play: Decide, Your odds on the three futures | The full explanation repeats every year. | After 2027, one line ("Update your odds if this year changed your mind. They must add up to 100.") with the full text behind "More". Wording to Vikram first. |
 | 20 | Play: Decide, Head of Learning | Found on the walk: coaching does nothing when no client work is AI-drafted, and the screen doesn't say so. | When no client work is "AI drafts, people check", show "No client work is AI-drafted, so this has no effect this year." Wording to Vikram first. |
 | 21 | Play: Decide, saving | "Saved" works but shows at the card heading for 4 seconds, often off screen. Confirmed working on the odds. | Show "Saved" beside the control that changed and keep "Saved just now" on the card; the item 8 jump bar shows a tick per saved card. |
+| 22 | Play: Results, What your people say | Found on the walk: the manager says checking takes "a day of my week" at an 8% checking load, and the partner talks about savings when there were none. | Tighten the rules that pick each line so the figures back it, and add lines for a team that brought in AI without cutting work. In item 17's review doc. |
+| 23 | Play: Results, People at each level | Found on the walk: the table compares the end of the year with the start of 2027. | Compare with the start of the year, with the start of 2027 as a lighter third column. |
+| 24 | Play: Results, Why profit moved | Teaching costs $8M to $9M a year at 5% and its return doesn't show. | RW-D64: a results line each year with what teaching gave back (taught analysts' extra output, faster checking, how many more stayed), from the model's own figures. Economics unchanged. |
 
-Items 1 and 2: built 11 Dec. Items 3 to 21: to build at the end of the walk.
+Items 1 and 2: built 11 Dec. Items 3 to 24: to build at the end of the walk.

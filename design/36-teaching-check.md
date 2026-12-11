@@ -30,3 +30,7 @@ At 10% the costs roughly double (about $17M a year) and so do the gains: −$58M
 Option 3 keeps teaching a slow, real investment, makes it pay over the arc in every future, and shows teams where the return lands. A faster build (`mentor_build` 0.2 to 0.35) was also tested. It adds less than lowering the cost and still barely moves future managers by 2029 (+0.010), so it isn't proposed.
 
 Changing a constant changes what the simulation teaches, so it needs Vikram's word. The order is: Python, then the 44 checks (the careful team must still lead), then rebuild the fixtures, then the PHP and JavaScript copies. Any check that fails comes back to Vikram before going further.
+
+## Checks on lowering the cost (11 Dec 2026)
+
+Vikram first picked option 3. Before changing anything, the 44 checks were run with `mentor_capacity_cost` at 0.45, 0.40, 0.35 and 0.30. Every value breaks two checks: "Cutting still pays first when AI arrives fast" (at 0.45 the middle team earns $76M against the cutter's $75M in 2028) and "There is no single winning strategy" (the builder team wins in all three futures). At 0.30, "Teaching is insurance" also fails, because teaching costs nothing when AI moves fast. Vikram then picked option 1 (RW-D64): the economics stay, and each year's results show what teaching gave back.
