@@ -193,7 +193,7 @@
             </div>
         @elseif ($step === 2)
             {{-- 3. One moment --}}
-            <form id="step-form" method="POST" action="{{ $action }}">
+            <form id="step-form" method="POST" action="{{ $action }}" x-data="{ picked: @js(! $sets || $choice !== '') }">
                 @csrf
                 <h1>{{ $M['title'] }}</h1>
                 <p class="soft" data-test="moment-lead">{{ $t($C['moment_lead'], ['who' => preg_replace('/, to .*$/', '', (string) $M['who'])]) }} {{ ! empty($M['sets']) || $year === 2027 ? $C['moment_sets'] : $C['moment_saved'] }}</p>
