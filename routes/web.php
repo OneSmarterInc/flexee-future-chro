@@ -63,6 +63,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('admin/classes/{section}/co/{user}/remove', [AdminController::class, 'removeCo'])->whereNumber(['section', 'user'])->name('admin.co.remove');
     Route::post('admin/reporting/{connection}/revoke', [AdminController::class, 'revokeReporting'])->name('admin.reporting.revoke');
     Route::post('admin/classes/{section}/delete', [AdminController::class, 'destroy'])->whereNumber('section')->name('admin.classes.delete');
+    Route::post('admin/classes/{section}/purge', [AdminController::class, 'purge'])->whereNumber('section')->name('admin.classes.purge');
+    Route::post('admin/classes/due', [AdminController::class, 'due'])->name('admin.classes.due');
 
     Route::prefix('faculty/{section}')->whereNumber(['section', 'team', 'year'])->group(function () {
         Route::get('', [FacultyController::class, 'start'])->name('faculty.start');

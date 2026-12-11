@@ -272,7 +272,9 @@
         "ai_off": "That AI feature is off.",
         "not_all_confirmed": "Every team has to confirm the year first.",
         "already": "Already written.",
-        "no_paragraph": "The team hasn't written its paragraph yet."
+        "no_paragraph": "The team hasn't written its paragraph yet.",
+        "name_mismatch": "Type the class name exactly as it shows to delete it.",
+        "not_archived": "Archive the class first. Only archived classes can be deleted for good."
     },
     "nav": {
         "start": "Get this class ready",
@@ -425,7 +427,34 @@
             "archived": "Archived",
             "rule": "Delete is for a class that hasn't opened a year. Archive hides a class from every list and keeps its record.",
             "show_archived": "Show archived classes ({count})",
-            "hide_archived": "Hide archived classes"
+            "hide_archived": "Hide archived classes",
+            "delete_on": "Comes up for deletion on {date}",
+            "purge": "Delete for good",
+            "archive_pop": {
+                "title": "Archive {name}?",
+                "body": "It leaves every list and keeps its record. On {date} this page will ask you whether to delete it for good. You can bring it back before then.",
+                "yes": "Archive it",
+                "no": "Cancel"
+            },
+            "purge_pop": {
+                "title": "Delete {name} for good?",
+                "body": "This removes its teams, their years, their meeting notes, the people's places in the class and its calendar. It can't be undone. Sign-ins stay, because people may be in other classes.",
+                "save_first": "Save its records first:",
+                "results": "Results (CSV)",
+                "gradebook": "Gradebook (CSV)",
+                "type": "Type the class name to confirm",
+                "yes": "Delete for good",
+                "no": "Cancel"
+            },
+            "due_pop": {
+                "title": "Archived classes ready to delete",
+                "body": "These classes were archived three months ago or more. Tick the ones to act on. If you keep them, this page asks again on {date}.",
+                "archived": "archived {date}",
+                "delete": "Delete ticked classes for good",
+                "keep": "Keep ticked classes three more months",
+                "later": "Decide later",
+                "warning": "Deleting can't be undone. Save results or the gradebook from each class first if you need them."
+            }
         },
         "people": {
             "title": "Instructors and administrators",
@@ -565,6 +594,8 @@
         "reading_made": "Class reading written.",
         "debrief_made": "Debrief note written.",
         "class_made": "Class made.",
+        "class_deleted": "Deleted for good.",
+        "class_kept": "Kept for three more months.",
         "login_made": "Sign-in made.",
         "dismiss": "Close",
         "mark_saved": "Mark saved.",

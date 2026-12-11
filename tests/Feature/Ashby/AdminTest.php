@@ -3,6 +3,7 @@
 namespace Tests\Feature\Ashby;
 
 use App\Models\Section;
+use App\Models\Team;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
@@ -37,6 +38,8 @@ class AdminTest extends TestCase
         $this->post("/admin/classes/{$section->id}/co/{$other->id}/remove")->assertForbidden();
         $this->post("/admin/classes/{$section->id}/delete")->assertForbidden();
         $this->post("/admin/classes/{$section->id}/archive")->assertForbidden();
+        $this->post("/admin/classes/{$section->id}/purge", ['name' => 'A class'])->assertForbidden();
+        $this->post('/admin/classes/due', ['ids' => [$section->id], 'action' => 'delete'])->assertForbidden();
         $this->get('/admin/instructors')->assertForbidden();
         $this->post("/admin/logins/{$other->id}/password")->assertForbidden();
         $this->assertSame(1, Section::query()->count());
@@ -162,5 +165,44 @@ class AdminTest extends TestCase
         $this->get('/admin')->assertSee($admin->name.' · Administrator')->assertSee('New York (America)');
         $teacher = User::factory()->create(['role' => User::ROLE_FACULTY]);
         $this->actingAs($teacher)->get('/faculty')->assertSee($teacher->name.' · Instructor')->assertDontSee('href="/admin/instructors"', false);
+    }
+
+    public function test_an_archived_class_is_deleted_for_good_only_when_its_name_is_typed(): void
+    {
+        $admin = $this->admin();
+        $this->actingAs($admin)->post('/admin/classes', ['name' => 'Spring EMBA', 'format' => 'workshop', 'instructor_id' => $admin->id, 'teams' => 2]);
+        $section = Section::query()->firstOrFail();
+        $section->update(['future' => 'rapid', 'open_through' => 2027]);
+        $this->post("/admin/classes/{$section->id}/purge", ['name' => 'Spring EMBA'])->assertSessionHasErrors('admin');
+        $this->get('/admin')->assertSee('Archive Spring EMBA?')->assertSee('this page will ask you whether to delete it for good');
+        $this->post("/admin/classes/{$section->id}/archive")->assertSessionHasNoErrors();
+        $this->get('/admin?archived=1')->assertSee('Comes up for deletion on '.now()->addDays(90)->format('j M Y'))->assertSee('Delete Spring EMBA for good?')
+            ->assertSee("/faculty/{$section->id}/export/gradebook.csv", false);
+        $this->post("/admin/classes/{$section->id}/purge", ['name' => 'Spring'])->assertSessionHasErrors('admin');
+        $this->assertNotNull($section->fresh());
+        $this->post("/admin/classes/{$section->id}/purge", ['name' => ' Spring EMBA '])->assertSessionHasNoErrors()->assertSessionHas('notice', 'class_deleted');
+        $this->assertNull($section->fresh());
+        $this->assertSame(0, Team::query()->count());
+        $this->assertNotNull($admin->fresh());
+    }
+
+    public function test_classes_archived_three_months_ago_pop_up_and_are_kept_or_deleted_on_a_click(): void
+    {
+        $admin = $this->admin();
+        $old = Section::query()->create(['name' => 'Old one', 'open_through' => 2027]);
+        $old->forceFill(['archived_at' => now()->subDays(91)])->save();
+        $older = Section::query()->create(['name' => 'Older one', 'open_through' => 2027]);
+        $older->forceFill(['archived_at' => now()->subDays(120)])->save();
+        $recent = Section::query()->create(['name' => 'Recent one', 'open_through' => 2027]);
+        $recent->forceFill(['archived_at' => now()->subDays(10)])->save();
+        $this->actingAs($admin)->get('/admin')->assertSee('Archived classes ready to delete')->assertSee('Old one')->assertSee('Older one')->assertDontSee('Recent one');
+        $this->post('/admin/classes/due', ['ids' => [$old->id, $recent->id], 'action' => 'keep'])->assertSessionHas('notice', 'class_kept');
+        $this->assertTrue($old->fresh()?->archived_at?->isToday());
+        $this->assertSame(10, (int) round($recent->fresh()?->archived_at?->diffInDays(now()) ?? 0));
+        $this->post('/admin/classes/due', ['ids' => [$older->id, $recent->id], 'action' => 'delete'])->assertSessionHas('notice', 'class_deleted');
+        $this->assertNull($older->fresh());
+        $this->assertNotNull($recent->fresh());
+        $this->get('/admin')->assertDontSee('Archived classes ready to delete');
+        $this->post('/admin/classes/due', ['ids' => [$old->id], 'action' => 'drop'])->assertSessionHasErrors('action');
     }
 }

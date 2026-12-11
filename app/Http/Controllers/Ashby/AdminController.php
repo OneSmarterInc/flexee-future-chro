@@ -55,6 +55,7 @@ class AdminController extends Controller
                 'open_through' => $section->open_through,
                 'can_delete' => $section->open_through < 2027,
                 'archived' => $section->archived_at !== null,
+                'delete_on' => ClassFactory::deleteOn($section)?->format('j M Y'),
             ];
         }
 
@@ -62,6 +63,8 @@ class AdminController extends Controller
             'classes' => $classes,
             'archivedCount' => Section::query()->whereNotNull('archived_at')->count(),
             'showArchived' => $showArchived,
+            'due' => $this->factory->due()->map(fn (Section $s): array => ['id' => $s->id, 'name' => $s->name, 'archived' => $s->archived_at?->format('j M Y')])->values()->all(),
+            'keepUntil' => now()->addDays(ClassFactory::KEEP_DAYS)->format('j M Y'),
             'instructors' => $this->instructorList(),
             'me' => $user->id,
             'timezones' => self::timezones(),
@@ -228,6 +231,35 @@ class AdminController extends Controller
         $this->attempt(fn () => $this->factory->delete($section));
 
         return back();
+    }
+
+    /** RW-D58: delete an archived class for good, once its name is typed in the pop-up. */
+    public function purge(Request $request, Section $section): RedirectResponse
+    {
+        $this->admin($request);
+        $typed = trim((string) $request->input('name'));
+        if ($typed !== trim($section->name)) {
+            $this->attempt(fn () => throw new RuntimeException('name_mismatch'));
+        }
+        $this->attempt(fn () => $this->factory->purge($section));
+
+        return back()->with('notice', 'class_deleted');
+    }
+
+    /** RW-D58: the three-month pop-up. Delete the due classes ticked, or keep them three more months. */
+    public function due(Request $request): RedirectResponse
+    {
+        $this->admin($request);
+        $data = $request->validate(['ids' => ['array'], 'ids.*' => ['integer'], 'action' => ['required', Rule::in(['delete', 'keep'])]]);
+        $ids = array_map('intval', (array) ($data['ids'] ?? []));
+        foreach ($this->factory->due() as $section) {
+            if (! in_array($section->id, $ids, true)) {
+                continue;
+            }
+            $data['action'] === 'delete' ? $this->factory->purge($section) : $this->factory->keep($section);
+        }
+
+        return back()->with('notice', $data['action'] === 'delete' ? 'class_deleted' : 'class_kept');
     }
 
     /**
