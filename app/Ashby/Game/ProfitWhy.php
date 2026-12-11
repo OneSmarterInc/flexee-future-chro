@@ -133,13 +133,13 @@ final class ProfitWhy
 
     /**
      * @param  array<string, mixed>  $years
-     * @return list<array{0: string, 1: string}>
+     * @return list<array<int, mixed>>
      */
     private static function momentChoices(array $years, string $sets): array
     {
         foreach ((array) $years['moments'] as $m) {
             if (($m['sets'] ?? null) === $sets) {
-                return (array) ($m['choices'] ?? []);
+                return array_values(array_map(fn (mixed $c): array => (array) $c, (array) ($m['choices'] ?? [])));
             }
         }
 
