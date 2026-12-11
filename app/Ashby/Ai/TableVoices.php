@@ -4,6 +4,7 @@ namespace App\Ashby\Ai;
 
 use App\Ashby\Content\ContentPack;
 use App\Ashby\Game\PlayState;
+use App\Ashby\Game\Record;
 use App\Ashby\Game\TableTalk;
 use App\Models\TableMessage;
 use App\Models\Team;
@@ -23,7 +24,7 @@ final class TableVoices
 
     public function ask(Team $team, TeamYear $row, User $user, string $person, string $question): TableMessage
     {
-        $years = $this->content->file('years');
+        $years = (array) Record::resolve($this->content->file('years'), Record::facts($team, $row->year));
         /** @var array<string, mixed> $talk */
         $talk = (array) $years['talk'][(string) $row->year][$person];
         $question = trim($question);

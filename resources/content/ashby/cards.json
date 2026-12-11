@@ -56,6 +56,7 @@
             ["draft_check", "AI drafts, people check"],
             ["alone", "AI works alone"]
         ],
+        "key": "People do it: slow, and people learn. People draft, AI helps: a little faster, and people still learn. AI drafts, people check: fast, but checking takes senior time. AI works alone: fastest and cheapest, and mistakes reach clients.",
         "oversight_label": "How closely people check AI's work",
         "oversight_hint": "Checking every piece takes more senior hours and 4% more on AI, and cuts errors that reach clients by three quarters. This matters only where AI drafts client work.",
         "oversight": [
@@ -102,7 +103,8 @@
             [1, "A lot"]
         ],
         "lay_delivery_label": "Let analysts go this year",
-        "lay_hint": "Severance is four months' pay.",
+        "lay_hint": "Severance is four months' pay. Trust falls about 15 points for each tenth of the firm let go.",
+        "lay_option": "{pct} (about {people} people)",
         "promotion_label": "How you decide who's ready to be a manager",
         "promotion_hint": "An output rating promotes the most people quickly. Managers' judgment is how the firm has always done it. Running an engagement first promotes fewer people and takes some senior time.",
         "promotion": [
@@ -128,7 +130,8 @@
         "title": "Chief HR Officer: what you tell people and how you share the gains",
         "transparency_label": "Tell everyone, early and plainly, what's changing and why",
         "gains_label": "Share what AI saves with your people",
-        "gains_hint": "(pay, bonuses or shorter hours)",
+        "gains_hint": "Pay, bonuses or shorter hours. Trust rises a little each year you do it, and strain on senior people eases.",
+        "transparency_hint": "Trust rises a little each year you do it, and it doesn't fall when AI takes on more work.",
         "yes_no": [
             [true, "Yes"],
             [false, "No"]

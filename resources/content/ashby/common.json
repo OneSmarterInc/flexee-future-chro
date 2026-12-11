@@ -31,6 +31,34 @@
         "keep_chro": "Someone on the team has to hold the Chief HR Officer role.",
         "saved": "Roles saved."
     },
+    "opening": {
+        "job_title": "The job you're stepping into",
+        "job": "You're the HR leadership team of Ashby Calder, an audit, tax and advisory firm of about 2,000 people. You lead the firm's people through the years AI changes their work. Today's CHRO has three jobs at once: keep the firm earning while AI changes the cost of its work, keep growing the people who'll lead it in ten years, and keep their trust while their jobs change. The opportunity is real: firms that get this right do more, better work with the people they have.",
+        "why_title": "Why you're doing this",
+        "why_lead": "Over {total} years you'll practise six things a CHRO now needs:",
+        "why": [
+            "Reading evidence about a technology that's still changing, and changing your mind when the evidence does.",
+            "Deciding which work AI drafts, which work people check, and which work only people do.",
+            "Building a pipeline of future managers and partners, and protecting it when it's expensive.",
+            "Testing AI-written analysis before you act on it.",
+            "Earning and keeping trust while jobs change.",
+            "Making plans that hold up in more than one future."
+        ],
+        "each_title": "What you do each year",
+        "each": [
+            "Read the year: where the firm stands and the signals from outside.",
+            "Hold the strategy meeting: question your colleagues and check one AI-written document.",
+            "Answer a colleague who needs a decision now.",
+            "Decide: set the four cards and your odds on the three futures.",
+            "See the results, write a short paragraph on what you now believe, and hear back from Daniel."
+        ],
+        "outside": "Use only what you see and hear at Ashby Calder. What you know from outside won't tell you which future your class is in.",
+        "totals": { "8": "eight", "3": "three" }
+    },
+    "moment_lead": "Each year someone at the firm comes to you with a request that needs an answer now. This year it's {who}.",
+    "moment_sets": "Your answer goes into your decisions for the year.",
+    "moment_saved": "Your answer is saved with your year.",
+    "year_of": "Year {n} of {total}. Read the year, hold the meeting, answer your colleague, decide, then see the results.",
     "table": {
         "title": "The annual HR strategy meeting",
         "lead": "{count} colleagues want time with you this year, and you have {minutes} minutes. Spend them two ways: ask questions (1 minute each; each person answers up to eight and remembers what you tell them) and check the AI-written document (a few minutes a check, up to {checking} of your {minutes} minutes). Each check comes out of your meeting time, so every check is a question you don't ask.",
@@ -43,7 +71,20 @@
         "check_button": "{label} ({minutes} min)",
         "no_time": "You've used your time in the meeting this year.",
         "limit": "You've asked {name} all your questions this year.",
-        "source": "From {name}'s notes for {year}"
+        "source": "From {name}'s notes for {year}",
+        "talk_title": "Talk to your colleagues",
+        "check_title": "Check the document",
+        "doc_note": "Documents like this can be wrong. Each check shows something the document leaves out, or confirms that a part of it is right.",
+        "time_used": "Time used: {used} of {minutes} minutes.",
+        "cares": {
+            "daniel": "Cares about: the firm's plan and what the board expects.",
+            "claire": "Cares about: savings she can show this year.",
+            "arjun": "Cares about: tools that work, and who runs them.",
+            "tomas": "Cares about: what the change means for people's jobs.",
+            "grace": "Cares about: what the board needs to know, before it hears it elsewhere.",
+            "helen": "Cares about: her clients and her audit opinions.",
+            "maya": "Cares about: the graduates and the people the firm hires."
+        }
     },
     "rehearsal": {
         "back": "Back to your class",
@@ -79,7 +120,9 @@
     },
     "feedback": {
         "title": "Daniel's reply",
-        "button": "Ask Daniel for his reply",
+        "button": "Save and ask Daniel for his reply",
+        "saves": "Your paragraph saves when you press any button below.",
+        "saved": "Saved.",
         "waiting": "Daniel is reading it.",
         "unavailable": "Daniel can't reply to this one.",
         "dropped": "Daniel's reply didn't come through. Your paragraph is saved. Ask him again.",

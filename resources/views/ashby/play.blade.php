@@ -11,9 +11,9 @@
         [$money((float) $f['revenue']), $R['figures']['revenue']],
         [number_format(round((float) $f['headcount'])), $R['figures']['headcount']],
         [(string) round((float) $f['trust']), $R['figures']['trust']],
-        [(string) round((float) $f['strain']), $R['figures']['strain']],
-        [(float) $f['incidents'] < 0.05 ? $R['incidents_none'] : ((float) $f['incidents'] < 1 ? $R['incidents_under'] : number_format(round((float) $f['incidents']))), $R['figures']['incidents']],
-        [number_format((float) $f['bench'], 2), $R['figures']['bench']],
+        [(string) round((float) $f['strain']), $R['figures']['strain'], $R['figures_help']['strain']],
+        [(float) $f['incidents'] < 0.05 ? $R['incidents_none'] : ((float) $f['incidents'] < 1 ? $R['incidents_under'] : number_format(round((float) $f['incidents']))), (float) $f['incidents'] >= 0.5 && round((float) $f['incidents']) == 1 ? $R['figures']['incidents_one'] : $R['figures']['incidents']],
+        [number_format((float) $f['bench'], 2), $R['figures']['bench'], $R['figures_help']['bench']],
         ...((float) ($f['stalled'] ?? 0) >= 1 ? [[number_format(round((float) $f['stalled'])), $R['figures']['stalled']]] : []),
     ];
     $stepUrl = fn (int $i): string => request()->fullUrlWithQuery(['step' => $i, 'person' => null]);
@@ -108,6 +108,25 @@
                     @foreach ($primer['lines'] as $line)<p>{{ $line }}</p>@endforeach
                 </div>
             @endif
+            @php
+                $O = $C['opening'];
+                $yearNo = collect($years)->search(fn ($y) => $y['year'] === $year);
+                $yearTotal = count($years);
+            @endphp
+            @if ($yearNo === 0)
+                <div class="card mb-4 max-w-[70ch]" data-test="opening">
+                    <h2 class="mt-0">{{ $O['job_title'] }}</h2>
+                    <p>{{ $O['job'] }}</p>
+                    <h2>{{ $O['why_title'] }}</h2>
+                    <p>{{ $t($O['why_lead'], ['total' => $O['totals'][(string) $yearTotal] ?? $yearTotal]) }}</p>
+                    <ol class="list-decimal pl-6">@foreach ($O['why'] as $line)<li>{{ $line }}</li>@endforeach</ol>
+                    <h2>{{ $O['each_title'] }}</h2>
+                    <ol class="list-decimal pl-6">@foreach ($O['each'] as $line)<li>{{ $line }}</li>@endforeach</ol>
+                    <p class="mb-0">{{ $O['outside'] }}</p>
+                </div>
+            @elseif ($yearNo !== false)
+                <p class="soft" data-test="year-of">{{ $t($C['year_of'], ['n' => $yearNo + 1, 'total' => $yearTotal]) }}</p>
+            @endif
             <h1>{{ $words['brief']['title'] }}</h1>
             @if ($yearMinutes)
                 <p class="soft">{{ $term ? $C['brief_time_term'] : $t($C['brief_time'], ['minutes' => $yearMinutes]) }}</p>
@@ -126,7 +145,7 @@
                 <p class="soft">{{ $t($R['stand'], ['year' => $standing['year']]) }}</p>
                 <div class="play-kpis">
                     @foreach ($kpis($standing) as $k)
-                        <div class="play-kpi"><b>{{ $k[0] }}</b><span>{{ $k[1] }}</span></div>
+                        <div class="play-kpi"><b>{{ $k[0] }}</b><span>{{ $k[1] }}</span>@if (! empty($k[2]))<small class="soft block text-[12px]">{{ $k[2] }}</small>@endif</div>
                     @endforeach
                 </div>
             @endif
@@ -158,6 +177,7 @@
             <form id="step-form" method="POST" action="{{ $action }}">
                 @csrf
                 <h1>{{ $M['title'] }}</h1>
+                <p class="soft" data-test="moment-lead">{{ $t($C['moment_lead'], ['who' => preg_replace('/, to .*$/', '', (string) $M['who'])]) }} {{ ! empty($M['sets']) || $year === 2027 ? $C['moment_sets'] : $C['moment_saved'] }}</p>
                 @php
                     $staffed = ! empty($M['says_staffed']) && $standing && (float) $standing['delivery_levels'][2] >= 210;
                     $offersAll = round((float) ($cards['offers'] ?? 230)) >= 230 && ! empty($M['context_all']);
@@ -226,6 +246,7 @@
                     @if ($guided)
                         <p data-test="guided-note">{{ $K['governance']['guided_note'] }}</p>
                     @endif
+                    <p class="text-[14px]" data-test="work-key">{{ $K['governance']['key'] }}</p>
                     <div class="overflow-x-auto">
                         <table class="play-table">
                             <thead><tr>@foreach ($K['governance']['columns'] as $c)<th>{{ $c }}</th>@endforeach</tr></thead>
@@ -282,8 +303,12 @@
                     @include('ashby.play-range', ['name' => 'ops_intake', 'label' => $K['talent']['ops_label'], 'hint' => $K['talent']['ops_hint'], 'step' => 5])
                     @php $shown[] = 'ops_intake'; @endphp
                     @include('ashby.play-seg', ['name' => 'lateral', 'label' => $K['talent']['lateral_label'], 'hint' => $K['talent']['lateral_hint'], 'options' => $K['talent']['lateral']])
-                    @include('ashby.play-seg', ['name' => 'lay_delivery', 'label' => $K['talent']['lay_delivery_label'], 'hint' => $K['talent']['lay_hint'], 'options' => $K['talent']['lay']])
-                    @include('ashby.play-seg', ['name' => 'lay_ops', 'label' => $K['talent']['lay_ops_label'], 'hint' => null, 'options' => $K['talent']['lay']])
+                    @php
+                        $entry = $standing ? [(float) $standing['delivery_levels'][0], (float) $standing['operations_levels'][0]] : [520.0, 364.0];
+                        $layWith = fn (float $n): array => array_map(fn ($o) => [$o[0], $o[0] > 0 ? $t($K['talent']['lay_option'], ['pct' => $o[1], 'people' => (int) round($n * $o[0] / 100)]) : $o[1]], $K['talent']['lay']);
+                    @endphp
+                    @include('ashby.play-seg', ['name' => 'lay_delivery', 'label' => $K['talent']['lay_delivery_label'], 'hint' => $K['talent']['lay_hint'], 'options' => $layWith($entry[0])])
+                    @include('ashby.play-seg', ['name' => 'lay_ops', 'label' => $K['talent']['lay_ops_label'], 'hint' => null, 'options' => $layWith($entry[1])])
                     @php array_push($shown, 'lateral', 'lay_delivery', 'lay_ops'); @endphp
                     @if ($year >= 2031)
                         @include('ashby.play-seg', ['name' => 'promotion', 'label' => $K['talent']['promotion_label'], 'hint' => $K['talent']['promotion_hint'], 'options' => $K['talent']['promotion']])
@@ -294,7 +319,7 @@
                         @php $shown[] = 'retrain'; @endphp
                     @endif
                     <h2>{{ $K['chro']['title'] }}</h2>
-                    @include('ashby.play-seg', ['name' => 'transparency', 'label' => $K['chro']['transparency_label'], 'hint' => null, 'options' => $yesNo])
+                    @include('ashby.play-seg', ['name' => 'transparency', 'label' => $K['chro']['transparency_label'], 'hint' => $K['chro']['transparency_hint'], 'options' => $yesNo])
                     @include('ashby.play-seg', ['name' => 'share_gains', 'label' => $K['chro']['gains_label'], 'hint' => $K['chro']['gains_hint'], 'options' => $yesNo])
                     @php array_push($shown, 'transparency', 'share_gains'); @endphp
                     @if ($year >= 2029)
@@ -328,9 +353,8 @@
             @php
                 $ran = $results['years'];
                 $last = end($ran);
-                $b = $R['bands'];
                 $p = (float) $last['profit'];
-                $band = $p >= $b[0] ? 0 : ($p >= $b[1] ? 1 : ($p >= $b[2] ? 2 : 3));
+                $story = $t($R['stories'][\App\Ashby\Game\Story::pick($last, $standing)], ['period' => $R['period'][count($ran) === 1 ? 'one' : 'two']]);
                 $notes = [];
                 foreach ($ran as $y) {
                     foreach ($y['notes'] as $n) {
@@ -361,7 +385,7 @@
                     @endif
                 </div>
                 <div class="card play-panel">
-                    <p>{{ (count($ran) === 1 ? $R['stories_one'] : $R['stories'])[$band] }}</p>
+                    <p data-test="story">{{ $story }}</p>
                     @if (count($ran) === 1 && $standing && (int) $standing['year'] === (int) $last['year'] - 1)
                         <p data-test="profit-change">{{ $t((float) $last['profit'] >= (float) $standing['profit'] ? $R['change_up'] : $R['change_down'], ['from' => $money((float) $standing['profit']), 'to' => $money((float) $last['profit'])]) }}</p>
                     @endif
@@ -372,7 +396,7 @@
             </div>
             <div class="play-kpis">
                 @foreach ($kpis($last) as $k)
-                    <div class="play-kpi"><b>{{ $k[0] }}</b><span>{{ $k[1] }}</span></div>
+                    <div class="play-kpi"><b>{{ $k[0] }}</b><span>{{ $k[1] }}</span>@if (! empty($k[2]))<small class="soft block text-[12px]">{{ $k[2] }}</small>@endif</div>
                 @endforeach
             </div>
             @if (! empty($results['evidence']))
@@ -387,14 +411,15 @@
                 <table class="play-table">
                     <thead><tr>@foreach ($R['levels_columns'] as $i => $c)<th @class(['n' => $i > 0])>{{ $t($c, ['year' => $last['year']]) }}</th>@endforeach</tr></thead>
                     <tbody>
-                        @foreach ($R['levels'] as $i => $l)
-                            <tr>
-                                <td>{{ $l }}</td>
-                                <td class="n">{{ round((float) $last['delivery_levels'][$i]) }}</td>
-                                <td class="n soft">{{ $start['delivery'][$i] }}</td>
-                                <td class="n">{{ round((float) $last['operations_levels'][$i]) }}</td>
-                                <td class="n soft">{{ $start['operations'][$i] }}</td>
-                            </tr>
+                        @foreach ($R['families'] as $family => $familyName)
+                            <tr><th colspan="3" class="text-left">{{ $familyName }}</th></tr>
+                            @foreach ($R['levels'][$family] as $i => $l)
+                                <tr>
+                                    <td>{{ $l }}</td>
+                                    <td class="n">{{ round((float) $last[$family.'_levels'][$i]) }}</td>
+                                    <td class="n soft">{{ $start[$family][$i] }}</td>
+                                </tr>
+                            @endforeach
                         @endforeach
                     </tbody>
                 </table>
@@ -417,6 +442,9 @@
                         x-text="@js($R['words_left']).replace('{count}', text.trim().split(/\s+/).filter(w => w !== '').length) + ' / 300'"></p>
                 @endif
                 @error('paragraph') <p class="error">{{ $message }}</p> @enderror
+                @unless ($viewOnly)
+                    <p class="play-note" data-test="paragraph-saves">{{ $C['feedback']['saves'] }}@if (trim((string) ($paragraph ?? '')) !== '') <b>{{ $C['feedback']['saved'] }}</b>@endif</p>
+                @endunless
                 @if ($feedback['on'] && ! $viewOnly)
                     <div class="card play-panel mt-3">
                         <h3 class="mb-1.5 font-bold">{{ $C['feedback']['title'] }}</h3>

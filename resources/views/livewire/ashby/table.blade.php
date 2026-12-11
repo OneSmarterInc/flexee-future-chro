@@ -8,10 +8,11 @@
 @endphp
 <div class="play-two" wire:poll.15s>
     <div>
+        <h3 class="mb-1.5 text-[17px] font-bold">{{ $C['table']['talk_title'] }}</h3>
         <div class="play-who" role="tablist">
             @foreach ($people as $p)
                 <button type="button" wire:click="$set('person', '{{ $p['key'] }}')" @class(['on' => $p['key'] === $person]) role="tab" aria-selected="{{ $p['key'] === $person ? 'true' : 'false' }}">
-                    {{ $p['name'] }}<br><small>{{ $p['role'] }}</small>
+                    {{ $p['name'] }}<br><small>{{ $p['role'] }}</small>@if (isset($C['table']['cares'][$p['key']]))<br><small class="soft" data-test="cares">{{ $C['table']['cares'][$p['key']] }}</small>@endif
                 </button>
             @endforeach
         </div>
@@ -38,8 +39,10 @@
             @endforeach
         </div>
         <p class="play-note">{{ strtr($C['table']['left'], ['{count}' => max(0, $questionsPerPerson - $asked), '{name}' => $first]) }}</p>
+        <p class="play-note" data-test="time-used">{{ strtr($C['table']['time_used'], ['{used}' => max(0, $tableMinutes - $minutesLeft), '{minutes}' => $tableMinutes]) }}</p>
     </div>
     <div class="card play-panel">
+        <p class="soft mb-1 text-[13px] font-bold uppercase">{{ $C['table']['check_title'] }}</p>
         @php [$before, $after] = array_pad(explode('{figure}', $plan['claim'], 2), 2, ''); @endphp
         <h3 class="mb-1.5 text-[17px] font-bold">{{ $plan['title'] }}</h3>
         <p class="mb-3">{{ $plan['lead'] }}</p>
@@ -47,6 +50,7 @@
         @if ($guided)
             <p class="soft mb-3 text-[14px]" data-test="guided-plan">{{ $words['cards']['governance']['guided_plan'] }}</p>
         @endif
+        <p class="soft mb-2 text-[14px]" data-test="doc-note">{{ $C['table']['doc_note'] }}</p>
         <p class="soft mb-2">{{ strtr($C['table']['checking_used'], ['{used}' => $checkingUsed, '{checking}' => $checkingMinutes]) }}</p>
         @foreach ($plan['checks'] as $k)
             @if ($k['found'])

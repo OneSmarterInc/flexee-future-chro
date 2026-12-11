@@ -14,6 +14,7 @@ use App\Ashby\Game\Decisions;
 use App\Ashby\Game\Ending;
 use App\Ashby\Game\Forecast;
 use App\Ashby\Game\PlayState;
+use App\Ashby\Game\Record;
 use App\Ashby\Game\Seats;
 use App\Ashby\Game\TableTalk;
 use App\Ashby\Help\Manual;
@@ -168,21 +169,7 @@ class PlayController extends Controller
      */
     private function keptWithPeople(Team $team, int $year, string $which): bool
     {
-        $rows = TeamYear::query()->where('team_id', $team->id)->where('year', '<', $year)->whereNotNull('confirmed_at')->get();
-        if ($rows->isEmpty()) {
-            return false;
-        }
-        $client = ['audit_testing', 'tax_returns', 'advisory_research', 'client_reports'];
-        foreach ($rows as $row) {
-            foreach ((array) (((array) $row->cards)['workflows'] ?? []) as $key => $mode) {
-                $counts = $which === 'any' || ($which === 'client' && in_array($key, $client, true)) || $which === $key;
-                if ($counts && $mode !== 'people') {
-                    return false;
-                }
-            }
-        }
-
-        return true;
+        return Record::facts($team, $year)['kept:'.$which] ?? false;
     }
 
     /**
@@ -253,7 +240,8 @@ class PlayController extends Controller
      */
     public function playProps(Team $team, TeamYear $row, int $year, array $seats, bool $viewOnly = false): array
     {
-        $years = $this->content->file('years');
+        // RW-D41: every text about the team's own firm in the version its record makes true.
+        $years = (array) Record::resolve($this->content->file('years'), Record::facts($team, $year));
         $table = TableTalk::time($years, $year);
         $people = [];
         $messages = TableMessage::query()->where('team_id', $team->id)->where('year', $year)->orderBy('id')->get();
