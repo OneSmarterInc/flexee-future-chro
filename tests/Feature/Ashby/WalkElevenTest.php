@@ -30,7 +30,7 @@ class WalkElevenTest extends TestCase
         ['seats' => $seats, 'team' => $team] = $this->makeClass();
         $this->actingAs($seats['chro']);
         $this->post('/play/2027/confirm', ReferenceTeams::cards('builder')[2027])->assertRedirect();
-        $page = $this->get('/play/2029?step=2')->assertOk()->assertSee('data-test="moment-next"', false);
+        $page = $this->get('/play/2029?step=2')->assertOk()->assertSee('data-test="moment-next"', false)->assertSee('x-data="{ picked: false }"', false);
         $this->assertStringNotContainsString('value="hr" checked', (string) $page->getContent());
         $this->from('/play/2029?step=2')->post('/play/2029/moment', ['text' => '', 'to_step' => 3])->assertSessionHasErrors('planning');
         $this->from('/play/2029?step=2')->post('/play/2029/moment', ['text' => '', 'to_step' => 1])->assertSessionHasNoErrors();
@@ -39,6 +39,8 @@ class WalkElevenTest extends TestCase
         $this->assertSame('joint', $row->cards['planning'] ?? null);
         $this->assertSame('', $row->moment);
         $this->assertMatchesRegularExpression('/value="joint"\s+checked/', (string) $this->get('/play/2029?step=2')->getContent());
+        $this->get('/play/2029?step=2')->assertSee('x-data="{ picked: true }"', false);
+        $this->get('/play/2027?step=2')->assertSee('x-data="{ picked: true }"', false);
     }
 
     public function test_results_compare_people_with_the_start_of_the_year_and_the_top_bar_fits(): void
