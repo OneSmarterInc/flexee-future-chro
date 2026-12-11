@@ -15,6 +15,7 @@ use App\Ashby\Game\Ending;
 use App\Ashby\Game\Forecast;
 use App\Ashby\Game\Plans;
 use App\Ashby\Game\PlayState;
+use App\Ashby\Game\ProfitWhy;
 use App\Ashby\Game\Record;
 use App\Ashby\Game\Seats;
 use App\Ashby\Game\TableTalk;
@@ -263,6 +264,20 @@ class PlayController extends Controller
             $results['evidence'] = $future !== '' ? Ending::evidence(app(ModelData::class), $future, (int) $last['year']) + ['year' => (int) $last['year']] : null;
             $y2034 = collect($ran)->firstWhere('year', 2034);
             $results['board'] = $team->section->length === 'full' && is_array($y2034) ? Ending::board($y2034) : null;
+            // Items 58 and 90: why profit moved, against the year before the decision (in 2027, the firm as you found it).
+            $before = $year > 2027 ? collect($rows)->firstWhere('year', $year - 1) : $this->state->engine()->play([], $future !== '' ? $future : 'complement', 2027)[0];
+            if ($future !== '' && is_array($before)) {
+                $choices = ProfitWhy::choices($this->state->engine(), $this->state->cardsByYear($team), $future, $year, (int) $last['year'], (float) $before['profit']);
+                $labels = (array) $this->content->file('results')['why']['labels'];
+                $cardWords = $this->content->file('cards');
+                $shown = array_values(array_filter($choices['changes'], fn (array $c): bool => abs($c['effect']) >= ProfitWhy::SHOWN_FROM));
+                $results['why'] = [
+                    'from' => (float) $before['profit'], 'to' => (float) $last['profit'], 'before_year' => $year > 2027 ? $year - 1 : null,
+                    'money' => ProfitWhy::money($last, $before),
+                    'changes' => array_map(fn (array $c): array => ['label' => ProfitWhy::label($c, $labels, $cardWords, $years), 'effect' => $c['effect']], $shown),
+                    'total' => $choices['total'], 'rest' => $choices['rest'],
+                ];
+            }
         }
 
         return [

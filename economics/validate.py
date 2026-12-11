@@ -193,6 +193,8 @@ po = {k: simulate(with_("middle", {"2031": {"promotion": k}}), "rapid") for k in
 check("Promoting on output lets more errors reach clients than running an engagement first (middle team, rapid, 2033) (item 95)",
       yr(po["output"], 2033)["incidents"] > yr(po["judgment"], 2033)["incidents"] > yr(po["engagement"], 2033)["incidents"],
       ", ".join(f"{k} {yr(v, 2033)['incidents']:.2f}" for k, v in po.items()))
+gap = max(abs(r["revenue"] - r["cost_people"] - r["ai_cost"] - r["cost_errors"] - r["cost_other"] - r["profit"]) for k in R for r in R[k])
+check("Fees less people, AI tools, errors and rules, and other programmes equal profit, every year, every team and future (item 58)", gap < 1, f"largest gap ${gap:.2f}")
 rt = simulate(with_("middle", {"2033": {"retrain": 0.10}}), "rapid")
 check("Retraining moves only people operations can spare: client demand met holds and trust rises (middle team, rapid, 2035) (item 103, RW-D54)",
       yr(rt, 2035)["delivery_levels"][0] > yr(mr, 2035)["delivery_levels"][0] + 30 and yr(rt, 2035)["met_demand"] >= yr(mr, 2035)["met_demand"] - 1e-6 and yr(rt, 2035)["trust"] > yr(mr, 2035)["trust"],

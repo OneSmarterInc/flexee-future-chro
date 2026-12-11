@@ -8,7 +8,7 @@ for (const t of ["builder", "middle", "cutter", "waiter"]) {
   const fx = JSON.parse(fs.readFileSync(path.join(root, "fixtures", t + ".json")));
   for (const fut of ["rapid", "complement", "constrained"]) {
     eng.simulate(team, fut).forEach((r, i) => {
-      for (const k of ["revenue", "profit", "strain", "trust", "headcount", "incidents", "knowledge", "influence", "wall_ratio"]) {
+      for (const k of ["revenue", "profit", "strain", "trust", "headcount", "incidents", "knowledge", "influence", "wall_ratio", "cost_people", "ai_cost", "cost_errors", "cost_other"]) {
         const b = fx.futures[fut].rows[i][k];
         worst = Math.max(worst, Math.abs(r[k] - b) / Math.max(1, Math.abs(b))); n++;
       }

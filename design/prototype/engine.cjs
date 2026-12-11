@@ -126,6 +126,7 @@ function chroEngine(D) {
       const hires = {}; FAM.forEach(f => hires[f] = baseIntake[f] * d.intake[f]);
       const hireCost = (hires.delivery + hires.operations) * 5000;
       const extra = { people: 0, firm: C.knowledge_cost_firm, vendor: C.knowledge_cost_vendor }[d.knowledge] + (d.planning === "joint" ? C.planning_joint_cost : 0) + (d.board_report ? C.board_report_cost : 0) + (d.checking ? C.checking_cost : 0) + (ruth === "stay" && ruthHere ? C.ruth_stay_cost : 0) + (ruth === "capture" && ruthHere ? C.ruth_capture_cost : 0) + (d.sofia === "redesign" ? C.sofia_redesign_cost : 0) + (d.ai_check ? C.ai_check_cost : 0);
+      let costPeople = cost + salaries + tutorCost + hireCost; const costErrors = incidentCost + regulation, costOther = C.overhead + extra; // item 58
       cost += salaries + aiCost + incidentCost + regulation + tutorCost + hireCost + C.overhead + extra;
       let profit = revenue - cost;
       const seniors = sum(FAM.map(f => hc[f][1] + hc[f][2]));
@@ -158,7 +159,7 @@ function chroEngine(D) {
           const gap = Math.max(0, nextNeed[i + 1] - h[i + 1]);
           const p = Math.min(ready, gap); h[i] -= p; h[i + 1] += p;
           const still = Math.max(0, nextNeed[i + 1] - h[i + 1]);
-          if (still > 0 && d.lateral > 0) { const lat = Math.min(still, d.lateral * latMarket * (h[i + 1] + still)); h[i + 1] += lat; profit -= lat * L[f][i + 1].salary * (C.lateral_cost_mult - 1); }
+          if (still > 0 && d.lateral > 0) { const lat = Math.min(still, d.lateral * latMarket * (h[i + 1] + still)); h[i + 1] += lat; profit -= lat * L[f][i + 1].salary * (C.lateral_cost_mult - 1); costPeople += lat * L[f][i + 1].salary * (C.lateral_cost_mult - 1); }
         }
         for (const i of [0, 1]) { const surplus = Math.max(0, h[i] - nextNeed[i] * (1 + C.surplus_slack)); stalled += surplus * C.up_or_out; h[i] -= surplus * C.up_or_out; } // up or out (RW-D33)
         h[0] += hires[f]; hc[f] = h;
@@ -167,7 +168,7 @@ function chroEngine(D) {
       if (d.retrain > 0) { // item 103, RW-D54: only people operations won't need next year move
         let moved = 0;
         for (const i of [0, 1]) { const m = Math.min(hc.operations[i] * d.retrain, Math.max(0, hc.operations[i] - opsNeed[i])); hc.operations[i] -= m; moved += m; }
-        hc.delivery[0] += moved; profit -= moved * C.retrain_cost; trust = clamp(trust + C.retrain_trust * moved / 100, 0, 100);
+        hc.delivery[0] += moved; profit -= moved * C.retrain_cost; costPeople += moved * C.retrain_cost; trust = clamp(trust + C.retrain_trust * moved / 100, 0, 100);
         notes.push(moved >= 0.5 ? "Retrained " + moved.toFixed(0) + " operations people" : "Retrained nobody: operations needs everyone it has");
       }
       const now23 = sum(FAM.map(f => hc[f][2] + hc[f][3]));
@@ -183,7 +184,7 @@ function chroEngine(D) {
       prevOutage = [aiShare, sum(FAM.map(f => sum(split[f][1].alone))) / Math.max(sum(FAM.map(f => sum(split[f][0]))), 1e-9)];
       trust = clamp(trust, 0, 100);
       trust += 0.10 * (60 - trust);
-      rows.push({ year: y, demand, delivered, revenue, cost, profit, ai_cost: aiCost, naive_saving: naive, ai_units: aiUnits, review_units: reviewUnits, wall_ratio: wallRatio, strain, knowledge: know.people + know.held, influence, ai_share: aiShare, incidents, trust, headcount: sum(FAM.map(f => sum(hc[f]))), delivery_levels: hc.delivery.slice(), operations_levels: hc.operations.slice(), expert_bench: bench.delivery, met_demand: delivered / demand, stalled, notes });
+      rows.push({ year: y, demand, delivered, revenue, cost, profit, ai_cost: aiCost, cost_people: costPeople, cost_errors: costErrors, cost_other: costOther, naive_saving: naive, ai_units: aiUnits, review_units: reviewUnits, wall_ratio: wallRatio, strain, knowledge: know.people + know.held, influence, ai_share: aiShare, incidents, trust, headcount: sum(FAM.map(f => sum(hc[f]))), delivery_levels: hc.delivery.slice(), operations_levels: hc.operations.slice(), expert_bench: bench.delivery, met_demand: delivered / demand, stalled, notes });
     }
     return rows;
   }

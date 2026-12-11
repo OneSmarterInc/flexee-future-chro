@@ -25,7 +25,7 @@ Now: the Results page shows profit $64.8 million beside last year's $87.2 millio
 New, under the figures:
 
 > **Why profit moved**
-> Profit fell from $87.2 million to $64.8 million, down $22.4 million.
+> Profit fell from $87.2M (2027) to $64.8M (2028), down $22.4M.
 >
 > Where the money moved, against last year:
 >
@@ -61,3 +61,7 @@ Notes on the words:
 - The choice list re-runs the engine once for each card the team changed, when Results opens: about ten runs of a few milliseconds each.
 - Words in the content pack; a test with two contrasting teams (RW-D41): one whose choices cost more than the market, one the other way round.
 - The manual's Results section gets one line.
+
+## As built (11 Dec 2026)
+
+Option 1, in PR 70. The model reports three new cost lines (people, errors and rules, other programmes) beside AI tools in all three copies, and a check holds that fees less the four equal profit for every team, year and future (watched failing with coaching left out). Results compares the last year shown with the year before the decision; in 2027 that is "the firm as you found it", the record with no decisions. Amounts use the screen's short form ($64.8M). Under $50,000 reads "no change"; a choice under $0.1M is left off the list but counted in the total.
