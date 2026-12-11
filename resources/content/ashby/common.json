@@ -5,7 +5,7 @@
     "steps": [
         "The year in brief",
         "The strategy meeting",
-        "One moment",
+        "A colleague needs an answer",
         "Decide",
         "Results"
     ],
@@ -14,7 +14,7 @@
     "next": "Next",
     "back": "Back",
     "go_to_table": "Go to the strategy meeting",
-    "next_moment": "Next: one moment",
+    "next_moment": "Next: a colleague needs an answer",
     "next_decide": "Next: decide",
     "seats": {
         "chro": "Chief HR Officer",
@@ -22,18 +22,18 @@
         "learning": "Head of Learning",
         "governance": "Head of AI and Workforce Governance"
     },
-    "seats_all": "All four seats",
-    "seats_none": "No seat yet",
+    "seats_all": "All four roles",
+    "seats_none": "No role yet",
     "seats_set": {
-        "title": "Who holds which seat",
-        "lead": "You can give a seat to anyone on your team, or to yourself. Each seat has one person. Someone can hold more than one, and a seat can sit empty. You keep the Chief HR Officer seat so the team can confirm its choices.",
-        "save": "Save seats",
-        "keep_chro": "Someone on the team has to hold the Chief HR Officer seat.",
-        "saved": "Seats saved."
+        "title": "Who holds which role",
+        "lead": "You can give a role to anyone on your team, or to yourself. Each role has one person. Someone can hold more than one, and a role can sit empty. You keep the Chief HR Officer role so the team can confirm its choices.",
+        "save": "Save roles",
+        "keep_chro": "Someone on the team has to hold the Chief HR Officer role.",
+        "saved": "Roles saved."
     },
     "table": {
         "title": "The annual HR strategy meeting",
-        "lead": "{count} people in the meeting want time with you this year. Each one remembers what you tell them. You have {minutes} minutes. Each question takes a minute, and checking the planning tool's work takes longer. You can spend up to {checking} minutes checking.",
+        "lead": "{count} colleagues want time with you this year, and you have {minutes} minutes. Spend them two ways: ask questions (1 minute each; each person answers up to eight and remembers what you tell them) and check the AI-written document (a few minutes a check, up to {checking} of your {minutes} minutes). Each check comes out of your meeting time, so every check is a question you don't ask.",
         "three": "Three",
         "five": "Five",
         "ask_placeholder": "Ask {name} anything",

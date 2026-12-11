@@ -1,12 +1,12 @@
 {
     "title": "Decide {year}",
-    "lead_first": "Each seat sets its card. Talk about any card, but the seat owns it. Your choices hold for two years.",
-    "lead_later": "Each seat sets its card. Your choices from before are already set. Change what you want to change. They hold for two years.",
+    "lead_first": "Four cards, one for each role. Anyone on the team can talk about any card; the person in that role sets it. Your choices hold for two years. The Chief HR Officer confirms all four.",
+    "lead_later": "Four cards, one for each role. Anyone on the team can talk about any card; the person in that role sets it. Your choices from before are already set; change what you want to change. They hold for two years. The Chief HR Officer confirms all four.",
     "governance": {
         "title": "Head of AI and Workforce Governance: who does each piece of work",
-        "hint": "AI can only do what the tools are ready for. If you ask for more, you get what's possible.",
+        "hint": "AI can only do as much as this year's tools allow. If you choose more, AI does what it can and people do the rest.",
         "columns": [
-            "Workflow",
+            "Kind of work",
             "How easy it is to check AI's work",
             "How it's done"
         ],
@@ -27,7 +27,7 @@
                 "advisory_research",
                 "Advisory research",
                 "Client work",
-                "You can't really check it without doing it again"
+                "Checking it means doing it again"
             ],
             [
                 "client_reporting",
@@ -57,7 +57,7 @@
             ["alone", "AI works alone"]
         ],
         "oversight_label": "How closely people check AI's work",
-        "oversight_hint": "Checking every piece takes more senior hours and 4% more on AI, and cuts errors that reach clients by three quarters.",
+        "oversight_hint": "Checking every piece takes more senior hours and 4% more on AI, and cuts errors that reach clients by three quarters. This matters only where AI drafts client work.",
         "oversight": [
             ["strong", "Every piece of client work"],
             ["light", "Samples only"]
@@ -66,13 +66,13 @@
         "checking_hint": "Reviewer training and checking tools: $2.5 million a year, cutting checking time by up to 30% over two years.",
         "ai_check_label": "Use AI to check AI's drafts where checking is quick",
         "ai_check_hint": "About $1.5 million a year. It cuts checking time. Where people check only samples, more errors reach clients.",
-        "guided_note": "This year you set two kinds of work: audit testing, which is quick to check, and advisory research, which can't be checked without doing it again. The other six stay with people. All eight open in 2028.",
+        "guided_note": "This year you set two kinds of work: audit testing, which is quick to check, and advisory research, which you check only by doing it again. The other six stay with people. All eight open in 2028.",
         "guided_plan": "The plan covers all eight kinds of work. This year you set two of them; the other six stay with people."
     },
     "learning": {
         "title": "Head of Learning: how people learn alongside AI",
-        "tutor_label": "Where AI drafts and people check, how much do analysts draft first, with AI coaching?",
-        "tutor_hint": "About $8,000 per analyst a year. Work where people draft and AI helps is coached already.",
+        "tutor_label": "Where AI drafts and analysts check: what share of analysts should write their own first draft, with AI coaching them?",
+        "tutor_hint": "About $8,000 per analyst a year. It keeps them learning the work. Work where people draft and AI helps is coached already.",
         "mentoring_label": "Managers' and partners' time spent teaching others",
         "mentoring": [
             [0, "None"],
@@ -142,16 +142,16 @@
         "board_label": "Send the board a yearly people and skills report",
         "board_hint": "($0.5 million a year)"
     },
-    "confirm": "CHRO: confirm all four cards and close {year}",
-    "confirm_only_chro": "Only the Chief HR Officer can confirm the cards. Your seat is {seat}.",
+    "confirm": "Confirm our decisions for {year} (Chief HR Officer)",
+    "confirm_only_chro": "Only the Chief HR Officer can confirm the cards. Your role is {seat}.",
     "saved": "Saved.",
     "forecast": {
         "title": "Your odds on the three futures",
-        "hint": "How likely do you think each future is? Your three numbers must add up to 100. Anyone on your team can change them. They're saved with your cards, and nobody sees them until the replay.",
+        "hint": "Your class is playing in one of these three futures. Each year's signals and your own results hint at which one. Base your odds only on what you see and hear at Ashby Calder. Your three numbers must add up to 100. Anyone on your team can change them, and they stay private until the replay.",
         "total": "Total: {total}",
         "wrong": "Must add up to 100."
     },
     "forecast_total": "Your odds on the three futures must add up to 100.",
-    "lead_first_one": "Each seat sets its card. Talk about any card, but the seat owns it. Your choices hold for this year, and carry into the next unless you change them.",
-    "lead_later_one": "Each seat sets its card. Your choices from before are already set. Change what you want to change."
+    "lead_first_one": "Four cards, one for each role. Anyone on the team can talk about any card; the person in that role sets it. Your choices carry into next year unless you change them. The Chief HR Officer confirms all four.",
+    "lead_later_one": "Four cards, one for each role. Anyone on the team can talk about any card; the person in that role sets it. Your choices from before are already set; change what you want to change. The Chief HR Officer confirms all four."
 }
