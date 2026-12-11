@@ -58,6 +58,45 @@
             "Heads of function"
         ]
     },
+    "dials": {
+        "title_start": "Where the firm stands, start of {year}",
+        "title_end": "How the firm is doing, end of {year}",
+        "profit": {
+            "label": "Profit against the year before",
+            "marks": "Green if profit held or rose; amber if it fell by up to $10\u00a0million; red if it fell by more."
+        },
+        "strain": {
+            "label": "Strain on senior people",
+            "marks": "Green up to 40; amber from 40, when they start to leave; red above 45, when trust falls."
+        },
+        "trust": {
+            "label": "Trust in leadership",
+            "marks": "Green at 60 or more; amber from 50 to 60; red under 50."
+        },
+        "bench": {
+            "label": "Future managers coming up",
+            "marks": "Green at 0.95 or more; amber from 0.80 to 0.95; red under 0.80. 1.00 was the start of 2027."
+        },
+        "checking": {
+            "label": "Checking load",
+            "marks": "How much checking AI's work takes, against the senior time set aside for it. Green under 70%; amber from 70% to 100%; red above 100%, when errors and strain climb."
+        },
+        "incidents": {
+            "label": "AI errors that reached a client",
+            "marks": "Green under 1 a year; amber from 1 to 3; red at 3 or more."
+        },
+        "lights": {
+            "green": "Green",
+            "amber": "Amber",
+            "red": "Red",
+            "none": "No year before to compare"
+        },
+        "trends": {
+            "up": "up on the year before",
+            "down": "down on the year before",
+            "flat": "about the same as the year before"
+        }
+    },
     "people_title": "What your people say",
     "ahead_title": "Looking ahead",
     "ahead_question": "In one paragraph: what do you now believe about how fast AI is coming, and what will you change {when}?",

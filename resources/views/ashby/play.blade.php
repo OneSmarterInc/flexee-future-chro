@@ -26,6 +26,8 @@
     $lastYear = collect($years)->last()['year'] ?? $year;
     $handover = $year === $lastYear && count($years) > 3;
     $yesNo = $K['chro']['yes_no'];
+    // RW-D42: the dials show the year as it starts until Results; the first year compares with the start of 2027.
+    $dialsBefore = $standingBefore ?? ($standing ? \App\Ashby\Game\Dials::START : null);
 @endphp
 <x-site :title="(string) $year" :sub="$C['company'].' · '.$year">
     <x-slot:bar>
@@ -100,6 +102,9 @@
                 <a href="{{ $teaching['back'] }}" class="text-[13px] underline">{{ $TN['back'] }}</a>
             </aside>
         @endif
+        @if ($step >= 1 && $step <= 3)
+            @include('ashby.dials', ['now' => $standing, 'before' => $dialsBefore, 'mini' => true, 'title' => $t($R['dials']['title_start'], ['year' => $year])])
+        @endif
         @if ($step === 0)
             {{-- 1. The year in brief --}}
             @if ($primer)
@@ -149,6 +154,7 @@
                     @endforeach
                 </div>
             @endif
+            @include('ashby.dials', ['now' => $standing, 'before' => $dialsBefore, 'mini' => false, 'title' => $t($R['dials']['title_start'], ['year' => $year])])
             <h2>{{ $words['signals_title'] }}</h2>
             <ol class="list-decimal pl-6">
                 @foreach ($words['signals'] as $s)
@@ -399,6 +405,7 @@
                     <div class="play-kpi"><b>{{ $k[0] }}</b><span>{{ $k[1] }}</span>@if (! empty($k[2]))<small class="soft block text-[12px]">{{ $k[2] }}</small>@endif</div>
                 @endforeach
             </div>
+            @include('ashby.dials', ['now' => $last, 'before' => count($ran) > 1 ? $ran[count($ran) - 2] : ($standing ?? \App\Ashby\Game\Dials::START), 'mini' => false, 'title' => $t($R['dials']['title_end'], ['year' => $last['year']])])
             @if (! empty($results['evidence']))
                 <p data-test="evidence">{{ $t($R['evidence'], $results['evidence']) }}</p>
             @endif

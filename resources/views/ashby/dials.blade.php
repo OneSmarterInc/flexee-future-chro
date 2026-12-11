@@ -1,0 +1,41 @@
+{{-- The concern meter (RW-D42): six half dials. $now and $before are figures; $mini draws the slim strip. --}}
+@php
+    $D = $words['results']['dials'];
+    $colour = ['green' => '#2f7d32', 'amber' => '#e0a100', 'red' => '#c62828', 'none' => '#9aa1a9'];
+    $pt = fn (float $deg, float $r): string => round(60 + $r * cos(deg2rad($deg)), 2).' '.round(62 - $r * sin(deg2rad($deg)), 2);
+    $fmt = function (array $d) use ($words): string {
+        $v = $d['value'];
+        return match ($d['key']) {
+            'profit' => $d['known'] ? ($v < 0 ? '−' : '+').'$'.number_format(abs($v), 1).'M' : '—',
+            'bench' => number_format($v, 2),
+            'checking' => round($v).'%',
+            'incidents' => $v < 0.05 ? $words['results']['incidents_none'] : ($v < 1 ? $words['results']['incidents_under'] : number_format(round($v))),
+            default => (string) round($v),
+        };
+    };
+    $arrow = ['up' => '▲', 'down' => '▼', 'flat' => '▶'];
+@endphp
+<section @class(['play-dials', 'mini' => $mini]) data-test="{{ $mini ? 'dials-mini' : 'dials' }}" aria-label="{{ $title }}">
+    @unless ($mini)<h2 class="mb-1">{{ $title }}</h2>@endunless
+    <div class="play-dials-row">
+        @foreach (\App\Ashby\Game\Dials::all($now, $before ?? null) as $d)
+            @php $label = $D[$d['key']]['label']; @endphp
+            <div class="play-dial" data-light="{{ $d['light'] }}" @if ($mini) title="{{ $label }}: {{ $D[$d['key']]['marks'] }}" @endif>
+                <svg viewBox="0 0 120 68" role="img" aria-label="{{ $label }}: {{ $fmt($d) }}, {{ $D['lights'][$d['light']] }}@if ($d['trend']), {{ $D['trends'][$d['trend']] }}@endif">
+                    @foreach ($d['slices'] as [$from, $to, $light])
+                        @if ($from - $to > 0.5)
+                            <path d="M {{ $pt($from, 50) }} A 50 50 0 0 1 {{ $pt($to, 50) }}" fill="none" stroke="{{ $colour[$light] }}" stroke-width="12" opacity="0.85"/>
+                        @endif
+                    @endforeach
+                    <line x1="60" y1="62" x2="{{ round(60 + 40 * cos(deg2rad($d['angle'])), 2) }}" y2="{{ round(62 - 40 * sin(deg2rad($d['angle'])), 2) }}" stroke="#1d232b" stroke-width="3" stroke-linecap="round"/>
+                    <circle cx="60" cy="62" r="4" fill="#1d232b"/>
+                </svg>
+                <b>{{ $fmt($d) }} <span class="play-dial-arrow" aria-hidden="true">{{ $d['trend'] ? $arrow[$d['trend']] : '' }}</span></b>
+                <span>{{ $label }}</span>
+                @unless ($mini)
+                    <small class="soft block">{{ $D['lights'][$d['light']] }}. {{ $D[$d['key']]['marks'] }}</small>
+                @endunless
+            </div>
+        @endforeach
+    </div>
+</section>
