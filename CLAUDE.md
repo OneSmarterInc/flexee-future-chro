@@ -20,8 +20,8 @@ Flexee: The Future CHRO. An executive simulation (workshop first, term format fr
 
 ## The order of work
 
-1. Design before code: the docs in `design/` and `design/prototype/future-chro-prototype.html`. Where they differ on words a participant reads, the prototype wins.
-2. Economics first: change `economics/` in Python, run `python3 economics/check.py`, rebuild with `python3 economics/build.py`, then change the PHP (and the prototype engine) to match. Fixtures are never edited by hand.
+1. Design before code: the docs in `design/`. Every word a participant reads lives in the content pack (`resources/content/ashby/`), the one source for those words. A change to them goes to Vikram first as a review doc with the old and new wording side by side (RW-D52). The clickable prototype is archived in `design/prototype/archive/`; the sample class and the rehearsal on the live site are the clickable version.
+2. Economics first: change `economics/` in Python, run `python3 economics/check.py`, rebuild with `python3 economics/build.py`, then change the PHP and the JavaScript copy of the model (`design/prototype/engine.cjs`) to match. Fixtures are never edited by hand.
 3. One review doc per year before building it.
 4. Layers, one pull request each, in the order in `design/11-build-plan.md`. Features follow the Flexee sim feature standard of 26 Nov 2026.
 
@@ -35,7 +35,7 @@ Only figures from its inputs. Banned words checked as whole words. The engine's 
 
 ## Checks before any commit
 
-Python: `python3 economics/check.py` and `python3 economics/build.py --check`. Prototype engine: `node design/prototype/engine-test.cjs`. Once the app is in: Pint, PHPStan level 7, PHP tests, the manual-log check, front-end lint and format. CI runs SQLite, MySQL 8.4, MariaDB 10.11 and the Python model.
+Python: `python3 economics/check.py` and `python3 economics/build.py --check`. The JavaScript copy of the model: `node design/prototype/engine-test.cjs`. Once the app is in: Pint, PHPStan level 7, PHP tests, the manual-log check, front-end lint and format. CI runs SQLite, MySQL 8.4, MariaDB 10.11 and the Python model.
 
 ## Standing rules
 
