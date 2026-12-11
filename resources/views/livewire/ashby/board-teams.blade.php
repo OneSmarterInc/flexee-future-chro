@@ -84,18 +84,15 @@
     @endif
     </div>
 
-    @php
-        $FD = $F['found'];
-        $foundRows = collect($teams)->filter(fn ($r) => $r['found'] !== null)
-            ->sortBy(fn ($r) => count($r['found']['facts']) + count($r['found']['checks']))->values();
-    @endphp
+    @php($FD = $F['found'])
+    @php($foundRows = collect($teams)->filter(fn ($r) => $r['found'] !== null)->sortBy(fn ($r) => count($r['found']['facts']) + count($r['found']['checks']))->values())
     <h2 class="mt-7 mb-1 text-xl font-bold">{{ $t($FD['title'], ['year' => $year]) }}</h2>
     <p class="soft mb-2 text-[13px]">{{ $FD['lead'] }}</p>
     <div class="overflow-x-auto" data-test="found">
         <table class="play-table">
             <thead><tr>@foreach ($FD['columns'] as $c)<th>{{ $c }}</th>@endforeach</tr></thead>
             @forelse ($foundRows as $row)
-                @php $fd = $row['found']; @endphp
+                @php($fd = $row['found'])
                 <tbody x-data="{ open: false }" wire:key="found-{{ $row['id'] }}">
                     <tr>
                         <td><button type="button" class="btn" x-on:click="open = ! open" x-bind:aria-expanded="open">{{ $row['name'] }}</button></td>
