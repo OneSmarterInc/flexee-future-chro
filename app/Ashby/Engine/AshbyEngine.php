@@ -351,6 +351,7 @@ final class AshbyEngine
             $latMarket = $D->c('lateral_market_base') * ($future === 'rapid' ? $D->c('lateral_scarcity_rapid') : 1.0);
             $tutor = (float) $d['tutor'];
             $bench = [];
+            $opsNeed = [0.0, 0.0, 0.0, 0.0];
             $out23 = 0.0;
             $stalled = 0.0;
             foreach ($families as $f) {
@@ -363,6 +364,9 @@ final class AshbyEngine
                 // item 110: checking AI's work is work the level must be staffed for, as in $units
                 $nextNeed[1] += $demand * (1 + $D->c('demand_growth')) * $scale * $rpu[$f] * $D->c('review_to_l1') / $prod;
                 $nextNeed[2] += $demand * (1 + $D->c('demand_growth')) * $scale * $rpu[$f] * (1 - $D->c('review_to_l1')) / $prod;
+                if ($f === 'operations') {
+                    $opsNeed = $nextNeed;
+                }
                 $reps = function (int $i) use ($bm, $modes, $D, $tutor): float {
                     $lost = 0.0;
                     foreach ($modes as $m) {
@@ -422,16 +426,20 @@ final class AshbyEngine
                 $bench[$f] = (0.3 * $h[0] + $h[1]) / max(1e-9, $nextNeed[2] + $nextNeed[3]) / $startPipe;
             }
 
-            // Operations people retrained for client work join it at entry level (item 103).
+            // Operations people retrained for client work (item 103, RW-D54): only people operations won't need next
+            // year move; they join client work at entry level, and the firm earns trust for keeping them.
             $retrain = (float) $d['retrain'];
             if ($retrain > 0) {
-                $moved = ($hc['operations'][0] + $hc['operations'][1]) * $retrain;
+                $moved = 0.0;
                 foreach ([0, 1] as $i) {
-                    $hc['operations'][$i] -= $hc['operations'][$i] * $retrain;
+                    $m = min($hc['operations'][$i] * $retrain, max(0.0, $hc['operations'][$i] - $opsNeed[$i]));
+                    $hc['operations'][$i] -= $m;
+                    $moved += $m;
                 }
                 $hc['delivery'][0] += $moved;
                 $profit -= $moved * $D->c('retrain_cost');
-                $notes[] = sprintf('Retrained %.0f operations people', $moved);
+                $trust = $this->clamp($trust + $D->c('retrain_trust') * $moved / 100, 0, 100);
+                $notes[] = $moved >= 0.5 ? sprintf('Retrained %.0f operations people', $moved) : 'Retrained nobody: operations needs everyone it has';
             }
 
             // Knowledge leaves with experts unless it was captured; experts at work renew it.

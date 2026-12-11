@@ -371,6 +371,7 @@
                             str_starts_with($n, 'Ruth') => $R['ruth'],
                             str_starts_with($n, 'Sofia') => $R['sofia'][substr($n, 6)] ?? null,
                             str_starts_with($n, 'Partner') => $R['partner'],
+                            str_starts_with($n, 'Retrained nobody') => $R['retrain_none'],
                             str_starts_with($n, 'Retrained') => $R['retrain'],
                             default => null,
                         };

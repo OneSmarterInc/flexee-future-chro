@@ -135,11 +135,12 @@ function chroEngine(D) {
       const ment = clamp((d.mentoring + (ruth === "stay" && ruthHere ? C.ruth_stay_mentor : 0)) / C.mentor_full, 0, 1);
       taught += C.mentor_build * (ment - taught);
       const latMarket = C.lateral_market_base * (future === "rapid" ? C.lateral_scarcity_rapid : 1);
-      const bench = {}; let out23 = 0; let stalled = 0;
+      const bench = {}; let out23 = 0; let stalled = 0; let opsNeed = [0, 0, 0, 0];
       for (const f of FAM) {
         const scale = f === "delivery" ? 1 : C.ops_support_ratio, bm = split[f][1];
         const nextNeed = [0, 1, 2, 3].map(i => demand * (1 + C.demand_growth) * scale * mix[i] * (1 - a[f][i]) / prod);
         nextNeed[1] += demand * (1 + C.demand_growth) * scale * rpu[f] * C.review_to_l1 / prod; nextNeed[2] += demand * (1 + C.demand_growth) * scale * rpu[f] * (1 - C.review_to_l1) / prod; // item 110
+        if (f === "operations") opsNeed = nextNeed.slice();
         const reps = i => { let lost = 0; modes.forEach(m => lost += bm[m][i] * M[m].lost); lost -= bm.draft_check[i] * d.tutor; let r = 1 - lost * C.substitute_penalty; if (i === 1) r -= C.check_deskill * (bm.draft_check[1] + bm.draft_check[0]); return r; };
         let h = hc[f].slice(); const out = [];
         for (let i = 0; i < 4; i++) {
@@ -163,10 +164,11 @@ function chroEngine(D) {
         h[0] += hires[f]; hc[f] = h;
         bench[f] = (0.3 * h[0] + h[1]) / Math.max(1e-9, nextNeed[2] + nextNeed[3]) / START_PIPE;
       }
-      if (d.retrain > 0) { // item 103
-        const moved = (hc.operations[0] + hc.operations[1]) * d.retrain;
-        for (const i of [0, 1]) hc.operations[i] -= hc.operations[i] * d.retrain;
-        hc.delivery[0] += moved; profit -= moved * C.retrain_cost; notes.push("Retrained " + moved.toFixed(0) + " operations people");
+      if (d.retrain > 0) { // item 103, RW-D54: only people operations won't need next year move
+        let moved = 0;
+        for (const i of [0, 1]) { const m = Math.min(hc.operations[i] * d.retrain, Math.max(0, hc.operations[i] - opsNeed[i])); hc.operations[i] -= m; moved += m; }
+        hc.delivery[0] += moved; profit -= moved * C.retrain_cost; trust = clamp(trust + C.retrain_trust * moved / 100, 0, 100);
+        notes.push(moved >= 0.5 ? "Retrained " + moved.toFixed(0) + " operations people" : "Retrained nobody: operations needs everyone it has");
       }
       const now23 = sum(FAM.map(f => hc[f][2] + hc[f][3]));
       const capture = C["knowledge_capture_" + d.knowledge];

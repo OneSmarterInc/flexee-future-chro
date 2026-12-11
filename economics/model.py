@@ -311,6 +311,8 @@ def simulate(team, future):
             # item 110: checking AI's work is work the level must be staffed for, as in units()
             next_need[1] += demand * (1 + C["demand_growth"]) * scale * review_per_unit[f] * C["review_to_l1"] / prod
             next_need[2] += demand * (1 + C["demand_growth"]) * scale * review_per_unit[f] * (1 - C["review_to_l1"]) / prod
+            if f == "operations":
+                ops_need = next_need[:]
             def reps(i):
                 lost = sum(bm[m][i] * M[m]["lost"] for m in M)
                 lost -= bm["draft_check"][i] * d["tutor"]
@@ -357,14 +359,18 @@ def simulate(team, future):
             # pipeline strength: people coming up through levels 0-1, against the senior work they will have to carry
             bench[f] = (0.3 * h[0] + h[1]) / max(1e-9, next_need[2] + next_need[3]) / START_PIPE
 
-        # operations people retrained for client work join it at entry level (item 103)
+        # operations people retrained for client work (item 103, RW-D54): only people operations won't need next
+        # year move; they join client work at entry level, and the firm earns trust for keeping them
         if d["retrain"] > 0:
-            moved = (hc["operations"][0] + hc["operations"][1]) * d["retrain"]
+            moved = 0.0
             for i in (0, 1):
-                hc["operations"][i] -= hc["operations"][i] * d["retrain"]
+                m = min(hc["operations"][i] * d["retrain"], max(0.0, hc["operations"][i] - ops_need[i]))
+                hc["operations"][i] -= m
+                moved += m
             hc["delivery"][0] += moved
             profit -= moved * C["retrain_cost"]
-            notes.append(f"Retrained {moved:.0f} operations people")
+            trust = clamp(trust + C["retrain_trust"] * moved / 100, 0, 100)
+            notes.append(f"Retrained {moved:.0f} operations people" if moved >= 0.5 else "Retrained nobody: operations needs everyone it has")
 
         # knowledge leaves with experts unless it was captured; experts at work renew it
         now23 = sum(hc[f][i] for f in FAMILIES for i in (2, 3))

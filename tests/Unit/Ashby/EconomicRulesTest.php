@@ -177,4 +177,22 @@ class EconomicRulesTest extends TestCase
             }
         }
     }
+
+    public function test_retraining_moves_only_people_operations_can_spare(): void
+    {
+        // RW-D54: the waiter's operations need everyone, so nobody moves; the middle team's AI freed people, who move and earn trust.
+        $with = function (string $team): array {
+            $d = EngineFixtureTest::decisions($team);
+            $d['2033'] = array_merge($d['2033'] ?? [], ['retrain' => 0.10]);
+
+            return self::$engine->play($d, 'rapid');
+        };
+        $pick = fn (array $rows, int $y): array => array_values(array_filter($rows, fn (array $r): bool => $r['year'] === $y))[0];
+        $waiter = $with('waiter');
+        $this->assertContains('Retrained nobody: operations needs everyone it has', $pick($waiter, 2033)['notes']);
+        $this->assertEqualsWithDelta(self::year('waiter', 'rapid', 2035)['profit'], $pick($waiter, 2035)['profit'], 1.0);
+        $middle = $with('middle');
+        $this->assertGreaterThan(self::year('middle', 'rapid', 2035)['trust'], $pick($middle, 2035)['trust']);
+        $this->assertGreaterThanOrEqual(self::year('middle', 'rapid', 2035)['met_demand'] - 1e-9, $pick($middle, 2035)['met_demand']);
+    }
 }

@@ -23,7 +23,8 @@
         "redesign": "{year}: Sofia Lindqvist moved from reviewing to advisory work and stayed."
     },
     "partner": "{year}: a second senior partner followed Ruth Adeyemi out of the firm.",
-    "retrain": "{year}: {amount} operations people moved into client work.",
+    "retrain": "{year}: {amount} operations people moved into client work, and trust rose a little.",
+    "retrain_none": "{year}: nobody was retrained. Operations needs everyone it has.",
     "evidence": "In {year} AI could do {entry}% of entry-level work and {mid}% of mid-level work, and fees for the same work were {fees}% of 2027's.",
     "board_title": "The board's answer",
     "board": {
