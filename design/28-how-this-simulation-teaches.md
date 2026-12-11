@@ -25,7 +25,7 @@ Teams read the year, question colleagues at the strategy meeting and check an AI
 - Run the year: "What each team found" shows which teams asked and checked, and which confirmed without either.
 - After the year: the class's choices and odds side by side, for the discussion.
 - Replay: each team's plan in all three futures, against four reference teams, and the board's answer to the offer to sell.
-- The faculty insights document, one section a year, says what each year is built to teach, what teams can find, and the questions to ask.
+- The Teaching sections of this manual, one for each year, say what the year is built to teach, what to watch for and the questions to ask. (Changed at build: instructors on the site can't open the faculty insights document, which lives in the design folder.)
 
 **What no team can win on**
 

@@ -35,6 +35,14 @@ class ManualTest extends TestCase
         $this->assertSame([], app(Manual::class)->problems());
     }
 
+    public function test_the_instructor_manual_opens_with_how_the_simulation_teaches(): void
+    {
+        // RW-D38 part 3: the first instructor section says what the simulation is built to teach.
+        $sections = array_values(array_filter((array) app(ContentPack::class)->file('manual')['sections'], fn (array $s): bool => $s['for'] === 'instructor'));
+        $this->assertSame('teaches', $sections[0]['id']);
+        $this->assertSame('How this simulation teaches', $sections[0]['title']);
+    }
+
     public function test_the_what_changed_log_is_current(): void
     {
         $this->assertTrue(app(Manual::class)->logIsCurrent(), 'Run: php artisan ashby:manual-log');

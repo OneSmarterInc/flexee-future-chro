@@ -236,6 +236,48 @@
             ]
         },
         {
+            "id": "teaches",
+            "title": "How this simulation teaches",
+            "for": "instructor",
+            "covers": [],
+            "body": [
+                "Your teams run the people side of Ashby Calder, an audit, tax and advisory firm of about 2,000 people, while AI changes its work from 2027 to 2035. Nobody knows which of three futures your class is in until the replay, and neither do you unless you look.",
+                {
+                    "title": "What it is built to teach",
+                    "list": [
+                        "AI's savings arrive in one place and its costs in another. The work gets faster; the checking falls on senior people, and the averages hide them.",
+                        "Today's entry-level work is how tomorrow's managers learn. Cutting graduates or the routine work saves little now and empties the senior ranks later.",
+                        "A plan has to hold in more than one future. A team states its odds every year and is judged on its worst result and on how far it fell short of the best in each future.",
+                        "AI-written analysis can be wrong in ways that look right. Each year's document measures something visible and misses the people doing the checking or judging.",
+                        "Trust is earned by what a team does: telling people early, sharing gains, and not surprising them."
+                    ]
+                },
+                {
+                    "title": "How a year works",
+                    "list": [
+                        "Teams read the year, question colleagues at the strategy meeting and check an AI-written document, answer a colleague's request, set four cards and their odds, then read the results and write a paragraph on what they now believe.",
+                        "Colleagues hold back facts until a team asks the right question, and what they say follows the team's own record."
+                    ]
+                },
+                {
+                    "title": "Where the lessons show",
+                    "list": [
+                        "Run the year: What each team found shows which teams asked and checked, and which confirmed without either.",
+                        "After the year: the class's choices and odds side by side, for the discussion.",
+                        "Replay: each team's plan in all three futures, against four reference teams, and the board's answer to the offer to sell.",
+                        "The Teaching sections of this manual, one for each year, say what the year is built to teach, what to watch for and the questions to ask."
+                    ]
+                },
+                {
+                    "title": "What no team can win on",
+                    "list": [
+                        "No single plan wins in every future. Cutting people early pays first against a middle course when AI moves fast, and costs most when it stalls; teaching costs most when AI is strong and protects the firm when it isn't.",
+                        "The debrief is about which bets a team made knowingly."
+                    ]
+                }
+            ]
+        },
+        {
             "id": "board",
             "title": "Your class, page by page",
             "for": "instructor",

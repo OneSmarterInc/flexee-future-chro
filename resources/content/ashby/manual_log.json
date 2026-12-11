@@ -31,6 +31,10 @@
         "hash": "c2be9b82b9a79ccfa18c76791d5da4b0",
         "changed": "2026-12-06"
     },
+    "teaches": {
+        "hash": "265a58aa0d094c4d82a009593a51f483",
+        "changed": "2026-12-10"
+    },
     "board": {
         "hash": "b5185b3e863b4e004c1bc3b1d9b04198",
         "changed": "2026-12-09"
