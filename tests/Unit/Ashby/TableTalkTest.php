@@ -10,15 +10,6 @@ use PHPUnit\Framework\TestCase;
 /** Items 43, 76, 100 and 112: what a question at the strategy meeting draws out. */
 class TableTalkTest extends TestCase
 {
-    /** Suggested questions still waiting for the written replies in `31-meeting-replies.md`. This list only shrinks. */
-    private const AWAITING_REPLIES = [
-        '2029 daniel: What do you think of Arjun\'s memo?', '2029 claire: Can we trust the new forecast?', '2031 daniel: What do clients expect now?',
-        '2031 claire: What do outside hires cost?', '2031 claire: Can we trust the promotion ratings?', '2031 arjun: What did the outage teach us?',
-        '2031 arjun: Should we add a second vendor?', '2031 grace: What will the board judge us on?', '2028 claire: What will you tell the partners?',
-        '2028 arjun: What failures have you seen?', '2030 helen: What will you tell the client?', '2030 claire: What does the vendor pay us?',
-        '2032 daniel: Why does Ruth want to go?', '2032 grace: What does the board want?',
-    ];
-
     /** @return array<string, mixed> */
     private function years(): array
     {
@@ -56,6 +47,6 @@ class TableTalkTest extends TestCase
                 }
             }
         }
-        $this->assertSame([], array_values(array_diff($missing, self::AWAITING_REPLIES)), 'A suggested question that unlocks nothing and has no written reply.');
+        $this->assertSame([], $missing, 'A suggested question that unlocks nothing and has no written reply.');
     }
 }

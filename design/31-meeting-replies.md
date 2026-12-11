@@ -26,3 +26,7 @@ Now, for all 14: the person's next stock line, which doesn't answer the question
 Each person can carry a short list of written replies to their own suggested questions. A question typed the same way (ignoring case and punctuation) gets that reply; anything else is answered as before. A test checks that every suggested question, for every person and year, draws out a fact or has a written reply. Until these are approved the test allows exactly these 14 and no others.
 
 The colleagues' AI voices still answer in their own words when the AI is on; the written reply is what the team sees if the AI is off or its answer is dropped.
+
+## As built (11 Dec 2026)
+
+Approved by Vikram and added in PR 73, word for word. The test allows no unanswered suggested question.
