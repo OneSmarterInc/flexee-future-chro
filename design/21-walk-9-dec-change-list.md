@@ -165,7 +165,7 @@ Across all six of Daniel's replies the pattern held: he was accurate about what 
 
 ## Order after the walk (Vikram, 10 Dec: "Ok")
 
-1. Write it down: this list, the faculty insights for 2029 to 2035 (`24-faculty-insights-2029-2035-notes.md`), the ending proposal (`25-ending-proposal.md`) and the register entries RW-D36 to RW-D47.
+1. Write it down: this list, the faculty insights for 2029 to 2035 (`24-faculty-insights-2029-2035.md`), the ending proposal (`25-ending-proposal.md`) and the register entries RW-D36 to RW-D47.
 2. The economics review doc for the items above, for Vikram's approval before any model change.
 3. In parallel, the Daniel and AI-voice fixes (code only, no model change).
 4. Then wording and screens, the concern meter, the ending, and faculty material.
