@@ -120,7 +120,8 @@ class PlayPageTest extends TestCase
         // RW-D42: the full dials on the brief and Results, the slim strip on the steps between.
         $this->get('/play/2029')->assertSee('data-test="dials"', false)->assertSee('Where the firm stands, start of 2029')->assertSee('Checking load');
         $this->get('/play/2029?step=1')->assertSee('data-test="dials-mini"', false)->assertDontSee('data-test="dials"', false);
-        $this->get('/play/2027?step=4')->assertSee('How the firm is doing, end of 2028')->assertSee('Green at 60 or more');
+        $this->get('/play/2027?step=4')->assertSee('How the firm is doing, end of 2028')->assertSee('Green at 60 or more')
+            ->assertSee('Why profit moved')->assertSee('(the firm as you found it) to')->assertSee('Where the money moved:')->assertSee('What your choices did:')->assertSee('The parts don&#039;t add exactly', false);
         $this->get('/play/2027?step=0')->assertSee('No year before to compare');
     }
 

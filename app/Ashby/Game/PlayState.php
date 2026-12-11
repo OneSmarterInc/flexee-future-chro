@@ -142,12 +142,33 @@ final class PlayState
     public function decisions(Team $team): array
     {
         $out = [];
-        $rows = TeamYear::query()->where('team_id', $team->id)->whereNotNull('confirmed_at')->orderBy('year')->get();
-        foreach ($rows as $row) {
-            $out[(string) $row->year] = Cards::toEngine($row->cards ?? [], $row->year);
+        foreach ($this->cardsByYear($team) as $year => $cards) {
+            $out[(string) $year] = Cards::toEngine($cards, $year);
         }
 
         return $out;
+    }
+
+    /**
+     * The team's confirmed cards, by year, oldest first.
+     *
+     * @return array<int, array<string, mixed>>
+     */
+    public function cardsByYear(Team $team): array
+    {
+        $out = [];
+        $rows = TeamYear::query()->where('team_id', $team->id)->whereNotNull('confirmed_at')->orderBy('year')->get();
+        foreach ($rows as $row) {
+            $out[$row->year] = (array) ($row->cards ?? []);
+        }
+
+        return $out;
+    }
+
+    /** The engine, for a page that plays a team's record again with one change (item 58). */
+    public function engine(): AshbyEngine
+    {
+        return $this->engine;
     }
 
     /**

@@ -286,6 +286,10 @@ def simulate(team, future):
                  + (C["ruth_capture_cost"] if ruth == "capture" and ruth_here else 0)
                  + (C["sofia_redesign_cost"] if d["sofia"] == "redesign" else 0)
                  + (C["ai_check_cost"] if d["ai_check"] else 0))
+        # item 58: the four kinds of cost Results shows; with AI tools they add up to cost
+        cost_people = cost + salaries + tutor_cost + hire_cost  # cost so far is severance
+        cost_errors = incident_cost + regulation
+        cost_other = C["overhead"] + extra
         cost += salaries + ai_cost + incident_cost + regulation + tutor_cost + hire_cost + C["overhead"] + extra
         profit = revenue - cost
 
@@ -348,6 +352,7 @@ def simulate(team, future):
                     lat = min(still, d["lateral"] * lateral_market * (h[i + 1] + still))
                     h[i + 1] += lat
                     profit -= lat * L[f][i + 1]["salary"] * (C["lateral_cost_mult"] - 1)
+                    cost_people += lat * L[f][i + 1]["salary"] * (C["lateral_cost_mult"] - 1)
             # up or out (RW-D33): people at levels 0-1 beyond the work their level needs next year, with
             # some slack kept, leave over time when no seat above opens for them
             for i in (0, 1):
@@ -369,6 +374,7 @@ def simulate(team, future):
                 moved += m
             hc["delivery"][0] += moved
             profit -= moved * C["retrain_cost"]
+            cost_people += moved * C["retrain_cost"]
             trust = clamp(trust + C["retrain_trust"] * moved / 100, 0, 100)
             notes.append(f"Retrained {moved:.0f} operations people" if moved >= 0.5 else "Retrained nobody: operations needs everyone it has")
 
@@ -397,7 +403,8 @@ def simulate(team, future):
 
         rows.append({
             "year": y, "future": future, "demand": demand, "delivered": delivered,
-            "revenue": revenue, "cost": cost, "profit": profit, "ai_cost": ai_cost, "naive_saving": naive_saving, "ai_units": ai_units_total,
+            "revenue": revenue, "cost": cost, "profit": profit, "ai_cost": ai_cost,
+            "cost_people": cost_people, "cost_errors": cost_errors, "cost_other": cost_other, "naive_saving": naive_saving, "ai_units": ai_units_total,
             "review_units": review_units, "wall_ratio": wall_ratio, "strain": strain, "knowledge": know["people"] + know["held"],
             "knowledge_held": know["held"], "influence": influence,
             "ai_share": ai_share, "incidents": incidents, "trust": trust,

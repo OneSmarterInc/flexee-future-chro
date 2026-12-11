@@ -331,6 +331,10 @@ final class AshbyEngine
                 + ($ruth === 'capture' && $ruthHere ? $D->c('ruth_capture_cost') : 0)
                 + ($sofia === 'redesign' ? $D->c('sofia_redesign_cost') : 0)
                 + ($aiCheck ? $D->c('ai_check_cost') : 0);
+            // Item 58: the four kinds of cost Results shows; with AI tools they add up to cost.
+            $costPeople = $cost + $salaries + $tutorCost + $hireCost; // cost so far is severance
+            $costErrors = $incidentCost + $regulation;
+            $costOther = $D->c('overhead') + $extra;
             $cost += $salaries + $aiCost + $incidentCost + $regulation + $tutorCost + $hireCost + $D->c('overhead') + $extra;
             $profit = $revenue - $cost;
 
@@ -413,6 +417,7 @@ final class AshbyEngine
                         $lat = min($still, (float) $d['lateral'] * $latMarket * ($h[$i + 1] + $still));
                         $h[$i + 1] += $lat;
                         $profit -= $lat * $D->level($f, $i + 1, 'salary') * ($D->c('lateral_cost_mult') - 1);
+                        $costPeople += $lat * $D->level($f, $i + 1, 'salary') * ($D->c('lateral_cost_mult') - 1);
                     }
                 }
                 // up or out (RW-D33)
@@ -438,6 +443,7 @@ final class AshbyEngine
                 }
                 $hc['delivery'][0] += $moved;
                 $profit -= $moved * $D->c('retrain_cost');
+                $costPeople += $moved * $D->c('retrain_cost');
                 $trust = $this->clamp($trust + $D->c('retrain_trust') * $moved / 100, 0, 100);
                 $notes[] = $moved >= 0.5 ? sprintf('Retrained %.0f operations people', $moved) : 'Retrained nobody: operations needs everyone it has';
             }
@@ -480,7 +486,8 @@ final class AshbyEngine
             }
             $rows[] = [
                 'year' => $y, 'future' => $future, 'demand' => $demand, 'delivered' => $delivered,
-                'revenue' => $revenue, 'cost' => $cost, 'profit' => $profit, 'ai_cost' => $aiCost, 'naive_saving' => $naive, 'ai_units' => $aiUnits,
+                'revenue' => $revenue, 'cost' => $cost, 'profit' => $profit, 'ai_cost' => $aiCost,
+                'cost_people' => $costPeople, 'cost_errors' => $costErrors, 'cost_other' => $costOther, 'naive_saving' => $naive, 'ai_units' => $aiUnits,
                 'review_units' => $reviewUnits, 'wall_ratio' => $wallRatio, 'strain' => $strain, 'knowledge' => $knowPeople + $knowHeld,
                 'knowledge_held' => $knowHeld, 'influence' => $influence,
                 'ai_share' => $aiShare, 'incidents' => $incidents, 'trust' => $trust,

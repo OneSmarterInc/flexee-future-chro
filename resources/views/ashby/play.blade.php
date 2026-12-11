@@ -414,6 +414,37 @@
                 <h2>{{ $R['board_title'] }}</h2>
                 <p data-test="board-answer">{{ $R['board'][$results['board']] }}</p>
             @endif
+            @if (! empty($results['why']))
+                @php
+                    $W = $R['why'];
+                    $why = $results['why'];
+                    $signed = fn (float $x): string => abs($x) < 50_000 ? $W['no_change'] : ($x < 0 ? '−$' : '+$').number_format(abs($x) / 1e6, 1).'M';
+                    $change = $why['to'] - $why['from'];
+                @endphp
+                <section class="mt-4" data-test="why">
+                    <h2>{{ $W['title'] }}</h2>
+                    <p>{{ $t($change < 0 ? $W['line_down'] : $W['line_up'], ['from' => $money($why['from']), 'to' => $money($why['to']), 'before' => $why['before_year'] ?? $W['first_before'], 'year' => $last['year'], 'change' => $money(abs($change))]) }}</p>
+                    <p class="mb-1">{{ $W['money_title'] }}</p>
+                    <table class="play-table mb-3">
+                        <tbody>
+                            @foreach ($W['money'] as $key => $label)
+                                <tr><td>{{ $label }}</td><td class="n">{{ $signed((float) $why['money'][$key]) }}</td></tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                    <p class="mb-1">{{ count($ran) > 1 ? $W['choices_title_term'] : $W['choices_title'] }}</p>
+                    @if ($why['changes'] === [])
+                        <p>{{ $W['none'] }}</p>
+                    @else
+                        <ul class="mb-2 list-disc pl-6">
+                            @foreach ($why['changes'] as $c)
+                                <li>{{ $c['label'] }}: {{ $signed((float) $c['effect']) }}</li>
+                            @endforeach
+                        </ul>
+                    @endif
+                    <p class="soft text-[14px]">{{ $t($W['total'], ['total' => $signed((float) $why['total']), 'rest' => $signed((float) $why['rest'])]) }}</p>
+                </section>
+            @endif
             <h2>{{ $t($R['levels_title'], ['year' => $last['year']]) }}</h2>
             <div class="overflow-x-auto">
                 <table class="play-table">
