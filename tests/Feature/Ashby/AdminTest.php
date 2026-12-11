@@ -189,9 +189,12 @@ class AdminTest extends TestCase
     public function test_classes_archived_three_months_ago_pop_up_and_are_kept_or_deleted_on_a_click(): void
     {
         $admin = $this->admin();
-        $old = Section::query()->create(['name' => 'Old one', 'open_through' => 2027, 'archived_at' => now()->subDays(91)]);
-        $older = Section::query()->create(['name' => 'Older one', 'open_through' => 2027, 'archived_at' => now()->subDays(120)]);
-        $recent = Section::query()->create(['name' => 'Recent one', 'open_through' => 2027, 'archived_at' => now()->subDays(10)]);
+        $old = Section::query()->create(['name' => 'Old one', 'open_through' => 2027]);
+        $old->forceFill(['archived_at' => now()->subDays(91)])->save();
+        $older = Section::query()->create(['name' => 'Older one', 'open_through' => 2027]);
+        $older->forceFill(['archived_at' => now()->subDays(120)])->save();
+        $recent = Section::query()->create(['name' => 'Recent one', 'open_through' => 2027]);
+        $recent->forceFill(['archived_at' => now()->subDays(10)])->save();
         $this->actingAs($admin)->get('/admin')->assertSee('Archived classes ready to delete')->assertSee('Old one')->assertSee('Older one')->assertDontSee('Recent one');
         $this->post('/admin/classes/due', ['ids' => [$old->id, $recent->id], 'action' => 'keep'])->assertSessionHas('notice', 'class_kept');
         $this->assertTrue($old->fresh()?->archived_at?->isToday());
