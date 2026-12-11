@@ -280,6 +280,7 @@ The audit is `claude/future-chro-pedagogy-audit.md` in the project. It found tha
 - **RW-D63 (Vikram, 11 Dec 2026).** A reading for each year, 2028 to 2034, on a lasting CHRO idea that is not tied to the year's decision and says nothing about how fast AI moves, shown in the year's brief and on the Readings page. Adds to RW-D56. The seven picks and their words are in `35-year-readings.md`, waiting for approval.
 - **RW-D63 approved (Vikram, 11 Dec 2026).** The seven year readings and their words in `35-year-readings.md` are approved as written; built at the end of the walk of 11 Dec.
 - **RW-D64 (1, Vikram, 11 Dec 2026).** Teaching time keeps its economics; each year's results add a line saying what teaching gave back (output, checking speed, people who stayed). Vikram first picked lowering its cost as well, but every lower value tested (0.30 to 0.45) broke "Cutting still pays first when AI arrives fast" and "There is no single winning strategy", so it was dropped. Options were (1) the results line only, **Claude's pick and Vikram's**; (2) cheaper teaching and retire the two checks; (3) cheaper teaching rebalanced elsewhere. See `36-teaching-check.md`.
+- **RW-D65 (Vikram, 11 Dec 2026).** The wording review for the walk of 11 Dec (`38-walk-11-dec-wording.md`: matching lines and briefs, choice effects, Daniel's reply, reading summaries and the smaller wording items) and the faculty page map (`37-faculty-page-map.md`, RW-D62) are approved as written.
 
 The full list of the walk's 118 items is `21-walk-9-dec-change-list.md`.
 
