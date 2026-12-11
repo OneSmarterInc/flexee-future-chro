@@ -65,9 +65,9 @@ final class Segments
                 $segment = (array) $s;
             }
         }
-        $ids = array_map('strval', (array) $segment['readings']);
+        $ids = array_values(array_map('strval', (array) $segment['readings']));
         $usable = $this->readings->forSegment($section, $ids, $point);
-        $keys = array_map('strval', (array) $segment['figures']);
+        $keys = array_values(array_map('strval', (array) $segment['figures']));
 
         return [
             'point' => $point,

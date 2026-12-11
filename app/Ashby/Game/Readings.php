@@ -58,18 +58,20 @@ final class Readings
      */
     public function forTeam(Section $section, bool $replayOpen): array
     {
-        $out = ['before' => [], 'debrief' => []];
+        $before = [];
+        $debrief = [];
         foreach ($this->forClass($section) as $item) {
-            if ($item['hidden'] || $item['list'] === 'class') {
+            if ($item['hidden']) {
                 continue;
             }
-            if ($item['list'] === 'debrief' && ! $replayOpen) {
-                continue;
+            if ($item['list'] === 'before') {
+                $before[] = $item;
+            } elseif ($item['list'] === 'debrief' && $replayOpen) {
+                $debrief[] = $item;
             }
-            $out[$item['list']][] = $item;
         }
 
-        return $out;
+        return ['before' => $before, 'debrief' => $debrief];
     }
 
     /**
