@@ -84,6 +84,39 @@
     @endif
     </div>
 
+    @php($FD = $F['found'])
+    @php($foundRows = collect($teams)->filter(fn ($r) => $r['found'] !== null)->sortBy(fn ($r) => count($r['found']['facts']) + count($r['found']['checks']))->values())
+    <h2 class="mt-7 mb-1 text-xl font-bold">{{ $t($FD['title'], ['year' => $year]) }}</h2>
+    <p class="soft mb-2 text-[13px]">{{ $FD['lead'] }}</p>
+    <div class="overflow-x-auto" data-test="found">
+        <table class="play-table">
+            <thead><tr>@foreach ($FD['columns'] as $c)<th>{{ $c }}</th>@endforeach</tr></thead>
+            @forelse ($foundRows as $row)
+                @php($fd = $row['found'])
+                <tbody x-data="{ open: false }" wire:key="found-{{ $row['id'] }}">
+                    <tr>
+                        <td><button type="button" class="btn" x-on:click="open = ! open" x-bind:aria-expanded="open">{{ $row['name'] }}</button></td>
+                        <td>{{ $t($FD['of'], ['n' => count($fd['facts']), 'total' => $fd['facts_total']]) }}</td>
+                        <td>{{ $t($FD['of'], ['n' => count($fd['checks']), 'total' => $fd['checks_total']]) }}</td>
+                        <td>{{ $FD['flaw'][$fd['flaw']] }}</td>
+                        <td>{{ $t($fd['answered'] ? $FD['answered'] : $FD['not_answered'], ['who' => $fd['who']]) }}</td>
+                    </tr>
+                    <tr x-show="open" x-cloak>
+                        <td colspan="5" class="text-[13px]">
+                            <p class="mb-1"><b>{{ $FD['facts_title'] }}:</b> {{ count($fd['facts']) ? '' : $FD['none'] }}</p>
+                            @if (count($fd['facts']))
+                                <ul class="mb-2 list-disc pl-5">@foreach ($fd['facts'] as $f)<li>{{ $f['person'] }}: "{{ $f['says'] }}"</li>@endforeach</ul>
+                            @endif
+                            <p class="mb-1"><b>{{ $FD['checks_title'] }}:</b> {{ count($fd['checks']) ? implode(' · ', $fd['checks']) : $FD['none'] }}</p>
+                        </td>
+                    </tr>
+                </tbody>
+            @empty
+                <tbody><tr><td colspan="5" class="soft">{{ $FD['not_started'] }}</td></tr></tbody>
+            @endforelse
+        </table>
+    </div>
+
     @else
     <h2 class="mt-2 mb-2 text-xl font-bold">{{ $t($F['panel']['title'], ['year' => $year]) }}</h2>
     <p class="soft mb-2 text-[13px]">{{ $F['panel']['lead'] }}</p>

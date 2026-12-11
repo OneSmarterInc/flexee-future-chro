@@ -70,6 +70,29 @@
         "cards": "Cards",
         "results_note": "Profit, trust and strain are for {through}, the last year the teams see after this decision."
     },
+    "found": {
+        "title": "What each team found in {year}",
+        "lead": "What each team drew out of the meeting and the document. Teams that confirmed without asking or checking show here first; open a row to read what they heard.",
+        "columns": [
+            "Team",
+            "Held-back facts they drew out",
+            "Checks on the document",
+            "The document's flaw",
+            "Their answer to the request"
+        ],
+        "of": "{n} of {total}",
+        "flaw": {
+            "found": "Found",
+            "missed": "Missed",
+            "sound": "Sound this year"
+        },
+        "answered": "Answered {who}",
+        "not_answered": "No answer to {who} yet",
+        "none": "Nothing yet",
+        "facts_title": "What they heard",
+        "checks_title": "What they checked",
+        "not_started": "Not started"
+    },
     "panel": {
         "title": "Across the class in {year}",
         "lead": "Confirmed teams only. A good opener for the discussion.",

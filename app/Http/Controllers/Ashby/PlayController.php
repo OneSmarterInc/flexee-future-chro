@@ -13,6 +13,7 @@ use App\Ashby\Game\Cards;
 use App\Ashby\Game\Decisions;
 use App\Ashby\Game\Ending;
 use App\Ashby\Game\Forecast;
+use App\Ashby\Game\Plans;
 use App\Ashby\Game\PlayState;
 use App\Ashby\Game\Record;
 use App\Ashby\Game\Seats;
@@ -180,26 +181,7 @@ class PlayController extends Controller
      */
     public function planFor(Team $team, int $year, array $years): array
     {
-        $plan = (array) $years['plans'][(string) $year];
-        $when = (array) ($years['no_ai']['when']['plans'] ?? []);
-        if (isset($when[(string) $year]) && $this->keptWithPeople($team, $year, (string) $when[(string) $year])) {
-            $v = (array) $years['no_ai']['plans'][(string) $year];
-            foreach (['sound', 'title', 'claim', 'figure'] as $k) {
-                if (array_key_exists($k, $v)) {
-                    $plan[$k] = $v[$k];
-                }
-            }
-            $plan['checks'] = array_map(function (array $c) use ($v): array {
-                if (isset($v['checks'][$c['id']])) {
-                    $c['found'] = $v['checks'][$c['id']];
-                    unset($c['reveals']);
-                }
-
-                return $c;
-            }, (array) $plan['checks']);
-        }
-
-        return $plan;
+        return Plans::for($team, $year, $years);
     }
 
     /**

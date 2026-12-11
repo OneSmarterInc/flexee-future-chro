@@ -6,6 +6,7 @@ use App\Ashby\Engine\AshbyEngine;
 use App\Ashby\Engine\ModelData;
 use App\Ashby\Game\ReferenceTeams;
 use App\Livewire\Ashby\BoardTeams;
+use App\Livewire\Ashby\Table;
 use App\Models\Section;
 use App\Models\Team;
 use App\Models\TeamYear;
@@ -180,6 +181,29 @@ class FacultyBoardTest extends TestCase
         Livewire::test(BoardTeams::class, ['sectionId' => $section->id, 'year' => 2027, 'show' => 'panel'])
             ->assertSee('0 / 1')
             ->assertDontSee('Confirmed by Chief HR Officer');
+    }
+
+    public function test_what_each_team_found_shows_facts_checks_the_flaw_and_the_answer(): void
+    {
+        // RW-D38: the instructor sees what each team drew out, quiet teams first.
+        ['section' => $section, 'instructor' => $instructor, 'teams' => $teams] = $this->classOfFour();
+        $section->update(['future' => 'rapid', 'open_through' => 2027]);
+        $team = Team::query()->findOrFail($teams['builder']['team']->id);
+        $this->actingAs($teams['builder']['chro']);
+        Livewire::test(Table::class, ['teamId' => $team->id, 'year' => 2027])
+            ->set('person', 'claire')->call('ask', 'What does the plan leave out?')->call('check', 'c1');
+        $this->post('/play/2027/moment', ['text' => 'We will keep most offers and say why.', 'offers' => 200, 'to_step' => 3]);
+        $this->actingAs($teams['cutter']['chro'])->post('/play/2027/confirm', ReferenceTeams::cards('cutter')[2027])->assertRedirect();
+        $this->actingAs($instructor);
+        Livewire::test(BoardTeams::class, ['sectionId' => $section->id, 'year' => 2027])
+            ->assertSee('What each team found in 2027')
+            ->assertSee('1 of 8')->assertSee('0 of 8')
+            ->assertSee('Check what the AI tools cost')
+            ->assertSee('Found')
+            ->assertSee('Missed')
+            ->assertSee('Answered Maya Okafor')
+            ->assertSee('The plan counts salaries only')
+            ->assertSeeInOrder([$teams['cutter']['team']->name, $teams['builder']['team']->name]);
     }
 
     public function test_the_board_uses_plain_future_names_and_joins_lists_without_stray_dots(): void

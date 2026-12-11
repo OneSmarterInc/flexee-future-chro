@@ -7,7 +7,9 @@ use App\Ashby\Engine\AshbyEngine;
 use App\Ashby\Engine\ModelData;
 use App\Ashby\Game\Decisions;
 use App\Ashby\Game\Forecast;
+use App\Ashby\Game\Plans;
 use App\Ashby\Game\PlayState;
+use App\Ashby\Game\Record;
 use App\Ashby\Game\ReferenceTeams;
 use App\Ashby\Game\Seats;
 use App\Models\Section;
@@ -33,6 +35,7 @@ final class BoardView
     {
         $common = $this->content->file('common');
         $seats = (array) $common['seats'];
+        $years = $this->content->file('years');
         $out = [];
         foreach ($section->teams()->with('members')->orderBy('id')->get() as $team) {
             /** @var TeamYear|null $row */
@@ -73,10 +76,57 @@ final class BoardView
                     ->map(fn (TableMessage $m): array => ['person' => $m->person, 'question' => $m->question, 'note' => (string) $m->dropped_reason])->values()->all(),
                 'figures' => $figures,
                 'threads' => $this->threads($team, $year),
+                'found' => $this->found($team, $row, $year, $years),
             ];
         }
 
         return $out;
+    }
+
+    /**
+     * What a team drew out of the year (RW-D38): the held-back facts it got colleagues to tell, the checks it ran on
+     * the AI-written document and whether one of them found the flaw, and whether it answered the colleague's request.
+     *
+     * @param  array<string, mixed>  $years
+     * @return array{facts: list<array{person: string, says: string}>, facts_total: int, checks: list<string>, checks_total: int, flaw: string, answered: bool, who: string}|null
+     */
+    private function found(Team $team, ?TeamYear $row, int $year, array $years): ?array
+    {
+        if ($row === null || ! isset($years['talk'][(string) $year])) {
+            return null;
+        }
+        $resolved = (array) Record::resolve($years, Record::facts($team, $year));
+        $revealed = (array) ($row->revealed ?? []);
+        $facts = [];
+        $total = 0;
+        foreach ((array) $resolved['talk'][(string) $year] as $key => $person) {
+            foreach ((array) ($person['holds_back'] ?? []) as $held) {
+                $total++;
+                if (in_array($held['id'], $revealed, true)) {
+                    $facts[] = ['person' => (string) $resolved['people'][$key]['name'], 'says' => (string) $held['says']];
+                }
+            }
+        }
+        $plan = isset($resolved['plans'][(string) $year]) ? Plans::for($team, $year, $resolved) : [];
+        $run = (array) ($row->checks ?? []);
+        $checks = [];
+        $flaw = 'sound';
+        if ($plan !== []) {
+            $found = false;
+            foreach ((array) $plan['checks'] as $c) {
+                if (in_array($c['id'], $run, true)) {
+                    $checks[] = (string) $c['label'];
+                    $found = $found || ! empty($c['reveals']);
+                }
+            }
+            $flaw = ! empty($plan['sound']) ? 'sound' : ($found ? 'found' : 'missed');
+        }
+        $moment = (array) ($resolved['moments'][(string) $year] ?? []);
+
+        return [
+            'facts' => $facts, 'facts_total' => $total, 'checks' => $checks, 'checks_total' => count((array) ($plan['checks'] ?? [])),
+            'flaw' => $flaw, 'answered' => trim((string) $row->moment) !== '', 'who' => (string) preg_replace('/,.*$/', '', (string) ($moment['who'] ?? '')),
+        ];
     }
 
     /**
