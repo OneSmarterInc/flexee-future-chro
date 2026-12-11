@@ -30,18 +30,22 @@ class AdminController extends Controller
     public function __construct(private readonly ContentPack $content, private readonly ClassFactory $factory, private readonly Manual $manual) {}
 
     /** Classes: every class on the site, and a new one (RW-D35). */
-    public function index(Request $request): View
+    /** Walk 11 Dec item 1: archived classes have their own page under Classes. */
+    public function archived(Request $request): View
+    {
+        return $this->index($request, true);
+    }
+
+    public function index(Request $request, bool $showArchived = false): View
     {
         $this->admin($request);
         $words = $this->content->file('faculty');
         $user = $request->user();
         abort_unless($user instanceof User, 403);
-        $showArchived = $request->boolean('archived');
+        $showArchived = $showArchived || $request->boolean('archived');
         $classes = [];
         $query = Section::query()->with('staff')->withCount('enrolments')->orderByDesc('id');
-        if (! $showArchived) {
-            $query->current();
-        }
+        $showArchived ? $query->whereNotNull('archived_at') : $query->current();
         foreach ($query->get() as $section) {
             $lead = $section->staff->first(fn (User $u): bool => $u->pivot?->getAttribute('role') === 'owner');
             $classes[] = [

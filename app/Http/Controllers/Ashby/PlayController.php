@@ -16,6 +16,7 @@ use App\Ashby\Game\Forecast;
 use App\Ashby\Game\Plans;
 use App\Ashby\Game\PlayState;
 use App\Ashby\Game\ProfitWhy;
+use App\Ashby\Game\Readings;
 use App\Ashby\Game\Record;
 use App\Ashby\Game\Seats;
 use App\Ashby\Game\TableTalk;
@@ -46,6 +47,7 @@ class PlayController extends Controller
         private readonly Writer $writer,
         private readonly Manual $manual,
         private readonly Roster $roster,
+        private readonly Readings $readings,
     ) {}
 
     /** Sends a participant to the first year they still have to play, or to the replay. */
@@ -297,6 +299,7 @@ class PlayController extends Controller
             'viewOnly' => $viewOnly,
             'person' => ['name' => (string) auth()->user()?->name, 'class' => $team->section->name],
             'seen' => self::saved($row),
+            'readingsCount' => count($this->readings->forTeam($team->section, false)['before']),
             'words' => [
                 'common' => $this->content->file('common'),
                 'brief' => $this->brief($team, $year, $years),
@@ -305,6 +308,7 @@ class PlayController extends Controller
                 'moment' => $this->momentFor($team, $year, $years),
                 'cards' => $this->content->file('cards'),
                 'results' => $this->content->file('results'),
+                'readings' => $this->content->file('readings'),
             ],
             'people' => $people,
             'plan' => $plan,
@@ -583,7 +587,22 @@ class PlayController extends Controller
             'future' => $team->section->future,
             'replay' => $this->state->replay($team),
             'paragraphs' => $paragraphs,
-            'words' => ['common' => $this->content->file('common'), 'replay' => $replayWords, 'results' => $this->content->file('results')],
+            'readings' => $this->readings->forTeam($team->section, true)['debrief'],
+            'words' => ['common' => $this->content->file('common'), 'replay' => $replayWords, 'results' => $this->content->file('results'), 'readings' => $this->content->file('readings')],
+        ]);
+    }
+
+    /** RW-D56: the readings page. The debrief list joins once the team's replay is ready. */
+    public function readings(Request $request): View
+    {
+        $team = $this->team($request);
+        abort_if($team === null || $this->paused($request, $team), 403);
+        $replayOpen = count($this->state->confirmedYears($team)) >= count($team->section->years());
+
+        return view('ashby.readings', [
+            'lists' => $this->readings->forTeam($team->section, $replayOpen),
+            'replayOpen' => $replayOpen,
+            'words' => ['common' => $this->content->file('common'), 'readings' => $this->content->file('readings')],
         ]);
     }
 

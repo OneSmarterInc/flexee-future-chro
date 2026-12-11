@@ -20,6 +20,15 @@
         "draw": "Draw one at random",
         "chosen": "This class runs in the future where {future}.",
         "drawn": "This class runs in the future where {future}, drawn at random.",
+        "drawn_hidden": "This class runs in a future drawn at random. You'll see which at the replay, like your teams.",
+        "show": "Show me the future",
+        "show_pop": {
+            "title": "See the drawn future?",
+            "body": "You'll know which future your teams are in, and the board will note that you looked. Teams aren't told.",
+            "yes": "Show me",
+            "no": "Cancel"
+        },
+        "seen": "An instructor looked at the drawn future on {date}.",
         "locked": "A team has confirmed a year, so the future is fixed.",
         "none": "No future chosen yet. Choose one before you open 2027.",
         "names": {
@@ -273,6 +282,7 @@
         "not_all_confirmed": "Every team has to confirm the year first.",
         "already": "Already written.",
         "no_paragraph": "The team hasn't written its paragraph yet.",
+        "no_reading": "That reading isn't on this class's list.",
         "name_mismatch": "Type the class name exactly as it shows to delete it.",
         "not_archived": "Archive the class first. Only archived classes can be deleted for good."
     },
@@ -287,6 +297,7 @@
         "results": "Results (CSV)",
         "gradebook": "Gradebook (CSV)",
         "admin": "Classes",
+        "archived": "Archived classes",
         "instructors": "Instructors",
         "all_classes": "All classes",
         "classes": "Your classes",
@@ -376,6 +387,11 @@
     "admin": {
         "title": "Classes",
         "lead": "Every class on the site. Open one to run it. Instructors see only their own.",
+        "archived_page": {
+            "title": "Archived classes",
+            "lead": "Classes that have run and are hidden from every list. Bring one back, or delete it for good. Each shows the date it comes up for deletion.",
+            "none": "No archived classes."
+        },
         "make_button": "Make a class",
         "login": {
             "title": "Add an instructor",
@@ -594,6 +610,7 @@
         "reading_made": "Class reading written.",
         "debrief_made": "Debrief note written.",
         "class_made": "Class made.",
+        "readings_saved": "Readings saved.",
         "class_deleted": "Deleted for good.",
         "class_kept": "Kept for three more months.",
         "login_made": "Sign-in made.",

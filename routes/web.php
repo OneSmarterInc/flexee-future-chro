@@ -54,6 +54,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     Route::get('admin', [AdminController::class, 'index'])->name('admin');
     Route::get('admin/instructors', [AdminController::class, 'instructors'])->name('admin.instructors');
+    Route::get('admin/archived', [AdminController::class, 'archived'])->name('admin.archived');
     Route::post('admin/classes/{section}/archive', [AdminController::class, 'archive'])->whereNumber('section')->name('admin.classes.archive');
     Route::post('admin/logins', [AdminController::class, 'storeLogin'])->name('admin.logins');
     Route::post('admin/logins/{user}/password', [AdminController::class, 'resetLogin'])->whereNumber('user')->name('admin.logins.password');
@@ -73,6 +74,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('replay', [FacultyController::class, 'replay'])->name('faculty.replay');
         Route::get('{year}', [FacultyController::class, 'show'])->name('faculty.board');
         Route::post('future', [FacultyController::class, 'future'])->name('faculty.future');
+        Route::post('future/show', [FacultyController::class, 'showFuture'])->name('faculty.future.show');
+        Route::post('readings', [FacultyController::class, 'readings'])->name('faculty.readings');
+        Route::get('teach/{point}', [FacultyController::class, 'teachPrint'])->whereIn('point', ['start', '2029', '2031', 'debrief'])->name('faculty.teach');
         Route::post('guided', [FacultyController::class, 'guided'])->name('faculty.guided');
         Route::post('rehearsal', [FacultyController::class, 'rehearse'])->name('faculty.rehearsal');
         Route::post('rehearsal/again', [FacultyController::class, 'rehearseAgain'])->name('faculty.rehearsal.again');
@@ -92,6 +96,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('play', [PlayController::class, 'home'])->name('play');
     Route::get('play/status', [PlayController::class, 'status'])->middleware('throttle:60,1')->name('play.status');
     Route::get('play/replay', [PlayController::class, 'replay'])->name('play.replay');
+    Route::get('play/readings', [PlayController::class, 'readings'])->name('play.readings');
     Route::get('play/{year}', [PlayController::class, 'show'])->whereNumber('year')->name('play.year');
     Route::post('play/{year}/ask', [PlayController::class, 'ask'])->whereNumber('year')->middleware('throttle:60,1')->name('play.ask');
     Route::post('play/{year}/check', [PlayController::class, 'check'])->whereNumber('year')->name('play.check');

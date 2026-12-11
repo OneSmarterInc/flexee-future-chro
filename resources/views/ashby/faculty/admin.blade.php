@@ -3,14 +3,15 @@
     $A = $F['admin'];
     $t = fn (string $text, array $vars = []): string => strtr($text, collect($vars)->mapWithKeys(fn ($v, $k) => ['{'.$k.'}' => (string) $v])->all());
 @endphp
-<x-site :title="$A['title']" :sub="$words['common']['company']">
-    <x-staff :section-id="null" here="admin">
+@php($AT = $showArchived ? $A['archived_page']['title'] : $A['title'])
+<x-site :title="$AT" :sub="$words['common']['company']">
+    <x-staff :section-id="null" :here="$showArchived ? 'archived' : 'admin'">
     <div class="mb-4 flex flex-wrap items-start justify-between gap-3">
         <div>
-            <h1 class="mb-1 text-3xl font-extrabold">{{ $A['title'] }}</h1>
-            <p class="soft">{{ $A['lead'] }}</p>
+            <h1 class="mb-1 text-3xl font-extrabold">{{ $AT }}</h1>
+            <p class="soft">{{ $showArchived ? $A['archived_page']['lead'] : $A['lead'] }}</p>
         </div>
-        <a href="#make" class="btn btn-main">{{ $A['make_button'] }}</a>
+        @unless ($showArchived)<a href="#make" class="btn btn-main">{{ $A['make_button'] }}</a>@endunless
     </div>
     @foreach ($errors->all() as $e)
         <p class="error" role="alert">{{ $e }}</p>
@@ -38,7 +39,7 @@
     @endif
 
     @if (count($classes) === 0)
-        <p class="soft">{{ $A['classes']['none'] }}</p>
+        <p class="soft">{{ $showArchived ? $A['archived_page']['none'] : $A['classes']['none'] }}</p>
     @else
         <div class="overflow-x-auto">
             <table class="play-table">
@@ -128,10 +129,11 @@
         @if ($showArchived)
             <a href="/admin" class="underline">{{ $A['classes']['hide_archived'] }}</a>
         @elseif ($archivedCount > 0)
-            <a href="/admin?archived=1" class="underline">{{ $t($A['classes']['show_archived'], ['count' => $archivedCount]) }}</a>
+            <a href="/admin/archived" class="underline">{{ $t($A['classes']['show_archived'], ['count' => $archivedCount]) }}</a>
         @endif
     </p>
 
+    @unless ($showArchived)
     <section id="make" class="card mt-6">
         <h2 class="mb-3 text-xl font-bold">{{ $A['make_button'] }}</h2>
         <form method="POST" action="/admin/classes" class="fields">
@@ -180,6 +182,7 @@
             <button class="btn btn-main">{{ $F['sample_button'] }}</button>
         </form>
     </section>
+    @endunless
 
     @if (! empty($tour))
         @include('ashby.tour', ['name' => 'admin', 'steps' => $tour, 'words' => $tourWords])

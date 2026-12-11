@@ -1,0 +1,134 @@
+{
+    "title": "Readings",
+    "lead": "Short pieces from people working on the same questions you face at Ashby Calder. Each link opens the publisher's own page.",
+    "open_link": "Before you start: {count} short readings on the job you're stepping into (about 30 minutes).",
+    "help_link": "Readings",
+    "lists": {
+        "before": {
+            "title": "Before you start",
+            "lead": "Read these before your first meeting. They're about the job, not about what happens next."
+        },
+        "debrief": {
+            "title": "Readings for the debrief",
+            "lead": "Now that you know which future your class played, see how firms are handling the same choices today."
+        },
+        "class": {
+            "title": "For class discussion",
+            "lead": "Your instructor may hand these out during the course."
+        }
+    },
+    "debrief_later": "More readings open here once your replay is ready.",
+    "why": "Why read it",
+    "open": "Open",
+    "back": "Back to the firm",
+    "points": {
+        "start": "Any time",
+        "2029": "From the 2029 results",
+        "2031": "From the 2031 results",
+        "debrief": "At the debrief"
+    },
+    "items": [
+        {
+            "id": "bcg-chro",
+            "list": "before",
+            "safe_from": "start",
+            "title": "The Reinvention of the CHRO in an AI-Driven Enterprise",
+            "source": "Boston Consulting Group",
+            "when": "February 2026",
+            "why": "What the CHRO's job is turning into when people and AI agents share the work. It's the job you hold at Ashby Calder.",
+            "url": "https://www.bcg.com/publications/2026/reinvention-of-the-chro-in-an-ai-driven-enterprise"
+        },
+        {
+            "id": "wef-entry",
+            "list": "before",
+            "safe_from": "start",
+            "title": "AI and the Future of Entry-Level Work: A Framework for Safeguarding and Reinventing Early Career Pathways",
+            "source": "World Economic Forum with PwC",
+            "when": "June 2026",
+            "why": "Why the first step of a career matters to a firm's future, and the choices leaders face about it.",
+            "url": "https://www.weforum.org/publications/artificial-intelligence-and-the-future-of-entry-level-work-a-framework-for-safeguarding-and-reinventing-early-career-pathways/"
+        },
+        {
+            "id": "tr-judgment",
+            "list": "before",
+            "safe_from": "start",
+            "title": "How accountants learn judgment in the age of AI",
+            "source": "Thomson Reuters Institute",
+            "when": "September 2026",
+            "why": "How audit, tax and advisory people have always learned their judgment, and what changes when AI does the early work. Ashby Calder is that kind of firm.",
+            "url": "https://www.thomsonreuters.com/en/institute/articles/accountant-judgment"
+        },
+        {
+            "id": "workslop",
+            "list": "class",
+            "safe_from": "2029",
+            "title": "The hidden cost of AI workslop",
+            "source": "BetterUp with the Stanford Social Media Lab",
+            "when": "2025",
+            "why": "Research on the time people spend fixing AI work that looks finished. Compare it with your checking load.",
+            "url": "https://www.betterup.com/blog/hidden-costs-workslop"
+        },
+        {
+            "id": "ibm-entry",
+            "list": "debrief",
+            "safe_from": "debrief",
+            "title": "The bottom rung returns as AI reshapes entry-level jobs",
+            "source": "IBM Think",
+            "when": "2026",
+            "why": "One large employer chose to hire more people at entry level, to keep its pipeline. Compare it with your graduate choices.",
+            "url": "https://www.ibm.com/think/news/entry-level-roles-get-reset-ai"
+        },
+        {
+            "id": "bloomberg-audit",
+            "list": "debrief",
+            "safe_from": "debrief",
+            "title": "AI Is Taking Over Audit Functions. Accounting Needs to Get Ready",
+            "source": "Bloomberg Tax",
+            "when": "April 2026",
+            "why": "What happens to the path from junior auditor to partner when AI does the routine testing. Your future managers came from that path.",
+            "url": "https://news.bgov.com/financial-accounting/ai-is-taking-over-audit-functions-accounting-needs-to-get-ready"
+        },
+        {
+            "id": "icaew-juniors",
+            "list": "debrief",
+            "safe_from": "debrief",
+            "title": "Why we still need junior accountants in the age of AI, and how their roles might change",
+            "source": "ICAEW Insights",
+            "when": "April 2026",
+            "why": "The other side: why firms still hire juniors, and how the role is changing.",
+            "url": "https://www.icaew.com/insights/viewpoints-on-the-news/2026/apr-2026/why-we-still-need-junior-accountants-and-how-their-role-might-change"
+        },
+        {
+            "id": "gartner-chro",
+            "list": "debrief",
+            "safe_from": "debrief",
+            "title": "The CHRO Report, 4Q26",
+            "source": "Gartner",
+            "when": "2026",
+            "why": "How CHROs are preparing managers to lead people, people working with AI, and AI working alone. Map your governance choices onto it.",
+            "url": "https://emt.gartnerweb.com/ngw/globalassets/en/human-resources/documents/q4-chro-report.pdf"
+        }
+    ],
+    "setup": {
+        "title": "Readings",
+        "lead": "Teams see the \"Before you start\" list from the first day and the debrief list once their replay is ready. The \"For class discussion\" list is yours to hand out. Changes here apply to this class only.",
+        "hide": "Hide",
+        "show": "Show",
+        "hidden": "Hidden",
+        "up": "Move up",
+        "down": "Move down",
+        "remove": "Remove",
+        "added": "Added for this class",
+        "add_title": "Add a reading",
+        "fields": {
+            "title": "Title",
+            "source": "Publisher",
+            "when": "Month and year",
+            "why": "Why read it (one line)",
+            "url": "Link (starting https://)",
+            "list": "Which list"
+        },
+        "add": "Add it",
+        "saved": "Readings saved."
+    }
+}

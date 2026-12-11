@@ -40,6 +40,7 @@
         <div class="pill" x-data="{ m: {{ $minutesLeft }} }" x-on:minutes-left.window="m = $event.detail.minutes"
             x-text="@js($C['table_time']).replace('{minutes}', m)">{{ $t($C['table_time'], ['minutes' => $minutesLeft]) }}</div>
         @unless ($viewOnly)
+            <a href="/play/readings" class="soft text-sm" data-test="bar-readings">{{ $words['readings']['help_link'] }}</a>
             <a href="/help" class="soft text-sm" data-tour="help">{{ $C['help'] }}</a>
         @endunless
     </x-slot:bar>
@@ -130,6 +131,9 @@
                     <h2>{{ $O['each_title'] }}</h2>
                     <ol class="list-decimal pl-6">@foreach ($O['each'] as $line)<li>{{ $line }}</li>@endforeach</ol>
                     <p class="mb-0">{{ $O['outside'] }}</p>
+                    @if ($readingsCount > 0)
+                        <p class="mt-3 mb-0" data-test="opening-readings"><a href="/play/readings" target="_blank" class="underline">{{ $t($words['readings']['open_link'], ['count' => $readingsCount]) }}</a></p>
+                    @endif
                 </div>
             @elseif ($yearNo !== false)
                 <p class="soft" data-test="year-of">{{ $t($C['year_of'], ['n' => $yearNo + 1, 'total' => $yearTotal]) }}</p>

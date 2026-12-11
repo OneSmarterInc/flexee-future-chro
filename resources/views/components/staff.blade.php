@@ -42,6 +42,7 @@
             @endif
             @if ($isAdmin)
                 <a href="/admin" @class([$item, $on => $here === 'admin']) @if ($here === 'admin') aria-current="page" @endif>{{ $N['admin'] }}</a>
+                <a href="/admin/archived" data-test="nav-archived" @class([$item, 'pl-7 text-[14px]', $on => $here === 'archived']) @if ($here === 'archived') aria-current="page" @endif>{{ $N['archived'] }}</a>
                 <a href="/admin/instructors" @class([$item, $on => $here === 'instructors']) @if ($here === 'instructors') aria-current="page" @endif>{{ $N['instructors'] }}</a>
             @else
                 <a href="/faculty" @class([$item, $on => $here === 'classes']) @if ($here === 'classes') aria-current="page" @endif>{{ $N['classes'] }}</a>

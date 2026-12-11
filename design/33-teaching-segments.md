@@ -80,3 +80,7 @@ Segment text follows the participant word rules anyway, because instructors read
 - The panel on the board, the print pages, and a manual section "Using class time".
 - Tests: a reading never appears before its mark; the figures match the team rows; the panel is absent from participant routes; the content-words test covers the segment text.
 - No economics change and no migration beyond the one RW-D56 already needs.
+
+## As built (11 Dec 2026)
+
+Built as above, with three differences. The board doesn't store the figure each team picks in segment 1; teams write it down and bring it to the debrief, and the debrief's third question asks about it. The debrief figures are profit, trust and strain in the last year, and how the team's choices held across the three futures. The reference range is left out where it would need a team's own cards (graduate offers, workflows run alone, seats), and shows for every engine figure. The panel sits on Run the year, between the year's open and close buttons and the team rows.
