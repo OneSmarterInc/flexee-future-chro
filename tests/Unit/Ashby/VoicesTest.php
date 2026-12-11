@@ -37,4 +37,16 @@ class VoicesTest extends TestCase
         $cards['checking'] = true;
         $this->assertSame('planned', Voices::pick($cards, ['strain' => 40])['manager']);
     }
+
+    public function test_the_analyst_speaks_about_client_work_only(): void
+    {
+        // Item 57: AI drafting in operations alone isn't something analysts review.
+        $cards = Cards::defaults();
+        foreach (['billing', 'scheduling', 'it_support', 'client_service'] as $w) {
+            $cards['workflows'][$w] = 'draft_check';
+        }
+        $this->assertSame('old_way', Voices::pick($cards, ['strain' => 35])['analyst']);
+        $cards['workflows']['tax_returns'] = 'assist';
+        $this->assertSame('assisted', Voices::pick($cards, ['strain' => 35])['analyst']);
+    }
 }

@@ -11,12 +11,14 @@ use App\Ashby\Content\ContentPack;
 use App\Ashby\Faculty\BoardView;
 use App\Ashby\Game\Decisions;
 use App\Ashby\Game\ReferenceTeams;
+use App\Livewire\Ashby\BoardTeams;
 use App\Models\SectionYear;
 use App\Models\TableMessage;
 use App\Models\TeamYear;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Testing\Fluent\AssertableJson;
+use Livewire\Livewire;
 use Tests\TestCase;
 
 /**
@@ -102,6 +104,23 @@ class AiVoicesTest extends TestCase
         $this->assertSame('It left out the figure it had to give ($8.4 million).', $m->dropped_reason);
         $this->actingAs($instructor)->get("/faculty/{$section->id}/2027")->assertPage(fn (AssertableJson $p) => $p->where('teams.0.ai_notes.0.note', $m->dropped_reason));
         $this->actingAs($seats['talent'])->get('/play/2027')->assertPage(fn (AssertableJson $p) => $p->missing('people.1.messages.0.dropped_reason'));
+        // Item 71: the team's line on Run the year says a reply fell back.
+        $this->actingAs($instructor);
+        Livewire::test(BoardTeams::class, ['sectionId' => $section->id, 'year' => 2027])->assertSee('1 AI reply fell back; open the row for why');
+    }
+
+    public function test_a_voice_that_invents_a_fact_is_dropped(): void
+    {
+        // Items 44 and 101: a planted invention (a counting word and a name its notes don't hold) is dropped.
+        ['seats' => $seats] = $this->makeClass();
+        $this->actingAs($seats['talent']);
+        $this->stub->queue('I brought the plan because I sit on a dozen client boards that use these tools, and I would like your view before I take it further.');
+        $m = $this->ask('claire', 'Why did you bring this plan?');
+        $this->assertSame('fixed', $m->source);
+        $this->assertSame("Added something its notes don't hold: dozen.", $m->dropped_reason);
+        $this->stub->queue('I brought the plan because Marcus at the bank said the savings look real, and I would like your view before I take it any further.');
+        $m = $this->ask('claire', 'Why did you bring this plan?');
+        $this->assertSame("Added something its notes don't hold: Marcus.", $m->dropped_reason);
     }
 
     public function test_each_guardrail_drops_a_bad_answer_and_the_team_gets_the_fixed_reply(): void

@@ -127,6 +127,15 @@ class PlayController extends Controller
 
     public function show(Request $request, int $year): View
     {
+        // Item 62: a year of the class that isn't open yet gets a plain page, not a missing-page error.
+        $user = $request->user();
+        $team = $user instanceof User ? $this->teamOf($user) : null;
+        if ($team !== null && ! $this->paused($request, $team)) {
+            $entry = collect($this->state->years($team))->firstWhere('year', $year);
+            if (is_array($entry) && ! $entry['open']) {
+                return view('ashby.message', ['message' => strtr((string) $this->content->file('common')['not_open'], ['{year}' => $year]), 'poll' => true]);
+            }
+        }
         [$team, $row] = $this->playable($request, $year);
 
         $user = $request->user();
@@ -440,20 +449,23 @@ class PlayController extends Controller
         return $this->onwards($request, $year);
     }
 
-    public function cards(Request $request, int $year): RedirectResponse
+    public function cards(Request $request, int $year): RedirectResponse|JsonResponse
     {
         [, $row] = $this->playable($request, $year, open: true);
         /** @var array<string, mixed> $data */
         $data = $request->validate(Cards::rules() + Forecast::rules());
         if (! Forecast::addsUp($data)) {
-            return back()->withErrors(['forecast' => $this->line('cards', 'forecast_total')])->withInput();
+            return $request->wantsJson()
+                ? response()->json(['saved' => false, 'error' => $this->line('cards', 'forecast_total')], 422)
+                : back()->withErrors(['forecast' => $this->line('cards', 'forecast_total')])->withInput();
         }
         $row->forecast = Forecast::from($data);
         unset($data['forecast']);
         $row->cards = array_merge(Cards::defaults(), $data);
         $row->save();
 
-        return $this->onwards($request, $year);
+        // Item 69: the cards page saves each change as it's made and says so beside the card.
+        return $request->wantsJson() ? response()->json(['saved' => true]) : $this->onwards($request, $year);
     }
 
     /** After a save: the step the participant moved to, or back where they were. */
@@ -517,6 +529,10 @@ class PlayController extends Controller
         if ($request->input('after') === 'next') {
             $next = collect($this->state->years($team))->first(fn (array $y): bool => $y['year'] > $year);
 
+            if (is_array($next) && ! $next['open']) {
+                return to_route('play');
+            }
+
             return is_array($next) ? to_route('play.year', ['year' => $next['year']]) : to_route('play.replay');
         }
 
@@ -546,7 +562,9 @@ class PlayController extends Controller
             if (empty($plan['sound']) && $plan !== []) {
                 $checking['flawed_years']++;
                 $revealing = array_column(array_filter((array) ($plan['checks'] ?? []), fn (array $c): bool => ! empty($c['reveals'])), 'id');
-                $checking['found'] += array_intersect($revealing, $checks) === [] ? 0 : 1;
+                // Item 45: a question that drew out the matching fact finds the flaw as surely as a check.
+                $facts = array_map('strval', (array) ($plan['flaw_facts'] ?? []));
+                $checking['found'] += array_intersect($revealing, $checks) === [] && array_intersect($facts, (array) ($row->revealed ?? [])) === [] ? 0 : 1;
             }
             if (! empty($plan['sound'])) {
                 $checking['sound_years']++;

@@ -155,6 +155,7 @@
     "ahead_when_last": "from here",
     "ahead_placeholder": "We now believe...",
     "next_year": "Go to {year}",
+    "next_year_closed": "{year} opens when your instructor opens it",
     "to_replay": "See the replay",
     "stand": "Where you stand after {year}:",
     "handover_title": "Your handover",
