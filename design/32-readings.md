@@ -34,7 +34,7 @@ Each entry shows the title, the publisher and month, one line on why to read it,
 | The hidden cost of AI "workslop" | BetterUp with the Stanford Social Media Lab, 2025 | Research on the time people spend fixing AI work that looks finished. Compare it with your checking load. |
 | The CHRO Report, 4Q26 | Gartner, 2026 | How CHROs are preparing managers to lead people, people working with AI, and AI working alone. Map your governance card onto it. |
 
-Every pick was checked against its live page on 11 Dec 2026. The before-you-start list says nothing about how fast AI will move; the debrief list does, on purpose.
+Every pick came from a web search on 11 Dec 2026; each link is opened and checked again before the build. The before-you-start list says nothing about how fast AI will move; the debrief list does, on purpose.
 
 ## For the instructor
 
