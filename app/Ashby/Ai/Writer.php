@@ -81,17 +81,17 @@ final class Writer
         return ($dollars < 0 ? '-$' : '$').number_format(abs($dollars) / 1e6, 1).' million';
     }
 
-    /**
-     * An engine row as plain sentences the writer may quote.
-     *
-     * @param  array<string, mixed>  $row
-     */
     /** Strain and trust as the dials show them: one decimal near a colour change (item 32). */
     public static function dial(string $key, float $v): string
     {
         return Dials::near($key, $v) ? number_format($v, 1) : (string) round($v);
     }
 
+    /**
+     * An engine row as plain sentences the writer may quote.
+     *
+     * @param  array<string, mixed>  $row
+     */
     public static function figures(array $row): string
     {
         $y = (int) $row['year'];

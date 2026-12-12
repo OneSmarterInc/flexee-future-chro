@@ -100,7 +100,7 @@ class InstructorToolsTest extends TestCase
     public function test_the_ai_drafts_four_parts_and_feedback_but_only_the_instructor_decides_the_grade(): void
     {
         ['section' => $section, 'team' => $team, 'instructor' => $instructor, 'seats' => $seats, 'row' => $row] = $this->writtenClass();
-        $this->stub->queue("Evidence: 2 | It cites graduate hiring and training from the firm's figures.\nTrade-off: 1.5 | It names training but not what it cost.\nBelief: 2 | It says AI will move slowly and why.\nChange of mind: 0.5 | It doesn't say what would change its view.\nFeedback: You tied your plan to what you saw, and you were clear about hiring. Say next time what would make you change course, and what you would do then.");
+        $this->stub->queue("Evidence: 2 | It cites graduate hiring and training from the firm's figures.\nTrade-off: 1.5 | It names training but not what it cost.\nBelief: 2 | It says AI will move slowly and why.\nChange of mind: 0.5 | It doesn't say what would change its view.\nFeedback: You tied your plan to what you saw, and you were clear about hiring. Say next time what would make you change direction, and what you would do then.");
         $this->actingAs($instructor)->postJson("/faculty/{$section->id}/teams/{$team->id}/years/2027/mark/draft")->assertOk()->assertJson(['drafted' => true]);
         $row->refresh();
         $this->assertSame(6.0, (float) ($row->writing_draft['total'] ?? 0));

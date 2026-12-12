@@ -49,6 +49,7 @@
             @endphp
             <h2 class="mt-7 mb-2 text-xl font-bold">{{ $t($G['title'], ['year' => $year]) }}</h2>
             <p class="soft mb-3 text-[13px]">{{ $G['lead'] }}</p>
+            <p class="mb-3 text-[13px]" data-test="rubric"><b>{{ $G['parts_title'] }}:</b> {{ implode(' · ', array_map(fn ($p) => $p[0], $G['parts'])) }}</p>
             <div x-data="{ sub: 'waiting', drafting: @js($toDraft), started: false,
                     async run() {
                         if (this.started || this.drafting.length === 0) return;

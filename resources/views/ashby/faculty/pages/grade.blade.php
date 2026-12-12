@@ -2,7 +2,7 @@
 @php
     $F = $words['faculty'];
     $G = $F['grades'];
-    $R = $words['results'];
+    $R = app(\App\Ashby\Content\ContentPack::class)->file('results');
     $t = fn (string $text, array $vars = []): string => strtr($text, collect($vars)->mapWithKeys(fn ($v, $k) => ['{'.$k.'}' => (string) $v])->all());
     $base = '/faculty/'.$section['id'];
     $aiOn = fn (string $id): bool => (bool) (collect($ai['features'])->firstWhere('id', $id)['on'] ?? false);

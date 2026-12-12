@@ -26,7 +26,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property int|null $writing_score
  * @property int $writing_adjustment
  * @property string|null $writing_note
- * @property array{score: int, reason: string}|null $writing_draft
+ * @property array<string, mixed>|null $writing_draft
  * @property string|null $writing_draft_note
  * @property list<array{ai: float|null, adjustment: float, reason: string}>|null $grade_parts
  * @property string|null $grade_total

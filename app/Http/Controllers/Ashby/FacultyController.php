@@ -409,11 +409,15 @@ class FacultyController extends Controller
             'note' => ['nullable', 'string', 'max:1000'],
             'feedback' => ['nullable', 'string', 'max:2000'],
         ]);
-        $draft = (array) ($row->writing_draft['parts'] ?? []);
+        /** @var array<string, mixed> $stored */
+        $stored = (array) $row->writing_draft;
+        /** @var list<array<string, mixed>> $draft */
+        $draft = array_values((array) ($stored['parts'] ?? []));
         $parts = [];
         foreach (array_values((array) $data['adjust']) as $i => $adjust) {
-            $ai = isset($draft[$i]['score']) ? (float) $draft[$i]['score'] : null;
-            $parts[] = ['ai' => $ai, 'adjustment' => (float) $adjust, 'reason' => (string) ($draft[$i]['reason'] ?? ''), 'final' => max(0.0, min(2.5, ($ai ?? 0.0) + (float) $adjust))];
+            $one = (array) ($draft[$i] ?? []);
+            $ai = array_key_exists('score', $one) ? (float) $one['score'] : null;
+            $parts[] = ['ai' => $ai, 'adjustment' => (float) $adjust, 'reason' => (string) ($one['reason'] ?? ''), 'final' => max(0.0, min(2.5, (float) $ai + (float) $adjust))];
         }
         $total = array_sum(array_column($parts, 'final'));
         $note = trim((string) ($data['note'] ?? ''));

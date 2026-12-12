@@ -414,8 +414,8 @@
                 {
                     "title": "How a grade works",
                     "list": [
-                        "Each part is worth up to 2.5: uses the evidence, names the trade-off, states a belief and why, and what would change its mind.",
-                        "Type an adjustment where you disagree. 0 keeps the AI's score, and each part stays between 0 and 2.5.",
+                        "Each part is worth up to two and a half: uses the evidence, names the trade-off, states a belief and why, and what would change its mind.",
+                        "Type an adjustment where you disagree. Zero keeps the AI's score, and no part goes below zero or above two and a half.",
                         "The total is out of ten. Grades sit beside the results and never change them."
                     ]
                 },
