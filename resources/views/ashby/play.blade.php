@@ -28,6 +28,13 @@
     $yesNo = $K['chro']['yes_no'];
     // RW-D42: the dials show the year as it starts until Results; the first year compares with the start of 2027.
     $dialsBefore = $standingBefore ?? ($standing ? \App\Ashby\Game\Dials::START : null);
+    // RW-D68: one strip, on every step. Results shows the end of the year; every other step the start.
+    $stripEnd = $step === 4 && ! empty($results['years']);
+    if ($stripEnd) {
+        $stripRan = $results['years'];
+        $stripNow = end($stripRan);
+        $stripBefore = count($stripRan) > 1 ? $stripRan[count($stripRan) - 2] : ($standing ?? array_merge(\App\Ashby\Game\Dials::START, isset($results['why']) ? ['profit' => (float) $results['why']['from']] : []));
+    }
 @endphp
 <x-site :title="(string) $year" :sub="$C['company'].' · '.$year">
     <x-slot:bar>
@@ -57,6 +64,28 @@
                 @endif
             @endforeach
         </nav>
+        @if ($step >= 0 && $step <= 4)
+            {{-- RW-D70: the concern meter as one dark band, edge to edge under the step tabs, fixed with them while the page scrolls. --}}
+            <div class="play-band" data-test="dials-pin">
+                @if ($stripEnd)
+                    @include('ashby.dials', ['now' => $stripNow, 'before' => $stripBefore, 'mini' => true, 'title' => $t($R['dials']['strip_end'], ['year' => $stripNow['year']])])
+                @else
+                    @include('ashby.dials', ['now' => $standing, 'before' => $dialsBefore, 'mini' => true, 'title' => $t($R['dials']['strip_start'], ['year' => $year])])
+                @endif
+                @if ($step === 1 && ! $viewOnly)
+                    {{-- Item 51: the meeting's minutes stay in sight with the band. --}}
+                    <span class="play-band-time" x-data="{ m: {{ $minutesLeft }} }" x-on:minutes-left.window="m = $event.detail.minutes" x-text="@js($C['table_time']).replace('{minutes}', m)" data-test="band-time">{{ $t($C['table_time'], ['minutes' => $minutesLeft]) }}</span>
+                @endif
+            </div>
+            @if ($step === 3)
+                {{-- RW-D61: jump to each card; a tick once it has saved on this visit. --}}
+                <nav class="decide-jump" aria-label="{{ $K['jump']['label'] }}" data-test="decide-jump" x-data="{ done: {} }" x-on:card-saved.window="done[$event.detail.card] = true">
+                    @foreach (['forecast', 'governance', 'learning', 'talent', 'chro'] as $j)
+                        <a href="#card-{{ $j }}">{{ $K['jump'][$j] }}<span class="ml-1" x-show="done.{{ $j }}" x-cloak aria-hidden="true">✓</span></a>
+                    @endforeach
+                </nav>
+            @endif
+        @endif
     </x-slot:nav>
 
     <div class="play">
@@ -105,33 +134,6 @@
                 @if ($teaching['time'])<p class="mb-1 text-[14px]">{{ $teaching['time'] }}</p>@endif
                 <a href="{{ $teaching['back'] }}" class="text-[13px] underline">{{ $TN['back'] }}</a>
             </aside>
-        @endif
-        @php
-            // RW-D68: one strip, on every step. Results shows the end of the year; every other step the start.
-            $stripEnd = $step === 4 && ! empty($results['years']);
-            if ($stripEnd) {
-                $stripRan = $results['years'];
-                $stripNow = end($stripRan);
-                $stripBefore = count($stripRan) > 1 ? $stripRan[count($stripRan) - 2] : ($standing ?? array_merge(\App\Ashby\Game\Dials::START, isset($results['why']) ? ['profit' => (float) $results['why']['from']] : []));
-            }
-        @endphp
-        @if ($step >= 0 && $step <= 4)
-            {{-- RW-D60, RW-D68: the slim strip stays in view under the header while the page scrolls. --}}
-            <div class="play-dials-pin" data-test="dials-pin" x-data x-init="const set = () => { const h = document.querySelector('header'); $el.style.top = (h ? h.offsetHeight : 0) + 'px' }; set(); window.addEventListener('resize', set)">
-                @if ($stripEnd)
-                    @include('ashby.dials', ['now' => $stripNow, 'before' => $stripBefore, 'mini' => true, 'title' => $t($R['dials']['strip_end'], ['year' => $stripNow['year']])])
-                @else
-                    @include('ashby.dials', ['now' => $standing, 'before' => $dialsBefore, 'mini' => true, 'title' => $t($R['dials']['strip_start'], ['year' => $year])])
-                @endif
-                @if ($step === 3)
-                    {{-- RW-D61: jump to each card; a tick once it has saved on this visit. --}}
-                    <nav class="decide-jump" aria-label="{{ $K['jump']['label'] }}" data-test="decide-jump" x-data="{ done: {} }" x-on:card-saved.window="done[$event.detail.card] = true">
-                        @foreach (['forecast', 'governance', 'learning', 'talent', 'chro'] as $j)
-                            <a href="#card-{{ $j }}">{{ $K['jump'][$j] }}<span class="ml-1" x-show="done.{{ $j }}" x-cloak aria-hidden="true">✓</span></a>
-                        @endforeach
-                    </nav>
-                @endif
-            </div>
         @endif
         @if ($step === 0)
             {{-- 1. The year in brief --}}

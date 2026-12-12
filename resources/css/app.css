@@ -298,29 +298,79 @@
         @apply text-[10px] leading-tight;
     }
     /* RW-D60: the pinned strip; on a phone each dial becomes a coloured dot, its value and its name. */
-    .play-dials-pin {
-        @apply sticky z-[5] -mx-1 bg-white px-1 py-0.5;
+    /* RW-D70: the concern meter as a dark band, edge to edge under the step tabs; the header it sits in is sticky. */
+    .play-band {
+        @apply relative -mx-[max(3vw,16px)] -mb-2.5 flex flex-none items-center gap-3 bg-[#1f2a37] px-[max(3vw,16px)] py-1.5 text-[#f3f4f6];
+        width: calc(100% + 2 * max(3vw, 16px));
+    }
+    .play-band .play-dials {
+        @apply my-0 flex min-w-0 flex-1 items-center gap-3;
+    }
+    .play-band .play-dials-label {
+        @apply mb-0 shrink-0 text-[12px] whitespace-nowrap text-[#cbd5e1];
+    }
+    .play-band .play-dials-row {
+        @apply min-w-0 flex-1;
+    }
+    .play-band .play-dial {
+        @apply border-0 bg-transparent p-0.5 text-[#f3f4f6];
+    }
+    .play-band .play-dial svg {
+        @apply max-w-[44px];
+    }
+    .play-band .play-dial b {
+        @apply text-[13px] text-white;
+    }
+    .play-band .play-dial > span,
+    .play-band .play-dial-arrow {
+        @apply text-[#94a3b8];
+    }
+    .play-band .play-dials-how {
+        @apply mt-0 shrink-0 text-[12px] text-[#cbd5e1];
+    }
+    .play-band .play-dials-how[open] ul {
+        @apply absolute top-full right-[max(3vw,16px)] z-20 mt-1 w-[min(92vw,420px)] rounded-lg border border-[#e3e6ea] bg-white p-3 pl-7 text-[13px] text-[#1d232b] shadow-lg;
+    }
+    .play-band-time {
+        @apply shrink-0 rounded-full bg-[#334155] px-2.5 py-1 text-[12px] whitespace-nowrap text-white;
+    }
+    .play-dial {
+        color: #1d232b;
     }
     @media (max-width: 639px) {
-        .play-dials-pin .play-dial svg {
+        .play-band .play-dial svg {
             @apply hidden;
         }
-        .play-dials-pin .play-dial b::before {
+        .play-band .play-dial b::before {
             @apply mr-1 inline-block h-2 w-2 rounded-full align-middle;
             content: '';
             background: #9aa1a9;
         }
-        .play-dials-pin .play-dial[data-light='green'] b::before {
+        .play-band .play-dial[data-light='green'] b::before {
             background: #2f7d32;
         }
-        .play-dials-pin .play-dial[data-light='amber'] b::before {
+        .play-band .play-dial[data-light='amber'] b::before {
             background: #e0a100;
         }
-        .play-dials-pin .play-dial[data-light='red'] b::before {
+        .play-band .play-dial[data-light='red'] b::before {
             background: #c62828;
         }
-        .play-dials-pin .play-dial > span {
+        .play-band .play-dial > span {
             @apply line-clamp-2 text-[9px];
+        }
+        .play-band .play-dials-label,
+        .play-band .play-dial-arrow,
+        .play-band .play-dials-how {
+            @apply hidden;
+        }
+        .play-band .play-dials.mini .play-dials-row {
+            @apply grid-cols-3 gap-x-2 gap-y-1;
+        }
+        .play-band .play-dial {
+            @apply text-left;
+        }
+        .play-band .play-dial > span {
+            @apply line-clamp-1;
         }
     }
     /* Walk 11 Dec item 25: waiting dots in the brand colours. */
@@ -389,6 +439,10 @@
     }
     .decide-jump {
         @apply mt-1 flex flex-wrap gap-1.5 pb-1;
+    }
+    /* RW-D70: on Decide the jump bar sits under the band, inside the fixed header. */
+    .play-band + .decide-jump {
+        @apply mt-2.5 mb-0 basis-full;
     }
     .decide-jump a {
         @apply rounded-full border border-[#e3e6ea] bg-white px-3 py-1 text-[13px] font-semibold text-[#101418] no-underline;
