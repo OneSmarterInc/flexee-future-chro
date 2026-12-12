@@ -26,6 +26,10 @@ class WalkTwelveTest extends TestCase
         $text = Writer::figures(['year' => 2030, 'profit' => 79.7e6, 'revenue' => 419.7e6, 'headcount' => 2408, 'trust' => 62.0, 'strain' => 48.0, 'incidents' => 0.2, 'expert_bench' => 1.1, 'wall_ratio' => 0.12]);
         $this->assertStringNotContainsString('pipeline', $text);
         $this->assertStringContainsString('future managers coming up 1.10', $text);
+        // Walk 12 Dec: Daniel corrected a team's 45.4 to 45; he must see the figure as the dial shows it.
+        $near = Writer::figures(['year' => 2031, 'profit' => 90.2e6, 'revenue' => 440.5e6, 'headcount' => 2483, 'trust' => 64.2, 'strain' => 45.4, 'incidents' => 0.3, 'expert_bench' => 1.1, 'wall_ratio' => 0.12]);
+        $this->assertStringContainsString('strain 45.4 out of 100', $near);
+        $this->assertStringContainsString('trust 64 out of 100', $near);
     }
 
     public function test_a_grade_draft_is_read_only_in_its_five_line_form(): void
