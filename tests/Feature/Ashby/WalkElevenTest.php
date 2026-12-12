@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\Ashby;
 
+use App\Ashby\Ai\LlmClient;
+use App\Ashby\Ai\StubClient;
 use App\Ashby\Game\ReferenceTeams;
 use App\Models\TeamYear;
 use App\Models\User;
@@ -70,5 +72,19 @@ class WalkElevenTest extends TestCase
         $this->get("/faculty/{$section->id}/teach")->assertOk()
             ->assertSee('Next: Who checks the work?, after you close 2029.')
             ->assertSee('data-test="teach-exercise"', false);
+    }
+
+    public function test_asking_daniel_sends_the_button_and_comes_back_to_the_paragraph(): void
+    {
+        config(['ashby.ai.enabled' => true]);
+        $this->app->instance(LlmClient::class, new StubClient);
+        ['seats' => $seats] = $this->makeClass('complement', 2027);
+        $this->actingAs($seats['chro']);
+        $this->post('/play/2027/confirm', ReferenceTeams::cards('builder')[2027])->assertRedirect();
+        $page = $this->get('/play/2027?step=4')->assertOk()->assertSee('data-test="ask-daniel"', false)->getContent();
+        // Walk of 12 Dec: a button disabled on submit is left out of the form, so the reply was never asked for.
+        $this->assertDoesNotMatchRegularExpression('/name="after" value="feedback"[^>]*x-bind:disabled="[^"]*sending/', (string) $page);
+        $this->from('/play/2027?step=4')->post('/play/2027/paragraph', ['paragraph' => 'We now believe AI is steady.'])
+            ->assertRedirect('/play/2027?step=4#looking-ahead');
     }
 }

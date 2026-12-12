@@ -558,10 +558,11 @@ class PlayController extends Controller
             try {
                 $this->replies->paragraph($team, $row);
             } catch (RuntimeException) {
-                return back()->withErrors(['feedback' => $this->line('common', 'feedback', 'unavailable')]);
+                return back()->withFragment('looking-ahead')->withErrors(['feedback' => $this->line('common', 'feedback', 'unavailable')]);
             }
 
-            return back();
+            // Back to the paragraph and the reply, not the top of the page (walk of 12 Dec).
+            return back()->withFragment('looking-ahead');
         }
         if ($request->input('after') === 'next') {
             $next = collect($this->state->years($team))->first(fn (array $y): bool => $y['year'] > $year);
@@ -573,7 +574,7 @@ class PlayController extends Controller
             return is_array($next) ? to_route('play.year', ['year' => $next['year']]) : to_route('play.replay');
         }
 
-        return back();
+        return back()->withFragment('looking-ahead');
     }
 
     public function replay(Request $request): View|RedirectResponse
