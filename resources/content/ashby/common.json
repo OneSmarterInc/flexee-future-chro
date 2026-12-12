@@ -1,5 +1,5 @@
 {
-    "waiting": "Waiting for a reply",
+    "waiting": "Your instructor hasn't opened {year} yet.",
     "offers_line": "{n} offers, {p}% of a usual year",
     "offers_where": "Your number becomes the graduate offers on the Head of Talent card.",
     "moment_length": "Two or three sentences.",
@@ -57,7 +57,10 @@
             "See the results, write a short paragraph on what you now believe, and hear back from Daniel."
         ],
         "outside": "Use only what you see and hear at Ashby Calder. What you know from outside won't tell you which future your class is in.",
-        "totals": { "8": "eight", "3": "three" }
+        "totals": {
+            "8": "eight",
+            "3": "three"
+        }
     },
     "moment_lead": "Each year someone at the firm comes to you with a request that needs an answer now. This year it's {who}.",
     "moment_sets": "Your answer goes into your decisions for the year.",
@@ -97,10 +100,10 @@
     },
     "rehearsal": {
         "back": "Back to your class",
-        "note": "Rehearsal: this doesn't count toward results"
+        "note": "Rehearsal: this doesn't count toward results",
+        "real": "Playing as {team}, a real team: this counts"
     },
     "no_team": "You're not on a team yet. Your instructor will place you on one.",
-    "waiting": "Your instructor hasn't opened {year} yet.",
     "not_open": "{year} isn't open yet. Your instructor opens each year.",
     "waiting_at": "Your instructor opens {year} at {time}.",
     "paused": "Your place in this class is paused. Ask your instructor.",
@@ -212,5 +215,6 @@
         "reload": "Reload"
     },
     "reconnecting": "Reconnecting…",
-    "brief_time_term": "This year is one week. Plan on about 4 hours, most of it with your team."
+    "brief_time_term": "This year is one week. Plan on about 4 hours, most of it with your team.",
+    "moment_missing": "Pick an answer to \"{question}?\" to go on."
 }

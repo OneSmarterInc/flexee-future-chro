@@ -275,6 +275,13 @@
     .play-dials.mini {
         @apply my-2;
     }
+    /* RW-D68: the strip says which point in the year it shows, and opens its own colour rules. */
+    .play-dials-label {
+        @apply mb-1 text-[12px] font-semibold text-[#5b6470];
+    }
+    .play-dials-how {
+        @apply mt-1 text-[12px];
+    }
     .play-dials.mini .play-dials-row {
         @apply [grid-template-columns:repeat(6,minmax(0,1fr))] gap-1.5;
     }
@@ -432,5 +439,21 @@
     40% {
         transform: translateY(-6px);
         opacity: 1;
+    }
+}
+
+/* RW-D67: the teaching plan over Run the year. */
+@layer components {
+    .teach-pop {
+        @apply fixed top-0 right-0 bottom-0 z-40 flex w-full flex-col border-l border-[#e3e6ea] bg-white shadow-xl md:w-1/2;
+    }
+    .teach-pop.max {
+        @apply md:w-full;
+    }
+    .teach-pop-bar {
+        @apply flex items-center gap-3 border-b border-[#e3e6ea] px-4 py-3;
+    }
+    .teach-pop-body {
+        @apply flex-1 overflow-y-auto px-4 py-3;
     }
 }

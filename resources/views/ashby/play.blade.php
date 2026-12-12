@@ -36,6 +36,7 @@
         <div class="soft ml-auto min-w-0 max-w-[min(60ch,55vw)] truncate text-sm" data-test="bar-who" title="{{ trim(($person['name'] !== '' ? $person['name'].' · ' : '').$person['class'].' · '.$team['name'].($seatText !== '' ? ' · '.$seatText : '')) }}">
             @if ($person['name'] !== '') {{ $person['name'] }} · @endif{{ $person['class'] }} · {{ $team['name'] }}@if ($seatText !== '') · <b>{{ $seatText }}</b>@endif
             @if ($team['rehearsal']) · <a href="{{ $team['rehearsal'] }}">{{ $C['rehearsal']['back'] }}</a> · <span class="pill">{{ $C['rehearsal']['note'] }}</span>@endif
+            @if (! empty($team['staff_real'])) · <span class="pill" data-test="playing-real">{{ $t($C['rehearsal']['real'], ['team' => $team['name']]) }}</span>@endif
         </div>
         <div class="pill" x-data="{ m: {{ $minutesLeft }} }" x-on:minutes-left.window="m = $event.detail.minutes"
             x-text="@js($C['table_time']).replace('{minutes}', m)">{{ $t($C['table_time'], ['minutes' => $minutesLeft]) }}</div>
@@ -105,10 +106,23 @@
                 <a href="{{ $teaching['back'] }}" class="text-[13px] underline">{{ $TN['back'] }}</a>
             </aside>
         @endif
-        @if ($step >= 1 && $step <= 3)
-            {{-- RW-D60: the slim strip stays in view under the header while the page scrolls. --}}
+        @php
+            // RW-D68: one strip, on every step. Results shows the end of the year; every other step the start.
+            $stripEnd = $step === 4 && ! empty($results['years']);
+            if ($stripEnd) {
+                $stripRan = $results['years'];
+                $stripNow = end($stripRan);
+                $stripBefore = count($stripRan) > 1 ? $stripRan[count($stripRan) - 2] : ($standing ?? array_merge(\App\Ashby\Game\Dials::START, isset($results['why']) ? ['profit' => (float) $results['why']['from']] : []));
+            }
+        @endphp
+        @if ($step >= 0 && $step <= 4)
+            {{-- RW-D60, RW-D68: the slim strip stays in view under the header while the page scrolls. --}}
             <div class="play-dials-pin" data-test="dials-pin" x-data x-init="const set = () => { const h = document.querySelector('header'); $el.style.top = (h ? h.offsetHeight : 0) + 'px' }; set(); window.addEventListener('resize', set)">
-                @include('ashby.dials', ['now' => $standing, 'before' => $dialsBefore, 'mini' => true, 'title' => $t($R['dials']['title_start'], ['year' => $year])])
+                @if ($stripEnd)
+                    @include('ashby.dials', ['now' => $stripNow, 'before' => $stripBefore, 'mini' => true, 'title' => $t($R['dials']['strip_end'], ['year' => $stripNow['year']])])
+                @else
+                    @include('ashby.dials', ['now' => $standing, 'before' => $dialsBefore, 'mini' => true, 'title' => $t($R['dials']['strip_start'], ['year' => $year])])
+                @endif
                 @if ($step === 3)
                     {{-- RW-D61: jump to each card; a tick once it has saved on this visit. --}}
                     <nav class="decide-jump" aria-label="{{ $K['jump']['label'] }}" data-test="decide-jump" x-data="{ done: {} }" x-on:card-saved.window="done[$event.detail.card] = true">
@@ -167,7 +181,6 @@
                 <p class="soft mb-1">{{ $t($R['stand'], ['year' => $standing['year']]) }}</p>
                 <p class="play-facts" data-test="fact-line">{{ $factLine($standing, true) }}</p>
             @endif
-            @include('ashby.dials', ['now' => $standing, 'before' => $dialsBefore, 'mini' => false, 'title' => $t($R['dials']['title_start'], ['year' => $year])])
             <h2>{{ $words['signals_title'] }}</h2>
             <ol class="list-decimal pl-6">
                 @foreach ($words['signals'] as $s)
@@ -249,7 +262,11 @@
                         @error($sets) <p class="error">{{ $message }}</p> @enderror
                     @endif
                     <label for="moment" class="mt-3 block"><b>{{ $M['text_label'] }}</b> <span class="soft text-[14px]">{{ $C['moment_length'] }}</span></label>
-                    <textarea id="moment" name="text" placeholder="{{ $M['text_placeholder'] }}">{{ old('text', $moment) }}</textarea>
+                    {{-- Item 43: what's typed is kept in this browser as you type, so a missed choice never costs the words. --}}
+                    <textarea id="moment" name="text" placeholder="{{ $M['text_placeholder'] }}" data-test="moment-text"
+                        x-data="{ key: 'moment-{{ $teamId }}-{{ $year }}' }"
+                        x-init="try { if ($el.value.trim() === '' && localStorage.getItem(key)) { $el.value = localStorage.getItem(key); } } catch (e) {}"
+                        x-on:input="try { localStorage.setItem(key, $el.value); } catch (e) {}">{{ old('text', $moment) }}</textarea>
                 </fieldset>
                 <div class="play-foot">
                     @if ($locked)
@@ -257,6 +274,9 @@
                         <a href="{{ $stepUrl(3) }}" class="btn btn-main">{{ $C['next_decide'] }}</a>
                     @else
                         <button name="to_step" value="1" class="btn">{{ $C['back'] }}</button>
+                        @if (! empty($M['choices']))
+                            <span class="soft ml-auto mr-2 text-[14px]" x-show="! picked" data-test="moment-missing">{{ $t($C['moment_missing'], ['question' => rtrim((string) $M['choice_label'], '?')]) }}</span>
+                        @endif
                         <button name="to_step" value="3" class="btn btn-main" x-bind:disabled="! picked" data-test="moment-next">{{ $C['next_decide'] }}</button>
                     @endif
                 </div>
@@ -491,7 +511,6 @@
                 </div>
             </div>
             <p class="play-facts" data-test="fact-line">{{ $factLine($last, false) }}</p>
-            @include('ashby.dials', ['now' => $last, 'before' => count($ran) > 1 ? $ran[count($ran) - 2] : $opening, 'mini' => false, 'title' => $t($R['dials']['title_end'], ['year' => $last['year']])])
             @if (! empty($results['evidence']))
                 {{-- Walk 11 Dec item 11: fees that haven't moved read as held, not "100% of 2027's". --}}
                 <p data-test="evidence">{{ $t((int) round((float) $results['evidence']['fees']) === 100 ? $R['evidence_held'] : $R['evidence'], $results['evidence']) }}</p>
@@ -597,6 +616,12 @@
                         @endif
                         <p class="mt-2" x-show="sending" x-cloak data-test="feedback-wait"><x-wait-dots /></p>
                         @error('feedback') <p class="error">{{ $message }}</p> @enderror
+                    </div>
+                @endif
+                @if (! empty($instructorNote))
+                    <div class="card play-panel mt-3" data-test="instructor-note">
+                        <h3 class="mb-1.5 font-bold">{{ $R['instructor_note'] }}</h3>
+                        <p class="mb-0">{{ $instructorNote }}</p>
                     </div>
                 @endif
                 <div class="play-foot">

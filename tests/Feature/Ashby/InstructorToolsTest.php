@@ -60,14 +60,14 @@ class InstructorToolsTest extends TestCase
         $row->refresh();
         $this->assertSame(7, $row->writing_score);
         $this->assertSame(2, $row->writing_adjustment);
-        $this->assertSame(9, $row->writingMark(), 'Seven plus two, added once.');
+        $this->assertSame(9.0, $row->writingMark(), 'Seven plus two, added once.');
         $this->post($url, ['score' => 9, 'adjustment' => 3]);
-        $this->assertSame(10, $row->refresh()->writingMark(), 'Kept at ten.');
+        $this->assertSame(10.0, $row->refresh()->writingMark(), 'Kept at ten.');
         $this->post($url, ['score' => 3, 'adjustment' => -5]);
-        $this->assertSame(0, $row->refresh()->writingMark(), 'Kept at zero.');
+        $this->assertSame(0.0, $row->refresh()->writingMark(), 'Kept at zero.');
         $this->post($url, ['score' => 6]);
         $this->assertSame(0, $row->refresh()->writing_adjustment, 'The adjustment starts at zero.');
-        $this->assertSame(6, $row->writingMark());
+        $this->assertSame(6.0, $row->writingMark());
     }
 
     public function test_a_mark_outside_the_range_or_from_the_wrong_person_is_refused(): void
@@ -82,29 +82,42 @@ class InstructorToolsTest extends TestCase
         $this->actingAs($instructor)->post("/faculty/{$section->id}/teams/{$team->id}/years/2031/mark", ['score' => 4])->assertNotFound();
     }
 
-    public function test_the_marks_tab_shows_the_paragraph_and_the_gradebook_has_a_writing_column(): void
+    public function test_the_grades_tab_shows_the_paragraph_and_the_gradebook_has_a_writing_column(): void
     {
         ['section' => $section, 'team' => $team, 'instructor' => $instructor] = $this->writtenClass();
         $this->actingAs($instructor)->post("/faculty/{$section->id}/teams/{$team->id}/years/2027/mark", ['score' => 8, 'adjustment' => -1, 'note' => 'Good.']);
-        $html = (string) $this->get("/faculty/{$section->id}/after/2027")->assertOk()->assertSee('Your marks for 2027')->assertSee('We expect AI to move slowly')->getContent();
-        $this->assertStringContainsString('Mark: 7 out of 10', $html);
+        $html = (string) $this->get("/faculty/{$section->id}/after/2027")->assertOk()->assertSee('Grades for 2027')->assertSee('Graded · 1')->getContent();
+        $this->assertStringContainsString('7 of 10', $html);
+        $this->get("/faculty/{$section->id}/grade/{$team->id}/2027")->assertOk()->assertSee('We expect AI to move slowly')->assertSee('Uses the evidence');
         $rows = app(ResultsExport::class)->gradebook($section);
-        $this->assertContains('Writing mark (0 to 10)', $rows[0]);
-        $column = array_search('Writing mark (0 to 10)', $rows[0], true);
+        $this->assertContains('Writing grade (0 to 10)', $rows[0]);
+        $column = array_search('Writing grade (0 to 10)', $rows[0], true);
         $this->assertSame(7.0, (float) $rows[1][$column]);
-        $this->assertSame(1, $rows[1][array_search('Paragraphs marked', $rows[0], true)]);
+        $this->assertSame(1, $rows[1][array_search('Paragraphs graded', $rows[0], true)]);
+        $this->assertSame(7.0, (float) $rows[1][array_search('2027 grade (0 to 10)', $rows[0], true)]);
     }
 
-    public function test_the_ai_drafts_a_mark_but_only_the_instructor_decides_it(): void
+    public function test_the_ai_drafts_four_parts_and_feedback_but_only_the_instructor_decides_the_grade(): void
     {
-        ['section' => $section, 'team' => $team, 'instructor' => $instructor, 'row' => $row] = $this->writtenClass();
-        $this->stub->queue("Score: 6\nThe note says graduate hiring stayed up, and the record shows the team made 161 graduate offers. It does not say what the team will watch, so it earns a middle mark.");
-        $this->actingAs($instructor)->post("/faculty/{$section->id}/teams/{$team->id}/years/2027/mark/draft")->assertSessionHasNoErrors()->assertSessionHas('notice', 'draft_made');
+        ['section' => $section, 'team' => $team, 'instructor' => $instructor, 'seats' => $seats, 'row' => $row] = $this->writtenClass();
+        $this->stub->queue("Evidence: 2 | It cites graduate hiring and training from the firm's figures.\nTrade-off: 1.5 | It names training but not what it cost.\nBelief: 2 | It says AI will move slowly and why.\nChange of mind: 0.5 | It doesn't say what would change its view.\nFeedback: You tied your plan to what you saw, and you were clear about hiring. Say next time what would make you change course, and what you would do then.");
+        $this->actingAs($instructor)->postJson("/faculty/{$section->id}/teams/{$team->id}/years/2027/mark/draft")->assertOk()->assertJson(['drafted' => true]);
         $row->refresh();
-        $this->assertSame(6, $row->writing_draft['score'] ?? null);
-        $this->assertStringStartsWith('The note says', (string) ($row->writing_draft['reason'] ?? ''));
-        $this->assertNull($row->writing_score, 'A draft is never the mark.');
-        $this->get("/faculty/{$section->id}/after/2027")->assertSee('Use this draft')->assertSee('Draft score 6.');
+        $this->assertSame(6.0, (float) ($row->writing_draft['total'] ?? 0));
+        $this->assertSame(1.5, (float) ($row->writing_draft['parts'][1]['score'] ?? 0));
+        $this->assertNull($row->writing_score, 'A draft is never the grade.');
+        $this->get("/faculty/{$section->id}/grade/{$team->id}/2027")->assertOk()->assertSee('AI 1.5')->assertSee('It names training but not what it cost.')
+            ->assertSee('You tied your plan to what you saw');
+        // Evidence +1 is kept at 2.5, Change of mind +1 makes 1.5: 2.5 + 1.5 + 2 + 1.5 = 7.5.
+        $this->post("/faculty/{$section->id}/grade/{$team->id}/2027", ['adjust' => [1, 0, 0, 1], 'note' => 'Fair.', 'feedback' => 'You used what you saw well.'])
+            ->assertRedirect()->assertSessionHas('notice', 'grade_saved');
+        $row->refresh();
+        $this->assertSame(7.5, $row->writingMark());
+        $this->assertSame(2.5, (float) $row->grade_parts[0]['final'], 'Each part stays at 2.5 or under.');
+        $this->assertSame('You used what you saw well.', $row->grade_feedback);
+        // G2: the team reads the feedback, never the number.
+        $this->actingAs($seats['chro'])->get('/play/2027?step=4')->assertSee('A note from your instructor')->assertSee('You used what you saw well.')->assertDontSee('7.5 of 10');
+        $this->post("/faculty/{$section->id}/grade/{$team->id}/2027", ['adjust' => [0, 0, 0, 0]])->assertForbidden();
     }
 
     public function test_a_draft_that_fails_is_dropped_with_its_reason_and_the_switch_turns_it_off(): void
@@ -127,7 +140,7 @@ class InstructorToolsTest extends TestCase
         $bar = app(StaffBar::class);
         $texts = array_column($bar->bell($instructor), 'text');
         $this->assertContains('Test class: every team has confirmed 2027. You can close it.', $texts);
-        $this->assertContains('Test class: 1 paragraph waits for a mark.', $texts);
+        $this->assertContains('Test class: 1 paragraph waits for a grade.', $texts);
         $section->update(['open_through' => 2027]);
         Team::query()->create(['section_id' => $section->id, 'name' => 'Team 2']);
         $texts = array_column($bar->bell($instructor), 'text');

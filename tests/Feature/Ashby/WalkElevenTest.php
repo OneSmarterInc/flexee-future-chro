@@ -24,7 +24,8 @@ class WalkElevenTest extends TestCase
             ->assertSee('data-test="dials-pin"', false)->assertSee('data-test="decide-jump"', false)
             ->assertSee('href="#card-governance"', false)->assertSee('id="card-chro"', false)
             ->assertSee('data-test="panel-talent"', false)->assertSee('Chief HR Officer');
-        $this->get('/play/2027?step=0')->assertDontSee('data-test="dials-pin"', false);
+        // RW-D68: the strip is on every step now, the brief too.
+        $this->get('/play/2027?step=0')->assertSee('data-test="dials-pin"', false)->assertSee('Start of 2027');
     }
 
     public function test_the_request_starts_with_nothing_picked_and_needs_a_choice_to_move_on(): void

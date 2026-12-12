@@ -229,5 +229,6 @@
     },
     "year_reading": "This year's reading (about 10 minutes):",
     "saved_copy": "Saved copy",
-    "saved_copy_hint": "If the link doesn't open, try the saved copy."
+    "saved_copy_hint": "If the link doesn't open, try the saved copy.",
+    "summary_fold": "Short summary"
 }

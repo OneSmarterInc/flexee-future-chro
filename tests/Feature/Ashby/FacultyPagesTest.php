@@ -59,7 +59,7 @@ class FacultyPagesTest extends TestCase
             $this->get("/faculty/{$id}{$path}")->assertOk()->assertSee('data-test="next-step"', false);
         }
         $this->get("/faculty/{$id}/setup")->assertSee('data-test="page-contents"', false)->assertSee('href="#readings"', false)->assertSee('id="readings"', false);
-        $this->get("/faculty/{$id}/2027")->assertSee('href="#teams"', false)->assertSee('data-test="run-teach-link"', false)->assertDontSee('data-test="teach-exercise"', false);
+        $this->get("/faculty/{$id}/2027")->assertSee('href="#teams"', false)->assertSee('data-test="run-teach-link"', false)->assertSee('data-test="teach-pop"', false);
     }
 
     public function test_the_menu_for_an_instructor_has_no_admin_page_and_the_admin_has_one(): void

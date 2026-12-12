@@ -322,7 +322,7 @@ class PlayController extends Controller
         return [
             'year' => $year,
             'years' => $this->state->years($team),
-            'team' => ['name' => $team->name, 'seats' => $seats, 'rehearsal' => $team->rehearsal ? '/faculty/'.$team->section_id : null],
+            'team' => ['name' => $team->name, 'seats' => $seats, 'rehearsal' => $team->rehearsal ? '/faculty/'.$team->section_id : null, 'staff_real' => ! $viewOnly && ! $team->rehearsal && request()->user() instanceof User && ! request()->user()->isStudent()],
             'seatSet' => $this->seatSet($team, $seats, $viewOnly),
             'viewOnly' => $viewOnly,
             'person' => ['name' => (string) auth()->user()?->name, 'class' => $team->section->name],
@@ -359,6 +359,8 @@ class PlayController extends Controller
             'paragraph' => $row->paragraph,
             'feedback' => ['on' => $this->writer->on($team->section, 'paragraph'), 'text' => $row->feedback, 'tried' => $row->feedback !== null, 'dropped' => $row->feedback === null && $row->feedback_note !== null && ! Replies::writing($row->feedback_note)],
             'confirmed' => $row->confirmed_at !== null,
+            // RW-D69: the feedback the instructor saved with the grade; never the number.
+            'instructorNote' => $row->grade_feedback,
             'standing' => $standing,
             'standingBefore' => $standingBefore,
             'results' => $results,
@@ -740,6 +742,14 @@ class PlayController extends Controller
             $team = $user->teams()->with('section')->where('teams.id', $picked)->first();
             if ($team !== null) {
                 return $team;
+            }
+        }
+
+        // Item 34: a staff login that is on a real team and has a rehearsal plays the rehearsal after signing in again.
+        if (! $user->isStudent()) {
+            $rehearsal = $user->teams()->with('section')->where('teams.rehearsal', true)->orderByDesc('teams.id')->first();
+            if ($rehearsal !== null) {
+                return $rehearsal;
             }
         }
 

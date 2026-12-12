@@ -121,29 +121,44 @@ final class Replies
             'figures' => implode("\n", array_map(fn (array $r): string => Writer::figures($r), $rows)),
             'seen' => $this->seen($team, $row->year, $rows),
         ]);
+        // RW-D69: four parts with a reason each, and feedback the team reads, so the whole text passes the participant word list.
         $result = $this->writer->write(
             $system, [['role' => 'user', 'content' => $paragraph]], (int) $spec['max_tokens'], [], [$paragraph],
-            (int) $spec['words_min'], (int) $spec['words_max'], ReplyCheck::STAFF_NEVER, noAdvice: false,
-            extra: fn (string $text): ?string => self::draftScore($text) === null ? 'The draft did not start with a score from 0 to 10.' : null,
+            (int) $spec['words_min'], (int) $spec['words_max'], null, noAdvice: false,
+            extra: fn (string $text): ?string => self::gradeDraft($text) === null ? 'The draft did not give the four parts and the feedback in the expected form.' : null,
         );
-        $draft = null;
-        if ($result['text'] !== null) {
-            $score = (int) self::draftScore($result['text']);
-            $draft = ['score' => $score, 'reason' => trim((string) preg_replace('/^\s*Score:\s*\d+\s*/i', '', $result['text']))];
-        }
-        $row->update(['writing_draft' => $draft, 'writing_draft_note' => $result['note']]);
+        $row->update(['writing_draft' => $result['text'] === null ? null : self::gradeDraft($result['text']), 'writing_draft_note' => $result['note']]);
 
         return $row;
     }
 
-    /** The whole number after "Score:" on the draft's first line, when it is from 0 to 10. */
-    public static function draftScore(string $text): ?int
+    /** The four rubric parts, in order, as the draft labels them. */
+    public const GRADE_PARTS = ['Evidence', 'Trade-off', 'Belief', 'Change of mind'];
+
+    /**
+     * The draft's four part scores (0 to 2.5 in steps of 0.5) with a reason each, their total and the feedback, or null
+     * when the text isn't in that form.
+     *
+     * @return array{parts: list<array{score: float, reason: string}>, total: float, feedback: string}|null
+     */
+    public static function gradeDraft(string $text): ?array
     {
-        if (preg_match('/^\s*Score:\s*(\d{1,2})\b/i', $text, $m) !== 1) {
+        $parts = [];
+        foreach (self::GRADE_PARTS as $label) {
+            if (preg_match('/^\s*'.preg_quote($label, '/').'\s*:\s*(\d(?:\.\d)?)\s*\|\s*(.+)$/mi', $text, $m) !== 1) {
+                return null;
+            }
+            $score = (float) $m[1];
+            if ($score < 0 || $score > 2.5 || fmod($score * 2, 1.0) !== 0.0) {
+                return null;
+            }
+            $parts[] = ['score' => $score, 'reason' => trim($m[2])];
+        }
+        if (preg_match('/^\s*Feedback\s*:\s*(.+)\z/msi', $text, $f) !== 1 || trim($f[1]) === '') {
             return null;
         }
 
-        return (int) $m[1] <= 10 ? (int) $m[1] : null;
+        return ['parts' => $parts, 'total' => array_sum(array_column($parts, 'score')), 'feedback' => trim($f[1])];
     }
 
     /** The class reading for a year every team has confirmed. The instructor can ask again. */

@@ -13,7 +13,10 @@
         "down_trust": "Profit fell over the {period}, and trust in leadership fell with it.",
         "down_mixed": "A hard {period}. Profit fell, AI mistakes reached clients, and your people feel it."
     },
-    "period": { "one": "year", "two": "two years" },
+    "period": {
+        "one": "year",
+        "two": "two years"
+    },
     "outage": "{year}: the outage cost about {amount} people's worth of work.",
     "vendor": "{year}: the vendor's new terms cost {amount} points of firm knowledge.",
     "ruth": "{year}: Ruth Adeyemi retired, and you kept {amount}% of what she knew.",
@@ -55,7 +58,10 @@
     "ahead_wait_off": "Write your paragraph first",
     "levels_year_start": "Start of {year}",
     "levels_columns": ["Level", "End of {year}", "Start of 2027"],
-    "families": { "delivery": "Client work", "operations": "Operations" },
+    "families": {
+        "delivery": "Client work",
+        "operations": "Operations"
+    },
     "levels": {
         "delivery": ["Analysts", "Senior associates", "Managers", "Partners"],
         "operations": [
@@ -82,7 +88,7 @@
         "tiny": "less than $0.1M",
         "teaching": "Teaching: the analysts you've taught produce {output}% more, check AI work {faster}% faster, and about {stayed} more of them stayed this year than without it.",
         "reasons": {
-            "board_report": "costs $0.5\u00a0million; trust rose a little and fewer people left",
+            "board_report": "costs $0.5 million; trust rose a little and fewer people left",
             "transparency": "trust rose and fewer people left",
             "share_gains": "strain eased and fewer senior people left",
             "checking": "checking got faster and fewer errors reached clients",
@@ -130,7 +136,7 @@
         "title_end": "How the firm is doing, end of {year}",
         "profit": {
             "label": "Profit against the year before",
-            "marks": "Green if profit held or rose; amber if it fell by up to $10\u00a0million; red if it fell by more."
+            "marks": "Green if profit held or rose; amber if it fell by up to $10 million; red if it fell by more."
         },
         "strain": {
             "label": "Strain on senior people",
@@ -162,7 +168,9 @@
             "up": "up on the year before",
             "down": "down on the year before",
             "flat": "about the same as the year before"
-        }
+        },
+        "strip_start": "Start of {year}",
+        "strip_end": "End of {year}"
     },
     "people_title": "What your people say",
     "ahead_title": "Looking ahead",
@@ -215,5 +223,6 @@
         }
     },
     "change_up": "Profit rose from {from} to {to}.",
-    "change_down": "Profit fell from {from} to {to}."
+    "change_down": "Profit fell from {from} to {to}.",
+    "instructor_note": "A note from your instructor"
 }

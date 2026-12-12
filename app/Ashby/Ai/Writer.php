@@ -3,6 +3,7 @@
 namespace App\Ashby\Ai;
 
 use App\Ashby\Content\ContentPack;
+use App\Ashby\Game\Dials;
 use App\Models\Section;
 use Throwable;
 
@@ -85,6 +86,12 @@ final class Writer
      *
      * @param  array<string, mixed>  $row
      */
+    /** Strain and trust as the dials show them: one decimal near a colour change (item 32). */
+    public static function dial(string $key, float $v): string
+    {
+        return Dials::near($key, $v) ? number_format($v, 1) : (string) round($v);
+    }
+
     public static function figures(array $row): string
     {
         $y = (int) $row['year'];
@@ -110,7 +117,7 @@ final class Writer
             .', '.number_format((float) $row['headcount']).' people, trust '.round((float) $row['trust']).' out of 100, strain '.round((float) $row['strain']).' out of 100, '
             .(isset($row['wall_ratio']) ? 'checking load '.round(100 * (float) $row['wall_ratio']).'% (the share of senior time set aside for checking AI work that it took), ' : '')
             ."AI errors that reached a client: {$errors}"
-            .(isset($row['expert_bench']) ? ', future managers coming up (pipeline strength) '.number_format((float) $row['expert_bench'], 2).' (1.00 was the start of 2027)' : '')
+            .(isset($row['expert_bench']) ? ', future managers coming up '.number_format((float) $row['expert_bench'], 2).' (1.00 was the start of 2027)' : '')
             .($stalled >= 1 ? ", {$stalled} people left because no promotion opened" : '').'.'
             .(count($d) === 4 && count($o) === 4 ? " People at each level at the end of {$y}: in client work {$d[0]} analysts, {$d[1]} senior associates, {$d[2]} managers and {$d[3]} partners; in operations {$o[0]} associates, {$o[1]} specialists, {$o[2]} team leads and {$o[3]} heads of function (at the start of 2027: 520 analysts, 360 senior associates, 210 managers and 90 partners; 364 associates, 252 specialists, 147 team leads and 63 heads of function)." : '')
             .($notes === [] ? '' : ' '.implode('. ', $notes).'.');
