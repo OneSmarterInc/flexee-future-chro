@@ -86,6 +86,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::post('teams/{team}/years/{year}/reopen', [FacultyController::class, 'reopen'])->name('faculty.reopen');
         Route::get('teams/{team}/years/{year}', [FacultyController::class, 'asTeam'])->name('faculty.team');
         Route::post('teams/{team}/years/{year}/mark', [FacultyController::class, 'mark'])->name('faculty.mark');
+        Route::get('grade/{team}/{year}', [FacultyController::class, 'grade'])->whereNumber('year')->name('faculty.grade');
+        Route::post('grade/{team}/{year}', [FacultyController::class, 'saveGrade'])->whereNumber('year')->name('faculty.grade.save');
         Route::post('teams/{team}/years/{year}/mark/draft', [FacultyController::class, 'markDraft'])->middleware('throttle:12,1')->name('faculty.mark.draft');
         Route::post('calendar', [FacultyController::class, 'saveCalendar'])->name('faculty.calendar');
         Route::post('calendar/fill', [FacultyController::class, 'fillCalendar'])->name('faculty.calendar.fill');

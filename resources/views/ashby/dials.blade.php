@@ -10,13 +10,19 @@
             'bench' => number_format($v, 2),
             'checking' => round($v).'%',
             'incidents' => $v < 0.05 ? $words['results']['incidents_none'] : ($v < 1 ? $words['results']['incidents_under'] : number_format(round($v))),
+            // Item 32: within a point of a colour change, one decimal, so the number and the colour agree.
+            'strain', 'trust' => \App\Ashby\Game\Dials::near($d['key'], $v) ? number_format($v, 1) : (string) round($v),
             default => (string) round($v),
         };
     };
     $arrow = ['up' => '▲', 'down' => '▼', 'flat' => '▶'];
 @endphp
 <section @class(['play-dials', 'mini' => $mini]) data-test="{{ $mini ? 'dials-mini' : 'dials' }}" aria-label="{{ $title }}">
-    @unless ($mini)<h2 class="mb-1">{{ $title }}</h2>@endunless
+    @if ($mini)
+        <p class="play-dials-label" data-test="dials-label">{{ $title }}</p>
+    @else
+        <h2 class="mb-1">{{ $title }}</h2>
+    @endif
     <div class="play-dials-row">
         @foreach (\App\Ashby\Game\Dials::all($now, $before ?? null) as $d)
             @php $label = $D[$d['key']]['label']; @endphp
@@ -38,9 +44,9 @@
             </div>
         @endforeach
     </div>
-    @unless ($mini)
+    @if (true)
         {{-- Walk 11 Dec item 16b: the colour rules sit behind one link instead of under every dial. --}}
-        <details class="mt-2 text-[14px]" data-test="dials-how">
+        <details @class(['text-[14px]', 'mt-2' => ! $mini, 'play-dials-how' => $mini]) data-test="dials-how">
             <summary class="cursor-pointer font-semibold">{{ $D['how'] }}</summary>
             <ul class="mt-1 grid gap-1 pl-5">
                 @foreach (\App\Ashby\Game\Dials::all($now, $before ?? null) as $d)
@@ -48,5 +54,5 @@
                 @endforeach
             </ul>
         </details>
-    @endunless
+    @endif
 </section>

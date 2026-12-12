@@ -13,7 +13,7 @@ use App\Models\TeamYear;
 
 /**
  * The class's two spreadsheets: results by team and year, and the gradebook by participant. The gradebook's writing mark is
- * the average, over the paragraphs the instructor has marked, of each score plus its adjustment, added once and kept from 0 to 10.
+ * the average, over the paragraphs the instructor has graded, of each score plus its adjustment, added once and kept from 0 to 10.
  */
 final class ResultsExport
 {
@@ -56,7 +56,11 @@ final class ResultsExport
     /** @return list<list<string|int|float>> */
     public function gradebook(Section $section): array
     {
-        $rows = [['Name', 'Email', 'Team', 'Seat', 'Access', 'Paid', 'Years confirmed', 'Paragraphs written', 'Paragraphs marked', 'Writing mark (0 to 10)', 'Overall in this future', 'Judgment (worst of three futures)', 'Largest shortfall (regret)', 'Forecast score (0 best, 2 worst)']];
+        $rows = [['Name', 'Email', 'Team', 'Seat', 'Access', 'Paid', 'Years confirmed', 'Paragraphs written', 'Paragraphs graded', 'Writing grade (0 to 10)', 'Overall in this future', 'Judgment (worst of three futures)', 'Largest shortfall (regret)', 'Forecast score (0 best, 2 worst)']];
+        // RW-D69: each year's grade too, so the instructor can see the spread.
+        foreach ($section->years() as $y) {
+            $rows[0][] = "{$y} grade (0 to 10)";
+        }
         $seats = (array) $this->content->file('common')['seats'];
         $replays = [];
         foreach ($section->enrolments()->with('user')->get()->sortBy(fn (Enrolment $e) => $e->user->name) as $enrolment) {
@@ -66,7 +70,7 @@ final class ResultsExport
             if ($team !== null && in_array($section->lastYear(), $confirmed, true) && $section->future !== null) {
                 $replay = $replays[$team->id] ??= $this->state->replay($team);
             }
-            $marks = $team === null ? collect() : TeamYear::query()->where('team_id', $team->id)->whereNotNull('writing_score')->get()->map(fn (TeamYear $y): ?int => $y->writingMark())->filter(fn ($m): bool => $m !== null);
+            $marks = $team === null ? collect() : TeamYear::query()->where('team_id', $team->id)->whereNotNull('writing_score')->get()->map(fn (TeamYear $y): ?float => $y->writingMark())->filter(fn ($m): bool => $m !== null);
             $held = $team === null ? [] : Seats::held($team->members()->where('users.id', $enrolment->user_id)->first()?->pivot);
             $rows[] = [
                 $enrolment->user->name, $enrolment->user->email, $team->name ?? '', $held === [] ? '' : Seats::label($held, $seats, 'All four seats', ''), $enrolment->status,
@@ -78,6 +82,11 @@ final class ResultsExport
                 $replay === null ? '' : round($replay['regret'], 1),
                 $replay === null || $team === null ? '' : round((float) Forecast::score(TeamYear::query()->where('team_id', $team->id)->whereNotNull('confirmed_at')->pluck('forecast', 'year')->all(), (string) $section->future)['score'], 2),
             ];
+            $byYear = $team === null ? collect() : TeamYear::query()->where('team_id', $team->id)->get()->keyBy('year');
+            foreach ($section->years() as $y) {
+                $mark = $byYear->get($y)?->writingMark();
+                $rows[count($rows) - 1][] = $mark ?? '';
+            }
         }
 
         return $rows;

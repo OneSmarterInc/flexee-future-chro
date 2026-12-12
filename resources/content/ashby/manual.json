@@ -398,34 +398,35 @@
         },
         {
             "id": "marks",
-            "title": "Marking the paragraphs",
+            "title": "Grading the paragraphs",
             "for": "instructor",
             "covers": [],
             "body": [
-                "Marks are for the paragraph each team writes at the end of a year.",
+                "Grades are for the Looking ahead paragraph each team writes at the end of a year.",
                 {
-                    "title": "Where to mark",
+                    "title": "Where to grade",
                     "list": [
-                        "The Marks tab on the After the year page shows each team's paragraph.",
-                        "Each has a score out of ten, an adjustment and your note."
+                        "The Grades tab on the After the year page lists each team under Waiting or Graded.",
+                        "Once a year is closed, the AI scores each waiting paragraph on four parts. The row shows its draft total.",
+                        "Grade opens the paragraph, Daniel's reply and the team's figures beside the four parts."
                     ]
                 },
                 {
-                    "title": "How a mark works",
+                    "title": "How a grade works",
                     "list": [
-                        "The adjustment starts at zero and is added once.",
-                        "The mark is kept between zero and ten.",
-                        "Marks sit beside the results and never change them."
+                        "Each part is worth up to two and a half: uses the evidence, names the trade-off, states a belief and why, and what would change its mind.",
+                        "Type an adjustment where you disagree. Zero keeps the AI's score, and no part goes below zero or above two and a half.",
+                        "The total is out of ten. Grades sit beside the results and never change them."
                     ]
                 },
                 {
-                    "title": "Draft a mark",
+                    "title": "Feedback the team reads",
                     "list": [
-                        "With the draft switch on, Draft a mark suggests a score and gives its reasons.",
-                        "It is only a draft, and you decide the mark."
+                        "The AI drafts two to four sentences to the team. Edit them as you like.",
+                        "When you save, the team reads your feedback on its Results page. It never sees the number."
                     ]
                 },
-                "The gradebook has a writing column: the average of your marks, one for each paragraph you marked."
+                "The gradebook has a writing grade: the average of your grades, one for each paragraph you graded, and a column for each year."
             ]
         },
         {
@@ -456,14 +457,14 @@
                     "title": "Peer evaluation",
                     "list": [
                         "At the end, each person rates each teammate from one to five on preparation, contribution to the meeting and to the paragraph, and gives one sentence.",
-                        "Use it to adjust individual marks, up or down, within the team's mark."
+                        "Use it to adjust individual grades, up or down, within the team's grade."
                     ]
                 },
                 {
                     "title": "Scores you can add",
                     "list": [
                         "Forecast score: in the results file. Zero is best and two is worst; even odds every year score about two thirds.",
-                        "Judgment and largest shortfall: in the results file. Use them for discussion rather than for marks, since the future was drawn by chance."
+                        "Judgment and largest shortfall: in the results file. Use them for discussion rather than for grades, since the future was drawn by chance."
                     ]
                 }
             ]
@@ -548,7 +549,7 @@
                     "title": "The bell",
                     "list": [
                         "It is in the header and shows what needs you across your {bell_classes} newest classes.",
-                        "It lists teams that haven't confirmed the open year, a year about to open or close, and paragraphs waiting for a mark."
+                        "It lists teams that haven't confirmed the open year, a year about to open or close, and paragraphs waiting for a grade."
                     ]
                 },
                 {
@@ -645,7 +646,7 @@
                     "list": [
                         "The voices in the meeting.",
                         "Daniel's reply to each paragraph.",
-                        "The draft marks for each paragraph.",
+                        "The draft grades for each paragraph.",
                         "The class reading after each year.",
                         "The debrief note after the replay.",
                         "Ask Claude."

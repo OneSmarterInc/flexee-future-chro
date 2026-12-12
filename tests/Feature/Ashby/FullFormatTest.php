@@ -142,7 +142,7 @@ class FullFormatTest extends TestCase
         $admin = User::factory()->create(['role' => User::ROLE_ADMIN]);
         $this->actingAs($admin)->get("/faculty/{$section->id}/setup")->assertSee('Guided first year')->assertSee('Turn it on');
         $this->post("/faculty/{$section->id}/guided", ['guided' => 1])->assertSessionHasNoErrors();
-        $this->get("/faculty/{$section->id}/after")->assertSee('Mark each paragraph on four parts');
+        $this->get("/faculty/{$section->id}/after")->assertSee('Four parts, up to 2.5 each');
         $this->actingAs($seats['chro']);
         $this->get('/play/2027?step=0')->assertSee('how a firm like Ashby Calder grows its people');
         $page = $this->get('/play/2027?step=3')->assertSee('data-test="guided-note"', false)->assertSee('aria-label="Audit testing"', false)

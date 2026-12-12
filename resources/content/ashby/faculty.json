@@ -102,7 +102,8 @@
         "none": "Nothing yet",
         "facts_title": "What they heard",
         "checks_title": "What they checked",
-        "not_started": "Not started"
+        "not_started": "Not started",
+        "answered_choice": "{choice} · with a message"
     },
     "panel": {
         "title": "Across the class in {year}",
@@ -522,7 +523,7 @@
             "paragraph": "Daniel's reply to each team's paragraph",
             "reading": "The class reading after each year",
             "debrief": "The debrief note after the replay",
-            "marking": "Draft marks for each paragraph",
+            "marking": "Draft grades for each paragraph",
             "ask": "Ask Claude on the instructor pages"
         },
         "on": "On",
@@ -576,8 +577,9 @@
             "between": "{year} is closed. Open {next} when your teams are ready.",
             "finished": "Every year is closed. The replay is ready.",
             "no_calendar": "Set when each year opens and closes, or open each year yourself on Run the year.",
-            "between_mark": "{year} is closed. Mark the paragraphs, then open {next}.",
-            "segment": "{year}'s results are out. Your teaching plan is ready: {title}"
+            "between_mark": "{year} is closed. You can grade each team's Looking ahead paragraph now, or later. Then open {next}.",
+            "segment": "{year}'s results are out. Your teaching plan is ready: {title}",
+            "waiting_one": "{year} is open. {done} of 1 team has confirmed."
         },
         "go": "Go there"
     },
@@ -592,11 +594,11 @@
         },
         "after": {
             "title": "After the year",
-            "lead": "What the class chose, what the reading says, your marks for the paragraphs and what comes back later.",
+            "lead": "What the class chose, what the reading says, your grades for each team's Looking ahead paragraph and what comes back later.",
             "tabs": {
                 "class": "Across the class",
                 "reading": "Class reading",
-                "marks": "Marks",
+                "marks": "Grades",
                 "threads": "Threads"
             }
         },
@@ -607,6 +609,10 @@
         "teach": {
             "title": "Teach this now",
             "lead": "The teaching plan for where your class is, with your class's own figures. Earlier plans are below it."
+        },
+        "grade": {
+            "title": "Grade a paragraph",
+            "lead": "The team's Looking ahead paragraph on the left, the four parts on the right. Type an adjustment where you disagree; 0 keeps the AI's score."
         }
     },
     "notice": {
@@ -624,35 +630,10 @@
         "class_kept": "Kept for three more months.",
         "login_made": "Sign-in made.",
         "dismiss": "Close",
-        "mark_saved": "Mark saved.",
+        "mark_saved": "Grade saved.",
         "draft_made": "Draft written. It is a draft only.",
-        "guided_saved": "Guided first year saved."
-    },
-    "marks": {
-        "title": "Your marks for {year}",
-        "lead": "Each team's paragraph with a mark out of 10. The adjustment starts at 0 and is added once. Marks sit beside the results and never change them.",
-        "empty": "No team has written its paragraph for {year} yet.",
-        "paragraph": "Their paragraph",
-        "reply": "Daniel's reply",
-        "score": "Score (0 to 10)",
-        "adjustment": "Adjustment (−10 to 10)",
-        "note": "Your note",
-        "save": "Save the mark",
-        "mark_line": "Mark: {mark} out of 10",
-        "unmarked": "Not marked yet",
-        "draft_title": "AI draft. You decide.",
-        "draft_line": "Draft score {score}.",
-        "draft_button": "Draft a mark",
-        "draft_again": "Draft it again",
-        "use_draft": "Use this draft",
-        "draft_off": "Drafts are off for this class. You can still mark by hand.",
-        "rubric_title": "Mark each paragraph on four parts, up to 2.5 each",
-        "rubric": [
-            "Uses the evidence: signals, the meeting, the plan check or last year's results.",
-            "Names the trade-off: what the team gave up.",
-            "States a belief about the future, and why.",
-            "Says what would change its mind next year."
-        ]
+        "guided_saved": "Guided first year saved.",
+        "grade_saved": "Grade saved. The team can read your feedback now."
     },
     "bar": {
         "bell": {
@@ -662,8 +643,8 @@
             "all_confirmed": "{class}: every team has confirmed {year}. You can close it.",
             "closes": "{class}: {year} closes {when}.",
             "opens": "{class}: {year} opens {when}.",
-            "unmarked": "{class}: {n} paragraphs wait for a mark.",
-            "unmarked_one": "{class}: 1 paragraph waits for a mark."
+            "unmarked": "{class}: {n} paragraphs wait for a grade.",
+            "unmarked_one": "{class}: 1 paragraph waits for a grade."
         },
         "search": {
             "label": "Search",
@@ -728,7 +709,7 @@
             ],
             "after": [
                 "What separates the teams that confirmed this year?",
-                "Which paragraphs are still waiting for a mark?",
+                "Which paragraphs are still waiting for a grade?",
                 "What is worth raising with the whole class?"
             ],
             "replay": [
@@ -846,23 +827,23 @@
                 ]
             },
             "after": {
-                "purpose": "It shows how the class chose, the class reading, your marks for the paragraphs and the threads coming back.",
+                "purpose": "It shows how the class chose, the class reading, your grades for each team's Looking ahead paragraph and the threads coming back.",
                 "buttons": [
                     {
-                        "name": "Across the class, Class reading, Marks and Threads",
+                        "name": "Across the class, Class reading, Grades and Threads",
                         "text": "switch between the parts of the page."
                     },
                     {
-                        "name": "Save the mark",
-                        "text": "keeps your score, adjustment and note for one paragraph."
+                        "name": "Waiting and Graded",
+                        "text": "split the Grades tab into paragraphs still to grade and those you've saved."
                     },
                     {
-                        "name": "Draft a mark",
-                        "text": "suggests a score with its reasons. You decide the mark."
+                        "name": "Grade",
+                        "text": "opens one team's paragraph beside its four parts, with the AI's scores and reasons, so you can adjust and save."
                     }
                 ],
                 "check": [
-                    "Every paragraph that has been written has a mark, if you are marking them."
+                    "Every paragraph that has been written has a grade, if you are grading them."
                 ]
             },
             "replay": {
@@ -985,7 +966,7 @@
             "replay": "Replay and debrief"
         }
     },
-    "run_teach_link": "A teaching plan is ready for this point: {title}.",
+    "run_teach_link": "Open the teaching plan for this point: {title}.",
     "contents": {
         "label": "On this page",
         "setup": [
@@ -1004,5 +985,53 @@
             ["decisions", "Decisions"],
             ["debrief", "Debrief note"]
         ]
+    },
+    "teach_pop": {
+        "maximize": "Maximize",
+        "restore": "Half width",
+        "close": "Close"
+    },
+    "grades": {
+        "title": "Grades for {year}",
+        "lead": "Each team's Looking ahead paragraph, scored by AI on four parts. Open a team to check the scores, adjust them and save. Grades sit beside the results and never change them.",
+        "waiting": "Waiting · {n}",
+        "graded": "Graded · {n}",
+        "drafted": "Draft {total} of 10",
+        "drafting": "Drafting",
+        "no_draft": "No draft: {reason}. Grade it yourself, or draft again.",
+        "not_yet": "Drafts start once {year} is closed, when the paragraphs are final.",
+        "saved_line": "{total} of 10 · saved {date}",
+        "grade": "Grade",
+        "open": "Open",
+        "empty": "No team has written its paragraph for {year} yet.",
+        "all_graded": "Every paragraph for {year} is graded.",
+        "none_graded": "Nothing graded for {year} yet.",
+        "parts_title": "Four parts, up to 2.5 each",
+        "parts": [
+            [
+                "Uses the evidence",
+                "Signals, the meeting, the plan check or last year's results."
+            ],
+            ["Names the trade-off", "What the team gave up."],
+            ["States a belief, and why", "Which future it thinks is coming."],
+            ["What would change its mind", "And what it would then do."]
+        ],
+        "back": "Back to Grades",
+        "paragraph": "Their paragraph",
+        "reply": "Daniel's reply",
+        "saw": "What they saw",
+        "part_line": "AI {score}",
+        "adjust": "adjustment",
+        "hint": "Type an adjustment. 0 keeps the AI's score. Each part stays between 0 and 2.5.",
+        "no_ai": "—",
+        "total": "Total: {total} of 10",
+        "note": "Your note (only you see it)",
+        "feedback": "Feedback the team reads",
+        "feedback_hint": "What you save here is what the team reads.",
+        "draft_again": "Draft again",
+        "save": "Save the grade",
+        "save_changes": "Save changes",
+        "draft_off": "Drafts are off for this class. The four parts start at 0; set them yourself.",
+        "profit": "Profit"
     }
 }

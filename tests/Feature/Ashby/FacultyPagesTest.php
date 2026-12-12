@@ -59,7 +59,7 @@ class FacultyPagesTest extends TestCase
             $this->get("/faculty/{$id}{$path}")->assertOk()->assertSee('data-test="next-step"', false);
         }
         $this->get("/faculty/{$id}/setup")->assertSee('data-test="page-contents"', false)->assertSee('href="#readings"', false)->assertSee('id="readings"', false);
-        $this->get("/faculty/{$id}/2027")->assertSee('href="#teams"', false)->assertSee('data-test="run-teach-link"', false)->assertDontSee('data-test="teach-exercise"', false);
+        $this->get("/faculty/{$id}/2027")->assertSee('href="#teams"', false)->assertSee('data-test="run-teach-link"', false)->assertSee('data-test="teach-pop"', false);
     }
 
     public function test_the_menu_for_an_instructor_has_no_admin_page_and_the_admin_has_one(): void
@@ -94,7 +94,7 @@ class FacultyPagesTest extends TestCase
         $this->get("/faculty/{$id}")->assertPage(fn (AssertableJson $p) => $p->where('start.now.key', 'ready')->where('start.steps.3.done', true)->where('start.next', 4)->etc());
 
         $this->post("/faculty/{$id}/years/2027/open");
-        $this->get("/faculty/{$id}")->assertPage(fn (AssertableJson $p) => $p->where('start.now.key', 'waiting')->where('start.now.vars.total', 1)->where('start.steps.4.done', true)->where('start.started', true)->etc());
+        $this->get("/faculty/{$id}")->assertPage(fn (AssertableJson $p) => $p->where('start.now.key', 'waiting_one')->where('start.now.vars.total', 1)->where('start.steps.4.done', true)->where('start.started', true)->etc());
         TeamYear::query()->firstOrCreate(['team_id' => $team->id, 'year' => 2027]);
         $this->get("/faculty/{$id}")->assertPage(fn (AssertableJson $p) => $p->where('start.see.team', 'Team 1')->where('start.see.href', "/faculty/{$id}/teams/{$team->id}/years/2027")->etc());
         $this->get("/faculty/{$id}/teams/{$team->id}/years/2027")->assertOk();

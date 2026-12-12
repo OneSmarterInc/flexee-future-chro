@@ -12,6 +12,7 @@ use App\Ashby\Faculty\BoardView;
 use App\Ashby\Faculty\Rehearsal;
 use App\Ashby\Faculty\SampleClass;
 use App\Ashby\Faculty\Segments;
+use App\Ashby\Game\PlayState;
 use App\Ashby\Game\Readings;
 use App\Ashby\Help\Manual;
 use App\Http\Controllers\Controller;
@@ -20,6 +21,7 @@ use App\Models\SectionYear;
 use App\Models\Team;
 use App\Models\TeamYear;
 use App\Models\User;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -44,6 +46,7 @@ class FacultyController extends Controller
         private readonly Manual $manual,
         private readonly Readings $readings,
         private readonly Segments $segments,
+        private readonly PlayState $state,
     ) {}
 
     public function home(Request $request): View|RedirectResponse
@@ -119,7 +122,8 @@ class FacultyController extends Controller
         return $this->render($request, $section, 'replay', $section->lastYear());
     }
 
-    private function render(Request $request, Section $section, string $page, ?int $year): View
+    /** @param  array<string, mixed>  $extra */
+    private function render(Request $request, Section $section, string $page, ?int $year, array $extra = []): View
     {
         $this->staff($request, $section);
         $year ??= $section->currentYear();
@@ -148,7 +152,8 @@ class FacultyController extends Controller
                 'show_future' => ! $section->future_drawn || (bool) session('show_future'),
             ],
             'readings' => $page === 'setup' ? $this->readings->forClass($section) : null,
-            'teach' => $page === 'teach' ? $this->segments->panel($section, is_string($request->query('teach')) ? $request->query('teach') : null) : null,
+            // RW-D67: Run the year carries the teaching plan too, in a pop-up.
+            'teach' => in_array($page, ['teach', 'run'], true) ? $this->segments->panel($section, is_string($request->query('teach')) ? $request->query('teach') : null) : null,
             'teachLink' => $page === 'run' ? (string) ($this->segments->panel($section)['segment']['title'] ?? '') : '',
             'calendar' => $calendar,
             'ai' => [
@@ -171,7 +176,7 @@ class FacultyController extends Controller
             'tourWords' => $this->manual->words(),
             'futures' => ModelData::FUTURES,
             'words' => $this->words(),
-        ]);
+        ] + $extra);
     }
 
     public function future(Request $request, Section $section): RedirectResponse
@@ -349,7 +354,7 @@ class FacultyController extends Controller
     }
 
     /** Asks for a draft mark. The instructor still decides. */
-    public function markDraft(Request $request, Section $section, Team $team, int $year): RedirectResponse
+    public function markDraft(Request $request, Section $section, Team $team, int $year): RedirectResponse|JsonResponse
     {
         $this->staff($request, $section);
         $row = $this->paragraphRow($section, $team, $year);
@@ -357,11 +362,78 @@ class FacultyController extends Controller
             $this->replies->markDraft($team, $row);
         } catch (RuntimeException $e) {
             $errors = (array) $this->content->file('faculty')['errors'];
+            $message = (string) ($errors[$e->getMessage()] ?? $e->getMessage());
+            if ($request->wantsJson()) {
+                return response()->json(['drafted' => false, 'error' => $message], 422);
+            }
 
-            return to_route('faculty.after', ['section' => $section->id, 'year' => $year])->with('tab', 'marks')->withErrors(['board' => (string) ($errors[$e->getMessage()] ?? $e->getMessage())]);
+            return back()->with('tab', 'marks')->withErrors(['board' => $message]);
+        }
+        if ($request->wantsJson()) {
+            return response()->json(['drafted' => $row->writing_draft !== null]);
         }
 
-        return to_route('faculty.after', ['section' => $section->id, 'year' => $year])->with('notice', 'draft_made')->with('tab', 'marks');
+        return back()->with('notice', 'draft_made')->with('tab', 'marks');
+    }
+
+    /** RW-D69: the grade page, as in DigitalCo: the team's work on the left, the four parts on the right. */
+    public function grade(Request $request, Section $section, Team $team, int $year): View
+    {
+        $this->staff($request, $section);
+        $row = $this->paragraphRow($section, $team, $year);
+        $shown = $this->state->shownRow($team, $year);
+
+        return $this->render($request, $section, 'grade', $year, ['grade' => [
+            'team' => ['id' => $team->id, 'name' => $team->name],
+            'paragraph' => (string) $row->paragraph,
+            'reply' => $row->feedback,
+            'figures' => $shown,
+            'draft' => $row->writing_draft,
+            'draft_note' => $row->writing_draft_note,
+            'parts' => $row->grade_parts,
+            'total' => $row->grade_total === null ? null : (float) $row->grade_total,
+            'note' => $row->writing_note,
+            'feedback' => $row->grade_feedback,
+            'graded' => $row->writingMark() !== null,
+        ]]);
+    }
+
+    /** RW-D69: saves the four parts (AI score plus adjustment, each kept from 0 to 2.5), the total, the note and the feedback. */
+    public function saveGrade(Request $request, Section $section, Team $team, int $year): RedirectResponse
+    {
+        $this->staff($request, $section);
+        $row = $this->paragraphRow($section, $team, $year);
+        $data = $request->validate([
+            'adjust' => ['required', 'array', 'size:4'],
+            'adjust.*' => ['required', 'numeric', 'between:-2.5,2.5'],
+            'note' => ['nullable', 'string', 'max:1000'],
+            'feedback' => ['nullable', 'string', 'max:2000'],
+        ]);
+        /** @var array<string, mixed> $stored */
+        $stored = (array) $row->writing_draft;
+        /** @var list<array<string, mixed>> $draft */
+        $draft = array_values((array) ($stored['parts'] ?? []));
+        $parts = [];
+        foreach (array_values((array) $data['adjust']) as $i => $adjust) {
+            $one = (array) ($draft[$i] ?? []);
+            $ai = array_key_exists('score', $one) ? (float) $one['score'] : null;
+            $parts[] = ['ai' => $ai, 'adjustment' => (float) $adjust, 'reason' => (string) ($one['reason'] ?? ''), 'final' => max(0.0, min(2.5, (float) $ai + (float) $adjust))];
+        }
+        $total = array_sum(array_column($parts, 'final'));
+        $note = trim((string) ($data['note'] ?? ''));
+        $feedback = trim((string) ($data['feedback'] ?? ''));
+        $row->update([
+            'grade_parts' => $parts,
+            'grade_total' => $total,
+            // The whole-number score stays filled, so older readers of the grade keep working.
+            'writing_score' => (int) round($total),
+            'writing_adjustment' => 0,
+            'writing_note' => $note === '' ? null : $note,
+            'grade_feedback' => $feedback === '' ? null : $feedback,
+            'grade_feedback_at' => $feedback === '' ? null : now(),
+        ]);
+
+        return to_route('faculty.after', ['section' => $section->id, 'year' => $year])->with('notice', 'grade_saved')->with('tab', 'marks');
     }
 
     /**
@@ -489,7 +561,7 @@ class FacultyController extends Controller
             $done = count(array_filter($rows, fn (array $r): bool => $r['status'] === 'confirmed'));
             $now = $done === count($rows)
                 ? ['key' => 'all_confirmed', 'vars' => ['year' => $current], 'href' => $run]
-                : ['key' => 'waiting', 'vars' => ['year' => $current, 'done' => $done, 'total' => count($rows)], 'href' => $run];
+                : ['key' => count($rows) === 1 ? 'waiting_one' : 'waiting', 'vars' => ['year' => $current, 'done' => $done, 'total' => count($rows)], 'href' => $run];
         } elseif (in_array($section->closed_through, [2029, 2031], true)) {
             // RW-D62: a class segment is ready for the results just closed.
             $segment = $this->segments->panel($section)['segment'];

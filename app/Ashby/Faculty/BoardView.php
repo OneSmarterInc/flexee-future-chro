@@ -71,6 +71,7 @@ final class BoardView
                 'writing' => [
                     'score' => $row?->writing_score, 'adjustment' => $row->writing_adjustment ?? 0, 'note' => $row?->writing_note,
                     'mark' => $row?->writingMark(), 'draft' => $row?->writing_draft, 'draft_note' => $row?->writing_draft_note,
+                    'saved_at' => $row?->updated_at?->setTimezone($section->timezone)->format('j M'),
                 ],
                 'ai_notes' => TableMessage::query()->where('team_id', $team->id)->where('year', $year)->whereNotNull('dropped_reason')->orderBy('id')->get()
                     ->map(fn (TableMessage $m): array => ['person' => $m->person, 'question' => $m->question, 'note' => (string) $m->dropped_reason])->values()->all(),
@@ -138,7 +139,8 @@ final class BoardView
         }
 
         return [
-            'choice' => trim((string) $row->moment) === '' ? $choice : null,
+            // Item 44: the choice shows whether or not the team wrote a message.
+            'choice' => $choice,
             'facts' => $facts, 'facts_total' => $total, 'checks' => $checks, 'checks_total' => count((array) ($plan['checks'] ?? [])),
             'flaw' => $flaw, 'answered' => trim((string) $row->moment) !== '', 'who' => (string) preg_replace('/,.*$/', '', (string) ($moment['who'] ?? '')),
         ];

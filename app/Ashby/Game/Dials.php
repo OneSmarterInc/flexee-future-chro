@@ -74,6 +74,14 @@ final class Dials
         ];
     }
 
+    /** Item 32: whether a figure sits within a point of where its colour changes. */
+    public static function near(string $key, float $v): bool
+    {
+        $s = self::SPEC[$key];
+
+        return abs($v - $s['amber']) < 1 || abs($v - $s['red']) < 1;
+    }
+
     /** The smallest move the arrow shows. */
     private static function step(string $key): float
     {

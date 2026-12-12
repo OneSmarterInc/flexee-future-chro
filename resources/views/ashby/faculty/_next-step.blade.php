@@ -8,6 +8,9 @@
     <div class="card mb-4 flex flex-wrap items-center gap-3 border-l-4 border-l-[#2563eb]" data-test="next-step">
         <span class="font-semibold">{{ $NS['title'] }}:</span>
         <span class="min-w-0 flex-1">{{ $nsText }}</span>
-        <a class="btn" href="{{ $nextStep['href'] }}">{{ $nsGo }}</a>
+        {{-- Item 37: no button to the page you're already on. --}}
+    @unless (trim((string) parse_url($nextStep['href'], PHP_URL_PATH), '/') === trim(request()->path(), '/'))
+        <a class="btn" href="{{ $nextStep['href'] }}" data-test="next-step-go">{{ $nsGo }}</a>
+    @endunless
     </div>
 @endif
