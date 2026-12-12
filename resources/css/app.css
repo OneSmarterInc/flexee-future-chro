@@ -453,6 +453,12 @@
     .teach-pop-bar {
         @apply flex items-center gap-3 border-b border-[#e3e6ea] px-4 py-3;
     }
+    .grade-adjust {
+        @apply w-20 rounded-md border border-[#9aa1a9] bg-white px-2 py-1 text-right;
+    }
+    .grade-feedback {
+        @apply min-h-40 rounded-md border border-[#c9ced4] p-2;
+    }
     .teach-pop-body {
         @apply flex-1 overflow-y-auto px-4 py-3;
     }

@@ -47,12 +47,14 @@
             @endif
             @foreach ($G['parts'] as $i => [$name, $hint])
                 <div class="card mb-2" data-test="grade-part-{{ $i }}">
-                    <div class="flex flex-wrap items-center gap-3">
-                        <b class="min-w-0 flex-1">{{ $name }}</b>
-                        <span class="soft text-[13px]">{{ $start[$i]['ai'] === null ? $G['no_ai'] : $t($G['part_line'], ['score' => $fmt($start[$i]['ai'])]) }}</span>
-                        <label class="flex items-center gap-1 text-[13px]">{{ $G['adjust'] }}
-                            <input type="number" name="adjust[{{ $i }}]" step="0.5" min="-2.5" max="2.5" class="w-20" x-model="parts[{{ $i }}].adjust" data-test="grade-adjust-{{ $i }}"></label>
-                        <b class="w-10 text-right" x-text="'= ' + Math.min(2.5, Math.max(0, (parts[{{ $i }}].ai ?? 0) + (Number(parts[{{ $i }}].adjust) || 0)))">= {{ $fmt(min(2.5, max(0, ($start[$i]['ai'] ?? 0) + $start[$i]['adjust']))) }}</b>
+                    {{-- Item 48: the part's name on its own line; item 49: the adjustment is a bordered box. --}}
+                    <b class="block">{{ $name }}</b>
+                    <div class="mt-1 flex flex-wrap items-center gap-2 text-[14px]">
+                        <span class="soft">{{ $start[$i]['ai'] === null ? $G['no_ai'] : $t($G['part_line'], ['score' => $fmt($start[$i]['ai'])]) }}</span>
+                        <span class="soft">·</span>
+                        <label class="flex items-center gap-1.5">{{ $G['adjust'] }}
+                            <input type="number" name="adjust[{{ $i }}]" step="0.5" min="-2.5" max="2.5" class="grade-adjust" x-model="parts[{{ $i }}].adjust" data-test="grade-adjust-{{ $i }}"></label>
+                        <b class="ml-auto" x-text="'= ' + Math.min(2.5, Math.max(0, (parts[{{ $i }}].ai ?? 0) + (Number(parts[{{ $i }}].adjust) || 0)))">= {{ $fmt(min(2.5, max(0, ($start[$i]['ai'] ?? 0) + $start[$i]['adjust']))) }}</b>
                     </div>
                     <p class="soft mt-1 mb-0 text-[13px]">{{ $start[$i]['reason'] !== '' ? $start[$i]['reason'] : $hint }}</p>
                 </div>
@@ -70,7 +72,9 @@
                     <button class="btn" formaction="{{ $base }}/teams/{{ $grade['team']['id'] }}/years/{{ $year }}/mark/draft" formnovalidate data-test="grade-draft-again">{{ $G['draft_again'] }}</button>
                 @endif
             </div>
-            <textarea name="feedback" rows="5" maxlength="2000" class="mt-1 w-full" data-test="grade-feedback">{{ old('feedback', $feedback) }}</textarea>
+            {{-- Item 50: tall enough for the whole draft, and it grows as you type. --}}
+            <textarea name="feedback" rows="8" maxlength="2000" class="grade-feedback mt-1 w-full" data-test="grade-feedback"
+                x-data x-init="const fit = () => { $el.style.height = 'auto'; $el.style.height = ($el.scrollHeight + 4) + 'px' }; $nextTick(fit)" x-on:input="$el.style.height = 'auto'; $el.style.height = ($el.scrollHeight + 4) + 'px'">{{ old('feedback', $feedback) }}</textarea>
             <p class="soft text-[13px]">{{ $G['feedback_hint'] }}</p>
         </div>
     </div>
