@@ -114,7 +114,7 @@ final class Writer
         ]), (array) ($row['notes'] ?? []));
 
         return "In {$y}: profit ".self::money((float) $row['profit']).', fees '.self::money((float) $row['revenue'])
-            .', '.number_format((float) $row['headcount']).' people, trust '.round((float) $row['trust']).' out of 100, strain '.round((float) $row['strain']).' out of 100, '
+            .', '.number_format((float) $row['headcount']).' people, trust '.self::dial('trust', (float) $row['trust']).' out of 100, strain '.self::dial('strain', (float) $row['strain']).' out of 100, '
             .(isset($row['wall_ratio']) ? 'checking load '.round(100 * (float) $row['wall_ratio']).'% (the share of senior time set aside for checking AI work that it took), ' : '')
             ."AI errors that reached a client: {$errors}"
             .(isset($row['expert_bench']) ? ', future managers coming up '.number_format((float) $row['expert_bench'], 2).' (1.00 was the start of 2027)' : '')
