@@ -98,4 +98,13 @@ class WalkTwelveTest extends TestCase
             $this->assertStringContainsString('id="ch-'.$ch.'"', $view);
         }
     }
+
+    public function test_a_handover_reply_that_doubts_the_team_is_dropped(): void
+    {
+        // Item 61.
+        $this->assertNotNull(Replies::doubtsTheTeam('What Arjun said is not supported by the record.'));
+        $this->assertNotNull(Replies::doubtsTheTeam("That finding isn't in my notes."));
+        $this->assertNotNull(Replies::doubtsTheTeam('I see no evidence for it.'));
+        $this->assertNull(Replies::doubtsTheTeam('Keep the checking. What will you tell the board?'));
+    }
 }
