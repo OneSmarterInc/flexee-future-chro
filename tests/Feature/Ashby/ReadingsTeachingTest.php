@@ -99,6 +99,8 @@ class ReadingsTeachingTest extends TestCase
             Enrolment::query()->create(['section_id' => $section->id, 'user_id' => $user->id, 'status' => 'active']);
         }
         $this->get("/faculty/{$section->id}/2029")->assertSee('data-test="next-step"', false)->assertSee('Your teaching plan is ready: Who checks the work?');
+        // Walk 12 Dec: the card points to Teach this now; on that page, and on any year of After the year once it points there, no button.
+        $this->get("/faculty/{$section->id}/teach")->assertDontSee('data-test="next-step-go"', false);
         $this->get("/faculty/{$section->id}/teach/2029?figures=1&length=45")->assertOk()->assertSee('Your teams')->assertSee('Team exercise');
         $this->get("/faculty/{$section->id}/teach/2029?length=15")->assertOk()->assertDontSee('Your teams')->assertDontSee('Pair exercise');
         $this->get("/faculty/{$section->id}/teach/debrief")->assertNotFound();

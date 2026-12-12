@@ -9,7 +9,14 @@
         <span class="font-semibold">{{ $NS['title'] }}:</span>
         <span class="min-w-0 flex-1">{{ $nsText }}</span>
         {{-- Item 37: no button to the page you're already on. --}}
-    @unless (trim((string) parse_url($nextStep['href'], PHP_URL_PATH), '/') === trim(request()->path(), '/'))
+    @php
+        $nsTo = trim((string) parse_url($nextStep['href'], PHP_URL_PATH), '/');
+        $nsHere = trim(request()->path(), '/');
+        // The same page in any year (/after and /after/2030) counts as here; so does Run the year for any year.
+        $nsSame = $nsHere === $nsTo || str_starts_with($nsHere, $nsTo.'/')
+            || (preg_match('#^faculty/\d+/\d{4}$#', $nsTo) === 1 && preg_match('#^faculty/\d+/\d{4}$#', $nsHere) === 1 && dirname($nsTo) === dirname($nsHere));
+    @endphp
+    @unless ($nsSame)
         <a class="btn" href="{{ $nextStep['href'] }}" data-test="next-step-go">{{ $nsGo }}</a>
     @endunless
     </div>
