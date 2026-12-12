@@ -492,7 +492,7 @@
             @endphp
             <h1>{{ $t($R['title'], ['years' => collect($ran)->pluck('year')->join(' and ')]) }}</h1>
             @if (! $viewOnly && ! (trim((string) ($paragraph ?? '')) !== '' && (! $feedback['on'] || $feedback['text'])))
-                <p class="notice" data-test="ahead-note"><a href="#looking-ahead">{{ $feedback['on'] ? $R['ahead_note'] : $R['ahead_note_off'] }}</a></p>
+                <p class="notice" data-test="ahead-note"><a href="#looking-ahead">{{ $handover && $feedback['on'] ? $R['handover_note'] : ($feedback['on'] ? $R['ahead_note'] : $R['ahead_note_off']) }}</a></p>
             @endif
             <div class="play-two">
                 <div>
@@ -583,7 +583,7 @@
             </div>
             <h2>{{ $R['people_title'] }}</h2>
             @foreach (\App\Ashby\Game\Voices::pick((array) $cards, (array) $last, $savedSoFar ?? null) as $role => $key)
-                <div class="play-quote" data-test="voice-{{ $role }}"><b>{{ $R['voices']['names'][$role] }}:</b> "{{ $R['voices'][$role][$key] }}"</div>
+                <div class="play-quote" data-test="voice-{{ $role }}"><b>{{ $R['voices']['names'][$role] }}:</b> "{{ $R['voices'][$role][\App\Ashby\Game\Voices::later($R['voices'][$role], $key, (int) $year)] }}"</div>
             @endforeach
 
             @php $replyDone = ! $feedback['on'] || $feedback['text'] || $feedback['tried'] || ($feedback['dropped'] ?? false); @endphp

@@ -4,7 +4,7 @@
     @foreach ($items as $r)
         <li class="list-none">
             <a href="{{ $r['url'] }}" target="_blank" rel="noopener noreferrer" class="font-semibold underline">{{ $r['title'] }}</a>
-            <div class="soft text-[13px]">{{ $r['source'] }}@if ($r['when'] !== '') · {{ $r['when'] }}@endif · <a href="{{ $r['saved'] }}" target="_blank" rel="noopener noreferrer" class="underline" title="{{ $R['saved_copy_hint'] }}" data-test="saved-copy">{{ $R['saved_copy'] }}</a></div>
+            <div class="soft text-[13px]">{{ $r['source'] }}@if ($r['when'] !== '' && ($list ?? '') !== 'year-brief') · {{ $r['when'] }}@endif · <a href="{{ $r['saved'] }}" target="_blank" rel="noopener noreferrer" class="underline" title="{{ $R['saved_copy_hint'] }}" data-test="saved-copy">{{ $R['saved_copy'] }}</a></div>
             <p class="mt-1 mb-0">{{ $r['why'] }}</p>
             @if (($r['summary'] ?? '') !== '')
                 {{-- Item 39: the reason to read comes first; our summary waits in a fold. --}}

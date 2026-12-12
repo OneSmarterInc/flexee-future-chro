@@ -24,7 +24,7 @@ final class TableVoices
 
     public function ask(Team $team, TeamYear $row, User $user, string $person, string $question): TableMessage
     {
-        $years = (array) Record::resolve($this->content->file('years'), Record::facts($team, $row->year));
+        $years = Record::tokens((array) Record::resolve($this->content->file('years'), Record::facts($team, $row->year)), $team, $row->year);
         /** @var array<string, mixed> $talk */
         $talk = (array) $years['talk'][(string) $row->year][$person];
         $question = trim($question);
@@ -71,6 +71,7 @@ final class TableVoices
             'name' => (string) $years['people'][$person]['name'], 'role' => (string) $years['people'][$person]['role'], 'year' => $row->year,
             'who' => (string) $character['who'], 'wants' => (string) $character['wants'], 'manner' => (string) $character['manner'],
             'facts' => implode("\n", $facts), 'figures' => $this->figures($team, $row->year, $years), 'table' => $this->table($row, $years),
+            'opening' => (string) $talk['opens'],
         ];
         $system = Writer::fill((string) $spec['rules'], $fill);
         // Item 101: what the person knows, without the instructions, so a counting word in the rules doesn't excuse one in the answer.
@@ -111,6 +112,10 @@ final class TableVoices
                 return null;
             });
 
+        // Walk 12 Dec item 55: a reply that starts by saying the opening line again loses that sentence.
+        if ($result['text'] !== null) {
+            $result['text'] = self::withoutOpening((string) $result['text'], (string) $talk['opens']);
+        }
         $message->update([
             'answer' => $result['text'] ?? $message->answer,
             'source' => $result['text'] === null ? 'fixed' : 'ai',
@@ -148,5 +153,22 @@ final class TableVoices
         }
 
         return implode("\n", $lines);
+    }
+
+    /** The reply without a first sentence that mostly repeats the line the person opened with (item 55). */
+    public static function withoutOpening(string $text, string $opening): string
+    {
+        $parts = preg_split('/(?<=[.!?])\s+/', trim($text), 2) ?: [];
+        if (count($parts) < 2) {
+            return $text;
+        }
+        $words = fn (string $s): array => array_values(array_unique(array_filter(preg_split('/\W+/u', mb_strtolower($s)) ?: [], fn (string $w): bool => mb_strlen($w) > 3)));
+        $first = $words($parts[0]);
+        if ($first === []) {
+            return $text;
+        }
+        $shared = count(array_intersect($first, $words($opening)));
+
+        return $shared / count($first) >= 0.6 ? trim($parts[1]) : $text;
     }
 }

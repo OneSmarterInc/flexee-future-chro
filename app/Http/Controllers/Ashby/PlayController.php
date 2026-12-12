@@ -262,7 +262,7 @@ class PlayController extends Controller
     public function playProps(Team $team, TeamYear $row, int $year, array $seats, bool $viewOnly = false): array
     {
         // RW-D41: every text about the team's own firm in the version its record makes true.
-        $years = (array) Record::resolve($this->content->file('years'), Record::facts($team, $year));
+        $years = Record::tokens((array) Record::resolve($this->content->file('years'), Record::facts($team, $year)), $team, $year);
         $table = TableTalk::time($years, $year);
         $people = [];
         $messages = TableMessage::query()->where('team_id', $team->id)->where('year', $year)->orderBy('id')->get();
