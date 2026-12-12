@@ -45,8 +45,7 @@
             @if ($team['rehearsal']) · <a href="{{ $team['rehearsal'] }}">{{ $C['rehearsal']['back'] }}</a> · <span class="pill">{{ $C['rehearsal']['note'] }}</span>@endif
             @if (! empty($team['staff_real'])) · <span class="pill" data-test="playing-real">{{ $t($C['rehearsal']['real'], ['team' => $team['name']]) }}</span>@endif
         </div>
-        <div class="pill" x-data="{ m: {{ $minutesLeft }} }" x-on:minutes-left.window="m = $event.detail.minutes"
-            x-text="@js($C['table_time']).replace('{minutes}', m)">{{ $t($C['table_time'], ['minutes' => $minutesLeft]) }}</div>
+        {{-- Item 54: the minutes left live in the band on the meeting step, not up here too. --}}
         @unless ($viewOnly)
             <a href="/play/readings" class="soft text-sm" data-test="bar-readings">{{ $words['readings']['help_link'] }}</a>
             <a href="/help" class="soft text-sm" data-tour="help">{{ $C['help'] }}</a>
@@ -67,6 +66,8 @@
         @if ($step >= 0 && $step <= 4)
             {{-- RW-D70: the concern meter as one dark band, edge to edge under the step tabs, fixed with them while the page scrolls. --}}
             <div class="play-band" data-test="dials-pin">
+                {{-- Item 53: the band runs edge to edge; the meter inside it keeps to the page's width. --}}
+                <div class="play-band-inner">
                 @if ($stripEnd)
                     @include('ashby.dials', ['now' => $stripNow, 'before' => $stripBefore, 'mini' => true, 'title' => $t($R['dials']['strip_end'], ['year' => $stripNow['year']])])
                 @else
@@ -74,6 +75,7 @@
                 @endif
                 {{-- Item 51: the meeting's minutes at the band's end. The slot is held on every step, so the dials never move. --}}
                 <span @class(['play-band-time', 'invisible' => $step !== 1 || $viewOnly]) x-data="{ m: {{ $minutesLeft }} }" x-on:minutes-left.window="m = $event.detail.minutes" x-text="@js($C['table_time']).replace('{minutes}', m)" @if ($step === 1 && ! $viewOnly) data-test="band-time" @else aria-hidden="true" @endif>{{ $t($C['table_time'], ['minutes' => $minutesLeft]) }}</span>
+                </div>
             </div>
             @if ($step === 3)
                 {{-- RW-D61: jump to each card; a tick once it has saved on this visit. --}}
