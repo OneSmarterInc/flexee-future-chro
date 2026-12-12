@@ -326,13 +326,13 @@
         @apply text-[#94a3b8];
     }
     .play-band .play-dials-how {
-        @apply mt-0 shrink-0 text-[12px] text-[#cbd5e1];
+        @apply mt-0 w-36 shrink-0 text-[12px] text-[#cbd5e1];
     }
     .play-band .play-dials-how[open] ul {
         @apply absolute top-full right-[max(3vw,16px)] z-20 mt-1 w-[min(92vw,420px)] rounded-lg border border-[#e3e6ea] bg-white p-3 pl-7 text-[13px] text-[#1d232b] shadow-lg;
     }
     .play-band-time {
-        @apply shrink-0 rounded-full bg-[#334155] px-2.5 py-1 text-[12px] whitespace-nowrap text-white;
+        @apply w-40 shrink-0 rounded-full bg-[#334155] px-2.5 py-1 text-center text-[12px] whitespace-nowrap text-white;
     }
     .play-dial {
         color: #1d232b;
@@ -358,6 +358,7 @@
         .play-band .play-dial > span {
             @apply line-clamp-2 text-[9px];
         }
+        .play-band-time.invisible,
         .play-band .play-dials-label,
         .play-band .play-dial-arrow,
         .play-band .play-dials-how {
