@@ -447,6 +447,11 @@
     /* RW-D71: the replay's five chapters. */
     .replay-jump {
         @apply basis-full;
+        margin-inline: calc(-1 * max(3vw, 16px));
+    }
+    /* Mirrors .site-main and .play, so the tabs line up with the page. */
+    .replay-jump-frame {
+        @apply mx-auto max-w-[1200px] px-[max(3vw,16px)];
     }
     .replay-jump-inner {
         @apply mx-auto flex max-w-[1100px] flex-wrap gap-1.5 pb-1;
@@ -471,6 +476,9 @@
     }
     .replay-teaches .decide-band {
         @apply bg-[#fdebe4];
+    }
+    .play .replay-conclusions .decide-band {
+        @apply border-[#1f2a37] bg-[#1f2a37] text-white;
     }
     /* RW-D70: on Decide the jump bar sits under the band, inside the fixed header. */
     .play-band + .decide-jump {
