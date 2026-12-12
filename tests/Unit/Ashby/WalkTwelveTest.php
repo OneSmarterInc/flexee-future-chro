@@ -91,6 +91,8 @@ class WalkTwelveTest extends TestCase
         $replay = json_decode((string) file_get_contents($dir.'replay.json'), true);
         $this->assertSame(['result', 'futures', 'years', 'reading', 'teaches'], array_keys($replay['chapters']));
         $this->assertSame(['future', 'judgment', 'shortfall', 'forecast', 'board', 'foot'], array_keys($replay['summary']));
+        // RW-D72: one chapter at a time, each ending with a button to the next.
+        $this->assertStringContainsString('{chapter}', $replay['next']);
         $view = (string) file_get_contents(dirname(__DIR__, 3).'/resources/views/ashby/replay.blade.php');
         foreach (['result', 'futures', 'years', 'reading', 'teaches'] as $ch) {
             $this->assertStringContainsString('id="ch-'.$ch.'"', $view);
