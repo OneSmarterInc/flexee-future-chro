@@ -567,7 +567,7 @@
 
             @php $replyDone = ! $feedback['on'] || $feedback['text'] || $feedback['tried'] || ($feedback['dropped'] ?? false); @endphp
             {{-- Walk 11 Dec item 10: Looking ahead in its own highlighted panel, and the next year waits for it. --}}
-            <form method="POST" action="{{ url("/play/{$year}/paragraph") }}" class="play-ahead" id="looking-ahead" data-test="looking-ahead" x-data="{ text: @js(old('paragraph', $paragraph ?? '')), sending: false }" x-on:submit="sending = true">
+            <form method="POST" action="{{ url("/play/{$year}/paragraph") }}" class="play-ahead" id="looking-ahead" data-test="looking-ahead" x-data="{ text: @js(old('paragraph', $paragraph ?? '')), sending: false }" x-on:submit="if (sending) { $event.preventDefault(); } sending = true">
                 @csrf
                 <h2 class="mt-0">{{ $handover ? $R['handover_title'] : $R['ahead_title'] }}</h2>
                 <p>{{ $handover ? $R['handover_question'] : $t($R['ahead_question'], ['when' => $nextDecision ? $t($R['ahead_when_next'], ['year' => $nextDecision]) : $R['ahead_when_last']]) }}</p>
@@ -592,7 +592,8 @@
                             <p class="soft">{{ $C['feedback']['unavailable'] }}</p>
                         @else
                             <p class="soft">{{ ($feedback['dropped'] ?? false) ? $C['feedback']['dropped'] : ($handover ? $C['feedback']['note_handover'] : $C['feedback']['note']) }}</p>
-                            <button name="after" value="feedback" class="btn" x-bind:disabled="text.trim() === '' || sending">{{ $C['feedback']['button'] }}</button>
+                            {{-- A disabled button isn't sent with the form, so while sending it only looks disabled; the form refuses a second press. --}}
+                            <button name="after" value="feedback" class="btn" x-bind:disabled="text.trim() === ''" x-bind:class="{ 'pointer-events-none opacity-60': sending }" data-test="ask-daniel">{{ $C['feedback']['button'] }}</button>
                         @endif
                         <p class="mt-2" x-show="sending" x-cloak data-test="feedback-wait"><x-wait-dots /></p>
                         @error('feedback') <p class="error">{{ $message }}</p> @enderror
