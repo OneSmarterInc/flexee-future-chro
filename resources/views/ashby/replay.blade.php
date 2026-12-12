@@ -15,22 +15,26 @@
         $ending['ruth'] !== null ? $F['ruth'][$ending['ruth']] : null,
         $t($F['judgment'], ['judgment' => $ending['judgment'], 'position' => $F['positions'][$ending['position']]]),
     ];
+    $chapters = ['result', 'futures', 'years', 'reading', 'teaches'];
     $copyText = collect($paragraphs)->map(fn ($p, $y) => $y.': '.($p ?? ''))->join("\n\n");
 @endphp
 <x-site :title="$W['title']" :sub="$C['company'].' · '.$team['name']">
     <x-slot:nav>
-        {{-- RW-D71: the five chapters, pinned under the header; a tick once a chapter has been read past. --}}
-        {{-- RW-D71: the five chapters, pinned under the header, with a tick once a chapter has scrolled past. --}}
-        <nav class="decide-jump replay-jump" aria-label="{{ $W['chapters_label'] }}" data-test="replay-jump" x-data="{ past: {} }"
-            x-init="const io = new IntersectionObserver((es) => es.forEach((e) => { if (! e.isIntersecting && e.boundingClientRect.bottom < 0) { past[e.target.id] = true } })); document.querySelectorAll('section[id^=ch-]').forEach((el) => io.observe(el))">
-            @foreach (['result', 'futures', 'years', 'reading', 'teaches'] as $ch)
-                <a href="#ch-{{ $ch }}">{{ $W['chapters'][$ch] }}<span class="ml-1" x-show="past['ch-{{ $ch }}']" x-cloak aria-hidden="true">✓</span></a>
-            @endforeach
+        {{-- RW-D71, RW-D72: the five chapters as tabs, pinned under the header and centred with the page. One chapter shows at a time; the address keeps it. --}}
+        <nav class="replay-jump" aria-label="{{ $W['chapters_label'] }}" data-test="replay-jump"
+            x-data="{ ch: 'result', seen: {} }"
+            x-init="const pick = () => { const h = location.hash.replace('#ch-', ''); ch = @js($chapters).includes(h) ? h : 'result'; seen[ch] = true }; pick(); window.addEventListener('hashchange', pick)">
+            <div class="replay-jump-inner">
+                @foreach ($chapters as $ch)
+                    <a href="#ch-{{ $ch }}" :class="{ on: ch === '{{ $ch }}' }" :aria-current="ch === '{{ $ch }}' ? 'page' : null">{{ $W['chapters'][$ch] }}<span class="ml-1" x-show="seen['{{ $ch }}'] && ch !== '{{ $ch }}'" x-cloak aria-hidden="true">✓</span></a>
+                @endforeach
+            </div>
         </nav>
     </x-slot:nav>
-    <div class="play">
+    <div class="play" x-data="{ ch: 'result' }"
+        x-init="const pick = () => { const h = location.hash.replace('#ch-', ''); ch = @js($chapters).includes(h) ? h : 'result'; window.scrollTo(0, 0) }; pick(); window.addEventListener('hashchange', pick)">
         <h1>{{ $W['title'] }}</h1>
-        <section id="ch-result" class="decide-panel replay-result" data-test="replay-ch-result">
+        <section id="ch-result" class="decide-panel replay-result" data-test="replay-ch-result" x-show="ch === 'result'">
             <h2 class="decide-band">{{ $W['chapters']['result'] }}</h2>
             {{-- RW-D71: one card that the chapters below explain, line by line. --}}
             <div class="card" data-test="replay-summary">
@@ -45,8 +49,9 @@
                 @endif
                 <p class="soft mb-0 text-[13px]">{{ $W['summary']['foot'] }}</p>
             </div>
+            <p class="mt-4 mb-0 text-right"><a class="btn" href="#ch-futures" data-test="replay-next-result">{{ strtr($W['next'], ['{chapter}' => $W['chapters']['futures']]) }}</a></p>
         </section>
-        <section id="ch-futures" class="decide-panel replay-futures" data-test="replay-ch-futures">
+        <section id="ch-futures" class="decide-panel replay-futures" data-test="replay-ch-futures" x-show="ch === 'futures'">
             <h2 class="decide-band">{{ $W['chapters']['futures'] }}</h2>
             <div class="overflow-x-auto">
                 <table class="play-table">
@@ -91,8 +96,9 @@
                 @endforeach
                 <p><b>{{ $ending['weakest_happened'] ? $E['weakest_happened'] : $E['weakest_other'] }}</b></p>
             </div>
+            <p class="mt-4 mb-0 text-right"><a class="btn" href="#ch-years" data-test="replay-next-futures">{{ strtr($W['next'], ['{chapter}' => $W['chapters']['years']]) }}</a></p>
         </section>
-        <section id="ch-years" class="decide-panel replay-years" data-test="replay-ch-years">
+        <section id="ch-years" class="decide-panel replay-years" data-test="replay-ch-years" x-show="ch === 'years'">
             <h2 class="decide-band">{{ $W['chapters']['years'] }}</h2>
             <h2>{{ $E['view_title'] }}</h2>
             <p>{{ $E['view_lead'] }}</p>
@@ -134,8 +140,9 @@
                     x-on:click="navigator.clipboard.writeText(@js($copyText)).then(() => said = @js($W['copied']), () => said = @js($W['copy_failed']))">{{ $W['copy'] }}</button>
                 <span class="soft text-[13px]" x-text="said"></span>
             </div>
+            <p class="mt-4 mb-0 text-right"><a class="btn" href="#ch-reading" data-test="replay-next-years">{{ strtr($W['next'], ['{chapter}' => $W['chapters']['reading']]) }}</a></p>
         </section>
-        <section id="ch-reading" class="decide-panel replay-reading" data-test="replay-ch-reading">
+        <section id="ch-reading" class="decide-panel replay-reading" data-test="replay-ch-reading" x-show="ch === 'reading'">
             <h2 class="decide-band">{{ $W['chapters']['reading'] }}</h2>
             <h2>{{ $W['forecast_title'] }}</h2>
             <div data-test="replay-forecast">
@@ -154,8 +161,9 @@
                     {{ $t($W['checking_sound'], ['minutes' => $checking['sound_minutes']]) }}
                 @endif
             </p>
+            <p class="mt-4 mb-0 text-right"><a class="btn" href="#ch-teaches" data-test="replay-next-reading">{{ strtr($W['next'], ['{chapter}' => $W['chapters']['teaches']]) }}</a></p>
         </section>
-        <section id="ch-teaches" class="decide-panel replay-teaches" data-test="replay-ch-teaches">
+        <section id="ch-teaches" class="decide-panel replay-teaches" data-test="replay-ch-teaches" x-show="ch === 'teaches'">
             <h2 class="decide-band">{{ $W['chapters']['teaches'] }}</h2>
             <h2>{{ $E['lessons_title'] }}</h2>
             <div data-test="ending-lessons">

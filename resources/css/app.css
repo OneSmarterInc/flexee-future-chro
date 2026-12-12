@@ -448,6 +448,15 @@
     .replay-jump {
         @apply basis-full;
     }
+    .replay-jump-inner {
+        @apply mx-auto flex max-w-[1100px] flex-wrap gap-1.5 pb-1;
+    }
+    .replay-jump a {
+        @apply rounded-full border border-[#e3e6ea] bg-white px-3 py-1 text-[13px] font-semibold text-[#101418] no-underline;
+    }
+    .replay-jump a.on {
+        @apply border-[#101418] bg-[#101418] text-white;
+    }
     .replay-result .decide-band {
         @apply bg-[#fff6d6];
     }
