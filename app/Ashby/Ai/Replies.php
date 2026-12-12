@@ -78,7 +78,8 @@ final class Replies
             throw new RuntimeException('already');
         }
         $spec = (array) $this->content->file('ai')['paragraph'];
-        if ($row->year === $team->section->lastYear() && $team->section->length === 'full') {
+        $handover = $row->year === $team->section->lastYear() && $team->section->length === 'full';
+        if ($handover) {
             $spec['system'] = (string) $this->content->file('ai')['paragraph_2034'];
             $spec['words_max'] = 150;
         }
@@ -92,7 +93,8 @@ final class Replies
             'learned' => str_contains((string) $spec['system'], '{learned}') ? $this->learned($team) : '',
         ]);
         try {
-            $result = $this->writer->write($system, [['role' => 'user', 'content' => $paragraph]], (int) $spec['max_tokens'], [], [$paragraph], (int) $spec['words_min'], (int) $spec['words_max']);
+            $result = $this->writer->write($system, [['role' => 'user', 'content' => $paragraph]], (int) $spec['max_tokens'], [], [$paragraph], (int) $spec['words_min'], (int) $spec['words_max'],
+                extra: $handover ? fn (string $text): ?string => self::doubtsTheTeam($text) : null);
         } catch (Throwable $e) {
             $row->update(['feedback_note' => 'The reply could not be written: '.mb_substr($e->getMessage(), 0, 150)]);
             throw $e;
@@ -100,6 +102,22 @@ final class Replies
         $row->update(['feedback' => $result['text'], 'feedback_note' => $result['note']]);
 
         return $row;
+    }
+
+    /**
+     * Walk 12 Dec item 61: Daniel's handover reply may not say "the record" or treat what the team heard and found as
+     * unsupported, because those facts are given to him as real. Returns the reason to drop the reply, or null.
+     */
+    public static function doubtsTheTeam(string $text): ?string
+    {
+        if (preg_match('/\bthe record\b/i', $text)) {
+            return 'The reply said "the record".';
+        }
+        if (preg_match("/\b(unsupported|not supported|isn't supported|no evidence|not in (?:my|the) notes|isn't in (?:my|the) notes|nothing in (?:my|the) notes|can't confirm|cannot confirm|can't verify|cannot verify)\b/i", $text)) {
+            return 'The reply doubted something the team drew out or found.';
+        }
+
+        return null;
     }
 
     /**

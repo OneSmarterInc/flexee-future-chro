@@ -10,6 +10,7 @@ use App\Ashby\Ai\Writer;
 use App\Ashby\Content\ContentPack;
 use App\Ashby\Faculty\BoardView;
 use App\Ashby\Game\Decisions;
+use App\Ashby\Game\PlayState;
 use App\Ashby\Game\ReferenceTeams;
 use App\Livewire\Ashby\BoardTeams;
 use App\Models\SectionYear;
@@ -325,5 +326,35 @@ class AiVoicesTest extends TestCase
         $this->assertSame(['8%' => 8.0, '12.5 percent' => 12.5], ReplyCheck::percentFigures('Costs fall 8% and fees 12.5 percent.'));
         $this->assertNull(ReplyCheck::missingFrom('nearer $8.4m in all', 'about $8.4 million a year'));
         $this->assertSame('$8.4 million', ReplyCheck::missingFrom('some money', 'about $8.4 million a year'));
+    }
+
+    public function test_daniel_takes_what_the_team_learned_as_real_in_the_handover(): void
+    {
+        // Walk 12 Dec item 61: Daniel is given the facts the team drew out and the checks it ran, and a handover reply
+        // that calls them unsupported, or says "the record", is dropped.
+        ['team' => $team, 'seats' => $seats] = $this->makeClass('complement', 2034, 'full');
+        $this->actingAs($seats['chro']);
+        foreach (ReferenceTeams::cards('builder', PlayState::FULL_YEARS) as $year => $cards) {
+            $this->post("/play/{$year}/confirm", $cards)->assertRedirect();
+        }
+        TeamYear::query()->where('team_id', $team->id)->where('year', 2030)->update(['revealed' => json_encode(['a30'])]);
+        TeamYear::query()->where('team_id', $team->id)->where('year', 2031)->update(['checks' => json_encode(['c8'])]);
+        $this->post('/play/2034/paragraph', ['paragraph' => 'Keep checking AI\'s work. In 2030 Arjun told us we lost half of what AI did where people checked it, and in 2031 our check found managers rate few senior associates ready.'])->assertSessionHasNoErrors();
+        $row = fn () => TeamYear::query()->where('team_id', $team->id)->where('year', 2034)->firstOrFail();
+
+        $this->stub->queue('Keep the checking you held every year, and keep the graduates coming through. What Arjun said about 2030 is not supported by the record, so I would leave it out of the handover. I would push you on fees, because clients pay for the work. What will you ask the board first?');
+        $this->post('/play/2034/feedback');
+        $this->assertNull($row()->feedback, 'Doubting the team and saying "the record": dropped.');
+        $this->assertStringContainsString('the record', (string) $row()->feedback_note);
+        $system = $this->stub->calls[0]['system'];
+        $this->assertStringContainsString('2030, Arjun', $system);
+        $this->assertStringContainsString('told them:', $system);
+        $this->assertStringContainsString('2031, their check "Check it against what managers say" found:', $system);
+        $this->assertMatchesRegularExpression('/2031, the AI-written document \(.+\) was (sound|flawed)\./', $system);
+        $this->assertStringContainsString('Never say "the record"', $system);
+
+        $this->stub->queue('Keep the checking: you held it every year, and your people trusted you for it. I would push you on fees, because clients pay for the work, not the checking. What will you tell the board about the senior associates who are not ready yet?');
+        $this->post('/play/2034/feedback')->assertSessionHasNoErrors();
+        $this->assertStringStartsWith('Keep the checking: you held it', (string) $row()->feedback);
     }
 }
