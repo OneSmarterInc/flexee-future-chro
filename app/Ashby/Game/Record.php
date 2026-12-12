@@ -48,6 +48,8 @@ final class Record
         $facts = [
             'told' => (bool) ($last['transparency'] ?? false),
             'shared' => (bool) ($last['share_gains'] ?? false),
+            // Walk 12 Dec item 56: whether the board got the people and skills report last year.
+            'reported' => (bool) ($last['board_report'] ?? false),
             'taught' => $years !== [] && collect($years)->every(fn (array $c): bool => (float) ($c['mentoring'] ?? 0) >= 5),
             'graduates' => $years !== [] && (float) ($years[0]['offers'] ?? Cards::USUAL_OFFERS) >= 200,
         ];
@@ -104,5 +106,32 @@ final class Record
         }
 
         return array_map(fn (mixed $v): mixed => self::resolve($v, $facts), $node);
+    }
+
+    /**
+     * Fills the firm's own figures into the words that carry them (walk 12 Dec item 59): {seniors} and {managers},
+     * the senior associates and managers in client work at the end of the year before.
+     *
+     * @param  array<string, mixed>  $years
+     * @return array<string, mixed>
+     */
+    public static function tokens(array $years, Team $team, int $year): array
+    {
+        if ($team->section->future === null) {
+            return $years;
+        }
+        $rows = app(PlayState::class)->rows($team, $year - 1);
+        if ($rows === []) {
+            return $years;
+        }
+        $levels = array_values((array) ($rows[count($rows) - 1]['delivery_levels'] ?? []));
+        $swap = ['{seniors}' => number_format(round((float) ($levels[1] ?? 0))), '{managers}' => number_format(round((float) ($levels[2] ?? 0)))];
+        $walk = function (mixed $v) use (&$walk, $swap): mixed {
+            return is_array($v) ? array_map($walk, $v) : (is_string($v) ? strtr($v, $swap) : $v);
+        };
+
+        $years['talk'] = $walk($years['talk'] ?? []);
+
+        return $years;
     }
 }

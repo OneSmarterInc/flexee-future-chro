@@ -66,4 +66,17 @@ final class Voices
 
         return ['analyst' => $analyst, 'manager' => $manager, 'partner' => $partner];
     }
+
+    /** The year from which a line's later version shows, where it has one (walk 12 Dec item 57). */
+    public const LATER_FROM = 2032;
+
+    /**
+     * The key to show: a line's later version from 2032, where the pack has one.
+     *
+     * @param  array<string, string>  $lines
+     */
+    public static function later(array $lines, string $key, int $year): string
+    {
+        return $year >= self::LATER_FROM && isset($lines[$key.'_late']) ? $key.'_late' : $key;
+    }
 }

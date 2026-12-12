@@ -3,8 +3,10 @@
 namespace Tests\Unit\Ashby;
 
 use App\Ashby\Ai\Replies;
+use App\Ashby\Ai\TableVoices;
 use App\Ashby\Ai\Writer;
 use App\Ashby\Game\Dials;
+use App\Ashby\Game\Voices;
 use PHPUnit\Framework\TestCase;
 
 /** The walk of 12 Dec (design/40-walk-12-dec-change-list.md). */
@@ -44,5 +46,54 @@ class WalkTwelveTest extends TestCase
         $this->assertNull(Replies::gradeDraft(str_replace('Belief: 2.5', 'Belief: 3', $good)));
         $this->assertNull(Replies::gradeDraft(str_replace("Change of mind: 0 | Leaves it out.\n", '', $good)));
         $this->assertNull(Replies::gradeDraft(preg_replace('/Feedback:.*$/s', '', $good)));
+    }
+
+    public function test_a_voice_does_not_repeat_the_opening_line(): void
+    {
+        // Item 57: the first sentence echoes the opener, so it goes; the rest stays.
+        $opening = 'We will keep people on client work and teach the new hires.';
+        $echo = 'Keep people on client work and teach the new hires, yes. The checking load still worries me.';
+        $this->assertSame('The checking load still worries me.', TableVoices::withoutOpening($echo, $opening));
+        $fresh = 'Fees are rising faster than we planned. The checking load still worries me.';
+        $this->assertSame($fresh, TableVoices::withoutOpening($fresh, $opening));
+    }
+
+    public function test_voices_change_wording_from_2032(): void
+    {
+        // Item 58: the same voice line reads differently late in the run.
+        $lines = ['taught' => 'early', 'taught_late' => 'late'];
+        $this->assertSame('taught', Voices::later($lines, 'taught', 2031));
+        $this->assertSame('taught_late', Voices::later($lines, 'taught', 2032));
+        $this->assertSame('planned', Voices::later($lines, 'planned', 2034));
+    }
+
+    public function test_late_lines_and_the_handover_exist_in_the_content_pack(): void
+    {
+        $dir = dirname(__DIR__, 3).'/resources/content/ashby/';
+        $results = json_decode((string) file_get_contents($dir.'results.json'), true);
+        $ai = json_decode((string) file_get_contents($dir.'ai.json'), true);
+        $years = json_decode((string) file_get_contents($dir.'years.json'), true);
+        $flat = json_encode($results);
+        foreach (['taught_late', 'old_way_late', 'planned_late', 'teaching_late', 'fees_rising_late', 'clients_see_late', 'handover_note'] as $key) {
+            $this->assertStringContainsString('"'.$key.'"', (string) $flat, $key);
+        }
+        $this->assertStringContainsString('{learned}', (string) json_encode($ai));
+        $this->assertStringContainsString('{opening}', (string) json_encode($ai));
+        // Item 55 and 56: the board line follows the report, and Maya's numbers come from the team's own record.
+        $this->assertStringContainsString('"reported"', (string) json_encode($years));
+        $this->assertStringContainsString('{seniors}', (string) json_encode($years));
+        $this->assertStringContainsString('{managers}', (string) json_encode($years));
+    }
+
+    public function test_the_replay_has_five_chapters_and_a_summary_card(): void
+    {
+        $dir = dirname(__DIR__, 3).'/resources/content/ashby/';
+        $replay = json_decode((string) file_get_contents($dir.'replay.json'), true);
+        $this->assertSame(['result', 'futures', 'years', 'reading', 'teaches'], array_keys($replay['chapters']));
+        $this->assertSame(['future', 'judgment', 'shortfall', 'forecast', 'board', 'foot'], array_keys($replay['summary']));
+        $view = (string) file_get_contents(dirname(__DIR__, 3).'/resources/views/ashby/replay.blade.php');
+        foreach (['result', 'futures', 'years', 'reading', 'teaches'] as $ch) {
+            $this->assertStringContainsString('id="ch-'.$ch.'"', $view);
+        }
     }
 }

@@ -444,6 +444,25 @@
     .decide-jump {
         @apply mt-1 flex flex-wrap gap-1.5 pb-1;
     }
+    /* RW-D71: the replay's five chapters. */
+    .replay-jump {
+        @apply basis-full;
+    }
+    .replay-result .decide-band {
+        @apply bg-[#fff6d6];
+    }
+    .replay-futures .decide-band {
+        @apply bg-[#e8f0fb];
+    }
+    .replay-years .decide-band {
+        @apply bg-[#e7f4ea];
+    }
+    .replay-reading .decide-band {
+        @apply bg-[#f1eafa];
+    }
+    .replay-teaches .decide-band {
+        @apply bg-[#fdebe4];
+    }
     /* RW-D70: on Decide the jump bar sits under the band, inside the fixed header. */
     .play-band + .decide-jump {
         @apply mt-2.5 mb-0 basis-full;

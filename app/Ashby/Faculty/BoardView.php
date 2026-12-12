@@ -96,7 +96,7 @@ final class BoardView
         if ($row === null || ! isset($years['talk'][(string) $year])) {
             return null;
         }
-        $resolved = (array) Record::resolve($years, Record::facts($team, $year));
+        $resolved = Record::tokens((array) Record::resolve($years, Record::facts($team, $year)), $team, $year);
         $revealed = (array) ($row->revealed ?? []);
         $facts = [];
         $total = 0;

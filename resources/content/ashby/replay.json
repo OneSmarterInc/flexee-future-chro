@@ -176,5 +176,21 @@
             "Who are your experienced people today, and where will your managers come from in 2032?",
             "Which person's judgment would walk out the door if they left tomorrow, and what are you doing about it this year?"
         ]
+    },
+    "chapters_label": "Chapters of the replay",
+    "chapters": {
+        "result": "Your result",
+        "futures": "Three futures",
+        "years": "Your eight years",
+        "reading": "How you read and checked",
+        "teaches": "What it teaches"
+    },
+    "summary": {
+        "future": "The future that happened: {future}.",
+        "judgment": "Your judgment: {judgment}, {place} of five.",
+        "shortfall": "Your largest shortfall: {shortfall}.",
+        "forecast": "Your forecast score: {score} (even odds every year scored 0.67).",
+        "board": "The board's answer: {answer}",
+        "foot": "Each chapter below explains one line of this card."
     }
 }

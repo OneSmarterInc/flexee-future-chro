@@ -936,7 +936,11 @@
             "grace": {
                 "opens": "The board's question is simple. Does the plan still fit the world we're in?",
                 "says": [
-                    "The board has read your reports, or noticed you didn't send any.",
+                    {
+                        "by": "reported",
+                        "yes": "The board has read your people and skills report every year, and it shows.",
+                        "no": "The board noticed it got no people and skills report from you, and it wants one."
+                    },
                     "We don't need a new plan for its own sake.",
                     "Changing course when the evidence says so isn't failure."
                 ],
@@ -1077,7 +1081,11 @@
                             "ready",
                             "step up"
                         ],
-                        "says": "I can show you how many of the 2027 offers are now senior associates or managers. It's on the page, against what the firm usually has."
+                        "says": {
+                            "by": "graduates",
+                            "yes": "The firm has {seniors} senior associates and {managers} managers today, against 360 and 210 in 2027. Most of that growth came through the 2027 intake.",
+                            "no": "The firm has {seniors} senior associates and {managers} managers today, against 360 and 210 in 2027. Fewer came through the 2027 intake than usual, and it shows."
+                        }
                     }
                 ],
                 "suggested": [

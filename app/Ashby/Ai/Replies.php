@@ -8,8 +8,10 @@ use App\Ashby\Faculty\BoardView;
 use App\Ashby\Game\Decisions;
 use App\Ashby\Game\Ending;
 use App\Ashby\Game\Forecast;
+use App\Ashby\Game\Plans;
 use App\Ashby\Game\PlayState;
 use App\Ashby\Game\ProfitWhy;
+use App\Ashby\Game\Record;
 use App\Models\Section;
 use App\Models\SectionYear;
 use App\Models\Team;
@@ -87,6 +89,7 @@ final class Replies
             'decisions' => $this->decisions($row),
             'figures' => implode("\n", array_map(fn (array $r): string => Writer::figures($r), $rows)),
             'seen' => $this->seen($team, $row->year, $rows),
+            'learned' => str_contains((string) $spec['system'], '{learned}') ? $this->learned($team) : '',
         ]);
         try {
             $result = $this->writer->write($system, [['role' => 'user', 'content' => $paragraph]], (int) $spec['max_tokens'], [], [$paragraph], (int) $spec['words_min'], (int) $spec['words_max']);
@@ -247,6 +250,38 @@ final class Replies
         }
 
         return implode("\n", $lines);
+    }
+
+    /**
+     * Walk 12 Dec item 61: what the team learned over the eight years, for Daniel's reply to the handover: each fact it
+     * drew out in a meeting, each check it ran with its finding, and whether each year's document was sound.
+     */
+    private function learned(Team $team): string
+    {
+        $lines = [];
+        foreach (TeamYear::query()->where('team_id', $team->id)->whereNotNull('confirmed_at')->orderBy('year')->get() as $y) {
+            $years = Record::tokens((array) Record::resolve($this->content->file('years'), Record::facts($team, $y->year)), $team, $y->year);
+            $revealed = array_map('strval', (array) ($y->revealed ?? []));
+            foreach ((array) ($years['talk'][(string) $y->year] ?? []) as $person => $talk) {
+                foreach ((array) ($talk['holds_back'] ?? []) as $held) {
+                    if (in_array((string) $held['id'], $revealed, true)) {
+                        $name = (string) ($years['people'][$person]['name'] ?? $person);
+                        $lines[] = "{$y->year}, {$name} told them: ".(string) $held['says'];
+                    }
+                }
+            }
+            $plan = isset($years['plans'][(string) $y->year]) ? Plans::for($team, $y->year, $years) : [];
+            if ($plan !== []) {
+                $lines[] = "{$y->year}, the AI-written document (".(string) ($plan['title'] ?? '').') was '.(empty($plan['sound']) ? 'flawed' : 'sound').'.';
+                foreach ((array) ($plan['checks'] ?? []) as $c) {
+                    if (in_array((string) $c['id'], (array) ($y->checks ?? []), true)) {
+                        $lines[] = "{$y->year}, their check \"".(string) $c['label'].'" found: '.(string) $c['found'];
+                    }
+                }
+            }
+        }
+
+        return $lines === [] ? 'Nothing beyond the figures.' : implode("\n", $lines);
     }
 
     private function decisions(TeamYear $row): string

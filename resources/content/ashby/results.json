@@ -202,7 +202,9 @@
             "taught": "My manager makes time every week to teach me. That's a big part of why I'm staying.",
             "reviewing": "Most days I review what the AI wrote. I'm not sure I'm learning the work.",
             "assisted": "I do the work and the AI helps. I'm learning it properly.",
-            "old_way": "I'm learning the work the old way. It's slow, but I'm learning it."
+            "old_way": "I'm learning the work the old way. It's slow, but I'm learning it.",
+            "taught_late": "I'm teaching the new analysts now, the way my manager taught me.",
+            "old_way_late": "I learned the work the slow way, and now I'm the one people ask."
         },
         "manager": {
             "evenings": "I spend my evenings checking drafts. Something has to give.",
@@ -211,7 +213,9 @@
             "checking_load": "Checking AI drafts takes a day of my week, and nobody planned those hours.",
             "light_checking": "We check a few AI drafts now. It's manageable so far.",
             "teaching": "I spend part of every week teaching. It's slow, but my team is getting better.",
-            "right_busy": "We're busy, but it's the right kind of busy."
+            "right_busy": "We're busy, but it's the right kind of busy.",
+            "planned_late": "Checking is part of the job now. It's in the plan and in my week.",
+            "teaching_late": "My team runs engagements on its own now. The teaching paid off."
         },
         "partner": {
             "errors": "I'm getting calls from clients about errors. That's new.",
@@ -219,10 +223,13 @@
             "fees_rising": "Clients are giving us more work. They trust what we hand them.",
             "savings": "The savings were real, but smaller than we were told.",
             "no_savings": "We're paying for AI and for the same people. The savings haven't shown up yet.",
-            "clients_see": "Clients see the difference."
+            "clients_see": "Clients see the difference.",
+            "fees_rising_late": "Clients ask for our people by name now.",
+            "clients_see_late": "Clients still see the difference, years on."
         }
     },
     "change_up": "Profit rose from {from} to {to}.",
     "change_down": "Profit fell from {from} to {to}.",
-    "instructor_note": "A note from your instructor"
+    "instructor_note": "A note from your instructor",
+    "handover_note": "Before you leave: write your handover for the next CHRO at the bottom of this page, and wait for Daniel's reply."
 }
