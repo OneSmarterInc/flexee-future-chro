@@ -10,8 +10,8 @@
     $saved = (array) ($grade['parts'] ?? []);
     $start = [];
     foreach ([0, 1, 2, 3] as $i) {
-        $ai = isset($draftParts[$i]['score']) ? (float) $draftParts[$i]['score'] : null;
-        $start[] = ['ai' => $ai, 'adjust' => isset($saved[$i]['adjustment']) ? (float) $saved[$i]['adjustment'] : 0.0, 'reason' => (string) ($draftParts[$i]['reason'] ?? '')];
+        $aiScore = isset($draftParts[$i]['score']) ? (float) $draftParts[$i]['score'] : null;
+        $start[] = ['ai' => $aiScore, 'adjust' => isset($saved[$i]['adjustment']) ? (float) $saved[$i]['adjustment'] : 0.0, 'reason' => (string) ($draftParts[$i]['reason'] ?? '')];
     }
     $feedback = $grade['feedback'] ?? ($grade['draft']['feedback'] ?? '');
     $f = $grade['figures'];
