@@ -60,7 +60,7 @@
                 @elseif ($formStep)
                     <button form="step-form" name="to_step" value="{{ $i }}" @class(['play-step', 'on' => $i === $step])>{{ $i + 1 }}. {{ $s }}</button>
                 @else
-                    <a href="{{ $stepUrl($i) }}" @class(['play-step', 'on' => $i === $step])>{{ $i + 1 }}. {{ $s }}</a>
+                    <a wire:navigate href="{{ $stepUrl($i) }}" @class(['play-step', 'on' => $i === $step])>{{ $i + 1 }}. {{ $s }}</a>
                 @endif
             @endforeach
         </nav>
@@ -72,10 +72,8 @@
                 @else
                     @include('ashby.dials', ['now' => $standing, 'before' => $dialsBefore, 'mini' => true, 'title' => $t($R['dials']['strip_start'], ['year' => $year])])
                 @endif
-                @if ($step === 1 && ! $viewOnly)
-                    {{-- Item 51: the meeting's minutes stay in sight with the band. --}}
-                    <span class="play-band-time" x-data="{ m: {{ $minutesLeft }} }" x-on:minutes-left.window="m = $event.detail.minutes" x-text="@js($C['table_time']).replace('{minutes}', m)" data-test="band-time">{{ $t($C['table_time'], ['minutes' => $minutesLeft]) }}</span>
-                @endif
+                {{-- Item 51: the meeting's minutes at the band's end. The slot is held on every step, so the dials never move. --}}
+                <span @class(['play-band-time', 'invisible' => $step !== 1 || $viewOnly]) x-data="{ m: {{ $minutesLeft }} }" x-on:minutes-left.window="m = $event.detail.minutes" x-text="@js($C['table_time']).replace('{minutes}', m)" @if ($step === 1 && ! $viewOnly) data-test="band-time" @else aria-hidden="true" @endif>{{ $t($C['table_time'], ['minutes' => $minutesLeft]) }}</span>
             </div>
             @if ($step === 3)
                 {{-- RW-D61: jump to each card; a tick once it has saved on this visit. --}}
@@ -90,7 +88,7 @@
 
     <div class="play">
         @unless ($viewOnly)
-            <div x-data="{ go: null, year: null, changed: false }" x-init="setInterval(async () => { try { const r = await fetch('/play/status?year={{ $year }}&seen={{ $seen }}', { headers: { Accept: 'application/json' } }); const d = await r.json(); go = d.go && d.go !== window.location.pathname ? d.go : null; year = d.year; changed = d.changed; } catch (e) {} }, 30000)">
+            <div x-data="{ go: null, year: null, changed: false }" x-init="clearInterval(window.ashbyStatus); window.ashbyStatus = setInterval(async () => { try { const r = await fetch('/play/status?year={{ $year }}&seen={{ $seen }}', { headers: { Accept: 'application/json' } }); const d = await r.json(); go = d.go && d.go !== window.location.pathname ? d.go : null; year = d.year; changed = d.changed; } catch (e) {} }, 30000)">
                 <div class="notice flex flex-wrap items-center justify-between gap-3" role="status" x-show="go" x-cloak>
                     <span x-text="year ? @js($C['news']['year_open']).replace('{year}', year) : @js($C['news']['replay_ready'])"></span>
                     <a x-bind:href="go" class="btn btn-main" x-text="year ? @js($C['news']['go_year']).replace('{year}', year) : @js($C['news']['go_replay'])"></a>
@@ -202,7 +200,7 @@
             @endif
             <div class="play-foot">
                 <span></span>
-                <a href="{{ $stepUrl(1) }}" class="btn btn-main">{{ $C['go_to_table'] }}</a>
+                <a wire:navigate href="{{ $stepUrl(1) }}" class="btn btn-main">{{ $C['go_to_table'] }}</a>
             </div>
         @elseif ($step === 1)
             {{-- 2. The table --}}
@@ -215,8 +213,8 @@
             </ul>
             <livewire:ashby.table :team-id="$teamId" :year="$year" :view-only="$viewOnly" :person="(string) request('person', '')" />
             <div class="play-foot">
-                <a href="{{ $stepUrl(0) }}" class="btn">{{ $C['back'] }}</a>
-                <a href="{{ $stepUrl(2) }}" class="btn btn-main">{{ $C['next_moment'] }}</a>
+                <a wire:navigate href="{{ $stepUrl(0) }}" class="btn">{{ $C['back'] }}</a>
+                <a wire:navigate href="{{ $stepUrl(2) }}" class="btn btn-main">{{ $C['next_moment'] }}</a>
             </div>
         @elseif ($step === 2)
             {{-- 3. One moment --}}
@@ -272,8 +270,8 @@
                 </fieldset>
                 <div class="play-foot">
                     @if ($locked)
-                        <a href="{{ $stepUrl(1) }}" class="btn">{{ $C['back'] }}</a>
-                        <a href="{{ $stepUrl(3) }}" class="btn btn-main">{{ $C['next_decide'] }}</a>
+                        <a wire:navigate href="{{ $stepUrl(1) }}" class="btn">{{ $C['back'] }}</a>
+                        <a wire:navigate href="{{ $stepUrl(3) }}" class="btn btn-main">{{ $C['next_decide'] }}</a>
                     @else
                         <button name="to_step" value="1" class="btn">{{ $C['back'] }}</button>
                         @if (! empty($M['choices']))
@@ -453,7 +451,7 @@
                 @endif
                 <div class="play-foot">
                     @if ($locked)
-                        <a href="{{ $stepUrl(2) }}" class="btn">{{ $C['back'] }}</a>
+                        <a wire:navigate href="{{ $stepUrl(2) }}" class="btn">{{ $C['back'] }}</a>
                     @else
                         <button name="to_step" value="2" class="btn">{{ $C['back'] }}</button>
                         <button formaction="{{ url("/play/{$year}/confirm") }}" class="btn btn-main">{{ $t($K['confirm'], ['year' => $year]) }}</button>
@@ -628,7 +626,7 @@
                 @endif
                 <div class="play-foot">
                     @if ($viewOnly)
-                        <a href="{{ $stepUrl(3) }}" class="btn">{{ $C['back'] }}</a>
+                        <a wire:navigate href="{{ $stepUrl(3) }}" class="btn">{{ $C['back'] }}</a>
                     @else
                         <button name="to_step" value="3" class="btn">{{ $C['back'] }}</button>
                         @if ($replyDone)
