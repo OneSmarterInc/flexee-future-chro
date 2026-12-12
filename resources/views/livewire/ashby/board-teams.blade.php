@@ -24,8 +24,8 @@
                         <td class="n">{{ $row['minutes'] }}</td>
                         <td class="n">{{ $row['checks'] }}</td>
                         <td class="n">{{ $row['figures'] ? $money((float) $row['figures']['profit']) : '—' }}</td>
-                        <td class="n">{{ $row['figures'] ? round((float) $row['figures']['trust']) : '—' }}</td>
-                        <td class="n">{{ $row['figures'] ? round((float) $row['figures']['strain']) : '—' }}</td>
+                        <td class="n">{{ $row['figures'] ? \App\Ashby\Ai\Writer::dial('trust', (float) $row['figures']['trust']) : '—' }}</td>
+                        <td class="n">{{ $row['figures'] ? \App\Ashby\Ai\Writer::dial('strain', (float) $row['figures']['strain']) : '—' }}</td>
                     </tr>
                     <tr x-show="open" x-cloak>
                         <td colspan="7" class="text-[13px]">

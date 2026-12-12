@@ -33,8 +33,8 @@
                             <path d="M {{ $pt($from, 50) }} A 50 50 0 0 1 {{ $pt($to, 50) }}" fill="none" stroke="{{ $colour[$light] }}" stroke-width="12" opacity="0.85"/>
                         @endif
                     @endforeach
-                    <line x1="60" y1="62" x2="{{ round(60 + 40 * cos(deg2rad($d['angle'])), 2) }}" y2="{{ round(62 - 40 * sin(deg2rad($d['angle'])), 2) }}" stroke="#1d232b" stroke-width="3" stroke-linecap="round"/>
-                    <circle cx="60" cy="62" r="4" fill="#1d232b"/>
+                    <line x1="60" y1="62" x2="{{ round(60 + 40 * cos(deg2rad($d['angle'])), 2) }}" y2="{{ round(62 - 40 * sin(deg2rad($d['angle'])), 2) }}" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                    <circle cx="60" cy="62" r="4" fill="currentColor"/>
                 </svg>
                 <b>{{ $fmt($d) }} <span class="play-dial-arrow" aria-hidden="true">{{ $d['trend'] ? $arrow[$d['trend']] : '' }}</span></b>
                 <span>{{ $label }}</span>
