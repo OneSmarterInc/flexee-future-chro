@@ -15,7 +15,7 @@
         $ending['ruth'] !== null ? $F['ruth'][$ending['ruth']] : null,
         $t($F['judgment'], ['judgment' => $ending['judgment'], 'position' => $F['positions'][$ending['position']]]),
     ];
-    $chapters = ['result', 'futures', 'years', 'reading', 'teaches'];
+    $chapters = ['result', 'futures', 'years', 'reading', 'teaches', 'conclusions'];
     $copyText = collect($paragraphs)->map(fn ($p, $y) => $y.': '.($p ?? ''))->join("\n\n");
 @endphp
 <x-site :title="$W['title']" :sub="$C['company'].' · '.$team['name']">
@@ -24,11 +24,11 @@
         <nav class="replay-jump" aria-label="{{ $W['chapters_label'] }}" data-test="replay-jump"
             x-data="{ ch: 'result', seen: {} }"
             x-init="const pick = () => { const h = location.hash.replace('#ch-', ''); ch = @js($chapters).includes(h) ? h : 'result'; seen[ch] = true }; pick(); window.addEventListener('hashchange', pick)">
-            <div class="replay-jump-inner">
+            <div class="replay-jump-frame"><div class="replay-jump-inner">
                 @foreach ($chapters as $ch)
                     <a href="#ch-{{ $ch }}" :class="{ on: ch === '{{ $ch }}' }" :aria-current="ch === '{{ $ch }}' ? 'page' : null">{{ $W['chapters'][$ch] }}<span class="ml-1" x-show="seen['{{ $ch }}'] && ch !== '{{ $ch }}'" x-cloak aria-hidden="true">✓</span></a>
                 @endforeach
-            </div>
+            </div></div>
         </nav>
     </x-slot:nav>
     <div class="play" x-data="{ ch: 'result' }"
@@ -177,6 +177,11 @@
                     </div>
                 @endforeach
             </div>
+            <p class="mt-4 mb-0 text-right"><a class="btn" href="#ch-conclusions" data-test="replay-next-teaches">{{ strtr($W['next'], ['{chapter}' => $W['chapters']['conclusions']]) }}</a></p>
+        </section>
+        {{-- RW-D73: the conclusions, led by the CHRO of the future, the main takeaway. --}}
+        <section id="ch-conclusions" class="decide-panel replay-conclusions" data-test="replay-ch-conclusions" x-show="ch === 'conclusions'">
+            <h2 class="decide-band">{{ $W['chapters']['conclusions'] }}</h2>
             @if ($ending['full'])
                 <h2>{{ $E['vision_title'] }}</h2>
                 <div data-test="ending-vision">

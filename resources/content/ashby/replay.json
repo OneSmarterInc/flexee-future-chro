@@ -183,7 +183,8 @@
         "futures": "Three futures",
         "years": "Your eight years",
         "reading": "How you read and checked",
-        "teaches": "What it teaches"
+        "teaches": "What it teaches",
+        "conclusions": "Conclusions"
     },
     "summary": {
         "future": "The future that happened: {future}.",
