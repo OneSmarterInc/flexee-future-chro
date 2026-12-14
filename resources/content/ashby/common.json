@@ -230,17 +230,66 @@
         "menu": "Menu",
         "general": "General",
         "your_team": "Your team",
+        "home": "Home",
         "year": "This year",
+        "steps": "The five steps",
+        "results": "Your results",
         "readings": "Readings",
         "replay": "The replay",
         "help_group": "Help",
+        "about": "About the simulation",
         "guide": "User guide",
+        "pages": "All pages",
         "crumb_home": "Home",
         "account": {
             "profile": "Name and email",
             "security": "Password and sign-in",
             "sign_out": "Sign out",
             "role": "Participant"
+        },
+        "home_lead": "Where your team stands, what to do next, and how your years have gone.",
+        "next_title": "What to do next",
+        "next": {
+            "decide": "{year} is open. Read the year, hold the meeting, answer your colleague and decide.",
+            "decide_button": "Go to {year}",
+            "wait": "{year} hasn't opened yet. Your instructor opens it.",
+            "wait_at": "{year} opens {time}.",
+            "replay": "Your team has confirmed every year. See your plan replayed in all three futures.",
+            "replay_button": "See the replay"
+        },
+        "years_title": "Your years",
+        "years_lead": "Each year you decide. Open a year to read it again or see its results.",
+        "year_state": {
+            "confirmed": "Confirmed",
+            "open": "Open now",
+            "waiting": "Not open yet"
+        },
+        "team_roles": "Your roles",
+        "team_people": "On your team",
+        "latest_none": "The firm's figures show here once your team confirms its first year.",
+        "results_lead": "How the firm stood after each year you confirmed. Each set of dials compares with the year before.",
+        "results_none": "Your results show here once your team confirms its first year.",
+        "results_replay": "At the end, the replay shows your plan in all three futures.",
+        "results_open": "Open {year}",
+        "about_lead": "What the simulation is, why you're doing it, and what you do each year.",
+        "pages_lead": "Every page you can open, with a line on what each is for.",
+        "sitemap": {
+            "start": [
+                "Start here",
+                "What the simulation is and how to play it."
+            ],
+            "team": [
+                "Your team",
+                "Your years, your results and what you read."
+            ],
+            "about": "What the simulation is, why you're doing it, and what you do each year.",
+            "guide": "How each step works, and the questions participants ask.",
+            "home": "Where your team stands and what to do next.",
+            "year": "The year that is open now: its five steps.",
+            "results": "How the firm stood after each year you confirmed.",
+            "readings": "Articles and reports to read alongside each year.",
+            "replay": "Your plan in all three futures, once every year is confirmed.",
+            "pages": "This page."
         }
     }
 }

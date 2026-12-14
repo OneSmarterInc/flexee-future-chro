@@ -18,7 +18,7 @@
     $chapters = ['result', 'futures', 'years', 'reading', 'teaches', 'conclusions'];
     $copyText = collect($paragraphs)->map(fn ($p, $y) => $y.': '.($p ?? ''))->join("\n\n");
 @endphp
-<x-site :title="$W['title']" :sub="$C['company'].' · '.$team['name']">
+<x-site :title="$W['title']" :sub="$C['company'].' · '.$team['name']" here="replay">
     <x-slot:nav>
         {{-- RW-D71, RW-D72: the five chapters as tabs, pinned under the header and centred with the page. One chapter shows at a time; the address keeps it. --}}
         <nav class="replay-jump" aria-label="{{ $W['chapters_label'] }}" data-test="replay-jump"

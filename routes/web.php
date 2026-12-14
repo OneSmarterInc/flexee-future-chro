@@ -23,7 +23,7 @@ Route::post('join/{code}', [JoinController::class, 'store'])->middleware('thrott
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('dashboard', fn () => to_route(match (true) {
-        (bool) request()->user()?->isStudent() => 'play',
+        (bool) request()->user()?->isStudent() => 'participant.home',
         (bool) request()->user()?->isAdmin() => 'admin',
         default => 'faculty',
     }))->name('dashboard');
@@ -99,6 +99,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::post('debrief', [FacultyController::class, 'debrief'])->middleware('throttle:6,1')->name('faculty.debrief');
     });
 
+    Route::get('home', [PlayController::class, 'dashboard'])->name('participant.home');
+    Route::get('results', [PlayController::class, 'results'])->name('participant.results');
+    Route::get('help/{page}', [PlayController::class, 'about'])->whereIn('page', ['about', 'pages'])->name('participant.help');
     Route::get('play', [PlayController::class, 'home'])->name('play');
     Route::get('play/status', [PlayController::class, 'status'])->middleware('throttle:60,1')->name('play.status');
     Route::get('play/replay', [PlayController::class, 'replay'])->name('play.replay');

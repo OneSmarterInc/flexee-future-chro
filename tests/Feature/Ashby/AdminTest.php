@@ -113,7 +113,8 @@ class AdminTest extends TestCase
         $this->actingAs($admin)->get('/dashboard')->assertRedirect('/admin');
         $this->get('/faculty')->assertRedirect('/admin');
         $this->actingAs(User::factory()->create(['role' => User::ROLE_FACULTY]))->get('/dashboard')->assertRedirect('/faculty');
-        $this->actingAs(User::factory()->create())->get('/dashboard')->assertRedirect('/play');
+        // A participant lands on Home (Marketing portal pattern), which sends one with no team on to /play.
+        $this->actingAs(User::factory()->create())->get('/dashboard')->assertRedirect('/home');
     }
 
     public function test_the_command_makes_an_administrator_with_a_random_password(): void
