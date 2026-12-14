@@ -1048,6 +1048,48 @@
         "admin_group": "Administration",
         "pages": "All pages",
         "crumb_home": "Home",
+        "dashboard": {
+            "label": "At a glance",
+            "classes": "Classes",
+            "people": "People in classes",
+            "instructors": "Instructors",
+            "ai": "AI spend this month",
+            "stages": {
+                "not_started": "Not started",
+                "running": "Running",
+                "done": "Finished"
+            },
+            "attention_title": "Needs you",
+            "attention": {
+                "no_lead": "{class} has no lead instructor.",
+                "no_future": "{class} has no future chosen yet."
+            },
+            "attention_none": "Nothing needs you.",
+            "coming_title": "Next two weeks",
+            "coming": {
+                "opens": "{class}: {year} opens {when}.",
+                "closes": "{class}: {year} closes {when}."
+            },
+            "coming_none": "No year opens or closes in the next two weeks."
+        },
+        "steps": {
+            "labels": ["Details", "Calendar", "Instructors", "Ready"],
+            "of": "Step {n} of 4",
+            "new_lead": "Name the class and say how it runs. You set its calendar and instructors in the next steps.",
+            "calendar_lead": "Set when each year opens and closes, or leave it empty and open each year by hand. You can change it later on Set up.",
+            "instructor_lead": "Choose who leads the class and who helps. The lead sees it on Your classes.",
+            "ready_title": "The class is ready",
+            "ready_lead": "Check the details below, then open the class. Participants join only once you share its join link on People and teams.",
+            "next": "Next",
+            "back": "Back",
+            "open": "Open the class",
+            "calendar_set": "Calendar",
+            "calendar_none": "No times set. You open each year by hand.",
+            "calendar_some": "{count} of {total} years have times.",
+            "lead": "Lead instructor",
+            "co": "Co-instructors",
+            "co_none": "None"
+        },
         "pages_lead": "Every page you can open, in groups, with a line on what each is for.",
         "sitemap": {
             "general": [

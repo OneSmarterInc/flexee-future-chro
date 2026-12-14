@@ -60,6 +60,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('admin/logins', [AdminController::class, 'storeLogin'])->name('admin.logins');
     Route::post('admin/logins/{user}/password', [AdminController::class, 'resetLogin'])->whereNumber('user')->name('admin.logins.password');
     Route::post('admin/classes', [AdminController::class, 'storeClass'])->name('admin.classes');
+    Route::get('admin/classes/new', [AdminController::class, 'newClass'])->name('admin.new');
+    Route::get('admin/classes/{section}/{step}', [AdminController::class, 'steps'])->whereNumber('section')->whereIn('step', ['calendar', 'instructors', 'ready'])->name('admin.steps');
     Route::post('admin/classes/{section}/lead', [AdminController::class, 'assign'])->whereNumber('section')->name('admin.lead');
     Route::post('admin/classes/{section}/co', [AdminController::class, 'addCo'])->whereNumber('section')->name('admin.co.add');
     Route::post('admin/classes/{section}/co/{user}/remove', [AdminController::class, 'removeCo'])->whereNumber(['section', 'user'])->name('admin.co.remove');

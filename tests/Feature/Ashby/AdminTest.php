@@ -162,7 +162,9 @@ class AdminTest extends TestCase
         $admin = $this->admin();
         $this->actingAs($admin)->post('/admin/classes', ['name' => 'New one', 'format' => 'term', 'length' => 'full', 'instructor_id' => $admin->id])
             ->assertRedirect('/faculty/'.Section::query()->firstOrFail()->id);
-        $this->get('/admin')->assertSee($admin->name.' · Administrator')->assertSee('New York (America)');
+        // Since the four steps (Marketing portal), the time zone is chosen on the new-class page.
+        $this->get('/admin')->assertSee($admin->name.' · Administrator')->assertSee('href="/admin/classes/new"', false);
+        $this->get('/admin/classes/new')->assertSee('New York (America)');
         $teacher = User::factory()->create(['role' => User::ROLE_FACULTY]);
         $this->actingAs($teacher)->get('/faculty')->assertSee($teacher->name.' · Instructor')->assertDontSee('href="/admin/instructors"', false);
     }
