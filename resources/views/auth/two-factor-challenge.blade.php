@@ -1,5 +1,5 @@
 @php($a = app(\App\Ashby\Content\ContentPack::class)->file('common')['account'])
-<x-site :title="$a['code_title']" narrow>
+<x-auth-frame :title="$a['code_title']">
     <div x-data="{ recovery: {{ $errors->has('recovery_code') ? 'true' : 'false' }} }">
         <h1 class="mb-1 text-3xl font-extrabold">{{ $a['code_title'] }}</h1>
         <p class="soft mb-5" x-show="!recovery">{{ $a['code_lead'] }}</p>
@@ -21,4 +21,4 @@
             </button>
         </form>
     </div>
-</x-site>
+</x-auth-frame>

@@ -1,5 +1,5 @@
 @php($a = app(\App\Ashby\Content\ContentPack::class)->file('common')['account'])
-<x-site :title="$a['verify_title']" narrow>
+<x-auth-frame :title="$a['verify_title']">
     <h1 class="mb-1 text-3xl font-extrabold">{{ $a['verify_title'] }}</h1>
     <p class="soft mb-5">{{ $a['verify_lead'] }}</p>
     @if (session('status') === 'verification-link-sent')
@@ -9,4 +9,4 @@
         @csrf
         <button class="btn">{{ $a['resend'] }}</button>
     </form>
-</x-site>
+</x-auth-frame>

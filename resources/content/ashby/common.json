@@ -203,7 +203,16 @@
         "headline": "Lead the people of a 2,000-person firm through nine years of AI.",
         "lead": "You're the people leadership team of Ashby Calder, an audit, tax and advisory firm. You decide how work is split between people and AI, how the firm keeps growing experts and leaders, and how AI is checked. Nobody knows how fast AI will move. At the end, you see your plan replayed in three possible futures.",
         "go_on": "Go on",
-        "sign_in": "Sign in"
+        "sign_in": "Sign in",
+        "nav": {
+            "each": "Each year",
+            "why": "What you practise",
+            "roles": "The four roles"
+        },
+        "why_title": "Six things a CHRO now needs, practised over nine years",
+        "roles_title": "Four roles on one HR leadership team",
+        "closing": "Your instructor sends you a join link. Open it, make your sign-in and meet your team.",
+        "have_link": "Got a join link from your instructor? Open it to make your sign-in."
     },
     "news": {
         "checking": "This page checks for news every 30 seconds.",
