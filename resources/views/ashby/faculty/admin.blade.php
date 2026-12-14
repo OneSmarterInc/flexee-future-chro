@@ -11,7 +11,7 @@
             <h1 class="mb-1 text-3xl font-extrabold">{{ $AT }}</h1>
             <p class="soft">{{ $showArchived ? $A['archived_page']['lead'] : $A['lead'] }}</p>
         </div>
-        @unless ($showArchived)<a href="#make" class="btn btn-main">{{ $A['make_button'] }}</a>@endunless
+        @unless ($showArchived)<a href="/admin/classes/new" class="btn btn-main" data-test="make-class">{{ $A['make_button'] }}</a>@endunless
     </div>
     @foreach ($errors->all() as $e)
         <p class="error" role="alert">{{ $e }}</p>
@@ -38,6 +38,9 @@
         </dialog>
     @endif
 
+    @if ($dashboard !== null)
+        @include('ashby.faculty._dashboard', ['D' => $dashboard, 'W' => $F['portal']['dashboard']])
+    @endif
     @if (count($classes) === 0)
         <p class="soft">{{ $showArchived ? $A['archived_page']['none'] : $A['classes']['none'] }}</p>
     @else
@@ -134,39 +137,6 @@
     </p>
 
     @unless ($showArchived)
-    <section id="make" class="card mt-6">
-        <h2 class="mb-3 text-xl font-bold">{{ $A['make_button'] }}</h2>
-        <form method="POST" action="/admin/classes" class="fields">
-            @csrf
-            <label>{{ $A['class']['name'] }} <input name="name" required></label>
-            <label>{{ $A['class']['length'] }}
-                <select name="length">
-                    <option value="full">{{ $F['length']['short_full'] }}</option>
-                    <option value="slice">{{ $F['length']['short_slice'] }}</option>
-                </select></label>
-            <label>{{ $A['class']['format'] }}
-                <select name="format">
-                    <option value="term">{{ $F['calendar']['format']['term'] }}</option>
-                    <option value="workshop">{{ $F['calendar']['format']['workshop'] }}</option>
-                </select></label>
-            <label>{{ $A['class']['instructor'] }}
-                <select name="instructor_id">
-                    @foreach ($instructors as $i)
-                        <option value="{{ $i['id'] }}" @selected($i['id'] === $me)>{{ $i['id'] === $me ? $t($A['class']['you'], ['name' => $i['name']]) : $i['name'] }}</option>
-                    @endforeach
-                </select></label>
-            <label>{{ $A['class']['timezone'] }}
-                <select name="timezone">
-                    @foreach ($timezones as $z => $label)
-                        <option value="{{ $z }}" @selected($z === 'America/New_York')>{{ $label }}</option>
-                    @endforeach
-                </select></label>
-            <label>{{ $A['class']['capacity'] }} <input type="number" name="capacity" min="1"></label>
-            <button class="btn btn-main">{{ $A['class']['button'] }}</button>
-        </form>
-        <p class="soft mt-2 text-[13px]">{{ $A['class']['next'] }}</p>
-    </section>
-
     <section class="mt-6">
         <h2 class="mb-1 text-xl font-bold">{{ $F['sample_button'] }}</h2>
         <p class="soft mb-3">{{ $F['sample_note'] }}</p>

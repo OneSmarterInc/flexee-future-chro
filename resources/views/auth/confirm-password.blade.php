@@ -1,5 +1,5 @@
 @php($a = app(\App\Ashby\Content\ContentPack::class)->file('common')['account'])
-<x-site :title="$a['confirm_title']" narrow>
+<x-auth-frame :title="$a['confirm_title']">
     <h1 class="mb-1 text-3xl font-extrabold">{{ $a['confirm_title'] }}</h1>
     <p class="soft mb-5">{{ $a['confirm_lead'] }}</p>
     <form method="POST" action="{{ route('password.confirm.store') }}" class="grid gap-4">
@@ -10,4 +10,4 @@
         @error('password') <p class="error">{{ $message }}</p> @enderror
         <button class="btn btn-main">{{ $a['confirm'] }}</button>
     </form>
-</x-site>
+</x-auth-frame>

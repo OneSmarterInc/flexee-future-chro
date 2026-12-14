@@ -2,11 +2,14 @@
 
 namespace App\Http\Controllers\Ashby;
 
+use App\Ashby\Admin\Calendar;
 use App\Ashby\Admin\ClassFactory;
 use App\Ashby\Content\ContentPack;
 use App\Ashby\Engine\ModelData;
 use App\Ashby\Game\PlayState;
 use App\Ashby\Help\Manual;
+use App\Ashby\Portal\AdminDashboard;
+use App\Ashby\Portal\ClassStrip;
 use App\Ashby\Reporting\ReportingOAuth;
 use App\Http\Controllers\Controller;
 use App\Models\ReportingConnection;
@@ -64,6 +67,7 @@ class AdminController extends Controller
         }
 
         return view('ashby.faculty.admin', [
+            'dashboard' => $showArchived ? null : app(AdminDashboard::class)->figures(),
             'classes' => $classes,
             'archivedCount' => Section::query()->whereNotNull('archived_at')->count(),
             'showArchived' => $showArchived,
@@ -155,6 +159,53 @@ class AdminController extends Controller
         return back();
     }
 
+    /** Make a class, step 1 of 4: its details. */
+    public function newClass(Request $request): View
+    {
+        $this->admin($request);
+        $user = $request->user();
+        abort_unless($user instanceof User, 403);
+
+        return view('ashby.faculty.admin-steps', [
+            'step' => 'details',
+            'section' => null,
+            'instructors' => $this->instructorList(),
+            'me' => $user->id,
+            'timezones' => self::timezones(),
+            'words' => ['faculty' => $this->content->file('faculty'), 'common' => $this->content->file('common')],
+        ]);
+    }
+
+    /** Make a class, steps 2 to 4: the calendar, the instructors, and a last look before it opens. */
+    public function steps(Request $request, Section $section, string $step, Calendar $calendar, ClassStrip $strip): View
+    {
+        $this->admin($request);
+        $section->load('staff');
+        $lead = $section->owner();
+        $times = $calendar->localTimes($section);
+
+        return view('ashby.faculty.admin-steps', [
+            'step' => $step,
+            'section' => [
+                'id' => $section->id,
+                'name' => $section->name,
+                'format' => $section->format,
+                'timezone' => $section->timezone,
+                'years' => $section->years(),
+                'auto_run' => $section->auto_run,
+                'lead' => $lead === null ? null : ['id' => $lead->id, 'name' => $lead->name],
+                'co' => $section->staff->filter(fn (User $u): bool => $u->pivot?->getAttribute('role') === 'co')->map(fn (User $u): array => ['id' => $u->id, 'name' => $u->name])->values()->all(),
+                'strip' => $strip->for($section),
+                'timed' => count(array_filter($times, fn (array $t): bool => $t['opens_at'] !== null)),
+            ],
+            'calendar' => $times,
+            'instructors' => $this->instructorList(),
+            'me' => $request->user()?->id,
+            'timezones' => [],
+            'words' => ['faculty' => $this->content->file('faculty'), 'common' => $this->content->file('common')],
+        ]);
+    }
+
     public function storeLogin(Request $request): RedirectResponse
     {
         $this->admin($request);
@@ -191,6 +242,11 @@ class AdminController extends Controller
             (string) $data['name'], (string) $data['format'], $this->instructor((int) $data['instructor_id']),
             (int) ($data['teams'] ?? 0), isset($data['capacity']) ? (int) $data['capacity'] : null, (string) ($data['timezone'] ?? 'America/New_York'), (string) ($data['length'] ?? 'slice'),
         ));
+
+        // Made from the four steps (Marketing portal pattern): the calendar comes next.
+        if ($request->boolean('steps')) {
+            return to_route('admin.steps', ['section' => $section->id, 'step' => 'calendar']);
+        }
 
         return to_route('faculty.start', ['section' => $section->id])->with('notice', 'class_made');
     }

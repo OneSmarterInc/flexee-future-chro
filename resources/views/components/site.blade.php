@@ -1,8 +1,17 @@
-@props(['title', 'sub' => null, 'narrow' => false])
-@php($common = app(\App\Ashby\Content\ContentPack::class)->file('common'))
-@php($staffBar = (bool) (auth()->user()?->isFaculty() || auth()->user()?->isAdmin()))
-@php($barSection = request()->route('section'))
-@php($barSection = $barSection instanceof \App\Models\Section ? $barSection->id : (is_numeric($barSection) ? (int) $barSection : null))
+@props(['title', 'sub' => null, 'narrow' => false, 'plain' => false, 'here' => null, 'crumb' => null])
+@php
+    $pack = app(\App\Ashby\Content\ContentPack::class);
+    $common = $pack->file('common');
+    $me = auth()->user();
+    $staffBar = (bool) ($me?->isFaculty() || $me?->isAdmin());
+    $barSection = request()->route('section');
+    $barSection = $barSection instanceof \App\Models\Section ? $barSection->id : (is_numeric($barSection) ? (int) $barSection : null);
+    $frame = app(\App\Ashby\Portal\Frame::class);
+    // The signed-in frame (navy menu, white top bar) for every page but the printed ones; guests get the public header.
+    $portal = $me !== null && ! $plain;
+    $P = $staffBar ? $pack->file('faculty')['portal'] : $common['portal'];
+    $home = $staffBar ? ($me?->isAdmin() ? '/admin' : '/faculty') : '/home';
+@endphp
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -16,34 +25,71 @@
     @vite(['resources/css/app.css'])
     @livewireStyles
 </head>
-<body class="site font-sans antialiased">
-    <header class="site-header">
-        <a href="/" class="site-badge" aria-label="{{ $common['product'] }}"><img src="/flexee-logo.svg" alt="" class="size-7"></a>
-        <div>
-            <div class="font-extrabold">{{ $common['product'] }}</div>
-            @if ($sub)
-                <div class="soft text-[13px]">{{ $sub }}</div>
-            @endif
+<body @class(['site font-sans antialiased', 'portal-body' => $portal])>
+    @if ($portal)
+        {{-- The frame every signed-in page sits in: the menu down the left, a white bar with where you are, search and
+             your account, and the page on a pale grey ground. --}}
+        <div class="portal" x-data="{ menu: false }">
+            <aside class="portal-side" data-tour="menu" data-test="portal-nav" x-bind:class="menu ? 'max-md:block' : 'max-md:hidden'">
+                <a href="{{ $home }}" class="portal-brand" data-test="brand">
+                    <img src="/flexee-mark-white.svg" alt="" class="size-8 shrink-0">
+                    <span class="truncate">{{ $common['product'] }}</span>
+                </a>
+                @if ($staffBar)
+                    <x-staff-menu :section-id="$barSection" />
+                @else
+                    <x-participant-menu :here="$here ?? ''">{{ $menu ?? '' }}</x-participant-menu>
+                @endif
+            </aside>
+            <div class="portal-main">
+                <header class="site-header portal-top">
+                    <button type="button" class="btn md:hidden" x-on:click="menu = ! menu" x-bind:aria-expanded="menu" data-test="menu-toggle">{{ $staffBar ? $pack->file('faculty')['nav']['menu'] : $common['portal']['menu'] }}</button>
+                    <p class="portal-crumb" data-test="crumb">
+                        <a href="{{ $home }}">{{ $P['crumb_home'] }}</a>
+                        <span aria-hidden="true" class="mx-1">/</span>
+                        <strong class="font-semibold text-[#142B4A]">{{ $crumb ?? ($sub !== null && $sub !== $common['company'] ? $sub : $title) }}</strong>
+                    </p>
+                    {{ $bar ?? '' }}
+                    <div @class(['flex items-center gap-2.5', 'ml-auto' => ! isset($bar)])>
+                        @if ($staffBar)
+                            <livewire:ashby.staff-bar :section-id="$frame->sectionId ?? $barSection" />
+                        @endif
+                        <x-portal-account :role="$staffBar ? $P['account']['roles'][$me->isAdmin() ? 'admin' : 'faculty'] : $P['account']['role']" :words="$P['account']" />
+                    </div>
+                    {{ $nav ?? '' }}
+                </header>
+                @php($stripId = $staffBar ? ($frame->sectionId ?? $barSection) : null)
+                @php($stripSection = $stripId === null ? null : \App\Models\Section::query()->find($stripId))
+                @if ($stripSection !== null && $stripSection->isStaff($me))
+                    @include('components.class-strip', ['strip' => app(\App\Ashby\Portal\ClassStrip::class)->for($stripSection), 'S' => $P['strip']])
+                @endif
+                <main class="w-full {{ $narrow ? 'site-narrow' : 'site-main' }}">
+                    {{ $slot }}
+                </main>
+            </div>
         </div>
-        {{ $bar ?? '' }}
-        @if ($staffBar)
-            <div class="ml-auto"><livewire:ashby.staff-bar :section-id="$barSection" /></div>
-        @endif
-        @if ($staffBar)
-            @php($roleNames = app(\App\Ashby\Content\ContentPack::class)->file('faculty')['admin']['people']['roles'])
-            <span class="pill whitespace-nowrap" data-test="role">{{ auth()->user()->name }} · {{ $roleNames[auth()->user()->role] ?? '' }}</span>
-        @endif
-        @auth
-            <form method="POST" action="{{ route('logout') }}" @class(['ml-auto' => ! isset($bar) && ! $staffBar])>
-                @csrf
-                <button class="soft cursor-pointer text-sm">{{ $common['sign_out'] }}</button>
-            </form>
-        @endauth
-        {{ $nav ?? '' }}
-    </header>
-    <main class="{{ $narrow ? 'site-narrow' : 'site-main' }}">
-        {{ $slot }}
-    </main>
+    @else
+        <header class="site-header">
+            <a href="/" class="flex items-center gap-2.5 no-underline" aria-label="{{ $common['product'] }}">
+                <img src="/flexee-mark-blue.svg" alt="" class="size-8">
+                <span class="font-semibold text-[#142B4A]">{{ $common['product'] }}</span>
+            </a>
+            @if ($sub)
+                <span class="soft hidden text-[13px] sm:inline">{{ $sub }}</span>
+            @endif
+            {{ $bar ?? '' }}
+            @auth
+                <form method="POST" action="{{ route('logout') }}" @class(['ml-auto' => ! isset($bar)])>
+                    @csrf
+                    <button class="soft cursor-pointer text-sm">{{ $common['sign_out'] }}</button>
+                </form>
+            @endauth
+            {{ $nav ?? '' }}
+        </header>
+        <main class="{{ $narrow ? 'site-narrow' : 'site-main' }}">
+            {{ $slot }}
+        </main>
+    @endif
     @if ($staffBar && $barSection)
         @php($askRoute = request()->route()?->getName())
         @php($askTeam = request()->route('team'))

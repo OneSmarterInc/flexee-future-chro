@@ -35,8 +35,10 @@
         $stripNow = end($stripRan);
         $stripBefore = count($stripRan) > 1 ? $stripRan[count($stripRan) - 2] : ($standing ?? array_merge(\App\Ashby\Game\Dials::START, isset($results['why']) ? ['profit' => (float) $results['why']['from']] : []));
     }
+    // The five steps sit in the left menu for a participant; staff rehearsing keep them under the top bar.
+    $stepsInMenu = ! (auth()->user()?->isFaculty() || auth()->user()?->isAdmin());
 @endphp
-<x-site :title="(string) $year" :sub="$C['company'].' · '.$year">
+<x-site :title="(string) $year" :sub="$C['company'].' · '.$year" here="year">
     <x-slot:bar>
         {{-- Walk 11 Dec item 9: a long list of roles is cut off with the full text on hover, so the page never runs wider than the screen. --}}
         @php $seatText = $team['seats'] !== [] ? \App\Ashby\Game\Seats::label($team['seats'], $C['seats'], $C['seats_all'], $C['seats_none']) : ''; @endphp
@@ -51,8 +53,25 @@
             <a href="/help" class="soft text-sm" data-tour="help">{{ $C['help'] }}</a>
         @endunless
     </x-slot:bar>
+    @if ($stepsInMenu)
+        {{-- The five steps sit in the left menu under This year, as the Marketing portal's quarter screens do. --}}
+        <x-slot:menu>
+            <nav class="play-steps" aria-label="Steps" data-tour="steps">
+            @foreach ($C['steps'] as $i => $s)
+                @if ($i === 4 && ! $confirmed)
+                    <span class="play-step disabled" aria-disabled="true">{{ $i + 1 }}. {{ $s }}</span>
+                @elseif ($formStep)
+                    <button form="step-form" name="to_step" value="{{ $i }}" @class(['play-step', 'on' => $i === $step])>{{ $i + 1 }}. {{ $s }}</button>
+                @else
+                    <a wire:navigate href="{{ $stepUrl($i) }}" @class(['play-step', 'on' => $i === $step])>{{ $i + 1 }}. {{ $s }}</a>
+                @endif
+            @endforeach
+        </nav>
+        </x-slot:menu>
+    @endif
     <x-slot:nav>
-        <nav class="play-steps" aria-label="Steps" data-tour="steps">
+        {{-- On a phone the menu folds away, so the steps stay under the top bar there too. --}}
+        <nav @class(['play-steps', 'md:hidden' => $stepsInMenu]) aria-label="Steps" @unless ($stepsInMenu) data-tour="steps" @endunless>
             @foreach ($C['steps'] as $i => $s)
                 @if ($i === 4 && ! $confirmed)
                     <span class="play-step disabled" aria-disabled="true">{{ $i + 1 }}. {{ $s }}</span>

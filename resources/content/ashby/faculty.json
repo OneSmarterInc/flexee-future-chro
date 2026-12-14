@@ -648,7 +648,7 @@
         },
         "search": {
             "label": "Search",
-            "hint": "(/ or Ctrl+K)",
+            "hint": "Ctrl K",
             "placeholder": "Pages, classes, people, teams and the manual",
             "none": "Nothing found.",
             "pages": "Pages",
@@ -1033,5 +1033,96 @@
         "save_changes": "Save changes",
         "draft_off": "Drafts are off for this class. The four parts start at 0; set them yourself.",
         "profit": "Profit"
+    },
+    "portal": {
+        "general": "General",
+        "this_class": "This class",
+        "switch": "Switch class",
+        "groups": {
+            "prepare": "Prepare",
+            "run": "Run",
+            "results": "Results",
+            "files": "Downloads"
+        },
+        "help_group": "Help",
+        "admin_group": "Administration",
+        "pages": "All pages",
+        "crumb_home": "Home",
+        "dashboard": {
+            "label": "At a glance",
+            "classes": "Classes",
+            "people": "People in classes",
+            "instructors": "Instructors",
+            "ai": "AI spend this month",
+            "stages": {
+                "not_started": "Not started",
+                "running": "Running",
+                "done": "Finished"
+            },
+            "attention_title": "Needs you",
+            "attention": {
+                "no_lead": "{class} has no lead instructor.",
+                "no_future": "{class} has no future chosen yet."
+            },
+            "attention_none": "Nothing needs you.",
+            "coming_title": "Next two weeks",
+            "coming": {
+                "opens": "{class}: {year} opens {when}.",
+                "closes": "{class}: {year} closes {when}."
+            },
+            "coming_none": "No year opens or closes in the next two weeks."
+        },
+        "steps": {
+            "labels": ["Details", "Calendar", "Instructors", "Ready"],
+            "of": "Step {n} of 4",
+            "new_lead": "Name the class and say how it runs. You set its calendar and instructors in the next steps.",
+            "calendar_lead": "Set when each year opens and closes, or leave it empty and open each year by hand. You can change it later on Set up.",
+            "instructor_lead": "Choose who leads the class and who helps. The lead sees it on Your classes.",
+            "ready_title": "The class is ready",
+            "ready_lead": "Check the details below, then open the class. Participants join only once you share its join link on People and teams.",
+            "next": "Next",
+            "back": "Back",
+            "open": "Open the class",
+            "calendar_set": "Calendar",
+            "calendar_none": "No times set. You open each year by hand.",
+            "calendar_some": "{count} of {total} years have times.",
+            "lead": "Lead instructor",
+            "co": "Co-instructors",
+            "co_none": "None"
+        },
+        "pages_lead": "Every page you can open, in groups, with a line on what each is for.",
+        "sitemap": {
+            "general": [
+                "General",
+                "Your classes and the pages that belong to no class."
+            ],
+            "class": [
+                "This class",
+                "The class's pages, in the order you take them."
+            ],
+            "help": ["Help", "The manual, its questions and this list."],
+            "help_manual": "How each page works, the questions instructors ask, and what changed.",
+            "help_pages": "This page."
+        },
+        "teams": "Teams",
+        "open_class": "Open the class",
+        "strip": {
+            "label": "This class",
+            "class": "Class",
+            "zone": "Time zone",
+            "status": "Status",
+            "year": "Year now",
+            "done": "Every year closed",
+            "opens": "Opens {when}",
+            "closes": "Closes {when}",
+            "by_hand": "You open it by hand",
+            "open_now": "Open now. You close it by hand"
+        },
+        "account": {
+            "profile": "Name and email",
+            "security": "Password and sign-in",
+            "sign_out": "Sign out",
+            "roles": { "admin": "Administrator", "faculty": "Instructor" }
+        }
     }
 }

@@ -4,6 +4,10 @@
 @import '@fontsource/ibm-plex-sans/500.css';
 @import '@fontsource/ibm-plex-sans/600.css';
 @import '@fontsource/ibm-plex-mono/400.css';
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/inter/600.css';
+@import '@fontsource/inter/700.css';
 
 @source '../views/**/*.blade.php';
 @source '../../storage/framework/views/*.php';
@@ -11,6 +15,12 @@
 @theme {
     --font-sans: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
     --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+    /* The signed-in pages are set in Inter, as in the Marketing Strategy portal (December 2026). */
+    --font-inter: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --color-navy: #142b4a;
+    --color-navy-deep: #0e2038;
+    --color-gold: #f2b544;
+    --color-ground: #f4f6f9;
 }
 
 @layer base {
@@ -57,7 +67,7 @@
         @apply inline-flex min-h-10 cursor-pointer items-center justify-center rounded-lg border border-[#c9ced4] bg-white px-3.5 py-2 font-semibold text-[#101418] no-underline disabled:opacity-45;
     }
     .btn-main {
-        @apply border-[#101418] bg-[#101418] text-white;
+        @apply border-navy bg-navy hover:bg-navy-deep text-white;
     }
     .btn-danger {
         @apply border-[#a3261b] text-[#a3261b];
@@ -74,7 +84,7 @@
         @apply inline-block rounded-full bg-[#f6f7f8] px-2.5 py-0.5 text-[13px];
     }
     .pill-on {
-        @apply bg-[#ffd84a];
+        @apply bg-gold text-navy;
     }
     .pill-done {
         @apply bg-[#1a7f37] text-white;
@@ -84,6 +94,96 @@
     }
     .notice {
         @apply my-3 rounded-lg bg-[#fff6cc] px-3 py-2 text-sm;
+    }
+}
+
+/* The signed-in frame, after the Marketing Strategy portal: a navy menu down the left, a white top bar, a pale grey page. */
+@layer components {
+    .portal-body {
+        @apply bg-ground font-inter;
+    }
+    .portal {
+        @apply flex min-h-screen flex-col md:flex-row;
+    }
+    .portal-side {
+        @apply bg-navy shrink-0 pb-4 text-white md:sticky md:top-0 md:block md:h-screen md:w-64 md:self-start md:overflow-y-auto;
+    }
+    .portal-brand {
+        @apply flex h-14 items-center gap-3 border-b border-white/10 px-5 text-[15px] font-semibold tracking-tight text-white no-underline hover:opacity-90;
+    }
+    .portal-menu {
+        @apply flex flex-col gap-px px-2.5 pt-3 pb-2;
+    }
+    .portal-class {
+        @apply border-l-gold mx-2.5 mb-2 rounded-lg border border-l-[3px] border-white/10 bg-white/[0.06] pb-1.5;
+    }
+    .portal-link {
+        @apply flex min-h-8 items-center gap-2.5 rounded-md px-2.5 text-[13.5px] leading-tight font-medium whitespace-nowrap text-slate-300 no-underline transition-colors hover:bg-white/10 hover:text-white;
+    }
+    .portal-link.on {
+        @apply text-navy hover:text-navy bg-white font-semibold shadow-sm hover:bg-white;
+    }
+    .portal-main {
+        @apply flex min-w-0 flex-1 flex-col;
+    }
+    .portal-top {
+        @apply z-30 min-h-14 border-slate-200 py-1.5;
+    }
+    .portal-crumb {
+        @apply min-w-0 truncate text-sm text-slate-500;
+    }
+    .portal-crumb a {
+        @apply hover:text-navy text-slate-500 no-underline hover:underline;
+    }
+    .portal-account-item {
+        @apply hover:bg-ground flex min-h-10 w-full items-center gap-2.5 rounded-md px-3 text-left text-sm font-medium text-slate-800 no-underline;
+    }
+    .portal-body .card {
+        @apply border-slate-200 bg-white shadow-[0_1px_2px_rgb(15_23_42/0.04)];
+    }
+    .portal-body .site-main {
+        @apply max-w-[1240px];
+    }
+    /* The sign-in pages: larger fields in a white card beside the navy panel. */
+    .auth-card h1 {
+        @apply text-navy text-2xl font-bold tracking-tight;
+    }
+    .auth-card .field input {
+        @apply min-h-12 text-base;
+    }
+    .auth-card .btn-main {
+        @apply min-h-12 text-base;
+    }
+    /* Tables on the grey page sit on white, with a pale head row, as the Marketing portal's lists do. */
+    .portal-body .play-table {
+        @apply overflow-hidden rounded-lg bg-white shadow-[0_0_0_1px_rgb(226_232_240)];
+    }
+    .portal-body .card .play-table {
+        @apply shadow-none;
+    }
+    .portal-body .play-table th {
+        @apply bg-[#F8FAFC] text-[12.5px] font-semibold tracking-wide text-slate-600 uppercase;
+    }
+    .portal-body .play-table th,
+    .portal-body .play-table td {
+        @apply border-slate-200 px-3;
+    }
+    /* The year's five steps in the left menu, under This year. */
+    .portal-side .play-steps {
+        @apply mt-0.5 mb-1 ml-4 flex basis-auto flex-col gap-px overflow-visible border-l border-white/15 pb-0 pl-2;
+    }
+    .portal-side .play-step {
+        @apply flex min-h-7 items-center rounded-md border-0 bg-transparent px-2 py-1 text-left text-[12.5px] font-medium whitespace-nowrap text-slate-300 no-underline hover:bg-white/10 hover:text-white;
+    }
+    .portal-side .play-step.on {
+        @apply bg-gold text-navy hover:bg-gold hover:text-navy font-semibold;
+    }
+    .portal-side .play-step.disabled {
+        @apply opacity-45 hover:bg-transparent;
+    }
+    /* Every list page: a title, one line on what it is for, then cards or a table (Marketing portal pattern). */
+    .page-intro {
+        @apply mb-5 flex flex-wrap items-start gap-x-4 gap-y-3 rounded-xl border border-[#c9d4e3] bg-[#eef2f8] px-4 py-3.5;
     }
 }
 

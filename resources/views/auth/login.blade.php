@@ -1,5 +1,5 @@
 @php($a = app(\App\Ashby\Content\ContentPack::class)->file('common')['account'])
-<x-site :title="$a['sign_in']" narrow>
+<x-auth-frame :title="$a['sign_in']">
     <h1 class="mb-1 text-3xl font-extrabold">{{ $a['sign_in'] }}</h1>
     <p class="soft mb-5">{{ $a['sign_in_lead'] }}</p>
     @if (session('status'))
@@ -21,4 +21,5 @@
         <button class="btn btn-main" data-test="login-button">{{ $a['sign_in'] }}</button>
         <a href="{{ route('password.request') }}" class="soft text-sm underline">{{ $a['forgot'] }}</a>
     </form>
-</x-site>
+    <p class="soft mt-5 border-t border-slate-200 pt-4 text-sm" data-test="login-have-link">{{ app(\App\Ashby\Content\ContentPack::class)->file('common')['welcome']['have_link'] }}</p>
+</x-auth-frame>

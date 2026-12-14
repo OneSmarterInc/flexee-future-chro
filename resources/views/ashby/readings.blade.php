@@ -2,7 +2,7 @@
     $C = $words['common'];
     $R = $words['readings'];
 @endphp
-<x-site :title="$R['title']" :sub="$C['company']" narrow>
+<x-site :title="$R['title']" :sub="$C['company']" narrow here="readings">
     <div class="play">
         <h1>{{ $R['title'] }}</h1>
         <p class="soft">{{ $R['lead'] }}</p>
