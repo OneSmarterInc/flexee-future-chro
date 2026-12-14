@@ -154,6 +154,20 @@
     .auth-card .btn-main {
         @apply min-h-12 text-base;
     }
+    /* Tables on the grey page sit on white, with a pale head row, as the Marketing portal's lists do. */
+    .portal-body .play-table {
+        @apply overflow-hidden rounded-lg bg-white shadow-[0_0_0_1px_rgb(226_232_240)];
+    }
+    .portal-body .card .play-table {
+        @apply shadow-none;
+    }
+    .portal-body .play-table th {
+        @apply bg-[#F8FAFC] text-[12.5px] font-semibold tracking-wide text-slate-600 uppercase;
+    }
+    .portal-body .play-table th,
+    .portal-body .play-table td {
+        @apply border-slate-200 px-3;
+    }
     /* Every list page: a title, one line on what it is for, then cards or a table (Marketing portal pattern). */
     .page-intro {
         @apply mb-5 flex flex-wrap items-start gap-x-4 gap-y-3 rounded-xl border border-[#c9d4e3] bg-[#eef2f8] px-4 py-3.5;

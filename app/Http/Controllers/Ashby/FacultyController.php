@@ -15,6 +15,7 @@ use App\Ashby\Faculty\Segments;
 use App\Ashby\Game\PlayState;
 use App\Ashby\Game\Readings;
 use App\Ashby\Help\Manual;
+use App\Ashby\Portal\ClassStrip;
 use App\Http\Controllers\Controller;
 use App\Models\Section;
 use App\Models\SectionYear;
@@ -49,7 +50,7 @@ class FacultyController extends Controller
         private readonly PlayState $state,
     ) {}
 
-    public function home(Request $request): View|RedirectResponse
+    public function home(Request $request, ClassStrip $strip): View|RedirectResponse
     {
         $user = $this->staffUser($request);
         // RW-D35: an administrator's list of classes is the admin Classes page.
@@ -59,7 +60,7 @@ class FacultyController extends Controller
         $sections = $user->sections()->current()->withCount('teams')->orderByDesc('sections.id')->get();
 
         return view('ashby.faculty.home', [
-            'sections' => $sections->map(fn (Section $s): array => ['id' => $s->id, 'name' => $s->name, 'teams' => (int) $s->getAttribute('teams_count')])->values()->all(),
+            'sections' => $sections->map(fn (Section $s): array => ['id' => $s->id, 'name' => $s->name, 'teams' => (int) $s->getAttribute('teams_count'), 'strip' => $strip->for($s)])->values()->all(),
             'futures' => ModelData::FUTURES,
             'words' => $this->words(),
         ]);

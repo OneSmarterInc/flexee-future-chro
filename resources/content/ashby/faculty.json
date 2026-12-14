@@ -1048,6 +1048,34 @@
         "admin_group": "Administration",
         "pages": "All pages",
         "crumb_home": "Home",
+        "pages_lead": "Every page you can open, in groups, with a line on what each is for.",
+        "sitemap": {
+            "general": [
+                "General",
+                "Your classes and the pages that belong to no class."
+            ],
+            "class": [
+                "This class",
+                "The class's pages, in the order you take them."
+            ],
+            "help": ["Help", "The manual, its questions and this list."],
+            "help_manual": "How each page works, the questions instructors ask, and what changed.",
+            "help_pages": "This page."
+        },
+        "teams": "Teams",
+        "open_class": "Open the class",
+        "strip": {
+            "label": "This class",
+            "class": "Class",
+            "zone": "Time zone",
+            "status": "Status",
+            "year": "Year now",
+            "done": "Every year closed",
+            "opens": "Opens {when}",
+            "closes": "Closes {when}",
+            "by_hand": "You open it by hand",
+            "open_now": "Open now. You close it by hand"
+        },
         "account": {
             "profile": "Name and email",
             "security": "Password and sign-in",

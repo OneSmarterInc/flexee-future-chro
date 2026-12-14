@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Ashby;
 
 use App\Ashby\Content\ContentPack;
 use App\Ashby\Help\Manual;
+use App\Ashby\Portal\Sitemap;
 use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
@@ -30,6 +31,16 @@ class HelpController extends Controller
         abort_unless($user instanceof User && ($user->isFaculty() || $user->isAdmin()), 403);
 
         return $this->page($request, 'instructor');
+    }
+
+    /** All pages for an instructor or an administrator: every page they can reach, in groups. */
+    public function staffPages(Request $request, Sitemap $sitemap): View
+    {
+        $user = $request->user();
+        abort_unless($user instanceof User && ($user->isFaculty() || $user->isAdmin()), 403);
+        $f = $this->content->file('faculty');
+
+        return view('ashby.pages', ['staff' => true, 'title' => (string) $f['portal']['pages'], 'lead' => (string) $f['portal']['pages_lead'], 'groups' => $sitemap->staff($user)]);
     }
 
     /** Marks a welcome tour done or skipped, so it isn't shown again. */

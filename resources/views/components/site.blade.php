@@ -58,7 +58,12 @@
                     </div>
                     {{ $nav ?? '' }}
                 </header>
-                <main class="{{ $narrow ? 'site-narrow' : 'site-main' }}">
+                @php($stripId = $staffBar ? ($frame->sectionId ?? $barSection) : null)
+                @php($stripSection = $stripId === null ? null : \App\Models\Section::query()->find($stripId))
+                @if ($stripSection !== null && $stripSection->isStaff($me))
+                    @include('components.class-strip', ['strip' => app(\App\Ashby\Portal\ClassStrip::class)->for($stripSection), 'S' => $P['strip']])
+                @endif
+                <main class="w-full {{ $narrow ? 'site-narrow' : 'site-main' }}">
                     {{ $slot }}
                 </main>
             </div>

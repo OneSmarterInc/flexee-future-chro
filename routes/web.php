@@ -30,6 +30,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     Route::get('help', [HelpController::class, 'participant'])->name('help');
     Route::get('faculty/help', [HelpController::class, 'instructor'])->name('help.instructor');
+    Route::get('faculty/pages', [HelpController::class, 'staffPages'])->name('faculty.pages');
     Route::post('help/tours/{tour}/done', [HelpController::class, 'tourDone'])->name('help.tour.done');
 
     Route::get('faculty', [FacultyController::class, 'home'])->name('faculty');

@@ -83,4 +83,5 @@
 <nav aria-label="{{ $P['help_group'] }}" class="portal-menu border-t border-white/10" data-test="staff-help">
     <p class="{{ $label }}">{{ $P['help_group'] }}</p>
     <a href="/faculty/help" data-tour="manual" @class(['portal-link', 'on' => $here === 'help']) @if ($here === 'help') aria-current="page" @endif data-test="nav-help">{!! $svg('help') !!}<span class="truncate">{{ $N['help'] }}</span></a>
+    <a href="/faculty/pages" @class(['portal-link', 'on' => $here === 'pages']) @if ($here === 'pages') aria-current="page" @endif data-test="nav-pages">{!! $svg('pages') !!}<span class="truncate">{{ $P['pages'] }}</span></a>
 </nav>
