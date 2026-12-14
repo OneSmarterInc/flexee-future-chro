@@ -216,5 +216,22 @@
     },
     "reconnecting": "Reconnecting…",
     "brief_time_term": "This year is one week. Plan on about 4 hours, most of it with your team.",
-    "moment_missing": "Pick an answer to \"{question}?\" to go on."
+    "moment_missing": "Pick an answer to \"{question}?\" to go on.",
+    "portal": {
+        "menu": "Menu",
+        "general": "General",
+        "your_team": "Your team",
+        "year": "This year",
+        "readings": "Readings",
+        "replay": "The replay",
+        "help_group": "Help",
+        "guide": "User guide",
+        "crumb_home": "Home",
+        "account": {
+            "profile": "Name and email",
+            "security": "Password and sign-in",
+            "sign_out": "Sign out",
+            "role": "Participant"
+        }
+    }
 }

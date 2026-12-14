@@ -7,6 +7,7 @@ use App\Ashby\Ai\LlmClient;
 use App\Ashby\Ai\StubClient;
 use App\Ashby\Engine\AshbyEngine;
 use App\Ashby\Engine\ModelData;
+use App\Ashby\Portal\Frame;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
@@ -21,6 +22,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
+        // One frame for each request: the page inside it says which class is open and which menu item is lit.
+        $this->app->scoped(Frame::class, fn (): Frame => new Frame);
         $this->app->singleton(ModelData::class, fn (): ModelData => new ModelData);
         $this->app->singleton(AshbyEngine::class, fn ($app): AshbyEngine => new AshbyEngine($app->make(ModelData::class)));
         // The real AI service when a key is set; otherwise the stand-in, which AI features use only off production.

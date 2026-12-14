@@ -19,7 +19,7 @@
     };
     $questions = $length === '15' ? array_slice($S['questions'], 0, 1) : $S['questions'];
 @endphp
-<x-site :title="$S['title']" :sub="$section['name']" narrow>
+<x-site :title="$S['title']" :sub="$section['name']" narrow plain>
     <div class="play" data-test="teach-print">
         <h1>{{ $S['title'] }}</h1>
         <p class="soft">{{ $T['lengths'][$length] }}</p>

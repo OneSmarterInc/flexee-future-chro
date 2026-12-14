@@ -648,7 +648,7 @@
         },
         "search": {
             "label": "Search",
-            "hint": "(/ or Ctrl+K)",
+            "hint": "Ctrl K",
             "placeholder": "Pages, classes, people, teams and the manual",
             "none": "Nothing found.",
             "pages": "Pages",
@@ -1033,5 +1033,26 @@
         "save_changes": "Save changes",
         "draft_off": "Drafts are off for this class. The four parts start at 0; set them yourself.",
         "profit": "Profit"
+    },
+    "portal": {
+        "general": "General",
+        "this_class": "This class",
+        "switch": "Switch class",
+        "groups": {
+            "prepare": "Prepare",
+            "run": "Run",
+            "results": "Results",
+            "files": "Downloads"
+        },
+        "help_group": "Help",
+        "admin_group": "Administration",
+        "pages": "All pages",
+        "crumb_home": "Home",
+        "account": {
+            "profile": "Name and email",
+            "security": "Password and sign-in",
+            "sign_out": "Sign out",
+            "roles": { "admin": "Administrator", "faculty": "Instructor" }
+        }
     }
 }
