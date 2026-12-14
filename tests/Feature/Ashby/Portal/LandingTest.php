@@ -8,7 +8,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 /**
- * The front door and the sign-in pages, drawn as the Marketing Strategy portal's (December 2026).
+ * The front door and the sign-in pages, in the portal's look, laid out for Ashby Calder (December 2026).
  */
 class LandingTest extends TestCase
 {
