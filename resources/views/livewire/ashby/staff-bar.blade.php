@@ -6,7 +6,7 @@
         else if ($event.key === 'Escape') { find = false; bell = false }"
     x-on:click.outside="find = false; bell = false">
     <div class="relative">
-        <button type="button" class="flex h-9 w-full cursor-pointer items-center gap-2.5 rounded-lg border border-slate-300 bg-[#F4F6F9] px-3 text-left text-sm text-slate-600 hover:border-slate-400 hover:bg-white sm:w-64" x-on:click="find = ! find; bell = false; $nextTick(() => find && $refs.q.focus())" x-bind:aria-expanded="find" aria-label="{{ $W['search']['label'] }}" data-test="search-open">
+        <button type="button" class="flex h-9 w-full cursor-pointer items-center gap-2.5 rounded-lg border border-slate-300 bg-ground px-3 text-left text-sm text-slate-600 hover:border-slate-400 hover:bg-white sm:w-64" x-on:click="find = ! find; bell = false; $nextTick(() => find && $refs.q.focus())" x-bind:aria-expanded="find" aria-label="{{ $W['search']['label'] }}" data-test="search-open">
             <svg aria-hidden="true" class="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
             <span class="flex-1 truncate">{{ $W['search']['label'] }}</span>
             <kbd class="hidden rounded border border-slate-300 bg-white px-1.5 py-0.5 font-inter text-[11px] font-semibold text-slate-600 sm:inline">{{ $W['search']['hint'] }}</kbd>
@@ -32,8 +32,8 @@
         </div>
     </div>
     <div class="relative">
-        <button type="button" class="flex h-9 cursor-pointer items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-2.5 text-sm font-semibold text-[#142B4A] hover:border-slate-400 hover:bg-[#F4F6F9]" x-on:click="bell = ! bell; find = false" x-bind:aria-expanded="bell" aria-label="{{ $W['bell']['label'] }}" data-test="bell">
-            {{ $W['bell']['label'] }}@if (count($items)) <span class="ml-1 rounded-full bg-[#F2B544] px-1.5 text-[12px] text-[#142B4A]" data-test="bell-count">{{ count($items) }}</span>@endif
+        <button type="button" class="flex h-9 cursor-pointer items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-2.5 text-sm font-semibold text-brand hover:border-slate-400 hover:bg-ground" x-on:click="bell = ! bell; find = false" x-bind:aria-expanded="bell" aria-label="{{ $W['bell']['label'] }}" data-test="bell">
+            {{ $W['bell']['label'] }}@if (count($items)) <span class="ml-1 rounded-full bg-accent px-1.5 text-[12px] text-brand" data-test="bell-count">{{ count($items) }}</span>@endif
         </button>
         <div class="absolute right-0 z-20 mt-1 w-[min(90vw,24rem)] rounded-lg border border-[#d7dbe0] bg-white p-3 shadow-lg" x-show="bell" x-cloak role="dialog" aria-label="{{ $W['bell']['label'] }}">
             @if (count($items))

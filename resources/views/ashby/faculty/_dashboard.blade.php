@@ -6,16 +6,16 @@
 @endphp
 <section aria-label="{{ $W['label'] }}" class="mb-6 grid gap-3" data-test="admin-dashboard">
     <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <div class="{{ $tile }}"><p class="{{ $cap }}">{{ $W['classes'] }}</p><p class="text-2xl font-bold text-navy" data-test="dash-classes">{{ $D['classes'] }}</p>
+        <div class="{{ $tile }}"><p class="{{ $cap }}">{{ $W['classes'] }}</p><p class="text-2xl font-bold text-brand" data-test="dash-classes">{{ $D['classes'] }}</p>
             <p class="mt-1 flex flex-wrap gap-1.5 text-[12px]">
                 <span class="rounded-full bg-amber-100 px-2 py-0.5 font-semibold text-amber-900">{{ $D['stages']['not_started'] }} {{ $W['stages']['not_started'] }}</span>
                 <span class="rounded-full bg-emerald-100 px-2 py-0.5 font-semibold text-emerald-900">{{ $D['stages']['running'] }} {{ $W['stages']['running'] }}</span>
-                <span class="rounded-full bg-[#E8EDF4] px-2 py-0.5 font-semibold text-navy">{{ $D['stages']['done'] }} {{ $W['stages']['done'] }}</span>
+                <span class="rounded-full bg-mist px-2 py-0.5 font-semibold text-brand">{{ $D['stages']['done'] }} {{ $W['stages']['done'] }}</span>
             </p>
         </div>
-        <div class="{{ $tile }}"><p class="{{ $cap }}">{{ $W['people'] }}</p><p class="text-2xl font-bold text-navy" data-test="dash-people">{{ number_format($D['people']) }}</p></div>
-        <div class="{{ $tile }}"><p class="{{ $cap }}">{{ $W['instructors'] }}</p><p class="text-2xl font-bold text-navy">{{ $D['instructors'] }}</p></div>
-        <div class="{{ $tile }}"><p class="{{ $cap }}">{{ $W['ai'] }}</p><p class="text-2xl font-bold text-navy" data-test="dash-ai">${{ number_format($D['ai'], 2) }}</p></div>
+        <div class="{{ $tile }}"><p class="{{ $cap }}">{{ $W['people'] }}</p><p class="text-2xl font-bold text-brand" data-test="dash-people">{{ number_format($D['people']) }}</p></div>
+        <div class="{{ $tile }}"><p class="{{ $cap }}">{{ $W['instructors'] }}</p><p class="text-2xl font-bold text-brand">{{ $D['instructors'] }}</p></div>
+        <div class="{{ $tile }}"><p class="{{ $cap }}">{{ $W['ai'] }}</p><p class="text-2xl font-bold text-brand" data-test="dash-ai">${{ number_format($D['ai'], 2) }}</p></div>
     </div>
     <div class="grid gap-3 lg:grid-cols-2">
         <div class="{{ $tile }}" data-test="dash-attention">

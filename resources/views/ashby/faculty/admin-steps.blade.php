@@ -21,11 +21,11 @@
                     @if ($link !== null)<a href="{{ $link }}" class="no-underline">@endif
                     <span @class([
                         'flex items-center gap-2 rounded-full px-3 py-1.5',
-                        'bg-navy text-white' => $state === 'now',
+                        'bg-brand text-white' => $state === 'now',
                         'bg-emerald-100 text-emerald-900' => $state === 'done',
                         'bg-white text-slate-500 shadow-[0_0_0_1px_rgb(226_232_240)]' => $state === 'later',
                     ]) @if ($state === 'now') aria-current="step" @endif data-test="step-{{ $key }}">
-                        <span @class(['flex size-5 items-center justify-center rounded-full text-[11px]', 'bg-gold text-navy' => $state === 'now', 'bg-emerald-700 text-white' => $state === 'done', 'bg-slate-200 text-slate-600' => $state === 'later'])>{{ $state === 'done' ? '✓' : $i + 1 }}</span>
+                        <span @class(['flex size-5 items-center justify-center rounded-full text-[11px]', 'bg-accent text-brand' => $state === 'now', 'bg-emerald-700 text-white' => $state === 'done', 'bg-slate-200 text-slate-600' => $state === 'later'])>{{ $state === 'done' ? '✓' : $i + 1 }}</span>
                         {{ $S['labels'][$i] }}
                     </span>
                     @if ($link !== null)</a>@endif
@@ -137,10 +137,10 @@
             @php($st = $section['strip'])
             <section class="card" data-test="steps-ready">
                 <dl class="grid gap-3 sm:grid-cols-2">
-                    <div><dt class="soft text-[12px] font-semibold uppercase">{{ $A['class']['name'] }}</dt><dd class="font-semibold text-navy">{{ $section['name'] }}</dd><dd class="soft text-[13px]">{{ $st['format'] }}</dd></div>
-                    <div><dt class="soft text-[12px] font-semibold uppercase">{{ $A['class']['timezone'] }}</dt><dd class="font-semibold text-navy">{{ $st['zone'] }} · {{ $st['zoneName'] }}</dd></div>
-                    <div><dt class="soft text-[12px] font-semibold uppercase">{{ $S['calendar_set'] }}</dt><dd class="font-semibold text-navy">{{ $section['timed'] === 0 ? $S['calendar_none'] : $t($S['calendar_some'], ['count' => $section['timed'], 'total' => count($section['years'])]) }}</dd></div>
-                    <div><dt class="soft text-[12px] font-semibold uppercase">{{ $S['lead'] }}</dt><dd class="font-semibold text-navy">{{ $section['lead']['name'] ?? '' }}</dd>
+                    <div><dt class="soft text-[12px] font-semibold uppercase">{{ $A['class']['name'] }}</dt><dd class="font-semibold text-brand">{{ $section['name'] }}</dd><dd class="soft text-[13px]">{{ $st['format'] }}</dd></div>
+                    <div><dt class="soft text-[12px] font-semibold uppercase">{{ $A['class']['timezone'] }}</dt><dd class="font-semibold text-brand">{{ $st['zone'] }} · {{ $st['zoneName'] }}</dd></div>
+                    <div><dt class="soft text-[12px] font-semibold uppercase">{{ $S['calendar_set'] }}</dt><dd class="font-semibold text-brand">{{ $section['timed'] === 0 ? $S['calendar_none'] : $t($S['calendar_some'], ['count' => $section['timed'], 'total' => count($section['years'])]) }}</dd></div>
+                    <div><dt class="soft text-[12px] font-semibold uppercase">{{ $S['lead'] }}</dt><dd class="font-semibold text-brand">{{ $section['lead']['name'] ?? '' }}</dd>
                         <dd class="soft text-[13px]">{{ $S['co'] }}: {{ $section['co'] === [] ? $S['co_none'] : collect($section['co'])->pluck('name')->implode(', ') }}</dd></div>
                 </dl>
             </section>
