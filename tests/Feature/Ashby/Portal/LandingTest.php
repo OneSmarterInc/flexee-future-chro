@@ -8,7 +8,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 /**
- * The front door and the sign-in pages, in the portal's look, laid out for Ashby Calder (December 2026).
+ * The front door and the sign-in pages, in the portal's look, showing the product's own screens (15 Dec 2026).
  */
 class LandingTest extends TestCase
 {
@@ -22,7 +22,11 @@ class LandingTest extends TestCase
             ->assertSee($common['welcome']['headline'])
             ->assertSee('data-test="landing-sign-in"', false)
             ->assertSee($common['welcome']['have_link'])
-            ->assertSee($common['welcome']['closing']);
+            ->assertSee($common['welcome']['closing'])
+            ->assertSee('data-test="landing-shot"', false);
+        foreach (['step-1', 'step-2', 'step-3'] as $shot) {
+            $this->assertFileExists(public_path("landing/{$shot}.png"));
+        }
         $html = (string) $page->getContent();
         $this->assertSame(count($common['opening']['each']), substr_count($html, 'data-test="landing-step"'));
         $this->assertSame(count($common['opening']['why']), substr_count($html, 'data-test="landing-why-item"'));

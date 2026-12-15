@@ -17,12 +17,12 @@
     --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
     /* The signed-in pages are set in Inter, as in the Marketing Strategy portal (December 2026). */
     --font-inter: 'Inter', ui-sans-serif, system-ui, sans-serif;
-    /* Future CHRO's own colours (15 Dec 2026): a deep teal for the frame, a warm sand accent, a pale green-grey page. */
-    --color-brand: #0f4d4a;
-    --color-brand-deep: #0a3533;
-    --color-accent: #f4a261;
-    --color-ground: #f4f7f6;
-    --color-mist: #e3eeec;
+    /* Future CHRO's own colours (Vikram, 15 Dec 2026): charcoal for the frame, emerald for the accent. */
+    --color-brand: #1f2a30;
+    --color-brand-deep: #141c20;
+    --color-accent: #2fb67c;
+    --color-ground: #f4f6f5;
+    --color-mist: #e4efe9;
 }
 
 @layer base {
@@ -99,7 +99,7 @@
     }
 }
 
-/* The signed-in frame, after the Marketing Strategy portal: a deep teal menu down the left, a white top bar, a pale grey page. */
+/* The signed-in frame, after the Marketing Strategy portal: a charcoal menu down the left, a white top bar, a pale grey page. */
 @layer components {
     .portal-body {
         @apply bg-ground font-inter;
@@ -146,7 +146,7 @@
     .portal-body .site-main {
         @apply max-w-[1240px];
     }
-    /* The sign-in pages: larger fields in a white card beside the teal panel. */
+    /* The sign-in pages: larger fields in a white card beside the charcoal panel. */
     .auth-card h1 {
         @apply text-brand text-2xl font-bold tracking-tight;
     }
