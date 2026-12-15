@@ -9,21 +9,21 @@
     <p class="soft mb-5">{{ $P['home_lead'] }}</p>
 
     <div class="grid gap-4 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
-        <section class="card my-0 border-l-4 border-l-gold" data-test="home-next">
+        <section class="card my-0 border-l-4 border-l-accent" data-test="home-next">
             <h2 class="mb-1 text-xs font-semibold tracking-wider text-slate-500 uppercase">{{ $P['next_title'] }}</h2>
             @if ($next['kind'] === 'decide')
-                <p class="mb-3 text-lg font-semibold text-navy">{{ $t($P['next']['decide'], ['year' => $next['year']]) }}</p>
+                <p class="mb-3 text-lg font-semibold text-brand">{{ $t($P['next']['decide'], ['year' => $next['year']]) }}</p>
                 <a href="/play/{{ $next['year'] }}" class="btn btn-main" data-test="home-go">{{ $t($P['next']['decide_button'], ['year' => $next['year']]) }}</a>
             @elseif ($next['kind'] === 'wait')
-                <p class="text-lg font-semibold text-navy">{{ $next['time'] !== null ? $t($P['next']['wait_at'], ['year' => $next['year'], 'time' => $next['time']]) : $t($P['next']['wait'], ['year' => $next['year']]) }}</p>
+                <p class="text-lg font-semibold text-brand">{{ $next['time'] !== null ? $t($P['next']['wait_at'], ['year' => $next['year'], 'time' => $next['time']]) : $t($P['next']['wait'], ['year' => $next['year']]) }}</p>
             @else
-                <p class="mb-3 text-lg font-semibold text-navy">{{ $P['next']['replay'] }}</p>
+                <p class="mb-3 text-lg font-semibold text-brand">{{ $P['next']['replay'] }}</p>
                 <a href="/play/replay" class="btn btn-main" data-test="home-go">{{ $P['next']['replay_button'] }}</a>
             @endif
         </section>
         <section class="card my-0" data-test="home-team">
             <h2 class="mb-1 text-xs font-semibold tracking-wider text-slate-500 uppercase">{{ $P['your_team'] }}</h2>
-            <p class="text-lg font-bold text-navy">{{ $team['name'] }}</p>
+            <p class="text-lg font-bold text-brand">{{ $team['name'] }}</p>
             <p class="soft text-[13px]">{{ $team['class'] }}</p>
             <p class="mt-2 text-sm"><b>{{ $P['team_roles'] }}:</b> {{ $seatText }}</p>
             <p class="mt-1 text-sm"><b>{{ $P['team_people'] }}:</b> {{ implode(', ', $team['members']) }}</p>

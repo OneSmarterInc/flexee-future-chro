@@ -18,7 +18,7 @@
     ];
     $svg = fn (string $key): string => '<svg aria-hidden="true" class="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'.($icons[$key] ?? '').'</svg>';
     $label = 'px-2.5 pb-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-400';
-    $sub = 'px-2.5 pb-0.5 pt-2 text-[10.5px] font-semibold uppercase tracking-[0.1em] text-[#F2B544]/80';
+    $sub = 'px-2.5 pb-0.5 pt-2 text-[10.5px] font-semibold uppercase tracking-[0.1em] text-accent/80';
     // The class's pages, in the order an instructor takes them (RW-D62), set out by what they are for.
     $groups = $id === null ? [] : [
         'prepare' => [
@@ -51,12 +51,12 @@
     <section aria-label="{{ $P['this_class'] }}" class="portal-class" data-test="menu-class">
         <div class="border-b border-white/10 px-2.5 py-2">
             <a href="{{ $isAdmin ? '/admin' : '/faculty' }}" class="mb-1 block text-[12px] text-slate-300 no-underline hover:text-white" data-test="back-classes">← {{ $N['all_classes'] }}</a>
-            <p class="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#F2B544]">{{ $P['this_class'] }}</p>
+            <p class="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-accent">{{ $P['this_class'] }}</p>
             <p class="mt-0.5 truncate text-[13.5px] font-semibold text-white" title="{{ $section['name'] }}" data-test="menu-class-name">{{ $section['name'] }}</p>
             @if (count($classes) > 1)
                 <label class="mt-1.5 block text-[11px] text-slate-300">
                     <span class="sr-only">{{ $P['switch'] }}</span>
-                    <select class="w-full rounded-md border border-white/20 bg-[#0E2038] px-2 py-1 text-[12.5px] text-white" aria-label="{{ $P['switch'] }}" x-data x-on:change="window.location = '/faculty/' + $event.target.value" data-test="class-switch">
+                    <select class="w-full rounded-md border border-white/20 bg-brand-deep px-2 py-1 text-[12.5px] text-white" aria-label="{{ $P['switch'] }}" x-data x-on:change="window.location = '/faculty/' + $event.target.value" data-test="class-switch">
                         @foreach ($classes as $c)
                             <option value="{{ $c['id'] }}" @selected($c['id'] === $id)>{{ $c['name'] }}</option>
                         @endforeach

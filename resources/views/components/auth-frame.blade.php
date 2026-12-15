@@ -20,22 +20,22 @@
 </head>
 <body class="site auth-body min-h-svh font-inter antialiased">
     <div class="flex min-h-svh flex-col bg-ground lg:flex-row">
-        <section class="relative flex flex-col gap-10 overflow-hidden bg-navy px-6 py-5 text-white lg:w-[46%] lg:px-14 lg:py-12" style="background-image: radial-gradient(rgba(255,255,255,.09) 1px, transparent 1px); background-size: 22px 22px;" data-test="auth-panel">
-            <div class="pointer-events-none absolute -bottom-40 -left-40 hidden size-[520px] rounded-full border border-gold/30 lg:block" aria-hidden="true"></div>
+        <section class="relative flex flex-col gap-10 overflow-hidden bg-brand px-6 py-5 text-white lg:w-[46%] lg:px-14 lg:py-12" style="background-image: radial-gradient(rgba(255,255,255,.09) 1px, transparent 1px); background-size: 22px 22px;" data-test="auth-panel">
+            <div class="pointer-events-none absolute -bottom-40 -left-40 hidden size-[520px] rounded-full border border-accent/30 lg:block" aria-hidden="true"></div>
             <a href="/" class="relative flex items-center gap-3 text-white no-underline hover:opacity-90" data-test="brand">
                 <img src="/flexee-mark-white.svg" alt="" class="size-10 shrink-0">
                 <b class="text-lg">{{ $common['product'] }}</b>
             </a>
             <div class="relative hidden max-w-xl flex-col gap-5 lg:flex">
-                <p class="inline-flex items-center gap-2.5 self-start rounded-full border border-gold/55 px-3.5 py-2 text-[13px] font-semibold text-gold">
-                    <span class="size-2 rounded-full bg-gold" aria-hidden="true"></span>{{ $w['tagline'] }}
+                <p class="inline-flex items-center gap-2.5 self-start rounded-full border border-accent/55 px-3.5 py-2 text-[13px] font-semibold text-accent">
+                    <span class="size-2 rounded-full bg-accent" aria-hidden="true"></span>{{ $w['tagline'] }}
                 </p>
                 <p class="text-4xl leading-[1.1] font-bold tracking-tight">{{ $w['headline'] }}</p>
             </div>
             <ol class="relative hidden max-w-xl flex-col gap-4 lg:flex">
                 @foreach ($common['opening']['each'] as $step)
                     <li class="flex gap-4">
-                        <span class="flex size-9 shrink-0 items-center justify-center rounded-full bg-gold font-semibold text-navy">{{ $loop->iteration }}</span>
+                        <span class="flex size-9 shrink-0 items-center justify-center rounded-full bg-accent font-semibold text-brand">{{ $loop->iteration }}</span>
                         <p class="text-[15px] leading-relaxed text-slate-200">{{ $step }}</p>
                     </li>
                 @endforeach

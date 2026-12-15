@@ -7,7 +7,7 @@
     $barSection = request()->route('section');
     $barSection = $barSection instanceof \App\Models\Section ? $barSection->id : (is_numeric($barSection) ? (int) $barSection : null);
     $frame = app(\App\Ashby\Portal\Frame::class);
-    // The signed-in frame (navy menu, white top bar) for every page but the printed ones; guests get the public header.
+    // The signed-in frame (dark menu, white top bar) for every page but the printed ones; guests get the public header.
     $portal = $me !== null && ! $plain;
     $P = $staffBar ? $pack->file('faculty')['portal'] : $common['portal'];
     $home = $staffBar ? ($me?->isAdmin() ? '/admin' : '/faculty') : '/home';
@@ -47,7 +47,7 @@
                     <p class="portal-crumb" data-test="crumb">
                         <a href="{{ $home }}">{{ $P['crumb_home'] }}</a>
                         <span aria-hidden="true" class="mx-1">/</span>
-                        <strong class="font-semibold text-[#142B4A]">{{ $crumb ?? ($sub !== null && $sub !== $common['company'] ? $sub : $title) }}</strong>
+                        <strong class="font-semibold text-brand">{{ $crumb ?? ($sub !== null && $sub !== $common['company'] ? $sub : $title) }}</strong>
                     </p>
                     {{ $bar ?? '' }}
                     <div @class(['flex items-center gap-2.5', 'ml-auto' => ! isset($bar)])>
@@ -72,7 +72,7 @@
         <header class="site-header">
             <a href="/" class="flex items-center gap-2.5 no-underline" aria-label="{{ $common['product'] }}">
                 <img src="/flexee-mark-blue.svg" alt="" class="size-8">
-                <span class="font-semibold text-[#142B4A]">{{ $common['product'] }}</span>
+                <span class="font-semibold text-brand">{{ $common['product'] }}</span>
             </a>
             @if ($sub)
                 <span class="soft hidden text-[13px] sm:inline">{{ $sub }}</span>

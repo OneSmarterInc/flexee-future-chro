@@ -1,5 +1,5 @@
 @props(['here' => ''])
-{{-- The participant's left menu, in the navy column of the frame: Home, the gold-edged block for the team with its
+{{-- The participant's left menu, in the dark column of the frame: Home, the accent-edged block for the team with its
      pages, and Help. The year page puts its five steps inside the block, in the slot. --}}
 @php
     $W = app(\App\Ashby\Content\ContentPack::class)->file('common')['portal'];
@@ -32,7 +32,7 @@
 @if ($team !== null)
     <section aria-label="{{ $W['your_team'] }}" class="portal-class" data-test="menu-team">
         <div class="border-b border-white/10 px-2.5 py-2">
-            <p class="text-[10.5px] font-semibold tracking-[0.12em] text-gold uppercase">{{ $W['your_team'] }}</p>
+            <p class="text-[10.5px] font-semibold tracking-[0.12em] text-accent uppercase">{{ $W['your_team'] }}</p>
             <p class="mt-0.5 truncate text-[13.5px] font-semibold text-white" title="{{ $team->name }} · {{ $team->section->name }}" data-test="menu-team-name">{{ $team->name }}</p>
             <p class="truncate text-[12px] text-slate-300">{{ $team->section->name }}</p>
         </div>
