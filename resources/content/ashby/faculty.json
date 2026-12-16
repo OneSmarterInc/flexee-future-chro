@@ -387,7 +387,20 @@
         "instructors": "Instructors",
         "lead_label": "lead",
         "mail_on": "New sign-ins are emailed to each person, and the password shows here once too.",
-        "mail_off": "Mail is off on this site, so give each person their sign-in yourself. The password shows here once."
+        "mail_off": "Mail is off on this site, so give each person their sign-in yourself. The password shows here once.",
+        "summary": {
+            "people": "People in the class",
+            "placed": "On a team",
+            "placed_value": "{placed} of {total}",
+            "teams": "Teams",
+            "join": "Join link",
+            "join_on": "Ready to share",
+            "join_off": "Not made yet",
+            "mail": "Sign-in emails",
+            "mail_on": "Sent by mail",
+            "mail_off": "You give them out",
+            "no_chro": "No Chief HR Officer yet"
+        }
     },
     "admin": {
         "title": "Classes",

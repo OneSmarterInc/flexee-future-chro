@@ -853,12 +853,28 @@
         @apply border-b border-[#e3e7ea];
     }
     .btn-group {
-        @apply inline-flex shrink-0 overflow-hidden rounded-md border border-[#c9ced4] bg-white text-[12.5px] font-medium;
+        @apply inline-flex shrink-0 overflow-hidden rounded-md border border-l-0 border-[#c9ced4] bg-white text-[12.5px] font-medium;
     }
     .btn-group button {
         @apply cursor-pointer border-l border-[#c9ced4] px-2.5 py-1 hover:bg-[#f1f3f4];
     }
-    .btn-group button:first-of-type {
-        @apply border-l-0;
+}
+
+@layer components {
+    /* People and teams: a card per team, people as rows with an initial, role chips and a button group. */
+    .team-card {
+        @apply overflow-hidden rounded-lg border border-[#e3e7ea] bg-white;
+    }
+    .team-head {
+        @apply flex flex-wrap items-center justify-between gap-2 border-b border-[#e3e7ea] bg-[#f8f9fa] px-3 py-2;
+    }
+    .team-name {
+        @apply focus:border-accent max-w-[200px] rounded-md border border-transparent bg-transparent px-2 py-1 text-[15px] font-bold hover:border-[#c9ced4] focus:bg-white;
+    }
+    .avatar {
+        @apply bg-mist text-brand grid size-7 shrink-0 place-items-center rounded-full text-[12px] font-bold;
+    }
+    .seat-chip {
+        @apply has-checked:border-accent inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#d5dbe0] bg-white px-2.5 py-0.5 text-[12.5px] has-checked:bg-[#eaf7f0] has-checked:font-semibold;
     }
 }
