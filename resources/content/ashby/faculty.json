@@ -259,7 +259,7 @@
             "decisions_lead": "Open a team to see what it decided each year.",
             "debrief_off": "The debrief note is switched off for this class. Turn it on in Set up, under AI help.",
             "numbers_show": "Show the numbers",
-            "debrief_server_off": "AI is off on this server, so there's no draft debrief note. Use the replay table and the decisions above."
+            "debrief_server_off": "AI is off on this server, so there's no draft debrief note. Use the results and the decisions above."
         }
     },
     "rehearsal": {
