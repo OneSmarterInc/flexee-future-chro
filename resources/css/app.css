@@ -767,3 +767,31 @@
         @apply bg-brand absolute top-full left-1/2 z-30 mt-2 w-64 -translate-x-1/2 rounded-md px-3 py-2 text-left text-[12.5px] leading-snug font-normal tracking-normal text-white normal-case shadow-lg;
     }
 }
+
+@layer components {
+    /* The five set-up steps on Get ready: numbered tiles joined by a line, done in green, the next one outlined. */
+    .stepper {
+        @apply grid gap-3 sm:grid-cols-2 lg:grid-cols-5;
+    }
+    .stepper-item {
+        @apply relative flex flex-col gap-2 rounded-lg border border-[#e3e7ea] bg-white p-3;
+    }
+    .stepper-item.is-done {
+        @apply border-[#c6ddd1] bg-[#f6fbf8];
+    }
+    .stepper-item.is-next {
+        @apply border-accent border-2;
+    }
+    .stepper-dot {
+        @apply grid size-8 place-items-center rounded-full border-2 border-[#b9c2c8] bg-white text-sm font-bold text-[#5b6770];
+    }
+    .is-done .stepper-dot {
+        @apply border-accent bg-accent text-white;
+    }
+    .is-next .stepper-dot {
+        @apply border-accent text-accent;
+    }
+    .stepper-label {
+        @apply text-[14px] leading-snug font-semibold;
+    }
+}

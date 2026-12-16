@@ -39,6 +39,7 @@ class FacultyPortalTest extends TestCase
                 ->assertSee('data-test="user-menu"', false);
         }
         $this->get('/faculty')->assertOk()->assertDontSee('data-test="class-strip"', false);
+        $this->get("/faculty/{$section->id}")->assertSee('data-test="setup-steps"', false)->assertDontSee('<details', false);
     }
 
     public function test_every_class_page_has_a_guide_and_tips(): void

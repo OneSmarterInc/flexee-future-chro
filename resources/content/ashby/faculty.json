@@ -551,9 +551,10 @@
     "start": {
         "title": "Get this class ready",
         "lead": "Five steps, in order. Each ticks itself when it's done.",
-        "started_lead": "Your class is under way. The steps are below if you need them.",
-        "show_steps": "Show the five steps",
+        "started_lead": "Your class is under way. The five set-up steps stay at the top of this page.",
         "steps_title": "The five steps",
+        "steps_progress": "{done} of {total} done",
+        "steps_all_done": "All five are done. Your class is set up.",
         "do_now": "Do this now",
         "see_team": "See {team} as a participant",
         "now_title": "What needs you now",
@@ -1207,7 +1208,7 @@
     },
     "tips": {
         "start_now": "The one job that needs you most, worked out from where your teams are.",
-        "start_steps": "The five set-up jobs in order. A green tick means it's done. Go there opens the page.",
+        "start_steps": "The five jobs that set up a class, in order. Each one ticks itself when it's done. Go there opens its page.",
         "start_rehearsal": "Your own team of one. Play any year; it never changes the class's results.",
         "setup_future": "The hidden future your class plays in. It's fixed once a team confirms a year.",
         "setup_guided": "A gentler 2027: two kinds of work to set instead of eight, and a one-page primer.",
