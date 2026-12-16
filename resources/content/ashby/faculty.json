@@ -242,6 +242,24 @@
             "sources": {
                 "Assumption": "Our assumption"
             }
+        },
+        "view": {
+            "waiting_title": "The replay isn't open yet",
+            "coming": "What you'll see here",
+            "coming_list": [
+                "Each team's result to 2035 in all three futures, side by side.",
+                "What each team decided, year by year.",
+                "A draft debrief note to use in class."
+            ],
+            "teams": "Teams in the replay",
+            "best": "Best judgment",
+            "middle": "Middle judgment",
+            "future": "The future played",
+            "how": "How to read it",
+            "decisions_lead": "Open a team to see what it decided each year.",
+            "debrief_off": "The debrief note is switched off for this class. Turn it on in Set up, under AI help.",
+            "numbers_show": "Show the numbers",
+            "debrief_server_off": "AI is off on this server, so there's no draft debrief note. Use the replay table and the decisions above."
         }
     },
     "rehearsal": {
