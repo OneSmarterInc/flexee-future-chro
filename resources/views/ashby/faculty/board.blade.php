@@ -14,7 +14,7 @@
             </div>
             @include('ashby.faculty._guide', ['key' => $page])
         </div>
-        @if (! empty($F['contents'][$page]))
+        @if (! empty($F['contents'][$page]) && $page !== 'setup')
             {{-- RW-D62: the page's sections, as a line of links. --}}
             <p class="soft mb-4 text-[14px]" data-test="page-contents">{{ $F['contents']['label'] }}:
                 @foreach ($F['contents'][$page] as [$anchor, $label])

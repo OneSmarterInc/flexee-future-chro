@@ -1233,5 +1233,20 @@
         "replay_assumptions": "What each team assumed about the future, beside what happened.",
         "replay_debrief": "A draft note for your debrief, written from the replay. Edit it before you use it.",
         "label": "What is this?"
+    },
+    "setup_summary": {
+        "future_none": "Not chosen yet",
+        "future_hidden": "Drawn, hidden from you",
+        "future_drawn": "Drawn at random",
+        "on": "On",
+        "off": "Off",
+        "calendar_set": "Set for every year",
+        "calendar_part": "Partly set",
+        "calendar_none": "Not set",
+        "ai": "{on} of {total} on",
+        "readings": "{shown} shown, {hidden} hidden",
+        "locked": "Locked",
+        "readings_count": "{count} readings",
+        "readings_one": "1 reading"
     }
 }

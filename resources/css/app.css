@@ -795,3 +795,70 @@
         @apply text-[14px] leading-snug font-semibold;
     }
 }
+
+@layer components {
+    /* Set up: the summary tiles, the section cards with an icon header, the choice cards, the switches and the reading groups. */
+    .sum-tile {
+        @apply hover:border-accent flex items-center gap-3 rounded-lg border border-[#e3e7ea] bg-white px-3 py-2.5 transition;
+    }
+    .sum-icon {
+        @apply grid size-9 shrink-0 place-items-center rounded-lg bg-[#fdf3e1] text-[#b7791f];
+    }
+    .sum-icon.is-ok {
+        @apply bg-mist text-accent;
+    }
+    .sec-head {
+        @apply mb-3 flex items-start gap-3 border-b border-[#eceff1] pb-3;
+    }
+    .sec-icon {
+        @apply bg-mist text-accent grid size-9 shrink-0 place-items-center rounded-lg;
+    }
+    .sec-status {
+        @apply mb-3 rounded-md border border-[#c6ddd1] bg-[#f6fbf8] px-3 py-2 text-[14px];
+    }
+    .sec-warn {
+        @apply border-[#f0d9a8] bg-[#fdf8ec];
+    }
+    .sec-note {
+        @apply mb-3 rounded-md bg-[#f6f7f8] px-3 py-2 text-[13px] text-[#4a5560];
+    }
+    .sec-band {
+        @apply rounded-lg border border-[#e3e7ea] bg-[#f8f9fa] p-3;
+    }
+    .choice {
+        @apply has-checked:border-accent has-checked:ring-accent flex cursor-pointer items-start gap-2.5 rounded-lg border border-[#e3e7ea] bg-white p-3 text-[14px] transition hover:border-[#9fd3b9] has-checked:bg-[#f6fbf8] has-checked:ring-1;
+    }
+    .switch {
+        @apply inline-flex cursor-pointer items-center gap-2;
+    }
+    .switch-track {
+        @apply relative inline-block h-5 w-9 rounded-full bg-[#c9ced4] transition;
+    }
+    .switch-knob {
+        @apply absolute top-0.5 left-0.5 size-4 rounded-full bg-white shadow transition;
+    }
+    .switch.is-on .switch-track {
+        @apply bg-accent;
+    }
+    .switch.is-on .switch-knob {
+        @apply translate-x-4;
+    }
+    .read-group {
+        @apply overflow-hidden rounded-lg border border-[#e3e7ea];
+    }
+    .read-group-head {
+        @apply flex cursor-pointer list-none items-center justify-between gap-3 bg-[#f8f9fa] px-3 py-2;
+    }
+    .read-group[open] .read-group-head {
+        @apply border-b border-[#e3e7ea];
+    }
+    .btn-group {
+        @apply inline-flex shrink-0 overflow-hidden rounded-md border border-[#c9ced4] bg-white text-[12.5px] font-medium;
+    }
+    .btn-group button {
+        @apply cursor-pointer border-l border-[#c9ced4] px-2.5 py-1 hover:bg-[#f1f3f4];
+    }
+    .btn-group button:first-of-type {
+        @apply border-l-0;
+    }
+}
