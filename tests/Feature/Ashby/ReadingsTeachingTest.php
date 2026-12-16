@@ -77,7 +77,7 @@ class ReadingsTeachingTest extends TestCase
         ['section' => $section, 'team' => $team, 'seats' => $seats] = $this->makeClass('rapid');
         $instructor = $this->instructorOf($section);
         $this->actingAs($instructor)->get("/faculty/{$section->id}/teach")->assertOk()
-            ->assertSee("Teach this now: The job you're stepping into")->assertSee('The Reinvention of the CHRO');
+            ->assertSee('data-test="teach-title">The job you&#039;re stepping into', false)->assertSee('The Reinvention of the CHRO');
 
         $this->actingAs($seats['chro']);
         foreach ([2027, 2029] as $year) {
@@ -87,13 +87,13 @@ class ReadingsTeachingTest extends TestCase
         $row = app(PlayState::class)->shownRow($team->fresh() ?? $team, 2029);
 
         $this->actingAs($instructor)->get("/faculty/{$section->id}/teach")->assertOk()
-            ->assertSee('Teach this now: Who checks the work?')
+            ->assertSee('data-test="teach-title">Who checks the work?', false)
             ->assertSee('The hidden cost of AI workslop')
             ->assertSee(round(100 * (float) $row['wall_ratio']).'%')
             ->assertSee('Reference teams')
             ->assertDontSee('The bottom rung returns');
-        $this->get("/faculty/{$section->id}/teach?teach=start")->assertSee("Teach this now: The job you're stepping into");
-        $this->get("/faculty/{$section->id}/teach?teach=debrief")->assertSee('Teach this now: Who checks the work?');
+        $this->get("/faculty/{$section->id}/teach?teach=start")->assertSee('data-test="teach-title">The job you&#039;re stepping into', false);
+        $this->get("/faculty/{$section->id}/teach?teach=debrief")->assertSee('data-test="teach-title">Who checks the work?', false);
         $section->update(['open_through' => 2029]);
         foreach ($seats as $user) {
             Enrolment::query()->create(['section_id' => $section->id, 'user_id' => $user->id, 'status' => 'active']);

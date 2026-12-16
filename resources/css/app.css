@@ -878,3 +878,25 @@
         @apply has-checked:border-accent inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#d5dbe0] bg-white px-2.5 py-0.5 text-[12.5px] has-checked:bg-[#eaf7f0] has-checked:font-semibold;
     }
 }
+
+@layer components {
+    /* Teach this now: the goal band, the card heads and the length switch. */
+    .teach-goal {
+        @apply flex items-start gap-3 rounded-lg border border-[#c6ddd1] bg-[#f6fbf8] p-3;
+    }
+    .teach-head {
+        @apply mb-2 flex items-center gap-2.5;
+    }
+    .teach-head h3 {
+        @apply text-brand text-[13px] font-bold tracking-wide uppercase;
+    }
+    .seg {
+        @apply inline-flex overflow-hidden rounded-md border border-[#c9ced4] bg-white text-[13px] font-medium;
+    }
+    .seg button {
+        @apply cursor-pointer border-l border-[#c9ced4] px-2.5 py-1 first:border-l-0 hover:bg-[#f1f3f4];
+    }
+    .seg button.is-on {
+        @apply bg-brand hover:bg-brand text-white;
+    }
+}
