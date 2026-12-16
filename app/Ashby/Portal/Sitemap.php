@@ -25,6 +25,7 @@ final class Sitemap
         $name = fn (string $key): string => (string) preg_replace('/^\d+\.\s*/', '', (string) $nav[$key]);
         $general = $user->isAdmin()
             ? [
+                $this->link($nav['dashboard'], (string) $f['portal']['dashboard']['lead'], '/admin/dashboard'),
                 $this->link($nav['admin'], (string) $f['admin']['lead'], '/admin'),
                 $this->link($nav['archived'], (string) $f['admin']['archived_page']['lead'], '/admin/archived'),
                 $this->link($nav['instructors'], (string) $f['admin']['instructors']['lead'], '/admin/instructors'),

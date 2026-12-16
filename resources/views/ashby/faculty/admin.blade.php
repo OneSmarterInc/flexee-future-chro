@@ -38,9 +38,6 @@
         </dialog>
     @endif
 
-    @if ($dashboard !== null)
-        @include('ashby.faculty._dashboard', ['D' => $dashboard, 'W' => $F['portal']['dashboard']])
-    @endif
     @if (count($classes) === 0)
         <p class="soft">{{ $showArchived ? $A['archived_page']['none'] : $A['classes']['none'] }}</p>
     @else

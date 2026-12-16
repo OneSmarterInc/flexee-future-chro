@@ -10,7 +10,7 @@
     // The signed-in frame (dark menu, white top bar) for every page but the printed ones; guests get the public header.
     $portal = $me !== null && ! $plain;
     $P = $staffBar ? $pack->file('faculty')['portal'] : $common['portal'];
-    $home = $staffBar ? ($me?->isAdmin() ? '/admin' : '/faculty') : '/home';
+    $home = $staffBar ? ($me?->isAdmin() ? '/admin/dashboard' : '/faculty') : '/home';
 @endphp
 <!DOCTYPE html>
 <html lang="en">

@@ -24,7 +24,7 @@ Route::post('join/{code}', [JoinController::class, 'store'])->middleware('thrott
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('dashboard', fn () => to_route(match (true) {
         (bool) request()->user()?->isStudent() => 'participant.home',
-        (bool) request()->user()?->isAdmin() => 'admin',
+        (bool) request()->user()?->isAdmin() => 'admin.dashboard',
         default => 'faculty',
     }))->name('dashboard');
 
@@ -53,6 +53,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('export/{kind}.csv', [RosterController::class, 'export'])->whereIn('kind', ['results', 'gradebook'])->name('roster.export');
     });
 
+    Route::get('admin/dashboard', [AdminController::class, 'dashboard'])->name('admin.dashboard');
     Route::get('admin', [AdminController::class, 'index'])->name('admin');
     Route::get('admin/instructors', [AdminController::class, 'instructors'])->name('admin.instructors');
     Route::get('admin/archived', [AdminController::class, 'archived'])->name('admin.archived');
