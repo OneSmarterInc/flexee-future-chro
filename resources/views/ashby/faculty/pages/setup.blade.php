@@ -6,8 +6,9 @@
     $aiOn = fn (string $id): bool => (bool) (collect($ai['features'])->firstWhere('id', $id)['on'] ?? false);
     $threads = array_values(array_filter($F['threads']['list'], fn ($x) => $x['from'] <= $year));
 @endphp
-    <div class="card">
-        <h2 id="future" class="mb-1 scroll-mt-24 text-xl font-bold">{{ $F['future']['title'] }}</h2>
+    <div class="grid items-start gap-4 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+    <div class="card my-0">
+        <h2 id="future" class="mb-1 scroll-mt-24 text-xl font-bold">{{ $F['future']['title'] }}<x-tip k="setup_future" /></h2>
         <p class="soft mb-2">{{ $F['future']['lead'] }}</p>
         @if ($section['future'] && ! $section['show_future'])
             <p class="mb-2" data-test="future-hidden"><b>{{ $F['future']['drawn_hidden'] }}</b></p>
@@ -51,8 +52,8 @@
         @endif
     </div>
 
-    <div class="card" data-test="guided">
-        <h2 id="guided" class="mb-1 scroll-mt-24 text-xl font-bold">{{ $F['guided']['title'] }}</h2>
+    <div class="card my-0" data-test="guided">
+        <h2 id="guided" class="mb-1 scroll-mt-24 text-xl font-bold">{{ $F['guided']['title'] }}<x-tip k="setup_guided" /></h2>
         <p class="soft mb-2">{{ $F['guided']['lead'] }}</p>
         <p class="mb-2 text-[14px]">{{ $F['guided']['use_for'] }}</p>
         <p class="mb-2"><b>{{ $section['guided'] ? $F['guided']['on'] : $F['guided']['off'] }}</b></p>
@@ -66,8 +67,11 @@
         @endif
     </div>
 
-    <div class="card">
-        <h2 id="calendar" class="mb-1 scroll-mt-24 text-xl font-bold">{{ $F['calendar']['title'] }} · {{ $F['calendar']['format'][$section['format']] }}</h2>
+    </div>
+
+    <div class="mt-4 grid items-start gap-4 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+    <div class="card my-0">
+        <h2 id="calendar" class="mb-1 scroll-mt-24 text-xl font-bold">{{ $F['calendar']['title'] }} · {{ $F['calendar']['format'][$section['format']] }}<x-tip k="setup_calendar" /></h2>
         <p class="soft mb-3 text-[13px]">{{ $t($F['calendar']['lead'], ['timezone' => $section['timezone']]) }}</p>
         <form method="POST" action="{{ $base }}/calendar/fill" class="mb-3 flex flex-wrap items-end gap-2">
             @csrf
@@ -99,8 +103,8 @@
         </form>
     </div>
 
-    <div class="card">
-        <h2 id="ai-help" class="mb-1 scroll-mt-24 text-xl font-bold">{{ $F['ai']['title'] }}</h2>
+    <div class="card my-0">
+        <h2 id="ai-help" class="mb-1 scroll-mt-24 text-xl font-bold">{{ $F['ai']['title'] }}<x-tip k="setup_ai" /></h2>
         <p class="soft mb-2 text-[13px]">{{ $ai['available'] ? $F['ai']['lead'] : $F['ai']['server_off'] }}</p>
         <div class="flex flex-wrap gap-2">
             @foreach ($ai['features'] as $f)
@@ -114,10 +118,12 @@
         </div>
     </div>
 
+    </div>
+
     @php($RS = $words['readings']['setup'])
     @php($RL = $words['readings']['lists'])
-    <div class="card" data-test="setup-readings">
-        <h2 id="readings" class="mb-1 scroll-mt-24 text-xl font-bold">{{ $RS['title'] }}</h2>
+    <div class="card mt-4" data-test="setup-readings">
+        <h2 id="readings" class="mb-1 scroll-mt-24 text-xl font-bold">{{ $RS['title'] }}<x-tip k="setup_readings" /></h2>
         <p class="soft mb-3">{{ $RS['lead'] }}</p>
         @foreach (\App\Ashby\Game\Readings::LISTS as $list)
             <h3 class="mt-3 mb-1 font-bold">{{ $RL[$list]['title'] }}</h3>

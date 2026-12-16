@@ -730,7 +730,7 @@
         "close": "Close help",
         "parts": {
             "purpose": "What this page is for",
-            "buttons": "What the buttons do",
+            "buttons": "What you can do here",
             "check": "Check before you move on",
             "columns": "What the columns mean"
         },
@@ -754,6 +754,11 @@
                 "check": [
                     "The class has a future chosen before you open 2027.",
                     "Everyone is on a team."
+                ],
+                "steps": [
+                    "Read What needs you now and press Go there.",
+                    "Open Show the five steps to see what's done and what's left.",
+                    "Before your class starts, play it yourself with Open my rehearsal."
                 ]
             },
             "setup": {
@@ -787,6 +792,12 @@
                 "check": [
                     "The future is fixed once a team confirms a year, so choose it now.",
                     "The calendar matches your class times."
+                ],
+                "steps": [
+                    "Choose the future, or let the site draw one.",
+                    "Decide if you want the guided first year.",
+                    "Enter the first opening time, press Fill the calendar, then Save the calendar.",
+                    "Check the AI switches and the reading lists."
                 ]
             },
             "run": {
@@ -825,6 +836,36 @@
                         "name": "Profit, Trust and Strain",
                         "text": "show for the last year a team can see. They stay blank until a team has a result."
                     }
+                ],
+                "steps": [
+                    "Pick the year at the top.",
+                    "Press Open to let teams start it.",
+                    "Watch the list of teams while they work and confirm.",
+                    "Press Close when the time is up."
+                ]
+            },
+            "teach": {
+                "purpose": "It gives you a ready-made piece of class time for where your class is now, with your teams' own figures.",
+                "buttons": [
+                    {
+                        "name": "15, 30 and 45 minutes",
+                        "text": "change how long the plan runs."
+                    },
+                    {
+                        "name": "Print for teams",
+                        "text": "prints the plan without your class's figures."
+                    },
+                    {
+                        "name": "Print with figures",
+                        "text": "prints it with your teams' figures."
+                    }
+                ],
+                "check": ["You have read the reading before class."],
+                "steps": [
+                    "Pick 15, 30 or 45 minutes.",
+                    "Read the goal, the reading and the questions.",
+                    "Run the pair exercise, then show your teams' figures.",
+                    "Print a copy for teams if you want one."
                 ]
             },
             "after": {
@@ -845,6 +886,12 @@
                 ],
                 "check": [
                     "Every paragraph that has been written has a grade, if you are grading them."
+                ],
+                "steps": [
+                    "Pick the year at the top.",
+                    "Open Across the class to start the discussion.",
+                    "Open Grades to grade each team's paragraph.",
+                    "Open Threads to see what comes back in later years."
                 ]
             },
             "replay": {
@@ -861,6 +908,11 @@
                 ],
                 "check": [
                     "Every team has confirmed the last year, or the replay stays closed."
+                ],
+                "steps": [
+                    "Wait until every team has confirmed the last year.",
+                    "Read each team's result in all three futures.",
+                    "Write the debrief note and use it in class."
                 ]
             },
             "roster": {
@@ -889,6 +941,12 @@
                 ],
                 "check": [
                     "Every team has a Chief HR Officer, since only that role confirms the year."
+                ],
+                "steps": [
+                    "Make a join link, or paste a list under Add people.",
+                    "Press Put everyone not on a team onto teams.",
+                    "Check each team has a Chief HR Officer ticked.",
+                    "If mail is off, give each new person their sign-in."
                 ]
             },
             "classes": {
@@ -943,6 +1001,13 @@
                     "Copy each new password before you leave the page. It shows once."
                 ]
             }
+        },
+        "guide": {
+            "title": "About this page",
+            "how": "How to use it",
+            "can": "What you can do here",
+            "hide": "Hide guide",
+            "show": "Show guide"
         }
     },
     "guided": {
@@ -1134,7 +1199,38 @@
             "profile": "Name and email",
             "security": "Password and sign-in",
             "sign_out": "Sign out",
-            "roles": { "admin": "Administrator", "faculty": "Instructor" }
+            "roles": {
+                "admin": "Administrator",
+                "faculty": "Instructor"
+            }
         }
+    },
+    "tips": {
+        "start_now": "The one job that needs you most, worked out from where your teams are.",
+        "start_steps": "The five set-up jobs in order. A green tick means it's done. Go there opens the page.",
+        "start_rehearsal": "Your own team of one. Play any year; it never changes the class's results.",
+        "setup_future": "The hidden future your class plays in. It's fixed once a team confirms a year.",
+        "setup_guided": "A gentler 2027: two kinds of work to set instead of eight, and a one-page primer.",
+        "setup_calendar": "When each year opens and closes. Tick the box to let the site open and close them on time.",
+        "setup_ai": "One switch for each AI feature. A dark switch is on. Press it to turn that feature off for this class.",
+        "setup_readings": "The reading lists your teams see. Move, hide or add your own readings.",
+        "roster_join": "A link people use to sign themselves up. Set a limit if you need one.",
+        "roster_add": "Paste a list of emails to add people yourself, and put them on a team at once.",
+        "roster_teams": "Each team and its people. The tick boxes set roles. Every team needs a Chief HR Officer.",
+        "roster_instructors": "Who can run this class. Your administrator changes this list.",
+        "run_open_close": "Opens the year for teams, or closes it and confirms every team that hasn't.",
+        "run_teams": "Each team's progress this year, updated every 15 seconds. Press a team's name for its detail.",
+        "run_found": "What each team found out before it confirmed. Teams that didn't ask or check show first.",
+        "run_teach": "Opens the teaching plan for this point beside the list of teams.",
+        "teach_plan": "A ready-made piece of class time. Pick a length; the plan changes to fit.",
+        "after_class": "How the confirmed teams chose, side by side. A good way to open the discussion.",
+        "after_reading": "A short reading of the class's choices, written for you. Share it or not.",
+        "after_grades": "Grade each team's Looking ahead paragraph. Draft grades help if that switch is on.",
+        "after_threads": "Effects of earlier choices that come back in later years.",
+        "replay_futures": "Each team's decisions played to 2035 in all three futures. It opens after the last year.",
+        "replay_decisions": "What each team chose, year by year.",
+        "replay_assumptions": "What each team assumed about the future, beside what happened.",
+        "replay_debrief": "A draft note for your debrief, written from the replay. Edit it before you use it.",
+        "label": "What is this?"
     }
 }

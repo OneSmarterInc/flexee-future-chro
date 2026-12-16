@@ -6,7 +6,7 @@
     $aiOn = fn (string $id): bool => (bool) (collect($ai['features'])->firstWhere('id', $id)['on'] ?? false);
     $threads = array_values(array_filter($F['threads']['list'], fn ($x) => $x['from'] <= $year));
 @endphp
-        <h2 id="futures" class="mt-7 mb-2 scroll-mt-24 text-xl font-bold">{{ $F['replay']['title'] }}</h2>
+        <h2 id="futures" class="mt-7 mb-2 scroll-mt-24 text-xl font-bold">{{ $F['replay']['title'] }}<x-tip k="replay_futures" /></h2>
         <p class="soft mb-2 text-[13px]">{{ $F['replay']['lead'] }}</p>
         @if ($replay)
             <div class="overflow-x-auto">
@@ -29,7 +29,7 @@
             </div>
             <p class="soft mt-2 text-[13px]">{{ $F['replay']['reference'] }}:
                 {{ collect($replay['reference'])->map(fn ($v, $k) => $F['reference_names'][$k].' '.number_format((float) $v, 1))->join(' · ') }}</p>
-            <h2 id="decisions" class="mt-7 mb-2 scroll-mt-24 text-xl font-bold">{{ $words['replay']['decisions_title'] }}</h2>
+            <h2 id="decisions" class="mt-7 mb-2 scroll-mt-24 text-xl font-bold">{{ $words['replay']['decisions_title'] }}<x-tip k="replay_decisions" /></h2>
             <div data-test="replay-decisions">
                 @foreach ($replay['teams'] as $r)
                     <details class="card mb-2">
@@ -45,7 +45,7 @@
             </div>
             @if ($assumptions)
                 @php $A = $F['replay']['assumptions']; @endphp
-                <h2 class="mt-7 mb-2 text-xl font-bold">{{ $A['title'] }}</h2>
+                <h2 class="mt-7 mb-2 text-xl font-bold">{{ $A['title'] }}<x-tip k="replay_assumptions" /></h2>
                 <p class="soft mb-2 text-[13px]">{{ $A['lead'] }}</p>
                 <div class="overflow-x-auto" data-test="assumptions">
                     <table class="play-table">
@@ -69,7 +69,7 @@
             <p class="soft">{{ $t($F['replay']['waiting'], ['year' => $lastYear]) }}</p>
         @endif
 
-        <h2 id="debrief" class="mt-7 mb-2 scroll-mt-24 text-xl font-bold">{{ $F['ai']['debrief_title'] }}</h2>
+        <h2 id="debrief" class="mt-7 mb-2 scroll-mt-24 text-xl font-bold">{{ $F['ai']['debrief_title'] }}<x-tip k="replay_debrief" /></h2>
         @if ($ai['debrief']['text'])
             <p class="mb-2 whitespace-pre-line">{{ $ai['debrief']['text'] }}</p>
         @elseif ($ai['debrief']['note'])

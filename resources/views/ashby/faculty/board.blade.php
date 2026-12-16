@@ -9,6 +9,7 @@
         @include('ashby.faculty._next-step', ['F' => $F])
         <h1 class="mb-1 text-2xl font-bold tracking-tight">{{ $title }}</h1>
         <p class="soft mb-3">{{ $lead }}</p>
+        @include('ashby.faculty._guide', ['key' => $page])
         @if (! empty($F['contents'][$page]))
             {{-- RW-D62: the page's sections, as a line of links. --}}
             <p class="soft mb-4 text-[14px]" data-test="page-contents">{{ $F['contents']['label'] }}:

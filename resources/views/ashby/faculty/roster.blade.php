@@ -14,6 +14,7 @@
     @include('ashby.faculty._next-step', ['F' => $words['faculty']])
     <h1 class="mb-2 text-2xl font-bold tracking-tight">{{ $R['title'] }}</h1>
     <p class="soft mb-2">{{ $R['lead'] }}</p>
+    @include('ashby.faculty._guide', ['key' => 'roster'])
     <p class="mb-2">{{ $t($R['counts'], ['participants' => $counts['participants'], 'placed' => $counts['placed'], 'teams' => $counts['teams'] === 1 ? $R['teams_one'] : $t($R['teams_many'], ['count' => $counts['teams']])]) }}</p>
     @foreach ($errors->all() as $e)
         <p class="error" role="alert">{{ $e }}</p>
@@ -26,7 +27,7 @@
 
     <div class="grid gap-4 md:grid-cols-2">
         <section class="card my-0">
-            <h2 class="mb-1 text-xl font-bold">{{ $R['join']['title'] }}</h2>
+            <h2 class="mb-1 text-xl font-bold">{{ $R['join']['title'] }}<x-tip k="roster_join" /></h2>
             <p class="soft mb-2 text-[13px]">{{ $R['join']['lead'] }}</p>
             @if ($joinLink)
                 <p class="mb-2 flex items-center gap-2"><code class="min-w-0 truncate font-mono">{{ $joinLink }}</code> @include('ashby.copy', ['text' => $joinLink, 'P' => $P])</p>
@@ -48,7 +49,7 @@
             </div>
         </section>
         <section class="card my-0">
-            <h2 class="mb-1 text-xl font-bold">{{ $R['add']['title'] }}</h2>
+            <h2 class="mb-1 text-xl font-bold">{{ $R['add']['title'] }}<x-tip k="roster_add" /></h2>
             <p class="soft mb-2 text-[13px]">{{ $R['add']['hint'] }}</p>
             <form method="POST" action="{{ $base }}/add">
                 @csrf
@@ -68,7 +69,7 @@
         </section>
     </div>
 
-    <h2 class="mt-7 mb-2 text-xl font-bold">{{ $R['teams']['title'] }}</h2>
+    <h2 class="mt-7 mb-2 text-xl font-bold">{{ $R['teams']['title'] }}<x-tip k="roster_teams" /></h2>
     <div class="flex flex-wrap gap-2">
         <form method="POST" action="{{ $base }}/teams/form">@csrf<button class="btn btn-main">{{ $R['teams']['form'] }}</button></form>
         <form method="POST" action="{{ $base }}/teams">@csrf<button class="btn">{{ $R['teams']['new'] }}</button></form>
@@ -107,7 +108,7 @@
         </div>
     @endif
 
-    <h2 class="mt-7 mb-2 text-xl font-bold">{{ $R['instructors'] }}</h2>
+    <h2 class="mt-7 mb-2 text-xl font-bold">{{ $R['instructors'] }}<x-tip k="roster_instructors" /></h2>
     <ul class="text-[13px]">
         @foreach ($instructors as $i)
             <li>{{ $i['name'] }} · {{ $i['email'] }}@if ($i['lead']) ({{ $R['lead_label'] }})@endif</li>

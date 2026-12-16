@@ -22,7 +22,7 @@
 <section class="card" data-test="teach" x-data="{ len: '30' }">
     <div class="flex flex-wrap items-start justify-between gap-2">
         <div>
-            <h2 class="mb-1 text-xl font-bold">{{ $T['title'] }}: {{ $S['title'] }}</h2>
+            <h2 class="mb-1 text-xl font-bold">{{ $T['title'] }}: {{ $S['title'] }}<x-tip k="teach_plan" /></h2>
             <p class="soft mb-2 text-[13px]">{{ $T['lead'] }}</p>
         </div>
         <div class="flex flex-wrap gap-1" role="group" aria-label="{{ $T['title'] }}">

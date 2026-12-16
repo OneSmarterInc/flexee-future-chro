@@ -18,7 +18,7 @@
             <livewire:ashby.board-teams :section-id="$section['id']" :year="$year" show="panel" />
         </div>
         <div x-show="tab === 'reading'" x-cloak role="tabpanel">
-    <h2 class="mt-7 mb-2 text-xl font-bold">{{ $t($F['ai']['reading_title'], ['year' => $year]) }}</h2>
+    <h2 class="mt-7 mb-2 text-xl font-bold">{{ $t($F['ai']['reading_title'], ['year' => $year]) }}<x-tip k="after_reading" /></h2>
     @if ($ai['reading']['reading'] ?? null)
         <p class="mb-2">{{ $ai['reading']['reading'] }}</p>
     @elseif ($ai['reading']['reading_note'] ?? null)
@@ -47,7 +47,7 @@
                 $toDraft = $drafts && $yearClosed ? array_values(array_map(fn ($r) => $r['id'], array_filter($gWaiting, fn ($r) => $r['writing']['draft'] === null && $r['writing']['draft_note'] === null))) : [];
                 $fmt = fn (float $n): string => rtrim(rtrim(number_format($n, 1), '0'), '.');
             @endphp
-            <h2 class="mt-7 mb-2 text-xl font-bold">{{ $t($G['title'], ['year' => $year]) }}</h2>
+            <h2 class="mt-7 mb-2 text-xl font-bold">{{ $t($G['title'], ['year' => $year]) }}<x-tip k="after_grades" /></h2>
             <p class="soft mb-3 text-[13px]">{{ $G['lead'] }}</p>
             <p class="mb-3 text-[13px]" data-test="rubric"><b>{{ $G['parts_title'] }}:</b> {{ implode(' · ', array_map(fn ($p) => $p[0], $G['parts'])) }}</p>
             <div x-data="{ sub: 'waiting', drafting: @js($toDraft), started: false,
@@ -108,7 +108,7 @@
             </div>
         </div>
         <div x-show="tab === 'threads'" x-cloak role="tabpanel">
-    <h2 class="mt-7 mb-2 text-xl font-bold">{{ $F['threads']['title'] }}</h2>
+    <h2 class="mt-7 mb-2 text-xl font-bold">{{ $F['threads']['title'] }}<x-tip k="after_threads" /></h2>
     <p class="soft mb-2 text-[13px]">{{ $F['threads']['lead'] }}</p>
     <ul class="list-disc pl-5 text-[13px]">
         @foreach ($threads as $th)

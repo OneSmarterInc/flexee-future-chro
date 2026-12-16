@@ -710,3 +710,54 @@
         @apply flex-1 overflow-y-auto px-4 py-3;
     }
 }
+
+@layer components {
+    /* The page guide under a class page's title, and the small "i" tips beside each part's heading. */
+    .guide {
+        @apply border-l-accent mb-4 rounded-lg border border-l-4 border-[#c6ddd1] bg-white p-3.5 text-[14px];
+    }
+    .guide-label {
+        @apply text-accent text-[11px] font-semibold tracking-[0.08em] uppercase;
+    }
+    .guide-body {
+        @apply mt-3 grid gap-5 border-t border-[#e3e7ea] pt-3 md:grid-cols-3;
+    }
+    .guide-head {
+        @apply text-brand mb-1.5 text-[13px] font-bold tracking-wide uppercase;
+    }
+    .guide-steps {
+        @apply flex flex-col gap-1.5;
+        counter-reset: g;
+    }
+    .guide-steps li {
+        @apply relative pl-7;
+        counter-increment: g;
+    }
+    .guide-steps li::before {
+        content: counter(g);
+        @apply bg-accent absolute top-0.5 left-0 grid size-5 place-items-center rounded-full text-[11px] font-bold text-white;
+    }
+    .guide-list {
+        @apply flex flex-col gap-1.5;
+    }
+    .guide-list li {
+        @apply relative pl-4;
+    }
+    .guide-list li::before {
+        content: '';
+        @apply bg-accent absolute top-2 left-0 size-1.5 rounded-full;
+    }
+    .guide-check li::before {
+        content: '✓';
+        @apply text-accent top-0 size-auto bg-transparent text-[12px] font-bold;
+    }
+    .tip {
+        @apply relative ml-1.5 inline-flex align-middle;
+    }
+    .tip-dot {
+        @apply hover:border-accent hover:text-accent focus-visible:outline-accent grid size-[18px] cursor-help place-items-center rounded-full border border-[#b9c2c8] bg-white font-serif text-[11px] font-bold text-[#5b6770] italic focus-visible:outline-2;
+    }
+    .tip-pop {
+        @apply bg-brand absolute top-full left-1/2 z-30 mt-2 w-64 -translate-x-1/2 rounded-md px-3 py-2 text-left text-[12.5px] leading-snug font-normal tracking-normal text-white normal-case shadow-lg;
+    }
+}

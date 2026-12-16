@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Ashby\Portal;
 
+use App\Ashby\Content\ContentPack;
 use App\Models\Section;
 use App\Models\Team;
 use App\Models\User;
@@ -38,6 +39,24 @@ class FacultyPortalTest extends TestCase
                 ->assertSee('data-test="user-menu"', false);
         }
         $this->get('/faculty')->assertOk()->assertDontSee('data-test="class-strip"', false);
+    }
+
+    public function test_every_class_page_has_a_guide_and_tips(): void
+    {
+        [$section, $instructor] = $this->aClass();
+        $this->actingAs($instructor);
+        $help = (array) app(ContentPack::class)->file('faculty')['page_help'];
+        $pages = ['' => 'start', '/setup' => 'setup', '/roster' => 'roster', '/2027' => 'run', '/teach' => 'teach', '/after' => 'after', '/replay' => 'replay'];
+        foreach ($pages as $path => $key) {
+            $guide = (array) $help['pages'][$key];
+            $response = $this->get("/faculty/{$section->id}{$path}")->assertOk()
+                ->assertSee('data-test="page-guide"', false)
+                ->assertSee($guide['purpose'])
+                ->assertSee($guide['steps'][0])
+                ->assertDontSee('x-bind:class="open ? \'lg:grid-cols-[minmax(0,1fr)_21rem]\' : \'\'"', false);
+            $this->assertNotEmpty($guide['steps'], $key);
+            $this->assertGreaterThan(0, substr_count((string) $response->getContent(), 'data-test="tip"'), "{$key} has no tip");
+        }
     }
 
     public function test_the_strip_says_where_the_class_stands(): void
