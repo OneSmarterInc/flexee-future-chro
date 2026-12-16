@@ -4,7 +4,7 @@
     $cell = 'min-w-0 border-l border-slate-200 pl-4 first:border-l-0 first:pl-0';
     $cap = 'text-[11px] font-semibold tracking-wider text-slate-500 uppercase';
 @endphp
-<section aria-label="{{ $S['label'] }}" class="border-b border-slate-200 bg-[#F8FAFC] px-[max(3vw,16px)] py-2" data-test="class-strip">
+<section aria-label="{{ $S['label'] }}" class="border-b border-slate-200 bg-[#F8FAFC] px-(--gutter) py-2" data-test="class-strip">
     <dl class="flex flex-wrap items-center gap-x-4 gap-y-2">
         <div class="{{ $cell }} flex-[1_1_220px]">
             <dt class="{{ $cap }}">{{ $S['class'] }}</dt>

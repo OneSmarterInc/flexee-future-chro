@@ -1,6 +1,8 @@
-{{-- One person on People and teams: who they are on the first line, what you can do on the second (RW-D35). --}}
-<div class="mt-3 border-t border-[#e5e7eb] pt-3 text-[14px]" data-test="person">
-    <div class="flex flex-wrap items-baseline gap-x-5 gap-y-1">
+{{-- One person on People and teams: who they are first, what you can do second (RW-D35). Tighter spacing
+     (screen clean-up, 16 Dec 2026). --}}
+<div class="mt-2 border-t border-slate-200 pt-2 text-[13.5px]" data-test="person">
+    <div class="min-w-0">
+    <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1">
         <span class="font-semibold">{{ $p['name'] }}</span>
         <span class="soft">{{ $p['email'] }}</span>
         @if ($p['seats'] !== null)
@@ -21,7 +23,8 @@
             <noscript><button class="btn">{{ $R['teams']['seat'] }}</button></noscript>
         </form>
     @endif
-    <div class="mt-2 flex flex-wrap items-center gap-2" x-data="{ ask: false }">
+    </div>
+    <div class="mt-2 flex flex-wrap items-center gap-1.5" x-data="{ ask: false }">
         <form method="POST" action="{{ $base }}/people/{{ $p['id'] }}/reset" x-show="! ask">@csrf<button class="btn">{{ $R['people']['reset'] }}</button></form>
         <form method="POST" action="{{ $base }}/people/{{ $p['id'] }}/move" x-data x-show="! ask">
             @csrf
