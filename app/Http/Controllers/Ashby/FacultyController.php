@@ -15,6 +15,7 @@ use App\Ashby\Faculty\Segments;
 use App\Ashby\Game\PlayState;
 use App\Ashby\Game\Readings;
 use App\Ashby\Help\Manual;
+use App\Ashby\Portal\AdminDashboard;
 use App\Ashby\Portal\ClassStrip;
 use App\Http\Controllers\Controller;
 use App\Models\Section;
@@ -50,6 +51,22 @@ class FacultyController extends Controller
         private readonly PlayState $state,
     ) {}
 
+    /** The instructor's dashboard (Vikram, 16 Dec 2026): their classes at a glance, then each class as a card. */
+    public function dashboard(Request $request, AdminDashboard $dashboard, ClassStrip $strip): View|RedirectResponse
+    {
+        $user = $this->staffUser($request);
+        if ($user->isAdmin()) {
+            return to_route('admin.dashboard');
+        }
+        $sections = $user->sections()->current()->withCount(['teams', 'enrolments'])->orderByDesc('sections.id')->get();
+
+        return view('ashby.faculty.dashboard', [
+            'dashboard' => $dashboard->figures($user),
+            'sections' => $sections->map(fn (Section $s): array => ['id' => $s->id, 'name' => $s->name, 'teams' => (int) $s->getAttribute('teams_count'), 'people' => (int) $s->getAttribute('enrolments_count'), 'strip' => $strip->for($s)])->values()->all(),
+            'words' => $this->words(),
+        ]);
+    }
+
     public function home(Request $request, ClassStrip $strip): View|RedirectResponse
     {
         $user = $this->staffUser($request);
@@ -57,10 +74,10 @@ class FacultyController extends Controller
         if ($user->isAdmin()) {
             return to_route('admin');
         }
-        $sections = $user->sections()->current()->withCount('teams')->orderByDesc('sections.id')->get();
+        $sections = $user->sections()->current()->withCount(['teams', 'enrolments'])->orderByDesc('sections.id')->get();
 
         return view('ashby.faculty.home', [
-            'sections' => $sections->map(fn (Section $s): array => ['id' => $s->id, 'name' => $s->name, 'teams' => (int) $s->getAttribute('teams_count'), 'strip' => $strip->for($s)])->values()->all(),
+            'sections' => $sections->map(fn (Section $s): array => ['id' => $s->id, 'name' => $s->name, 'teams' => (int) $s->getAttribute('teams_count'), 'people' => (int) $s->getAttribute('enrolments_count'), 'strip' => $strip->for($s)])->values()->all(),
             'futures' => ModelData::FUTURES,
             'words' => $this->words(),
         ]);

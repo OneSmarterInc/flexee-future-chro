@@ -112,7 +112,7 @@ class AdminTest extends TestCase
         $section->staff()->attach($admin->id, ['role' => 'owner']);
         $this->actingAs($admin)->get('/dashboard')->assertRedirect('/admin/dashboard');
         $this->get('/faculty')->assertRedirect('/admin');
-        $this->actingAs(User::factory()->create(['role' => User::ROLE_FACULTY]))->get('/dashboard')->assertRedirect('/faculty');
+        $this->actingAs(User::factory()->create(['role' => User::ROLE_FACULTY]))->get('/dashboard')->assertRedirect('/faculty/dashboard');
         // A participant lands on Home (Marketing portal pattern), which sends one with no team on to /play.
         $this->actingAs(User::factory()->create())->get('/dashboard')->assertRedirect('/home');
     }

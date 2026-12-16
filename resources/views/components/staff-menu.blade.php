@@ -45,6 +45,7 @@
         <a href="/admin/archived" @class(['portal-link', 'on' => $here === 'archived']) @if ($here === 'archived') aria-current="page" @endif data-test="nav-archived">{!! $svg('archived') !!}<span class="truncate">{{ $N['archived'] }}</span></a>
         <a href="/admin/instructors" @class(['portal-link', 'on' => $here === 'instructors']) @if ($here === 'instructors') aria-current="page" @endif data-test="nav-instructors">{!! $svg('instructors') !!}<span class="truncate">{{ $N['instructors'] }}</span></a>
     @else
+        <a href="/faculty/dashboard" @class(['portal-link', 'on' => $here === 'dashboard']) @if ($here === 'dashboard') aria-current="page" @endif data-test="nav-dashboard">{!! $svg('dashboard') !!}<span class="truncate">{{ $N['dashboard'] }}</span></a>
         <a href="/faculty" @class(['portal-link', 'on' => $here === 'classes']) @if ($here === 'classes') aria-current="page" @endif data-test="nav-classes">{!! $svg('classes') !!}<span class="truncate">{{ $N['classes'] }}</span></a>
     @endif
 </nav>

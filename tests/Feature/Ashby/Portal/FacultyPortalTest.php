@@ -68,4 +68,20 @@ class FacultyPortalTest extends TestCase
         $student = User::factory()->create(['role' => User::ROLE_STUDENT]);
         $this->actingAs($student)->get('/faculty/pages')->assertForbidden();
     }
+
+    public function test_an_instructor_has_a_dashboard_of_their_own_classes(): void
+    {
+        $instructor = User::factory()->create(['role' => User::ROLE_FACULTY]);
+        $mine = Section::query()->create(['name' => 'My workshop', 'timezone' => 'UTC']);
+        $mine->staff()->attach($instructor->id, ['role' => 'owner']);
+        Section::query()->create(['name' => 'Someone else', 'timezone' => 'UTC']);
+        $this->actingAs($instructor)->get('/faculty/dashboard')->assertOk()
+            ->assertSee('data-test="admin-dashboard"', false)
+            ->assertSee('data-test="dash-teams"', false)
+            ->assertDontSee('data-test="dash-ai"', false)
+            ->assertSee('My workshop')
+            ->assertDontSee('Someone else')
+            ->assertSee('data-test="nav-dashboard"', false);
+        $this->actingAs(User::factory()->create(['role' => User::ROLE_ADMIN]))->get('/faculty/dashboard')->assertRedirect('/admin/dashboard');
+    }
 }
