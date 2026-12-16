@@ -12,9 +12,13 @@
 <x-site :title="$R['title']" :sub="$R['title'].' · '.$section['name']">
     <x-staff :section-id="$section['id']" here="roster">
     @include('ashby.faculty._next-step', ['F' => $words['faculty']])
-    <h1 class="mb-2 text-2xl font-bold tracking-tight">{{ $R['title'] }}</h1>
-    <p class="soft mb-2">{{ $R['lead'] }}</p>
-    @include('ashby.faculty._guide', ['key' => 'roster'])
+    <div class="flex flex-wrap items-start justify-between gap-3">
+        <div class="min-w-0">
+            <h1 class="mb-2 text-2xl font-bold tracking-tight">{{ $R['title'] }}</h1>
+            <p class="soft mb-2">{{ $R['lead'] }}</p>
+        </div>
+        @include('ashby.faculty._guide', ['key' => 'roster'])
+    </div>
     <p class="mb-2">{{ $t($R['counts'], ['participants' => $counts['participants'], 'placed' => $counts['placed'], 'teams' => $counts['teams'] === 1 ? $R['teams_one'] : $t($R['teams_many'], ['count' => $counts['teams']])]) }}</p>
     @foreach ($errors->all() as $e)
         <p class="error" role="alert">{{ $e }}</p>

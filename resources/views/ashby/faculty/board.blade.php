@@ -7,9 +7,13 @@
 <x-site :title="$section['name']" :sub="$title.' · '.$section['name']">
     <x-staff :section-id="$section['id']" :here="$page">
         @include('ashby.faculty._next-step', ['F' => $F])
-        <h1 class="mb-1 text-2xl font-bold tracking-tight">{{ $title }}</h1>
-        <p class="soft mb-3">{{ $lead }}</p>
-        @include('ashby.faculty._guide', ['key' => $page])
+        <div class="flex flex-wrap items-start justify-between gap-3">
+            <div class="min-w-0">
+                <h1 class="mb-1 text-2xl font-bold tracking-tight">{{ $title }}</h1>
+                <p class="soft mb-3">{{ $lead }}</p>
+            </div>
+            @include('ashby.faculty._guide', ['key' => $page])
+        </div>
         @if (! empty($F['contents'][$page]))
             {{-- RW-D62: the page's sections, as a line of links. --}}
             <p class="soft mb-4 text-[14px]" data-test="page-contents">{{ $F['contents']['label'] }}:
