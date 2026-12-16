@@ -1,5 +1,5 @@
     <div class="lg:grid lg:grid-cols-[minmax(0,48rem)_12rem] lg:gap-8" x-data="{ q: '' }">
-        <div class="max-w-3xl">
+        <div>
         <nav class="mb-4 flex flex-wrap gap-2">
             @if ($isStaff && $audience === 'participant')
                 <a href="/faculty/help" class="btn">{{ $W['instructor_title'] }}</a>
@@ -17,7 +17,7 @@
                 </template>
             @endforeach
         </div>
-        <h1 class="mb-3 text-3xl font-extrabold">{{ $heading }}</h1>
+        <h1 class="mb-3 text-2xl font-bold tracking-tight">{{ $heading }}</h1>
         <label class="field mb-4">
             <span class="sr-only">{{ $W['search'] }}</span>
             <input type="search" x-model="q" placeholder="{{ $W['search'] }}">

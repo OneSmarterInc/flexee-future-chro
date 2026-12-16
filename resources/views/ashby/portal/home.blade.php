@@ -5,7 +5,7 @@
     $seatText = $team['seats'] !== [] ? \App\Ashby\Game\Seats::label($team['seats'], $C['seats'], $C['seats_all'], $C['seats_none']) : $C['seats_none'];
 @endphp
 <x-site :title="$P['home']" :sub="$P['home']" here="home">
-    <h1 class="mb-1 text-3xl font-extrabold">{{ $P['home'] }}</h1>
+    <h1 class="mb-1 text-2xl font-bold tracking-tight">{{ $P['home'] }}</h1>
     <p class="soft mb-5">{{ $P['home_lead'] }}</p>
 
     <div class="grid gap-4 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">

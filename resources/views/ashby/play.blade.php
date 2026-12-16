@@ -157,7 +157,7 @@
         @if ($step === 0)
             {{-- 1. The year in brief --}}
             @if ($primer)
-                <div class="card mb-4 max-w-[70ch]" data-test="primer">
+                <div class="card mb-4" data-test="primer">
                     <h2 class="mt-0">{{ $primer['title'] }}</h2>
                     @foreach ($primer['lines'] as $line)<p>{{ $line }}</p>@endforeach
                 </div>
@@ -168,7 +168,7 @@
                 $yearTotal = count($years);
             @endphp
             @if ($yearNo === 0)
-                <div class="card mb-4 max-w-[70ch]" data-test="opening">
+                <div class="card mb-4" data-test="opening">
                     <h2 class="mt-0">{{ $O['job_title'] }}</h2>
                     <p>{{ $O['job'] }}</p>
                     <h2>{{ $O['why_title'] }}</h2>
@@ -210,7 +210,7 @@
             </ol>
             @if (! empty($yearReading))
                 {{-- RW-D63: one reading for the year, on an idea from the job. --}}
-                <div class="card mt-4 max-w-[70ch]" data-test="year-reading">
+                <div class="card mt-4" data-test="year-reading">
                     <p class="mb-1 font-semibold">{{ $words['readings']['year_reading'] }}</p>
                     @include('ashby.readings-list', ['items' => [$yearReading], 'list' => 'year-brief'])
                 </div>
@@ -339,7 +339,7 @@
                 <p>{{ $year === 2027 ? ($full ? $K['lead_first_one'] : $K['lead_first']) : ($full ? $K['lead_later_one'] : $K['lead_later']) }}</p>
                 <fieldset @disabled($locked)>
                     @php $odds = old('forecast', $forecast); @endphp
-                    <div class="card decide-card mb-4 max-w-[70ch]" id="card-forecast" data-test="forecast" x-data="{ o: @js(array_map('intval', $odds)) }">
+                    <div class="card decide-card mb-4" id="card-forecast" data-test="forecast" x-data="{ o: @js(array_map('intval', $odds)) }">
                         <h2 class="mt-0">{{ $K['forecast']['title'] }}</h2>
                         @if ($year === 2027)
                             <p class="soft">{{ $K['forecast']['hint'] }}</p>

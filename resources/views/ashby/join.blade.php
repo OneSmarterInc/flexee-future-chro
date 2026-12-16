@@ -1,7 +1,7 @@
 @php($common = app(\App\Ashby\Content\ContentPack::class)->file('common'))
 @php($J = $common['join'])
 <x-site :title="$title" narrow>
-    <h1 class="mb-2 text-3xl font-extrabold">{{ $title }}</h1>
+    <h1 class="mb-2 text-2xl font-bold tracking-tight">{{ $title }}</h1>
     <p class="mb-5">{{ $intro }}</p>
     @if ($blocked)
         <p class="error" role="alert">{{ $blocked }}</p>

@@ -1,7 +1,7 @@
 @php($a = app(\App\Ashby\Content\ContentPack::class)->file('common')['account'])
 <x-site :title="$a['settings']" :sub="$a['settings']">
     <div class="max-w-xl">
-        <h1 class="mb-4 text-3xl font-extrabold">{{ $a['settings'] }}</h1>
+        <h1 class="mb-4 text-2xl font-bold tracking-tight">{{ $a['settings'] }}</h1>
         @include('settings.tabs', ['here' => 'profile'])
 
         @if (session('saved'))

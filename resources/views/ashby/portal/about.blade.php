@@ -4,12 +4,12 @@
     $O = $C['opening'];
 @endphp
 <x-site :title="$P['about']" :sub="$P['about']" here="about">
-    <h1 class="mb-1 text-3xl font-extrabold">{{ $P['about'] }}</h1>
+    <h1 class="mb-1 text-2xl font-bold tracking-tight">{{ $P['about'] }}</h1>
     <p class="soft mb-5">{{ $P['about_lead'] }}</p>
     <div class="grid gap-4">
         <section class="card my-0" data-test="about-job">
             <h2 class="mb-2 text-xl font-bold text-brand">{{ $O['job_title'] }}</h2>
-            <p class="max-w-[75ch] leading-relaxed">{{ $O['job'] }}</p>
+            <p class="leading-relaxed">{{ $O['job'] }}</p>
         </section>
         <section class="card my-0" data-test="about-why">
             <h2 class="mb-2 text-xl font-bold text-brand">{{ $O['why_title'] }}</h2>

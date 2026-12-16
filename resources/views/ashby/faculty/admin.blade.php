@@ -8,7 +8,7 @@
     <x-staff :section-id="null" :here="$showArchived ? 'archived' : 'admin'">
     <div class="mb-4 flex flex-wrap items-start justify-between gap-3">
         <div>
-            <h1 class="mb-1 text-3xl font-extrabold">{{ $AT }}</h1>
+            <h1 class="mb-1 text-2xl font-bold tracking-tight">{{ $AT }}</h1>
             <p class="soft">{{ $showArchived ? $A['archived_page']['lead'] : $A['lead'] }}</p>
         </div>
         @unless ($showArchived)<a href="/admin/classes/new" class="btn btn-main" data-test="make-class">{{ $A['make_button'] }}</a>@endunless

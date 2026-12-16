@@ -13,7 +13,8 @@
 @source '../../storage/framework/views/*.php';
 
 @theme {
-    --font-sans: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+    /* Inter on every page (Vikram, 16 Dec 2026). */
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
     --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
     /* The signed-in pages are set in Inter, as in the Marketing Strategy portal (December 2026). */
     --font-inter: 'Inter', ui-sans-serif, system-ui, sans-serif;
@@ -35,19 +36,27 @@
     }
 }
 
+/* The page's side gutter: one value, so edge-to-edge bands line up with the page. */
+:root {
+    --gutter: max(3vw, 16px);
+}
+.portal-body {
+    --gutter: 20px;
+}
+
 /* Shared classes for the Blade pages (LW-D5). */
 @layer components {
     .site {
         @apply min-h-screen bg-white text-[#101418];
     }
     .site-header {
-        @apply sticky top-0 z-10 flex flex-wrap items-center gap-3 border-b border-[#e3e6ea] bg-white px-[max(3vw,16px)] py-2.5;
+        @apply sticky top-0 z-10 flex flex-wrap items-center gap-3 border-b border-[#e3e6ea] bg-white px-[var(--gutter)] py-2.5;
     }
     .site-badge {
         @apply flex size-10 shrink-0 items-center justify-center rounded-lg border border-[#e3e6ea] bg-white;
     }
     .site-main {
-        @apply mx-auto max-w-[1200px] px-[max(3vw,16px)] pt-6 pb-20;
+        @apply mx-auto max-w-[1200px] px-[var(--gutter)] pt-6 pb-20;
     }
     .site-narrow {
         @apply mx-auto max-w-md px-4 pt-12 pb-20;
@@ -143,8 +152,49 @@
     .portal-body .card {
         @apply border-slate-200 bg-white shadow-[0_1px_2px_rgb(15_23_42/0.04)];
     }
+    /* Screen clean-up (Vikram, 16 Dec 2026): content uses the full width of the right-hand area, with less
+       padding, thin borders and Inter throughout. */
     .portal-body .site-main {
-        @apply max-w-[1240px];
+        @apply max-w-none pt-4 pb-10;
+    }
+    .portal-body .card {
+        @apply my-2 rounded-lg p-3.5;
+    }
+    .portal-body .site-main {
+        font-size: 14.5px;
+    }
+    .portal-body .btn {
+        @apply min-h-9 rounded-md px-3 py-1.5 text-sm;
+    }
+    .portal-body .site-main select,
+    .portal-body
+        .site-main
+        input:not([type='checkbox'], [type='radio'], [type='range']) {
+        @apply min-h-9 text-sm;
+    }
+    .portal-body .play,
+    .portal-body .play-band-inner,
+    .portal-body .replay-jump-frame,
+    .portal-body .replay-jump-inner {
+        @apply max-w-none;
+    }
+    .portal-body .play-band-inner {
+        @apply mx-0;
+    }
+    .portal-body .replay-jump-frame {
+        @apply px-0;
+    }
+    .portal-body .play p {
+        @apply max-w-none;
+    }
+    .portal-body .play h1 {
+        @apply mb-2 text-[clamp(24px,2.6vw,30px)] font-bold tracking-tight;
+    }
+    .portal-body .play h2 {
+        @apply mt-5 mb-2 text-lg;
+    }
+    .portal-body .play {
+        @apply text-[14.5px];
     }
     /* The sign-in pages: larger fields in a white card beside the charcoal panel. */
     .auth-card h1 {
@@ -402,8 +452,8 @@
     /* RW-D60: the pinned strip; on a phone each dial becomes a coloured dot, its value and its name. */
     /* RW-D70: the concern meter as a dark band, edge to edge under the step tabs; the header it sits in is sticky. */
     .play-band {
-        @apply relative -mx-[max(3vw,16px)] -mb-2.5 flex flex-none items-center gap-3 bg-[#1f2a37] px-[max(3vw,16px)] py-1.5 text-[#f3f4f6];
-        width: calc(100% + 2 * max(3vw, 16px));
+        @apply relative -mx-[var(--gutter)] -mb-2.5 flex flex-none items-center gap-3 bg-[#1f2a37] px-[var(--gutter)] py-1.5 text-[#f3f4f6];
+        width: calc(100% + 2 * var(--gutter));
     }
     .play-band-inner {
         @apply relative mx-auto flex w-full max-w-[1120px] items-center gap-3;
@@ -549,11 +599,11 @@
     /* RW-D71: the replay's five chapters. */
     .replay-jump {
         @apply basis-full;
-        margin-inline: calc(-1 * max(3vw, 16px));
+        margin-inline: calc(-1 * var(--gutter));
     }
     /* Mirrors .site-main and .play, so the tabs line up with the page. */
     .replay-jump-frame {
-        @apply mx-auto max-w-[1200px] px-[max(3vw,16px)];
+        @apply mx-auto max-w-[1200px] px-[var(--gutter)];
     }
     .replay-jump-inner {
         @apply mx-auto flex max-w-[1100px] flex-wrap gap-1.5 pb-1;

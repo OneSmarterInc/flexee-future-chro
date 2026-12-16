@@ -7,7 +7,7 @@
 <x-site :title="$section['name']" :sub="$title.' · '.$section['name']">
     <x-staff :section-id="$section['id']" :here="$page">
         @include('ashby.faculty._next-step', ['F' => $F])
-        <h1 class="mb-1 text-3xl font-extrabold">{{ $title }}</h1>
+        <h1 class="mb-1 text-2xl font-bold tracking-tight">{{ $title }}</h1>
         <p class="soft mb-3">{{ $lead }}</p>
         @if (! empty($F['contents'][$page]))
             {{-- RW-D62: the page's sections, as a line of links. --}}

@@ -5,7 +5,7 @@
 @endphp
 <x-site :title="$I['title']" :sub="$words['common']['company']">
     <x-staff :section-id="null" here="instructors">
-    <h1 class="mb-1 text-3xl font-extrabold">{{ $I['title'] }}</h1>
+    <h1 class="mb-1 text-2xl font-bold tracking-tight">{{ $I['title'] }}</h1>
     <p class="soft mb-4">{{ $I['lead'] }}</p>
     @foreach ($errors->all() as $e)
         <p class="error" role="alert">{{ $e }}</p>

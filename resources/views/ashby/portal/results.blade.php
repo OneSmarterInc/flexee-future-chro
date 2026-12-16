@@ -4,7 +4,7 @@
     $t = fn (string $text, array $vars = []): string => strtr($text, collect($vars)->mapWithKeys(fn ($v, $k) => ['{'.$k.'}' => (string) $v])->all());
 @endphp
 <x-site :title="$P['results']" :sub="$P['results']" here="results">
-    <h1 class="mb-1 text-3xl font-extrabold">{{ $P['results'] }}</h1>
+    <h1 class="mb-1 text-2xl font-bold tracking-tight">{{ $P['results'] }}</h1>
     <p class="soft mb-5">{{ $P['results_lead'] }}</p>
     @forelse ($rows as $r)
         <section class="card" data-test="results-year">

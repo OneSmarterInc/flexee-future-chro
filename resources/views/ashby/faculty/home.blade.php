@@ -4,7 +4,7 @@
 @endphp
 <x-site :title="$F['title']" :sub="$words['common']['company']">
     <x-staff :section-id="null" here="classes">
-    <h1 class="mb-2 text-3xl font-extrabold">{{ $F['title'] }}</h1>
+    <h1 class="mb-2 text-2xl font-bold tracking-tight">{{ $F['title'] }}</h1>
     <p class="soft mb-4">{{ $F['lead'] }}</p>
     @if (count($sections) === 0)
         <p>{{ $F['no_classes'] }}</p>
