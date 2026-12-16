@@ -1,6 +1,6 @@
 {{-- Your years: one tile for each decision year, as the Marketing portal's twelve-quarters card. --}}
 @php($pill = ['confirmed' => 'bg-emerald-100 text-emerald-900', 'open' => 'bg-accent text-brand', 'waiting' => 'bg-slate-100 text-slate-600'])
-<ol class="grid gap-2 [grid-template-columns:repeat(auto-fill,minmax(112px,1fr))]" data-test="years-card">
+<ol class="grid gap-2 [grid-template-columns:repeat(auto-fit,minmax(112px,1fr))]" data-test="years-card">
     @foreach ($years as $y)
         @php($state = $y['confirmed'] ? 'confirmed' : ($y['open'] ? 'open' : 'waiting'))
         <li>

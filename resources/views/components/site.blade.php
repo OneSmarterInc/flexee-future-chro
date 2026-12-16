@@ -45,9 +45,14 @@
                 <header class="site-header portal-top">
                     <button type="button" class="btn md:hidden" x-on:click="menu = ! menu" x-bind:aria-expanded="menu" data-test="menu-toggle">{{ $staffBar ? $pack->file('faculty')['nav']['menu'] : $common['portal']['menu'] }}</button>
                     <p class="portal-crumb" data-test="crumb">
-                        <a href="{{ $home }}">{{ $P['crumb_home'] }}</a>
-                        <span aria-hidden="true" class="mx-1">/</span>
-                        <strong class="font-semibold text-brand">{{ $crumb ?? ($sub !== null && $sub !== $common['company'] ? $sub : $title) }}</strong>
+                        @php($crumbText = $crumb ?? ($sub !== null && $sub !== $common['company'] ? $sub : $title))
+                        @if ($crumbText === $P['crumb_home'])
+                            <strong class="font-semibold text-brand">{{ $crumbText }}</strong>
+                        @else
+                            <a href="{{ $home }}">{{ $P['crumb_home'] }}</a>
+                            <span aria-hidden="true" class="mx-1">/</span>
+                            <strong class="font-semibold text-brand">{{ $crumbText }}</strong>
+                        @endif
                     </p>
                     {{ $bar ?? '' }}
                     <div @class(['flex items-center gap-2.5', 'ml-auto' => ! isset($bar)])>

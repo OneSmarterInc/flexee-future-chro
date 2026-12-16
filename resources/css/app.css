@@ -154,8 +154,9 @@
     }
     /* Screen clean-up (Vikram, 16 Dec 2026): content uses the full width of the right-hand area, with less
        padding, thin borders and Inter throughout. */
-    .portal-body .site-main {
-        @apply max-w-none pt-4 pb-10;
+    .portal-body .site-main,
+    .portal-body .site-narrow {
+        @apply max-w-none px-(--gutter) pt-4 pb-10;
     }
     .portal-body .card {
         @apply my-2 rounded-lg p-3.5;
@@ -188,7 +189,7 @@
         @apply max-w-none;
     }
     .portal-body .play h1 {
-        @apply mb-2 text-[clamp(24px,2.6vw,30px)] font-bold tracking-tight;
+        @apply mb-2 text-2xl font-bold tracking-tight;
     }
     .portal-body .play h2 {
         @apply mt-5 mb-2 text-lg;

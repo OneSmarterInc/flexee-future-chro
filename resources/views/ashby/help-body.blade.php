@@ -1,4 +1,4 @@
-    <div class="lg:grid lg:grid-cols-[minmax(0,48rem)_12rem] lg:gap-8" x-data="{ q: '' }">
+    <div class="lg:grid lg:grid-cols-[minmax(0,1fr)_14rem] lg:gap-8" x-data="{ q: '' }">
         <div>
         <nav class="mb-4 flex flex-wrap gap-2">
             @if ($isStaff && $audience === 'participant')
