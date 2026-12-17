@@ -99,9 +99,11 @@
             </div>
             @if ($step === 3)
                 {{-- RW-D61: jump to each card; a tick once it has saved on this visit. --}}
-                <nav class="decide-jump" aria-label="{{ $K['jump']['label'] }}" data-test="decide-jump" x-data="{ done: {} }" x-on:card-saved.window="done[$event.detail.card] = true">
+                {{-- 17 Dec (Vikram's pick, option 2): the jumps are tabs joined to the band; the card in view is underlined. --}}
+                <nav class="decide-jump" aria-label="{{ $K['jump']['label'] }}" data-test="decide-jump" x-data="{ done: {}, on: 'forecast' }" x-on:card-saved.window="done[$event.detail.card] = true"
+                    x-init="const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) on = e.target.id.replace('card-', ''); }), { rootMargin: '-45% 0px -50% 0px' }); ['forecast', 'governance', 'learning', 'talent', 'chro'].forEach((j) => { const el = document.getElementById('card-' + j); if (el) io.observe(el); });">
                     @foreach (['forecast', 'governance', 'learning', 'talent', 'chro'] as $j)
-                        <a href="#card-{{ $j }}">{{ $K['jump'][$j] }}<span class="ml-1" x-show="done.{{ $j }}" x-cloak aria-hidden="true">✓</span></a>
+                        <a href="#card-{{ $j }}" x-bind:class="{ 'is-on': on === '{{ $j }}' }" x-on:click="on = '{{ $j }}'">{{ $K['jump'][$j] }}<span class="decide-jump-tick" x-show="done.{{ $j }}" x-cloak aria-hidden="true">✓</span></a>
                     @endforeach
                 </nav>
             @endif
