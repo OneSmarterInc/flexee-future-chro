@@ -1,6 +1,6 @@
-@props(['k'])
+@props(['k', 'pack' => 'faculty'])
 @php
-    $tips = (array) app(\App\Ashby\Content\ContentPack::class)->file('faculty')['tips'];
+    $tips = (array) app(\App\Ashby\Content\ContentPack::class)->file($pack)['tips'];
     $text = (string) ($tips[$k] ?? '');
 @endphp
 @if ($text !== '')

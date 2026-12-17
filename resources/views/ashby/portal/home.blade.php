@@ -25,8 +25,13 @@
     ];
 @endphp
 <x-site :title="$D['title']" :sub="$D['title']" here="home">
-    <h1 class="mb-1 text-2xl font-bold tracking-tight">{{ $D['title'] }}</h1>
-    <p class="soft mb-4">{{ $D['lead'] }}</p>
+    <div class="mb-4 flex flex-wrap items-start justify-between gap-3">
+        <div class="min-w-0">
+            <h1 class="mb-1 text-2xl font-bold tracking-tight">{{ $D['title'] }}</h1>
+            <p class="soft">{{ $D['lead'] }}</p>
+        </div>
+        <x-page-guide key="home" :guide="$words['common']['page_help']['pages']['home']" :labels="$words['common']['page_help']['labels']" />
+    </div>
 
     <div class="mb-4 grid gap-2 sm:grid-cols-2 xl:grid-cols-4" data-test="home-tiles">
         @foreach ($tiles as [$k, $label, $value, $ok])
@@ -44,7 +49,7 @@
         <section class="card sec my-0 border-l-4 border-l-accent" data-test="home-next">
             <header class="sec-head">
                 <span class="sec-icon">{!! $icon($I['next']) !!}</span>
-                <div class="min-w-0 flex-1"><h2 class="text-lg font-bold">{{ $P['next_title'] }}</h2></div>
+                <div class="min-w-0 flex-1"><h2 class="text-lg font-bold">{{ $P['next_title'] }}<x-tip k="home_next" pack="common" /></h2></div>
             </header>
             @if ($next['kind'] === 'decide')
                 <p class="mb-1 text-base font-semibold text-brand">{{ $t($P['next']['decide'], ['year' => $next['year']]) }}</p>
@@ -83,7 +88,7 @@
         <header class="sec-head">
             <span class="sec-icon">{!! $icon($I['classes']) !!}</span>
             <div class="min-w-0 flex-1">
-                <h2 class="text-lg font-bold">{{ $D['classes_title'] }}</h2>
+                <h2 class="text-lg font-bold">{{ $D['classes_title'] }}<x-tip k="home_classes" pack="common" /></h2>
                 <p class="soft text-[13px]">{{ $D['classes_lead'] }}</p>
             </div>
         </header>
@@ -109,7 +114,7 @@
         <header class="sec-head">
             <span class="sec-icon">{!! $icon($I['upcoming']) !!}</span>
             <div class="min-w-0 flex-1">
-                <h2 id="years-title" class="text-lg font-bold">{{ $D['upcoming_title'] }}</h2>
+                <h2 id="years-title" class="text-lg font-bold">{{ $D['upcoming_title'] }}<x-tip k="home_upcoming" pack="common" /></h2>
                 <p class="soft text-[13px]">{{ $D['upcoming_lead'] }}</p>
             </div>
         </header>

@@ -143,6 +143,12 @@
                 @endforeach
             </details>
         @endif
+        @if ($step >= 0 && $step <= 4)
+            {{-- The step guide: a side panel on what this step is for and how to use it. --}}
+            <div class="mb-2 flex justify-end">
+                <x-page-guide :key="'step-'.$step" :guide="$C['page_help']['pages']['step_'.$step]" :labels="$C['page_help']['labels']" :button="$C['page_help']['labels']['step']" />
+            </div>
+        @endif
         @if ($viewOnly && ! empty($teaching))
             @php $TN = $teaching['words']; @endphp
             <aside class="card md:float-right md:ml-4 md:w-72" data-test="teaching-note" aria-label="{{ $TN['title'] }}">
