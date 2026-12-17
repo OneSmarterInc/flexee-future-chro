@@ -230,7 +230,7 @@
         "menu": "Menu",
         "general": "General",
         "your_team": "Your team",
-        "home": "Home",
+        "home": "Dashboard",
         "year": "This year",
         "steps": "The five steps",
         "results": "Your results",
@@ -284,12 +284,45 @@
             ],
             "about": "What the simulation is, why you're doing it, and what you do each year.",
             "guide": "How each step works, and the questions participants ask.",
-            "home": "Where your team stands and what to do next.",
+            "home": "Your dashboard: where your team stands, what's next and the decisions coming up.",
             "year": "The year that is open now: its five steps.",
             "results": "How the firm stood after each year you confirmed.",
             "readings": "Articles and reports to read alongside each year.",
             "replay": "Your plan in all three futures, once every year is confirmed.",
             "pages": "This page."
+        },
+        "dash": {
+            "title": "Dashboard",
+            "lead": "Your class at a glance: where your team stands, what's next and the decisions coming up.",
+            "tiles": {
+                "year": "Year now",
+                "year_none": "None open yet",
+                "year_done": "All done",
+                "done": "Years confirmed",
+                "done_value": "{done} of {total}",
+                "roles": "Your roles",
+                "closes": "This year closes",
+                "closes_none": "When your instructor closes it",
+                "closes_wait": "Not open yet"
+            },
+            "classes_title": "Your classes",
+            "classes_lead": "Each class you're in, and where your team stands in it.",
+            "class_state": {
+                "open": "{year} is open",
+                "wait": "Waiting for {year} to open",
+                "done": "Every year confirmed",
+                "no_future": "Not started yet"
+            },
+            "class_go": "Go to your class",
+            "progress": "{done} of {total} years confirmed",
+            "upcoming_title": "Upcoming decisions",
+            "upcoming_lead": "Your team decides once each year. Times are in your class's time zone.",
+            "opens": "Opens {time}",
+            "closes": "Closes {time}",
+            "opens_hand": "Your instructor opens it",
+            "closes_hand": "Your instructor closes it",
+            "confirmed_note": "Your team's decision is in.",
+            "open_note": "Your team decides now."
         }
     }
 }

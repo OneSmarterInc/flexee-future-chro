@@ -900,3 +900,29 @@
         @apply bg-brand hover:bg-brand text-white;
     }
 }
+
+@layer components {
+    /* The participant dashboard's upcoming decisions: one row per year on a line, done in green, the open year outlined. */
+    .timeline {
+        @apply relative flex flex-col gap-2;
+    }
+    .timeline-item {
+        @apply relative flex items-start gap-3 rounded-lg border border-[#e3e7ea] bg-white px-3 py-2.5;
+    }
+    .timeline-item.is-done {
+        @apply border-[#c6ddd1] bg-[#f6fbf8];
+    }
+    .timeline-item.is-open {
+        @apply border-accent border-2;
+    }
+    .timeline-dot {
+        @apply mt-1 grid size-6 shrink-0 place-items-center rounded-full border-2 border-[#b9c2c8] bg-white text-[12px] font-bold text-white;
+    }
+    .is-done .timeline-dot {
+        @apply border-accent bg-accent;
+    }
+    .is-open .timeline-dot {
+        @apply border-accent bg-white shadow-[inset_0_0_0_4px_white] ring-0;
+        background-color: var(--color-accent);
+    }
+}
