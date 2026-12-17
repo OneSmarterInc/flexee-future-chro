@@ -1,6 +1,6 @@
 @props(['here' => ''])
-{{-- The participant's left menu, in the dark column of the frame: Home, the accent-edged block for the team with its
-     pages, and Help. The year page puts its five steps inside the block, in the slot. --}}
+{{-- The participant's left menu, in the dark column of the frame: the pages every participant has, the accent-edged
+     block for the team with This year, and Help. The year page puts its five steps under This year, in the slot. --}}
 @php
     $W = app(\App\Ashby\Content\ContentPack::class)->file('common')['portal'];
     $me = auth()->user();
@@ -28,21 +28,25 @@
 <nav aria-label="{{ $W['menu'] }}" class="portal-menu" data-test="participant-menu">
     <p class="{{ $label }}">{{ $W['general'] }}</p>
     <a href="/home" @class(['portal-link', 'on' => $here === 'home']) @if ($here === 'home') aria-current="page" @endif data-test="nav-home">{!! $svg('home') !!}<span class="truncate">{{ $W['home'] }}</span></a>
+    @if ($team !== null)
+        @foreach (array_diff_key($teamItems, ['year' => true]) as $key => $href)
+            <a href="{{ $href }}" @class(['portal-link', 'on' => $here === $key]) @if ($here === $key) aria-current="page" @endif data-test="nav-{{ $key }}">{!! $svg($key) !!}<span class="truncate">{{ $W[$key] }}</span></a>
+        @endforeach
+    @endif
 </nav>
 @if ($team !== null)
+    {{-- Your team, then this year's five steps under it. Each page sits in one place, so the menu reads top to bottom. --}}
     <section aria-label="{{ $W['your_team'] }}" class="portal-class" data-test="menu-team">
         <div class="border-b border-white/10 px-2.5 py-2">
             <p class="text-[10.5px] font-semibold tracking-[0.12em] text-accent uppercase">{{ $W['your_team'] }}</p>
             <p class="mt-0.5 truncate text-[13.5px] font-semibold text-white" title="{{ $team->name }} · {{ $team->section->name }}" data-test="menu-team-name">{{ $team->name }}</p>
             <p class="truncate text-[12px] text-slate-300">{{ $team->section->name }}</p>
         </div>
-        <nav aria-label="{{ $W['your_team'] }}" class="flex flex-col gap-px px-1 pt-1.5">
-            @foreach ($teamItems as $key => $href)
-                <a href="{{ $href }}" @class(['portal-link', 'on' => $here === $key]) @if ($here === $key) aria-current="page" @endif data-test="nav-{{ $key }}">{!! $svg($key) !!}<span class="truncate">{{ $W[$key] }}</span></a>
-                @if ($key === 'year' && trim((string) $slot) !== '')
-                    {{ $slot }}
-                @endif
-            @endforeach
+        <nav aria-label="{{ $W['year'] }}" class="flex flex-col gap-px px-1 pt-1.5">
+            <a href="/play" @class(['portal-link', 'on' => $here === 'year' && trim((string) $slot) === '']) @if ($here === 'year') aria-current="page" @endif data-test="nav-year">{!! $svg('year') !!}<span class="truncate">{{ $W['year'] }}</span></a>
+            @if (trim((string) $slot) !== '')
+                {{ $slot }}
+            @endif
         </nav>
     </section>
 @endif

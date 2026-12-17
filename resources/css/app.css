@@ -116,6 +116,16 @@
     .portal {
         @apply flex min-h-screen flex-col md:flex-row;
     }
+    /* The charcoal column runs the full height of the page, also below a long page's first screen. */
+    @media (min-width: 48rem) {
+        .portal {
+            background: linear-gradient(
+                to right,
+                var(--color-brand) 16rem,
+                transparent 16rem
+            );
+        }
+    }
     .portal-side {
         @apply bg-brand shrink-0 pb-4 text-white md:sticky md:top-0 md:block md:h-screen md:w-64 md:self-start md:overflow-y-auto;
     }
@@ -222,17 +232,52 @@
         @apply border-slate-200 px-3;
     }
     /* The year's five steps in the left menu, under This year. */
+    /* In the menu the five steps are a numbered list with a line joining the numbers. */
     .portal-side .play-steps {
-        @apply mt-0.5 mb-1 ml-4 flex basis-auto flex-col gap-px overflow-visible border-l border-white/15 pb-0 pl-2;
+        @apply relative mt-1 mb-1 flex basis-auto flex-col gap-0.5 overflow-visible border-0 pb-0 pl-0;
+    }
+    .portal-side .play-steps::before {
+        content: '';
+        @apply absolute top-4 bottom-4 left-[21px] w-px bg-white/15;
     }
     .portal-side .play-step {
-        @apply flex min-h-7 items-center rounded-md border-0 bg-transparent px-2 py-1 text-left text-[12.5px] font-medium whitespace-nowrap text-slate-300 no-underline hover:bg-white/10 hover:text-white;
+        @apply relative flex min-h-8 items-center gap-2.5 rounded-md border-0 bg-transparent px-2.5 py-1 text-left text-[13px] font-medium whitespace-normal text-slate-300 no-underline hover:bg-white/10 hover:text-white;
+    }
+    .play-step-n {
+        @apply hidden;
+    }
+    .portal-side .play-step-n {
+        @apply bg-brand grid size-[22px] shrink-0 place-items-center rounded-full border border-white/30 text-[11px] font-semibold text-slate-200;
+    }
+    .portal-side .play-step.is-past .play-step-n {
+        @apply border-accent text-accent;
     }
     .portal-side .play-step.on {
-        @apply bg-accent text-brand hover:bg-accent hover:text-brand font-semibold;
+        @apply bg-white/10 font-semibold text-white hover:bg-white/10;
+    }
+    .portal-side .play-step.on .play-step-n {
+        @apply border-accent bg-accent text-brand;
     }
     .portal-side .play-step.disabled {
         @apply opacity-45 hover:bg-transparent;
+    }
+    /* The head of a year step: where you are in the five steps, and the step's own tools. */
+    .step-head {
+        @apply mb-4 flex flex-wrap items-center gap-3 rounded-lg border border-slate-200 bg-white px-3.5 py-2.5;
+    }
+    .step-head-n {
+        @apply bg-accent text-brand grid size-8 shrink-0 place-items-center rounded-full text-sm font-bold;
+    }
+    .portal-body input[type='range'],
+    .portal-body input[type='checkbox'],
+    .portal-body input[type='radio'] {
+        accent-color: var(--color-accent);
+    }
+    .step-tiles {
+        @apply mb-4 grid gap-2 sm:grid-cols-3;
+    }
+    .step-tile {
+        @apply rounded-lg border border-slate-200 bg-white px-3.5 py-3 text-[14px];
     }
     /* Every list page: a title, one line on what it is for, then cards or a table (Marketing portal pattern). */
     .page-intro {

@@ -447,5 +447,6 @@
         "results_year": "The firm at the end of this year. Each dial compares with the end of the year before.",
         "readings_before": "Read these before your first year. They set out the questions the firm faces.",
         "readings_year": "Readings that go with each year. They open as the years do."
-    }
+    },
+    "step_of": "Step {n} of {total}"
 }
