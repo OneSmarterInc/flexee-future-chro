@@ -354,6 +354,10 @@
                     'tutor' => 'learning', 'mentoring' => 'learning', 'knowledge' => 'learning', 'transparency' => 'chro', 'share_gains' => 'chro',
                     'board_report' => 'chro', 'planning' => 'chro', 'forecast' => 'forecast'];
                 $autosave = ! $locked && ! $viewOnly;
+                // 17 Dec clean-up: the role on a small line above what the card decides, from the same words.
+                $bandTitle = fn (string $title): string => str_contains($title, ': ')
+                    ? '<span class="decide-role">'.e(\Illuminate\Support\Str::before($title, ': ')).'</span><span class="decide-what">'.e(\Illuminate\Support\Str::ucfirst(\Illuminate\Support\Str::after($title, ': '))).'</span>'
+                    : e($title);
             @endphp
             <form id="step-form" method="POST" action="{{ $action }}"
                 @if ($autosave)
@@ -383,8 +387,8 @@
                 <p>{{ $year === 2027 ? ($full ? $K['lead_first_one'] : $K['lead_first']) : ($full ? $K['lead_later_one'] : $K['lead_later']) }}</p>
                 <fieldset @disabled($locked)>
                     @php $odds = old('forecast', $forecast); @endphp
-                    <div class="card decide-card mb-4" id="card-forecast" data-test="forecast" x-data="{ o: @js(array_map('intval', $odds)) }">
-                        <h2 class="mt-0">{{ $K['forecast']['title'] }}</h2>
+                    <div class="card decide-card decide-odds mb-4" id="card-forecast" data-test="forecast" x-data="{ o: @js(array_map('intval', $odds)) }">
+                        <h2 class="decide-band mt-0"><span class="decide-role">{{ $K['jump']['forecast'] }}</span><span class="decide-what">{{ $K['forecast']['title'] }}</span></h2>
                         @if ($year === 2027)
                             <p class="soft">{{ $K['forecast']['hint'] }}</p>
                         @else
@@ -393,10 +397,17 @@
                             <details class="mb-3 text-[14px]"><summary class="soft cursor-pointer">{{ $K['forecast']['more'] }}</summary><p class="soft mt-1">{{ $K['forecast']['hint'] }}</p></details>
                         @endif
                         <div class="flex flex-wrap gap-4">
-                            @foreach ($futureNames as $f => $name)
-                                <label class="field">{{ $name }}
+                            @foreach (array_values(array_keys($futureNames)) as $n => $f)
+                                @php $name = $futureNames[$f]; @endphp
+                                <label class="field"><span class="flex items-center gap-1.5"><i class="odds-{{ $n }} inline-block size-2.5 rounded-full" aria-hidden="true"></i>{{ $name }}</span>
                                     <input type="number" name="forecast[{{ $f }}]" min="0" max="100" step="1" class="w-24" value="{{ (int) $odds[$f] }}" x-model.number="o.{{ $f }}">
                                 </label>
+                            @endforeach
+                        </div>
+                        {{-- 17 Dec clean-up: the three odds as one bar, so the split shows at a glance. --}}
+                        <div class="odds-bar mt-3" aria-hidden="true">
+                            @foreach (array_keys($futureNames) as $n => $f)
+                                <i class="odds-{{ $n }}" x-bind:style="'width:' + Math.max(0, Math.min(100, o.{{ $f }} || 0)) + '%'"></i>
                             @endforeach
                         </div>
                         <p class="mt-2 text-[13px]"><span class="soft" x-text="@js($K['forecast']['total']).replace('{total}', o.rapid + o.complement + o.constrained)"></span>
@@ -405,7 +416,7 @@
                         @if ($autosave)<p class="text-[13px]"><span class="soft" x-show="done.forecast" x-cloak>{{ $K['saved'] }}</span><span class="error" x-show="failed === 'forecast'" x-cloak>{{ $K['not_saved_odds'] }}</span></p>@endif
                     </div>
                     <section class="decide-panel decide-governance" id="card-governance" data-test="panel-governance">
-                    <h2 class="decide-band">{{ $K['governance']['title'] }} @if ($autosave)<span class="soft text-[13px] font-normal" data-test="saved" x-show="done.governance" x-cloak>{{ $K['saved'] }}</span><span class="error text-[13px] font-normal" x-show="failed === 'governance'" x-cloak>{{ $K['not_saved'] }}</span>@endif</h2>
+                    <h2 class="decide-band">{!! $bandTitle($K['governance']['title']) !!} @if ($autosave)<span class="soft text-[13px] font-normal" data-test="saved" x-show="done.governance" x-cloak>{{ $K['saved'] }}</span><span class="error text-[13px] font-normal" x-show="failed === 'governance'" x-cloak>{{ $K['not_saved'] }}</span>@endif</h2>
                     <p class="soft">{{ $K['governance']['hint'] }}</p>
                     @if ($guided)
                         <p data-test="guided-note">{{ $K['governance']['guided_note'] }}</p>
@@ -449,7 +460,7 @@
 
                     </section>
                     <section class="decide-panel decide-learning" id="card-learning" data-test="panel-learning">
-                    <h2 class="decide-band">{{ $K['learning']['title'] }} @if ($autosave)<span class="soft text-[13px] font-normal" data-test="saved" x-show="done.learning" x-cloak>{{ $K['saved'] }}</span><span class="error text-[13px] font-normal" x-show="failed === 'learning'" x-cloak>{{ $K['not_saved'] }}</span>@endif</h2>
+                    <h2 class="decide-band">{!! $bandTitle($K['learning']['title']) !!} @if ($autosave)<span class="soft text-[13px] font-normal" data-test="saved" x-show="done.learning" x-cloak>{{ $K['saved'] }}</span><span class="error text-[13px] font-normal" x-show="failed === 'learning'" x-cloak>{{ $K['not_saved'] }}</span>@endif</h2>
                     @include('ashby.play-range', ['name' => 'tutor', 'label' => $K['learning']['tutor_label'], 'hint' => $K['learning']['tutor_hint'], 'step' => 10])
                     @if (! collect(\App\Ashby\Game\Record::CLIENT)->contains(fn ($w) => in_array((string) ($cards['workflows'][$w] ?? 'people'), ['draft_check', 'alone'], true)))
                         {{-- Walk 11 Dec item 20 --}}
@@ -465,7 +476,7 @@
 
                     </section>
                     <section class="decide-panel decide-talent" id="card-talent" data-test="panel-talent">
-                    <h2 class="decide-band">{{ $K['talent']['title'] }} @if ($autosave)<span class="soft text-[13px] font-normal" data-test="saved" x-show="done.talent" x-cloak>{{ $K['saved'] }}</span><span class="error text-[13px] font-normal" x-show="failed === 'talent'" x-cloak>{{ $K['not_saved'] }}</span>@endif</h2>
+                    <h2 class="decide-band">{!! $bandTitle($K['talent']['title']) !!} @if ($autosave)<span class="soft text-[13px] font-normal" data-test="saved" x-show="done.talent" x-cloak>{{ $K['saved'] }}</span><span class="error text-[13px] font-normal" x-show="failed === 'talent'" x-cloak>{{ $K['not_saved'] }}</span>@endif</h2>
                     @if ($year === 2027)
                         <p>{{ $t($K['talent']['offers_line'], ['offers' => $cards['offers'] ?? 230]) }}</p>
                     @else
@@ -492,7 +503,7 @@
                     @endif
                     </section>
                     <section class="decide-panel decide-chro" id="card-chro" data-test="panel-chro">
-                    <h2 class="decide-band">{{ $K['chro']['title'] }} @if ($autosave)<span class="soft text-[13px] font-normal" data-test="saved" x-show="done.chro" x-cloak>{{ $K['saved'] }}</span><span class="error text-[13px] font-normal" x-show="failed === 'chro'" x-cloak>{{ $K['not_saved'] }}</span>@endif</h2>
+                    <h2 class="decide-band">{!! $bandTitle($K['chro']['title']) !!} @if ($autosave)<span class="soft text-[13px] font-normal" data-test="saved" x-show="done.chro" x-cloak>{{ $K['saved'] }}</span><span class="error text-[13px] font-normal" x-show="failed === 'chro'" x-cloak>{{ $K['not_saved'] }}</span>@endif</h2>
                     @include('ashby.play-seg', ['name' => 'transparency', 'label' => $K['chro']['transparency_label'], 'hint' => $K['chro']['transparency_hint'], 'options' => $yesNo])
                     @include('ashby.play-seg', ['name' => 'share_gains', 'label' => $K['chro']['gains_label'], 'hint' => $K['chro']['gains_hint'], 'options' => $yesNo])
                     @php array_push($shown, 'transparency', 'share_gains'); @endphp

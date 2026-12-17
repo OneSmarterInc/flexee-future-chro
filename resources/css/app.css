@@ -1049,3 +1049,91 @@
         @apply text-accent ml-1;
     }
 }
+
+/* 17 Dec 2026: the Decide step in the signed-in frame. Each card is white with a coloured edge for its role, the role
+   on a small line above what it decides, rows split by thin lines, and choice buttons joined into one group. */
+@layer components {
+    .portal-body .decide-panel,
+    .portal-body .decide-odds {
+        @apply my-4 rounded-lg border border-l-4 border-slate-200 bg-white px-4 pt-0 pb-2 shadow-[0_1px_2px_rgb(15_23_42/0.04)];
+        border-left-color: var(--role, #1f2a30);
+    }
+    .portal-body .decide-odds {
+        --role: #1f2a30;
+    }
+    .portal-body .decide-governance {
+        --role: #3b82f6;
+        --role-soft: #eaf1fd;
+    }
+    .portal-body .decide-learning {
+        --role: #2fb67c;
+        --role-soft: #e6f6ee;
+    }
+    .portal-body .decide-talent {
+        --role: #8b5cf6;
+        --role-soft: #f1ebfd;
+    }
+    .portal-body .decide-chro {
+        --role: #d69e00;
+        --role-soft: #fdf5de;
+    }
+    .portal-body .play .decide-band {
+        @apply -mx-4 mt-0 mb-3 flex flex-col gap-0.5 rounded-none rounded-tr-lg border-b border-slate-200 bg-white px-4 py-3 text-[17px] font-bold;
+    }
+    .decide-role {
+        @apply text-[11.5px] font-semibold tracking-[0.08em] uppercase;
+        color: var(--role, #5b6770);
+    }
+    .decide-what {
+        @apply text-brand;
+    }
+    .portal-body .decide-band .soft,
+    .portal-body .decide-band .error {
+        @apply text-[12.5px];
+    }
+    .portal-body .decide-panel .play-row {
+        @apply my-0 border-t border-slate-100 py-3;
+    }
+    .portal-body .decide-panel .play-table {
+        @apply mb-2;
+    }
+    .portal-body .play-seg {
+        @apply gap-0;
+    }
+    .portal-body .play-seg span {
+        @apply min-h-9 rounded-none border-l-0 px-3 py-1.5 text-[13.5px] text-slate-700 hover:bg-slate-50;
+    }
+    .portal-body .play-seg label:first-child span {
+        @apply rounded-l-md border-l;
+    }
+    .portal-body .play-seg label:last-child span {
+        @apply rounded-r-md;
+    }
+    .portal-body .play-seg input:checked + span {
+        @apply border-brand bg-brand hover:bg-brand text-white;
+    }
+    .portal-body .decide-odds input[type='number'] {
+        @apply w-28 text-[15px] font-semibold;
+    }
+    .odds-bar {
+        @apply flex h-2.5 w-full max-w-xl overflow-hidden rounded-full bg-slate-100;
+    }
+    .odds-bar i {
+        @apply block h-full transition-[width] duration-200;
+    }
+    .odds-0 {
+        background: #1f2a30;
+    }
+    .odds-1 {
+        background: #2fb67c;
+    }
+    .odds-2 {
+        background: #9aa7b0;
+    }
+}
+@layer components {
+    .portal-body .decide-band + .play-row,
+    .portal-body .decide-band + p + .play-row {
+        @apply border-t-0 pt-0;
+    }
+}
