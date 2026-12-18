@@ -1,6 +1,6 @@
 @php($a = app(\App\Ashby\Content\ContentPack::class)->file('common')['account'])
-<x-site :title="$a['forgot_title']" narrow>
-    <h1 class="mb-1 text-3xl font-extrabold">{{ $a['forgot_title'] }}</h1>
+<x-auth-frame :title="$a['forgot_title']">
+    <h1 class="mb-1 text-2xl font-bold tracking-tight">{{ $a['forgot_title'] }}</h1>
     <p class="soft mb-5">{{ $a['forgot_lead'] }}</p>
     @if (session('status'))
         <p class="notice">{{ session('status') }}</p>
@@ -14,4 +14,4 @@
         <button class="btn btn-main">{{ $a['send_link'] }}</button>
         <a href="{{ route('login') }}" class="soft text-sm underline">{{ $a['back'] }}</a>
     </form>
-</x-site>
+</x-auth-frame>

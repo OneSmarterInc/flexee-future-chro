@@ -27,6 +27,7 @@
         @elseif ($state === 'not_open' && $year !== (int) collect($years)->first()['year'])
             <span class="soft text-[13px]">{{ $t($F['year']['open_note'], ['year' => $year]) }}</span>
         @endif
+        <x-tip k="run_open_close" />
     </div>
 
     @if (! empty($teachLink) && ! empty($teach))

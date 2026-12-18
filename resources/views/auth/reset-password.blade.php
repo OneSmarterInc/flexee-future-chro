@@ -1,6 +1,6 @@
 @php($a = app(\App\Ashby\Content\ContentPack::class)->file('common')['account'])
-<x-site :title="$a['reset_title']" narrow>
-    <h1 class="mb-5 text-3xl font-extrabold">{{ $a['reset_title'] }}</h1>
+<x-auth-frame :title="$a['reset_title']">
+    <h1 class="mb-5 text-2xl font-bold tracking-tight">{{ $a['reset_title'] }}</h1>
     <form method="POST" action="{{ route('password.update') }}" class="grid gap-4">
         @csrf
         <input type="hidden" name="token" value="{{ $request->route('token') }}">
@@ -17,4 +17,4 @@
         </label>
         <button class="btn btn-main">{{ $a['save_password'] }}</button>
     </form>
-</x-site>
+</x-auth-frame>

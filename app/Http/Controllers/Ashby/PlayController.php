@@ -11,6 +11,7 @@ use App\Ashby\Content\ContentPack;
 use App\Ashby\Engine\ModelData;
 use App\Ashby\Game\Cards;
 use App\Ashby\Game\Decisions;
+use App\Ashby\Game\Dials;
 use App\Ashby\Game\Ending;
 use App\Ashby\Game\Forecast;
 use App\Ashby\Game\Plans;
@@ -625,6 +626,105 @@ class PlayController extends Controller
             'paragraphs' => $paragraphs,
             'readings' => $this->readings->forTeam($team->section, true)['debrief'],
             'words' => ['common' => $this->content->file('common'), 'replay' => $replayWords, 'results' => $this->content->file('results'), 'readings' => $this->content->file('readings')],
+        ]);
+    }
+
+    /**
+     * Home: the participant's dashboard, as in the Marketing Strategy portal. Where the team stands, what to do next,
+     * the years at a glance and the firm's figures after the last confirmed year.
+     */
+    public function dashboard(Request $request): View|RedirectResponse
+    {
+        $team = $this->team($request);
+        $user = $request->user();
+        abort_unless($user instanceof User, 403);
+        if ($team === null || $this->paused($request, $team)) {
+            return to_route('play');
+        }
+        $years = $this->state->years($team);
+        $next = ['kind' => 'replay', 'year' => null, 'time' => null];
+        foreach ($years as $y) {
+            if (! $y['confirmed']) {
+                $next = $y['open'] ? ['kind' => 'decide', 'year' => $y['year'], 'time' => null] : ['kind' => 'wait', 'year' => $y['year'], 'time' => Calendar::opensLabel($team->section, $y['year'])];
+                break;
+            }
+        }
+        $confirmed = $this->state->confirmedYears($team);
+        $latest = null;
+        if ($confirmed !== [] && (string) $team->section->future !== '') {
+            $last = (int) end($confirmed);
+            $rows = $this->state->rows($team, PlayState::shownThrough($team->section, $last));
+            $latest = ['now' => $this->figures($rows[count($rows) - 1]), 'before' => count($rows) > 1 ? $this->figures($rows[count($rows) - 2]) : null];
+        }
+        $common = $this->content->file('common');
+        // The dashboard's timeline: every year with when it opens and closes, and the classes this person is in.
+        $timeline = array_map(fn (array $y): array => $y + [
+            'opens' => Calendar::opensLabel($team->section, $y['year']),
+            'closes' => Calendar::closesLabel($team->section, $y['year']),
+        ], $years);
+        $classes = [];
+        foreach ($user->teams()->with('section')->where(fn ($q) => $q->where('rehearsal', false)->orWhere('teams.id', $team->id))->orderBy('teams.id')->get() as $other) {
+            $otherYears = $this->state->years($other);
+            $done = count(array_filter($otherYears, fn (array $y): bool => $y['confirmed']));
+            $now = collect($otherYears)->first(fn (array $y): bool => ! $y['confirmed']);
+            $classes[] = [
+                'class' => $other->section->name,
+                'team' => $other->name,
+                'current' => $other->id === $team->id,
+                'done' => $done,
+                'total' => count($otherYears),
+                'state' => (string) $other->section->future === '' ? 'no_future' : ($now === null ? 'done' : ($now['open'] ? 'open' : 'wait')),
+                'year' => $now['year'] ?? null,
+            ];
+        }
+
+        return view('ashby.portal.home', [
+            'team' => ['name' => $team->name, 'class' => $team->section->name, 'seats' => $this->seats($request, $team), 'members' => $team->members()->orderBy('name')->pluck('name')->all()],
+            'years' => $years,
+            'timeline' => $timeline,
+            'classes' => $classes,
+            'next' => $next,
+            'latest' => $latest,
+            'words' => ['common' => $common, 'results' => $this->content->file('results')],
+        ]);
+    }
+
+    /** Your results: the firm's figures after each year the team confirmed, with the dials. */
+    public function results(Request $request): View|RedirectResponse
+    {
+        $team = $this->team($request);
+        if ($team === null || $this->paused($request, $team)) {
+            return to_route('play');
+        }
+        $out = [];
+        $before = Dials::START;
+        if ((string) $team->section->future !== '') {
+            foreach ($this->state->confirmedYears($team) as $year) {
+                $now = $this->figures($this->state->shownRow($team, $year));
+                $out[] = ['year' => $year, 'through' => (int) $now['year'], 'now' => $now, 'before' => $before];
+                $before = $now;
+            }
+        }
+
+        return view('ashby.portal.results', [
+            'rows' => $out,
+            'replayOpen' => count($this->state->confirmedYears($team)) >= count($team->section->years()),
+            'words' => ['common' => $this->content->file('common'), 'results' => $this->content->file('results')],
+        ]);
+    }
+
+    /** About the simulation, from the opening the team reads in 2027, and All pages. */
+    public function about(Request $request, string $page): View|RedirectResponse
+    {
+        $team = $this->team($request);
+        $common = $this->content->file('common');
+        $total = $team === null ? count(PlayState::YEARS) : count($team->section->years());
+
+        return view($page === 'pages' ? 'ashby.portal.pages' : 'ashby.portal.about', [
+            'total' => (string) ($common['opening']['totals'][(string) $total] ?? $total),
+            'replayOpen' => $team !== null && count($this->state->confirmedYears($team)) >= count($team->section->years()),
+            'hasTeam' => $team !== null,
+            'words' => ['common' => $common],
         ]);
     }
 

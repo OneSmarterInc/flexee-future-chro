@@ -38,6 +38,10 @@
                 </svg>
                 <b>{{ $fmt($d) }} <span class="play-dial-arrow" aria-hidden="true">{{ $d['trend'] ? $arrow[$d['trend']] : '' }}</span></b>
                 <span>{{ $label }}</span>
+                @if ($mini)
+                    {{-- 17 Dec (option 2): in the band a bar shows where the needle sits, in the dial's colour. --}}
+                    <span class="play-dial-bar" aria-hidden="true"><i style="width: {{ max(4, min(100, round((180 - (float) $d['angle']) / 180 * 100))) }}%"></i></span>
+                @endif
                 @unless ($mini)
                     <small class="soft block text-center">{{ $D['lights'][$d['light']] }}</small>
                 @endunless

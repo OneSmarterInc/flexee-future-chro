@@ -41,7 +41,8 @@ class FacultyPagesTest extends TestCase
         foreach ($pages as $path => $name) {
             $html = $this->get("/faculty/{$id}{$path}")->assertOk()->getContent();
             $this->assertStringContainsString('aria-current="page"', (string) $html);
-            $this->assertMatchesRegularExpression('/aria-current="page"[^>]*>'.preg_quote($name, '/').'</', (string) $html, $name);
+            // The lit item holds a drawing, then its name.
+            $this->assertMatchesRegularExpression('/aria-current="page"[^>]*>(?:(?!<\/a>).)*>'.preg_quote($name, '/').'</s', (string) $html, $name);
             foreach (array_merge(array_values($pages), ['Downloads', 'Your classes', 'Instructor manual']) as $item) {
                 $this->assertStringContainsString($item, (string) $html);
             }

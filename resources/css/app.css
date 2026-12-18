@@ -4,13 +4,26 @@
 @import '@fontsource/ibm-plex-sans/500.css';
 @import '@fontsource/ibm-plex-sans/600.css';
 @import '@fontsource/ibm-plex-mono/400.css';
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/inter/600.css';
+@import '@fontsource/inter/700.css';
 
 @source '../views/**/*.blade.php';
 @source '../../storage/framework/views/*.php';
 
 @theme {
-    --font-sans: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+    /* Inter on every page (Vikram, 16 Dec 2026). */
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
     --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+    /* The signed-in pages are set in Inter, as in the Marketing Strategy portal (December 2026). */
+    --font-inter: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    /* Future CHRO's own colours (Vikram, 15 Dec 2026): charcoal for the frame, emerald for the accent. */
+    --color-brand: #1f2a30;
+    --color-brand-deep: #141c20;
+    --color-accent: #2fb67c;
+    --color-ground: #f4f6f5;
+    --color-mist: #e4efe9;
 }
 
 @layer base {
@@ -23,19 +36,27 @@
     }
 }
 
+/* The page's side gutter: one value, so edge-to-edge bands line up with the page. */
+:root {
+    --gutter: max(3vw, 16px);
+}
+.portal-body {
+    --gutter: 20px;
+}
+
 /* Shared classes for the Blade pages (LW-D5). */
 @layer components {
     .site {
         @apply min-h-screen bg-white text-[#101418];
     }
     .site-header {
-        @apply sticky top-0 z-10 flex flex-wrap items-center gap-3 border-b border-[#e3e6ea] bg-white px-[max(3vw,16px)] py-2.5;
+        @apply sticky top-0 z-10 flex flex-wrap items-center gap-3 border-b border-[#e3e6ea] bg-white px-[var(--gutter)] py-2.5;
     }
     .site-badge {
         @apply flex size-10 shrink-0 items-center justify-center rounded-lg border border-[#e3e6ea] bg-white;
     }
     .site-main {
-        @apply mx-auto max-w-[1200px] px-[max(3vw,16px)] pt-6 pb-20;
+        @apply mx-auto max-w-[1200px] px-[var(--gutter)] pt-6 pb-20;
     }
     .site-narrow {
         @apply mx-auto max-w-md px-4 pt-12 pb-20;
@@ -57,7 +78,7 @@
         @apply inline-flex min-h-10 cursor-pointer items-center justify-center rounded-lg border border-[#c9ced4] bg-white px-3.5 py-2 font-semibold text-[#101418] no-underline disabled:opacity-45;
     }
     .btn-main {
-        @apply border-[#101418] bg-[#101418] text-white;
+        @apply border-brand bg-brand hover:bg-brand-deep text-white;
     }
     .btn-danger {
         @apply border-[#a3261b] text-[#a3261b];
@@ -74,7 +95,7 @@
         @apply inline-block rounded-full bg-[#f6f7f8] px-2.5 py-0.5 text-[13px];
     }
     .pill-on {
-        @apply bg-[#ffd84a];
+        @apply bg-accent text-brand;
     }
     .pill-done {
         @apply bg-[#1a7f37] text-white;
@@ -84,6 +105,183 @@
     }
     .notice {
         @apply my-3 rounded-lg bg-[#fff6cc] px-3 py-2 text-sm;
+    }
+}
+
+/* The signed-in frame, after the Marketing Strategy portal: a charcoal menu down the left, a white top bar, a pale grey page. */
+@layer components {
+    .portal-body {
+        @apply bg-ground font-inter;
+    }
+    .portal {
+        @apply flex min-h-screen flex-col md:flex-row;
+    }
+    /* The charcoal column runs the full height of the page, also below a long page's first screen. */
+    @media (min-width: 48rem) {
+        .portal {
+            background: linear-gradient(
+                to right,
+                var(--color-brand) 16rem,
+                transparent 16rem
+            );
+        }
+    }
+    .portal-side {
+        @apply bg-brand shrink-0 pb-4 text-white md:sticky md:top-0 md:block md:h-screen md:w-64 md:self-start md:overflow-y-auto;
+    }
+    .portal-brand {
+        @apply flex h-14 items-center gap-3 border-b border-white/10 px-5 text-[15px] font-semibold tracking-tight text-white no-underline hover:opacity-90;
+    }
+    .portal-menu {
+        @apply flex flex-col gap-px px-2.5 pt-3 pb-2;
+    }
+    .portal-class {
+        @apply border-l-accent mx-2.5 mb-2 rounded-lg border border-l-[3px] border-white/10 bg-white/[0.06] pb-1.5;
+    }
+    .portal-link {
+        @apply flex min-h-8 items-center gap-2.5 rounded-md px-2.5 text-[13.5px] leading-tight font-medium whitespace-nowrap text-slate-300 no-underline transition-colors hover:bg-white/10 hover:text-white;
+    }
+    .portal-link.on {
+        @apply text-brand hover:text-brand bg-white font-semibold shadow-sm hover:bg-white;
+    }
+    .portal-main {
+        @apply flex min-w-0 flex-1 flex-col;
+    }
+    .portal-top {
+        @apply z-30 min-h-14 border-slate-200 py-1.5;
+    }
+    .portal-crumb {
+        @apply min-w-0 truncate text-sm text-slate-500;
+    }
+    .portal-crumb a {
+        @apply hover:text-brand text-slate-500 no-underline hover:underline;
+    }
+    .portal-account-item {
+        @apply hover:bg-ground flex min-h-10 w-full items-center gap-2.5 rounded-md px-3 text-left text-sm font-medium text-slate-800 no-underline;
+    }
+    .portal-body .card {
+        @apply border-slate-200 bg-white shadow-[0_1px_2px_rgb(15_23_42/0.04)];
+    }
+    /* Screen clean-up (Vikram, 16 Dec 2026): content uses the full width of the right-hand area, with less
+       padding, thin borders and Inter throughout. */
+    .portal-body .site-main,
+    .portal-body .site-narrow {
+        @apply max-w-none px-(--gutter) pt-4 pb-10;
+    }
+    .portal-body .card {
+        @apply my-2 rounded-lg p-3.5;
+    }
+    .portal-body .site-main {
+        font-size: 14.5px;
+    }
+    .portal-body .btn {
+        @apply min-h-9 rounded-md px-3 py-1.5 text-sm;
+    }
+    .portal-body .site-main select,
+    .portal-body
+        .site-main
+        input:not([type='checkbox'], [type='radio'], [type='range']) {
+        @apply min-h-9 text-sm;
+    }
+    .portal-body .play,
+    .portal-body .play-band-inner,
+    .portal-body .replay-jump-frame,
+    .portal-body .replay-jump-inner {
+        @apply max-w-none;
+    }
+    .portal-body .play-band-inner {
+        @apply mx-0;
+    }
+    .portal-body .replay-jump-frame {
+        @apply px-0;
+    }
+    .portal-body .play p {
+        @apply max-w-none;
+    }
+    .portal-body .play h1 {
+        @apply mb-2 text-2xl font-bold tracking-tight;
+    }
+    .portal-body .play h2 {
+        @apply mt-5 mb-2 text-lg;
+    }
+    .portal-body .play {
+        @apply text-[14.5px];
+    }
+    /* The sign-in pages: larger fields in a white card beside the charcoal panel. */
+    .auth-card h1 {
+        @apply text-brand text-2xl font-bold tracking-tight;
+    }
+    .auth-card .field input {
+        @apply min-h-12 text-base;
+    }
+    .auth-card .btn-main {
+        @apply min-h-12 text-base;
+    }
+    /* Tables on the grey page sit on white, with a pale head row, as the Marketing portal's lists do. */
+    .portal-body .play-table {
+        @apply overflow-hidden rounded-lg bg-white shadow-[0_0_0_1px_rgb(226_232_240)];
+    }
+    .portal-body .card .play-table {
+        @apply shadow-none;
+    }
+    .portal-body .play-table th {
+        @apply bg-[#F8FAFC] text-[12.5px] font-semibold tracking-wide text-slate-600 uppercase;
+    }
+    .portal-body .play-table th,
+    .portal-body .play-table td {
+        @apply border-slate-200 px-3;
+    }
+    /* The year's five steps in the left menu, under This year. */
+    /* In the menu the five steps are a numbered list with a line joining the numbers. */
+    .portal-side .play-steps {
+        @apply relative mt-1 mb-1 flex basis-auto flex-col gap-0.5 overflow-visible border-0 pb-0 pl-0;
+    }
+    .portal-side .play-steps::before {
+        content: '';
+        @apply absolute top-4 bottom-4 left-[21px] w-px bg-white/15;
+    }
+    .portal-side .play-step {
+        @apply relative flex min-h-8 items-center gap-2.5 rounded-md border-0 bg-transparent px-2.5 py-1 text-left text-[13px] font-medium whitespace-normal text-slate-300 no-underline hover:bg-white/10 hover:text-white;
+    }
+    .play-step-n {
+        @apply hidden;
+    }
+    .portal-side .play-step-n {
+        @apply bg-brand grid size-[22px] shrink-0 place-items-center rounded-full border border-white/30 text-[11px] font-semibold text-slate-200;
+    }
+    .portal-side .play-step.is-past .play-step-n {
+        @apply border-accent text-accent;
+    }
+    .portal-side .play-step.on {
+        @apply bg-white/10 font-semibold text-white hover:bg-white/10;
+    }
+    .portal-side .play-step.on .play-step-n {
+        @apply border-accent bg-accent text-brand;
+    }
+    .portal-side .play-step.disabled {
+        @apply opacity-45 hover:bg-transparent;
+    }
+    /* The head of a year step: where you are in the five steps, and the step's own tools. */
+    .step-head {
+        @apply mb-4 flex flex-wrap items-center gap-3 rounded-lg border border-slate-200 bg-white px-3.5 py-2.5;
+    }
+    .step-head-n {
+        @apply bg-accent text-brand grid size-8 shrink-0 place-items-center rounded-full text-sm font-bold;
+    }
+    .portal-body input[type='range'],
+    .portal-body input[type='checkbox'],
+    .portal-body input[type='radio'] {
+        accent-color: var(--color-accent);
+    }
+    .step-tiles {
+        @apply mb-4 grid gap-2 sm:grid-cols-3;
+    }
+    .step-tile {
+        @apply rounded-lg border border-slate-200 bg-white px-3.5 py-3 text-[14px];
+    }
+    /* Every list page: a title, one line on what it is for, then cards or a table (Marketing portal pattern). */
+    .page-intro {
+        @apply bg-mist mb-5 flex flex-wrap items-start gap-x-4 gap-y-3 rounded-xl border border-[#c4dcd8] px-4 py-3.5;
     }
 }
 
@@ -300,8 +498,8 @@
     /* RW-D60: the pinned strip; on a phone each dial becomes a coloured dot, its value and its name. */
     /* RW-D70: the concern meter as a dark band, edge to edge under the step tabs; the header it sits in is sticky. */
     .play-band {
-        @apply relative -mx-[max(3vw,16px)] -mb-2.5 flex flex-none items-center gap-3 bg-[#1f2a37] px-[max(3vw,16px)] py-1.5 text-[#f3f4f6];
-        width: calc(100% + 2 * max(3vw, 16px));
+        @apply relative -mx-[var(--gutter)] -mb-2.5 flex flex-none items-center gap-3 bg-[#1f2a37] px-[var(--gutter)] py-1.5 text-[#f3f4f6];
+        width: calc(100% + 2 * var(--gutter));
     }
     .play-band-inner {
         @apply relative mx-auto flex w-full max-w-[1120px] items-center gap-3;
@@ -447,11 +645,11 @@
     /* RW-D71: the replay's five chapters. */
     .replay-jump {
         @apply basis-full;
-        margin-inline: calc(-1 * max(3vw, 16px));
+        margin-inline: calc(-1 * var(--gutter));
     }
     /* Mirrors .site-main and .play, so the tabs line up with the page. */
     .replay-jump-frame {
-        @apply mx-auto max-w-[1200px] px-[max(3vw,16px)];
+        @apply mx-auto max-w-[1200px] px-[var(--gutter)];
     }
     .replay-jump-inner {
         @apply mx-auto flex max-w-[1100px] flex-wrap gap-1.5 pb-1;
@@ -555,5 +753,387 @@
     }
     .teach-pop-body {
         @apply flex-1 overflow-y-auto px-4 py-3;
+    }
+}
+
+@layer components {
+    /* The page guide: a side panel opened beside a class page's title; and the small "i" tips beside each part's heading. */
+    .guide-shade {
+        @apply fixed inset-0 z-40 bg-[#141c20]/25;
+    }
+    .guide-panel {
+        @apply fixed inset-y-0 right-0 z-50 flex w-[min(24rem,100vw)] flex-col border-l border-[#d5dbe0] bg-white text-[14px] shadow-2xl;
+    }
+    .guide-panel-head {
+        @apply flex items-center justify-between border-b border-[#e3e7ea] px-4 py-3;
+    }
+    .guide-panel-body {
+        @apply flex flex-1 flex-col gap-5 overflow-y-auto px-4 py-4;
+    }
+    .guide-label {
+        @apply text-accent text-[11px] font-semibold tracking-[0.08em] uppercase;
+    }
+    .guide-head {
+        @apply text-brand mb-1.5 text-[13px] font-bold tracking-wide uppercase;
+    }
+    .guide-steps {
+        @apply flex flex-col gap-1.5;
+        counter-reset: g;
+    }
+    .guide-steps li {
+        @apply relative pl-7;
+        counter-increment: g;
+    }
+    .guide-steps li::before {
+        content: counter(g);
+        @apply bg-accent absolute top-0.5 left-0 grid size-5 place-items-center rounded-full text-[11px] font-bold text-white;
+    }
+    .guide-list {
+        @apply flex flex-col gap-1.5;
+    }
+    .guide-list li {
+        @apply relative pl-4;
+    }
+    .guide-list li::before {
+        content: '';
+        @apply bg-accent absolute top-2 left-0 size-1.5 rounded-full;
+    }
+    .guide-check li::before {
+        content: '✓';
+        @apply text-accent top-0 size-auto bg-transparent text-[12px] font-bold;
+    }
+    .tip {
+        @apply relative ml-1.5 inline-flex align-middle;
+    }
+    .tip-dot {
+        @apply hover:border-accent hover:text-accent focus-visible:outline-accent grid size-[18px] cursor-help place-items-center rounded-full border border-[#b9c2c8] bg-white font-serif text-[11px] font-bold text-[#5b6770] italic focus-visible:outline-2;
+    }
+    .tip-pop {
+        @apply bg-brand absolute top-full left-1/2 z-30 mt-2 w-64 -translate-x-1/2 rounded-md px-3 py-2 text-left text-[12.5px] leading-snug font-normal tracking-normal text-white normal-case shadow-lg;
+    }
+}
+
+@layer components {
+    /* The five set-up steps on Get ready: numbered tiles joined by a line, done in green, the next one outlined. */
+    .stepper {
+        @apply grid gap-3 sm:grid-cols-2 lg:grid-cols-5;
+    }
+    .stepper-item {
+        @apply relative flex flex-col gap-2 rounded-lg border border-[#e3e7ea] bg-white p-3;
+    }
+    .stepper-item.is-done {
+        @apply border-[#c6ddd1] bg-[#f6fbf8];
+    }
+    .stepper-item.is-next {
+        @apply border-accent border-2;
+    }
+    .stepper-dot {
+        @apply grid size-8 place-items-center rounded-full border-2 border-[#b9c2c8] bg-white text-sm font-bold text-[#5b6770];
+    }
+    .is-done .stepper-dot {
+        @apply border-accent bg-accent text-white;
+    }
+    .is-next .stepper-dot {
+        @apply border-accent text-accent;
+    }
+    .stepper-label {
+        @apply text-[14px] leading-snug font-semibold;
+    }
+}
+
+@layer components {
+    /* Set up: the summary tiles, the section cards with an icon header, the choice cards, the switches and the reading groups. */
+    .sum-tile {
+        @apply hover:border-accent flex items-center gap-3 rounded-lg border border-[#e3e7ea] bg-white px-3 py-2.5 transition;
+    }
+    .sum-icon {
+        @apply grid size-9 shrink-0 place-items-center rounded-lg bg-[#fdf3e1] text-[#b7791f];
+    }
+    .sum-icon.is-ok {
+        @apply bg-mist text-accent;
+    }
+    .sec-head {
+        @apply mb-3 flex items-start gap-3 border-b border-[#eceff1] pb-3;
+    }
+    .sec-icon {
+        @apply bg-mist text-accent grid size-9 shrink-0 place-items-center rounded-lg;
+    }
+    .sec-status {
+        @apply mb-3 rounded-md border border-[#c6ddd1] bg-[#f6fbf8] px-3 py-2 text-[14px];
+    }
+    .sec-warn {
+        @apply border-[#f0d9a8] bg-[#fdf8ec];
+    }
+    .sec-note {
+        @apply mb-3 rounded-md bg-[#f6f7f8] px-3 py-2 text-[13px] text-[#4a5560];
+    }
+    .sec-band {
+        @apply rounded-lg border border-[#e3e7ea] bg-[#f8f9fa] p-3;
+    }
+    .choice {
+        @apply has-checked:border-accent has-checked:ring-accent flex cursor-pointer items-start gap-2.5 rounded-lg border border-[#e3e7ea] bg-white p-3 text-[14px] transition hover:border-[#9fd3b9] has-checked:bg-[#f6fbf8] has-checked:ring-1;
+    }
+    .switch {
+        @apply inline-flex cursor-pointer items-center gap-2;
+    }
+    .switch-track {
+        @apply relative inline-block h-5 w-9 rounded-full bg-[#c9ced4] transition;
+    }
+    .switch-knob {
+        @apply absolute top-0.5 left-0.5 size-4 rounded-full bg-white shadow transition;
+    }
+    .switch.is-on .switch-track {
+        @apply bg-accent;
+    }
+    .switch.is-on .switch-knob {
+        @apply translate-x-4;
+    }
+    .read-group {
+        @apply overflow-hidden rounded-lg border border-[#e3e7ea];
+    }
+    .read-group-head {
+        @apply flex cursor-pointer list-none items-center justify-between gap-3 bg-[#f8f9fa] px-3 py-2;
+    }
+    .read-group[open] .read-group-head {
+        @apply border-b border-[#e3e7ea];
+    }
+    .btn-group {
+        @apply inline-flex shrink-0 overflow-hidden rounded-md border border-l-0 border-[#c9ced4] bg-white text-[12.5px] font-medium;
+    }
+    .btn-group button {
+        @apply cursor-pointer border-l border-[#c9ced4] px-2.5 py-1 hover:bg-[#f1f3f4];
+    }
+}
+
+@layer components {
+    /* People and teams: a card per team, people as rows with an initial, role chips and a button group. */
+    .team-card {
+        @apply overflow-hidden rounded-lg border border-[#e3e7ea] bg-white;
+    }
+    .team-head {
+        @apply flex flex-wrap items-center justify-between gap-2 border-b border-[#e3e7ea] bg-[#f8f9fa] px-3 py-2;
+    }
+    .team-name {
+        @apply focus:border-accent max-w-[200px] rounded-md border border-transparent bg-transparent px-2 py-1 text-[15px] font-bold hover:border-[#c9ced4] focus:bg-white;
+    }
+    .avatar {
+        @apply bg-mist text-brand grid size-7 shrink-0 place-items-center rounded-full text-[12px] font-bold;
+    }
+    .seat-chip {
+        @apply has-checked:border-accent inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#d5dbe0] bg-white px-2.5 py-0.5 text-[12.5px] has-checked:bg-[#eaf7f0] has-checked:font-semibold;
+    }
+}
+
+@layer components {
+    /* Teach this now: the goal band, the card heads and the length switch. */
+    .teach-goal {
+        @apply flex items-start gap-3 rounded-lg border border-[#c6ddd1] bg-[#f6fbf8] p-3;
+    }
+    .teach-head {
+        @apply mb-2 flex items-center gap-2.5;
+    }
+    .teach-head h3 {
+        @apply text-brand text-[13px] font-bold tracking-wide uppercase;
+    }
+    .seg {
+        @apply inline-flex overflow-hidden rounded-md border border-[#c9ced4] bg-white text-[13px] font-medium;
+    }
+    .seg button {
+        @apply cursor-pointer border-l border-[#c9ced4] px-2.5 py-1 first:border-l-0 hover:bg-[#f1f3f4];
+    }
+    .seg button.is-on {
+        @apply bg-brand hover:bg-brand text-white;
+    }
+}
+
+@layer components {
+    /* The participant dashboard's upcoming decisions: one row per year on a line, done in green, the open year outlined. */
+    .timeline {
+        @apply relative flex flex-col gap-2;
+    }
+    .timeline-item {
+        @apply relative flex items-start gap-3 rounded-lg border border-[#e3e7ea] bg-white px-3 py-2.5;
+    }
+    .timeline-item.is-done {
+        @apply border-[#c6ddd1] bg-[#f6fbf8];
+    }
+    .timeline-item.is-open {
+        @apply border-accent border-2;
+    }
+    .timeline-dot {
+        @apply mt-1 grid size-6 shrink-0 place-items-center rounded-full border-2 border-[#b9c2c8] bg-white text-[12px] font-bold text-white;
+    }
+    .is-done .timeline-dot {
+        @apply border-accent bg-accent;
+    }
+    .is-open .timeline-dot {
+        @apply border-accent bg-white shadow-[inset_0_0_0_4px_white] ring-0;
+        background-color: var(--color-accent);
+    }
+}
+
+/* 17 Dec 2026, Vikram's pick (option 2): the band shows each figure number first, with a coloured dot and a bar,
+   divided by thin lines; the Decide step's card links are tabs joined under it. Signed-in frame only. */
+@layer components {
+    .play-dial-bar {
+        @apply hidden;
+    }
+    @media (min-width: 640px) {
+        .portal-body .play-band {
+            @apply bg-brand py-0;
+        }
+        .portal-body .play-band-inner {
+            @apply items-stretch gap-0;
+        }
+        .portal-body .play-band .play-dials {
+            @apply items-stretch gap-0;
+        }
+        .portal-body .play-band .play-dials-label {
+            @apply flex w-24 items-center border-r border-white/15 pr-4 text-[13px] leading-tight font-semibold whitespace-normal text-white;
+        }
+        .portal-body .play-band .play-dials.mini .play-dials-row {
+            @apply gap-0;
+        }
+        .portal-body .play-band .play-dial {
+            @apply flex flex-col justify-center rounded-none border-0 border-r border-white/15 px-3.5 py-2.5 text-left;
+        }
+        .portal-body .play-band .play-dial svg {
+            @apply hidden;
+        }
+        .portal-body .play-band .play-dial b {
+            @apply text-[18px] leading-tight font-bold;
+        }
+        .portal-body .play-band .play-dial b::before {
+            @apply mr-2 inline-block size-2 rounded-full align-middle;
+            content: '';
+            background: var(--dial, #9aa1a9);
+        }
+        .portal-body .play-band .play-dial > span:not(.play-dial-bar) {
+            @apply mt-0.5 line-clamp-2 text-[11.5px] leading-snug text-slate-300;
+        }
+        .portal-body .play-band .play-dial-bar {
+            @apply mt-1.5 block h-1 overflow-hidden rounded-full bg-white/10;
+        }
+        .portal-body .play-band .play-dial-bar i {
+            @apply block h-full rounded-full;
+            background: var(--dial, #9aa1a9);
+        }
+        .portal-body .play-band .play-dials-how {
+            @apply mr-3 flex w-auto shrink-0 items-center pl-4 text-[13px] whitespace-nowrap text-slate-200;
+        }
+        .portal-body .play-band-time {
+            @apply self-center;
+        }
+    }
+    .play-dial[data-light='green'] {
+        --dial: #2fb67c;
+    }
+    .play-dial[data-light='amber'] {
+        --dial: #e0a100;
+    }
+    .play-dial[data-light='red'] {
+        --dial: #e05252;
+    }
+    .portal-body .decide-jump {
+        @apply relative -mx-[var(--gutter)] mt-0 -mb-2.5 flex-nowrap gap-1 overflow-x-auto border-b border-slate-200 bg-white px-[var(--gutter)] pb-0;
+        width: calc(100% + 2 * var(--gutter));
+    }
+    .portal-body .decide-jump a {
+        @apply hover:text-brand flex items-center gap-1 border-0 border-b-[3px] border-transparent bg-transparent px-3.5 py-2.5 text-[14px] font-semibold whitespace-nowrap text-slate-500 no-underline;
+        border-radius: 0;
+    }
+    .portal-body .decide-jump a.is-on {
+        @apply border-accent text-brand;
+    }
+    .decide-jump-tick {
+        @apply text-accent ml-1;
+    }
+}
+
+/* 17 Dec 2026: the Decide step in the signed-in frame. Each card is white with a coloured edge for its role, the role
+   on a small line above what it decides, rows split by thin lines, and choice buttons joined into one group. */
+@layer components {
+    .portal-body .decide-panel,
+    .portal-body .decide-odds {
+        @apply my-4 rounded-lg border border-l-4 border-slate-200 bg-white px-4 pt-0 pb-2 shadow-[0_1px_2px_rgb(15_23_42/0.04)];
+        border-left-color: var(--role, #1f2a30);
+    }
+    .portal-body .decide-odds {
+        --role: #1f2a30;
+    }
+    .portal-body .decide-governance {
+        --role: #3b82f6;
+        --role-soft: #eaf1fd;
+    }
+    .portal-body .decide-learning {
+        --role: #2fb67c;
+        --role-soft: #e6f6ee;
+    }
+    .portal-body .decide-talent {
+        --role: #8b5cf6;
+        --role-soft: #f1ebfd;
+    }
+    .portal-body .decide-chro {
+        --role: #d69e00;
+        --role-soft: #fdf5de;
+    }
+    .portal-body .play .decide-band {
+        @apply -mx-4 mt-0 mb-3 flex flex-col gap-0.5 rounded-none rounded-tr-lg border-b border-slate-200 bg-white px-4 py-3 text-[17px] font-bold;
+    }
+    .decide-role {
+        @apply text-[11.5px] font-semibold tracking-[0.08em] uppercase;
+        color: var(--role, #5b6770);
+    }
+    .decide-what {
+        @apply text-brand;
+    }
+    .portal-body .decide-band .soft,
+    .portal-body .decide-band .error {
+        @apply text-[12.5px];
+    }
+    .portal-body .decide-panel .play-row {
+        @apply my-0 border-t border-slate-100 py-3;
+    }
+    .portal-body .decide-panel .play-table {
+        @apply mb-2;
+    }
+    .portal-body .play-seg {
+        @apply gap-0;
+    }
+    .portal-body .play-seg span {
+        @apply min-h-9 rounded-none border-l-0 px-3 py-1.5 text-[13.5px] text-slate-700 hover:bg-slate-50;
+    }
+    .portal-body .play-seg label:first-child span {
+        @apply rounded-l-md border-l;
+    }
+    .portal-body .play-seg label:last-child span {
+        @apply rounded-r-md;
+    }
+    .portal-body .play-seg input:checked + span {
+        @apply border-brand bg-brand hover:bg-brand text-white;
+    }
+    .portal-body .decide-odds input[type='number'] {
+        @apply w-28 text-[15px] font-semibold;
+    }
+    .odds-bar {
+        @apply flex h-2.5 w-full max-w-xl overflow-hidden rounded-full bg-slate-100;
+    }
+    .odds-bar i {
+        @apply block h-full transition-[width] duration-200;
+    }
+    .odds-0 {
+        background: #1f2a30;
+    }
+    .odds-1 {
+        background: #2fb67c;
+    }
+    .odds-2 {
+        background: #9aa7b0;
+    }
+}
+@layer components {
+    .portal-body .decide-band + .play-row,
+    .portal-body .decide-band + p + .play-row {
+        @apply border-t-0 pt-0;
     }
 }

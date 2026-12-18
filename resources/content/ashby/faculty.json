@@ -242,6 +242,24 @@
             "sources": {
                 "Assumption": "Our assumption"
             }
+        },
+        "view": {
+            "waiting_title": "The replay isn't open yet",
+            "coming": "What you'll see here",
+            "coming_list": [
+                "Each team's result to 2035 in all three futures, side by side.",
+                "What each team decided, year by year.",
+                "A draft debrief note to use in class."
+            ],
+            "teams": "Teams in the replay",
+            "best": "Best judgment",
+            "middle": "Middle judgment",
+            "future": "The future played",
+            "how": "How to read it",
+            "decisions_lead": "Open a team to see what it decided each year.",
+            "debrief_off": "The debrief note is switched off for this class. Turn it on in Set up, under AI help.",
+            "numbers_show": "Show the numbers",
+            "debrief_server_off": "AI is off on this server, so there's no draft debrief note. Use the results and the decisions above."
         }
     },
     "rehearsal": {
@@ -299,6 +317,7 @@
         "files": "Downloads",
         "results": "Results (CSV)",
         "gradebook": "Gradebook (CSV)",
+        "dashboard": "Dashboard",
         "admin": "Classes",
         "archived": "Archived classes",
         "instructors": "Instructors",
@@ -386,7 +405,20 @@
         "instructors": "Instructors",
         "lead_label": "lead",
         "mail_on": "New sign-ins are emailed to each person, and the password shows here once too.",
-        "mail_off": "Mail is off on this site, so give each person their sign-in yourself. The password shows here once."
+        "mail_off": "Mail is off on this site, so give each person their sign-in yourself. The password shows here once.",
+        "summary": {
+            "people": "People in the class",
+            "placed": "On a team",
+            "placed_value": "{placed} of {total}",
+            "teams": "Teams",
+            "join": "Join link",
+            "join_on": "Ready to share",
+            "join_off": "Not made yet",
+            "mail": "Sign-in emails",
+            "mail_on": "Sent by mail",
+            "mail_off": "You give them out",
+            "no_chro": "No Chief HR Officer yet"
+        }
     },
     "admin": {
         "title": "Classes",
@@ -550,9 +582,10 @@
     "start": {
         "title": "Get this class ready",
         "lead": "Five steps, in order. Each ticks itself when it's done.",
-        "started_lead": "Your class is under way. The steps are below if you need them.",
-        "show_steps": "Show the five steps",
+        "started_lead": "Your class is under way. The five set-up steps stay at the top of this page.",
         "steps_title": "The five steps",
+        "steps_progress": "{done} of {total} done",
+        "steps_all_done": "All five are done. Your class is set up.",
         "do_now": "Do this now",
         "see_team": "See {team} as a participant",
         "now_title": "What needs you now",
@@ -648,7 +681,7 @@
         },
         "search": {
             "label": "Search",
-            "hint": "(/ or Ctrl+K)",
+            "hint": "Ctrl K",
             "placeholder": "Pages, classes, people, teams and the manual",
             "none": "Nothing found.",
             "pages": "Pages",
@@ -729,7 +762,7 @@
         "close": "Close help",
         "parts": {
             "purpose": "What this page is for",
-            "buttons": "What the buttons do",
+            "buttons": "What you can do here",
             "check": "Check before you move on",
             "columns": "What the columns mean"
         },
@@ -753,6 +786,11 @@
                 "check": [
                     "The class has a future chosen before you open 2027.",
                     "Everyone is on a team."
+                ],
+                "steps": [
+                    "Read What needs you now and press Go there.",
+                    "Open Show the five steps to see what's done and what's left.",
+                    "Before your class starts, play it yourself with Open my rehearsal."
                 ]
             },
             "setup": {
@@ -786,6 +824,12 @@
                 "check": [
                     "The future is fixed once a team confirms a year, so choose it now.",
                     "The calendar matches your class times."
+                ],
+                "steps": [
+                    "Choose the future, or let the site draw one.",
+                    "Decide if you want the guided first year.",
+                    "Enter the first opening time, press Fill the calendar, then Save the calendar.",
+                    "Check the AI switches and the reading lists."
                 ]
             },
             "run": {
@@ -824,6 +868,36 @@
                         "name": "Profit, Trust and Strain",
                         "text": "show for the last year a team can see. They stay blank until a team has a result."
                     }
+                ],
+                "steps": [
+                    "Pick the year at the top.",
+                    "Press Open to let teams start it.",
+                    "Watch the list of teams while they work and confirm.",
+                    "Press Close when the time is up."
+                ]
+            },
+            "teach": {
+                "purpose": "It gives you a ready-made piece of class time for where your class is now, with your teams' own figures.",
+                "buttons": [
+                    {
+                        "name": "15, 30 and 45 minutes",
+                        "text": "change how long the plan runs."
+                    },
+                    {
+                        "name": "Print for teams",
+                        "text": "prints the plan without your class's figures."
+                    },
+                    {
+                        "name": "Print with figures",
+                        "text": "prints it with your teams' figures."
+                    }
+                ],
+                "check": ["You have read the reading before class."],
+                "steps": [
+                    "Pick 15, 30 or 45 minutes.",
+                    "Read the goal, the reading and the questions.",
+                    "Run the pair exercise, then show your teams' figures.",
+                    "Print a copy for teams if you want one."
                 ]
             },
             "after": {
@@ -844,6 +918,12 @@
                 ],
                 "check": [
                     "Every paragraph that has been written has a grade, if you are grading them."
+                ],
+                "steps": [
+                    "Pick the year at the top.",
+                    "Open Across the class to start the discussion.",
+                    "Open Grades to grade each team's paragraph.",
+                    "Open Threads to see what comes back in later years."
                 ]
             },
             "replay": {
@@ -860,6 +940,11 @@
                 ],
                 "check": [
                     "Every team has confirmed the last year, or the replay stays closed."
+                ],
+                "steps": [
+                    "Wait until every team has confirmed the last year.",
+                    "Read each team's result in all three futures.",
+                    "Write the debrief note and use it in class."
                 ]
             },
             "roster": {
@@ -888,6 +973,12 @@
                 ],
                 "check": [
                     "Every team has a Chief HR Officer, since only that role confirms the year."
+                ],
+                "steps": [
+                    "Make a join link, or paste a list under Add people.",
+                    "Press Put everyone not on a team onto teams.",
+                    "Check each team has a Chief HR Officer ticked.",
+                    "If mail is off, give each new person their sign-in."
                 ]
             },
             "classes": {
@@ -942,6 +1033,13 @@
                     "Copy each new password before you leave the page. It shows once."
                 ]
             }
+        },
+        "guide": {
+            "title": "About this page",
+            "how": "How to use it",
+            "can": "What you can do here",
+            "hide": "Hide guide",
+            "show": "Show guide"
         }
     },
     "guided": {
@@ -1033,5 +1131,153 @@
         "save_changes": "Save changes",
         "draft_off": "Drafts are off for this class. The four parts start at 0; set them yourself.",
         "profit": "Profit"
+    },
+    "portal": {
+        "general": "General",
+        "this_class": "This class",
+        "switch": "Switch class",
+        "groups": {
+            "prepare": "Prepare",
+            "run": "Run",
+            "results": "Results",
+            "files": "Downloads"
+        },
+        "help_group": "Help",
+        "admin_group": "Administration",
+        "pages": "All pages",
+        "crumb_home": "Home",
+        "dashboard": {
+            "title": "Dashboard",
+            "lead": "The whole site at a glance: totals, what needs you, what's coming and every class.",
+            "classes_title": "Classes now",
+            "classes_all": "All classes",
+            "lead_label": "Lead",
+            "people_label": "People",
+            "none": "No classes yet. Make one to start.",
+            "lead_faculty": "Your classes at a glance: where each stands, what needs you and what's coming.",
+            "none_faculty": "You have no classes yet. Your administrator adds you to one, or make a sample class on Your classes.",
+            "teams": "Teams",
+            "running": "Running now",
+            "label": "At a glance",
+            "classes": "Classes",
+            "people": "People in classes",
+            "instructors": "Instructors",
+            "ai": "AI spend this month",
+            "stages": {
+                "not_started": "Not started",
+                "running": "Running",
+                "done": "Finished"
+            },
+            "attention_title": "Needs you",
+            "attention": {
+                "no_lead": "{class} has no lead instructor.",
+                "no_future": "{class} has no future chosen yet."
+            },
+            "attention_none": "Nothing needs you.",
+            "coming_title": "Next two weeks",
+            "coming": {
+                "opens": "{class}: {year} opens {when}.",
+                "closes": "{class}: {year} closes {when}."
+            },
+            "coming_none": "No year opens or closes in the next two weeks."
+        },
+        "steps": {
+            "labels": ["Details", "Calendar", "Instructors", "Ready"],
+            "of": "Step {n} of 4",
+            "new_lead": "Name the class and say how it runs. You set its calendar and instructors in the next steps.",
+            "calendar_lead": "Set when each year opens and closes, or leave it empty and open each year by hand. You can change it later on Set up.",
+            "instructor_lead": "Choose who leads the class and who helps. The lead sees it on Your classes.",
+            "ready_title": "The class is ready",
+            "ready_lead": "Check the details below, then open the class. Participants join only once you share its join link on People and teams.",
+            "next": "Next",
+            "back": "Back",
+            "open": "Open the class",
+            "calendar_set": "Calendar",
+            "calendar_none": "No times set. You open each year by hand.",
+            "calendar_some": "{count} of {total} years have times.",
+            "lead": "Lead instructor",
+            "co": "Co-instructors",
+            "co_none": "None"
+        },
+        "pages_lead": "Every page you can open, in groups, with a line on what each is for.",
+        "sitemap": {
+            "general": [
+                "General",
+                "Your classes and the pages that belong to no class."
+            ],
+            "class": [
+                "This class",
+                "The class's pages, in the order you take them."
+            ],
+            "help": ["Help", "The manual, its questions and this list."],
+            "help_manual": "How each page works, the questions instructors ask, and what changed.",
+            "help_pages": "This page."
+        },
+        "teams": "Teams",
+        "open_class": "Open the class",
+        "strip": {
+            "label": "This class",
+            "class": "Class",
+            "zone": "Time zone",
+            "status": "Status",
+            "year": "Year now",
+            "done": "Every year closed",
+            "opens": "Opens {when}",
+            "closes": "Closes {when}",
+            "by_hand": "You open it by hand",
+            "open_now": "Open now. You close it by hand"
+        },
+        "account": {
+            "profile": "Name and email",
+            "security": "Password and sign-in",
+            "sign_out": "Sign out",
+            "roles": {
+                "admin": "Administrator",
+                "faculty": "Instructor"
+            }
+        }
+    },
+    "tips": {
+        "start_now": "The one job that needs you most, worked out from where your teams are.",
+        "start_steps": "The five jobs that set up a class, in order. Each one ticks itself when it's done. Go there opens its page.",
+        "start_rehearsal": "Your own team of one. Play any year; it never changes the class's results.",
+        "setup_future": "The hidden future your class plays in. It's fixed once a team confirms a year.",
+        "setup_guided": "A gentler 2027: two kinds of work to set instead of eight, and a one-page primer.",
+        "setup_calendar": "When each year opens and closes. Tick the box to let the site open and close them on time.",
+        "setup_ai": "One switch for each AI feature. A dark switch is on. Press it to turn that feature off for this class.",
+        "setup_readings": "The reading lists your teams see. Move, hide or add your own readings.",
+        "roster_join": "A link people use to sign themselves up. Set a limit if you need one.",
+        "roster_add": "Paste a list of emails to add people yourself, and put them on a team at once.",
+        "roster_teams": "Each team and its people. The tick boxes set roles. Every team needs a Chief HR Officer.",
+        "roster_instructors": "Who can run this class. Your administrator changes this list.",
+        "run_open_close": "Opens the year for teams, or closes it and confirms every team that hasn't.",
+        "run_teams": "Each team's progress this year, updated every 15 seconds. Press a team's name for its detail.",
+        "run_found": "What each team found out before it confirmed. Teams that didn't ask or check show first.",
+        "run_teach": "Opens the teaching plan for this point beside the list of teams.",
+        "teach_plan": "A ready-made piece of class time. Pick a length; the plan changes to fit.",
+        "after_class": "How the confirmed teams chose, side by side. A good way to open the discussion.",
+        "after_reading": "A short reading of the class's choices, written for you. Share it or not.",
+        "after_grades": "Grade each team's Looking ahead paragraph. Draft grades help if that switch is on.",
+        "after_threads": "Effects of earlier choices that come back in later years.",
+        "replay_futures": "Each team's decisions played to 2035 in all three futures. It opens after the last year.",
+        "replay_decisions": "What each team chose, year by year.",
+        "replay_assumptions": "What each team assumed about the future, beside what happened.",
+        "replay_debrief": "A draft note for your debrief, written from the replay. Edit it before you use it.",
+        "label": "What is this?"
+    },
+    "setup_summary": {
+        "future_none": "Not chosen yet",
+        "future_hidden": "Drawn, hidden from you",
+        "future_drawn": "Drawn at random",
+        "on": "On",
+        "off": "Off",
+        "calendar_set": "Set for every year",
+        "calendar_part": "Partly set",
+        "calendar_none": "Not set",
+        "ai": "{on} of {total} on",
+        "readings": "{shown} shown, {hidden} hidden",
+        "locked": "Locked",
+        "readings_count": "{count} readings",
+        "readings_one": "1 reading"
     }
 }
