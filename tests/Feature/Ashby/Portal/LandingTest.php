@@ -24,7 +24,7 @@ class LandingTest extends TestCase
             ->assertSee($common['welcome']['have_link'])
             ->assertSee($common['welcome']['closing'])
             ->assertSee('data-test="landing-shot"', false);
-        foreach (['step-1', 'step-2', 'step-3'] as $shot) {
+        foreach (['step-1', 'step-2', 'step-3', 'roles'] as $shot) {
             $this->assertFileExists(public_path("landing/{$shot}.png"));
         }
         $html = (string) $page->getContent();
