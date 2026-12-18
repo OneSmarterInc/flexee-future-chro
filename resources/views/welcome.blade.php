@@ -1,6 +1,6 @@
 @php
     // The front door shows the product itself (15 Dec 2026): real screens of a year beside the words that
-    // explain them, and the four roles as seats around one table. The screens are 2027's first three steps,
+    // explain them, and the four roles as a list beside a real Decide screen. The screens are 2027's first three steps,
     // so none of them names a future; the later steps show the futures' names and stay off this page. Every word comes from the content pack:
     // the welcome block, the opening's year and its six things, and the four cards' titles.
     $common = app(\App\Ashby\Content\ContentPack::class)->file('common');
@@ -21,6 +21,8 @@
         'learning' => '<path d="M3 5.5A2.5 2.5 0 0 1 5.5 3H11v17H5.5A2.5 2.5 0 0 0 3 22.5v-17zM21 5.5A2.5 2.5 0 0 0 18.5 3H13v17h5.5a2.5 2.5 0 0 1 2.5 2.5v-17z"/>',
         'governance' => '<path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/>',
     ];
+    // Each role keeps the colour its card has on the Decide step: the strong colour and its pale tint.
+    $roleTint = ['chro' => ['#b7791f', '#fdf5de'], 'talent' => ['#7c3aed', '#f1ebfd'], 'learning' => ['#1f9a66', '#e6f6ee'], 'governance' => ['#2563eb', '#eaf1fd']];
     // "Head of Talent: who joins and who leaves" becomes the role and what it decides.
     $roles = collect(['chro', 'talent', 'learning', 'governance'])->map(function (string $seat) use ($cards, $common): array {
         $parts = explode(':', (string) $cards[$seat]['title'], 2);
@@ -130,26 +132,25 @@
             </div>
         </section>
 
-        {{-- The four roles as seats around one table, with the firm in the middle. --}}
-        <section id="roles" class="mx-auto flex max-w-6xl scroll-mt-20 flex-col items-center gap-10 px-5 py-14 sm:py-20" data-test="landing-roles">
-            <h2 class="max-w-3xl text-center text-2xl leading-tight font-bold tracking-tight text-brand sm:text-[34px]">{{ $w['roles_title'] }}</h2>
-            <div class="relative grid w-full max-w-4xl gap-4 md:grid-cols-[1fr_auto_1fr] md:grid-rows-[auto_auto_auto] md:items-center">
-                <div class="hidden md:col-start-2 md:row-start-2 md:flex md:size-56 md:items-center md:justify-center md:rounded-full md:border-8 md:border-ground md:bg-brand md:p-6 md:text-center md:shadow-inner" aria-hidden="true">
-                    <span class="flex flex-col items-center gap-2 text-white">
-                        <img src="/flexee-mark-white.svg" alt="" class="size-10">
-                        <b class="text-lg">{{ $common['company'] }}</b>
-                    </span>
-                </div>
-                @php($place = ['md:col-start-2 md:row-start-1', 'md:col-start-1 md:row-start-2', 'md:col-start-3 md:row-start-2', 'md:col-start-2 md:row-start-3'])
-                @foreach ($roles as $i => $role)
-                    <div class="{{ $place[$i] }} flex items-start gap-4 rounded-xl border {{ $i === 0 ? 'border-brand bg-brand text-white' : 'border-slate-300 bg-white' }} p-5 shadow-sm md:max-w-xs md:justify-self-center" data-test="landing-role">
-                        <span class="{{ $i === 0 ? 'bg-accent text-brand-deep' : 'bg-ground text-brand' }} flex size-11 shrink-0 items-center justify-center rounded-lg">{!! $icon($roleIcons[$role['key']], 'size-5') !!}</span>
-                        <span class="flex flex-col gap-1">
-                            <h3 class="text-base font-bold {{ $i === 0 ? 'text-white' : 'text-brand' }}">{{ $role['name'] }}</h3>
-                            <p class="text-sm leading-relaxed {{ $i === 0 ? 'text-white/80' : 'text-slate-600' }}">{{ $role['what'] }}</p>
-                        </span>
-                    </div>
-                @endforeach
+        {{-- The four roles as a list beside a real Decide screen (Vikram's pick, 18 Dec 2026). The screen shows the
+             Talent and Chief HR Officer cards of 2027, which name no future. --}}
+        <section id="roles" class="mx-auto grid max-w-6xl scroll-mt-20 items-center gap-10 px-5 py-14 sm:py-20 lg:grid-cols-[1fr_1.15fr] lg:gap-14" data-test="landing-roles">
+            <div>
+                <h2 class="mb-6 text-2xl leading-tight font-bold tracking-tight text-brand sm:text-[34px]">{{ $w['roles_title'] }}</h2>
+                <ul class="divide-y divide-slate-200 border-t border-slate-200">
+                    @foreach ($roles as $role)
+                        <li class="flex items-start gap-4 py-4" data-test="landing-role">
+                            <span class="flex size-11 shrink-0 items-center justify-center rounded-lg" style="background: {{ $roleTint[$role['key']][1] }}; color: {{ $roleTint[$role['key']][0] }}">{!! $icon($roleIcons[$role['key']], 'size-5') !!}</span>
+                            <span class="flex flex-col gap-0.5">
+                                <h3 class="text-base font-bold text-brand">{{ $role['name'] }}</h3>
+                                <p class="text-[15px] leading-relaxed text-slate-600">{{ $role['what'] }}</p>
+                            </span>
+                        </li>
+                    @endforeach
+                </ul>
+            </div>
+            <div class="overflow-hidden rounded-2xl border border-slate-200 bg-ground shadow-[0_20px_50px_rgb(15_23_42/0.16)]">
+                <img src="/landing/roles.png" alt="" class="block w-full" loading="lazy" width="2016" height="1269">
             </div>
         </section>
 
