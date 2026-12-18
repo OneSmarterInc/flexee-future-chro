@@ -657,10 +657,32 @@ class PlayController extends Controller
             $latest = ['now' => $this->figures($rows[count($rows) - 1]), 'before' => count($rows) > 1 ? $this->figures($rows[count($rows) - 2]) : null];
         }
         $common = $this->content->file('common');
+        // The dashboard's timeline: every year with when it opens and closes, and the classes this person is in.
+        $timeline = array_map(fn (array $y): array => $y + [
+            'opens' => Calendar::opensLabel($team->section, $y['year']),
+            'closes' => Calendar::closesLabel($team->section, $y['year']),
+        ], $years);
+        $classes = [];
+        foreach ($user->teams()->with('section')->where(fn ($q) => $q->where('rehearsal', false)->orWhere('teams.id', $team->id))->orderBy('teams.id')->get() as $other) {
+            $otherYears = $this->state->years($other);
+            $done = count(array_filter($otherYears, fn (array $y): bool => $y['confirmed']));
+            $now = collect($otherYears)->first(fn (array $y): bool => ! $y['confirmed']);
+            $classes[] = [
+                'class' => $other->section->name,
+                'team' => $other->name,
+                'current' => $other->id === $team->id,
+                'done' => $done,
+                'total' => count($otherYears),
+                'state' => (string) $other->section->future === '' ? 'no_future' : ($now === null ? 'done' : ($now['open'] ? 'open' : 'wait')),
+                'year' => $now['year'] ?? null,
+            ];
+        }
 
         return view('ashby.portal.home', [
             'team' => ['name' => $team->name, 'class' => $team->section->name, 'seats' => $this->seats($request, $team), 'members' => $team->members()->orderBy('name')->pluck('name')->all()],
             'years' => $years,
+            'timeline' => $timeline,
+            'classes' => $classes,
             'next' => $next,
             'latest' => $latest,
             'words' => ['common' => $common, 'results' => $this->content->file('results')],

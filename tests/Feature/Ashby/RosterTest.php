@@ -60,7 +60,7 @@ class RosterTest extends TestCase
         $page = $this->get("/faculty/{$section->id}/roster")->assertOk();
         $page->assertSee('Take off the class')->assertSee('Yes, take off')->assertSee('Keep')->assertSee("off the class? Their sign-in and their team's record stay.");
         $page->assertDontSee('1 teams')->assertSee('1 team.', false);
-        $page->assertSee('Help on this page')->assertSee('What the buttons do')->assertSee('Taking someone off asks you first.');
+        $page->assertSee('About this page')->assertSee('What you can do here')->assertSee('Taking someone off asks you first.');
     }
 
     public function test_adding_people_shows_each_new_password_once_and_stores_only_the_hash(): void

@@ -13,6 +13,7 @@
         'help' => '<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4z"/><path d="M9 8h6M9 12h6"/>',
         'pages' => '<rect x="3" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="4" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
         'admin' => '<rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="5" rx="1.5"/><rect x="13" y="10" width="8" height="11" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/>',
+        'dashboard' => '<path d="M3 13h8V3H3zM13 21h8V11h-8zM3 21h8v-6H3zM13 9h8V3h-8z"/>',
         'archived' => '<path d="M3 5h18v4H3zM5 9v10h14V9M10 13h4"/>',
         'instructors' => '<path d="M2 9l10-5 10 5-10 5L2 9z"/><path d="M6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5"/>',
     ];
@@ -39,10 +40,12 @@
 <nav aria-label="{{ $P['general'] }}" class="portal-menu" data-test="staff-menu">
     <p class="{{ $label }}">{{ $isAdmin ? $P['admin_group'] : $P['general'] }}</p>
     @if ($isAdmin)
-        <a href="/admin" @class(['portal-link', 'on' => $here === 'admin']) @if ($here === 'admin') aria-current="page" @endif data-test="nav-admin">{!! $svg('admin') !!}<span class="truncate">{{ $N['admin'] }}</span></a>
+        <a href="/admin/dashboard" @class(['portal-link', 'on' => $here === 'dashboard']) @if ($here === 'dashboard') aria-current="page" @endif data-test="nav-dashboard">{!! $svg('dashboard') !!}<span class="truncate">{{ $N['dashboard'] }}</span></a>
+        <a href="/admin" @class(['portal-link', 'on' => $here === 'admin']) @if ($here === 'admin') aria-current="page" @endif data-test="nav-admin">{!! $svg('classes') !!}<span class="truncate">{{ $N['admin'] }}</span></a>
         <a href="/admin/archived" @class(['portal-link', 'on' => $here === 'archived']) @if ($here === 'archived') aria-current="page" @endif data-test="nav-archived">{!! $svg('archived') !!}<span class="truncate">{{ $N['archived'] }}</span></a>
         <a href="/admin/instructors" @class(['portal-link', 'on' => $here === 'instructors']) @if ($here === 'instructors') aria-current="page" @endif data-test="nav-instructors">{!! $svg('instructors') !!}<span class="truncate">{{ $N['instructors'] }}</span></a>
     @else
+        <a href="/faculty/dashboard" @class(['portal-link', 'on' => $here === 'dashboard']) @if ($here === 'dashboard') aria-current="page" @endif data-test="nav-dashboard">{!! $svg('dashboard') !!}<span class="truncate">{{ $N['dashboard'] }}</span></a>
         <a href="/faculty" @class(['portal-link', 'on' => $here === 'classes']) @if ($here === 'classes') aria-current="page" @endif data-test="nav-classes">{!! $svg('classes') !!}<span class="truncate">{{ $N['classes'] }}</span></a>
     @endif
 </nav>

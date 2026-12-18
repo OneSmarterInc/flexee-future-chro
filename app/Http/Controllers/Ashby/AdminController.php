@@ -39,6 +39,26 @@ class AdminController extends Controller
         return $this->index($request, true);
     }
 
+    /** The administrator's dashboard (Vikram, 16 Dec 2026): the site at a glance, then every class as a card. */
+    public function dashboard(Request $request, AdminDashboard $dashboard, ClassStrip $strip): View
+    {
+        $this->admin($request);
+        $sections = Section::query()->current()->withCount(['teams', 'enrolments'])->orderByDesc('id')->get();
+
+        return view('ashby.faculty.admin-dashboard', [
+            'dashboard' => $dashboard->figures(),
+            'sections' => $sections->map(fn (Section $s): array => [
+                'id' => $s->id,
+                'name' => $s->name,
+                'teams' => (int) $s->getAttribute('teams_count'),
+                'people' => (int) $s->getAttribute('enrolments_count'),
+                'lead' => $s->owner()?->name,
+                'strip' => $strip->for($s),
+            ])->values()->all(),
+            'words' => ['faculty' => $this->content->file('faculty'), 'common' => $this->content->file('common')],
+        ]);
+    }
+
     public function index(Request $request, bool $showArchived = false): View
     {
         $this->admin($request);
@@ -67,7 +87,6 @@ class AdminController extends Controller
         }
 
         return view('ashby.faculty.admin', [
-            'dashboard' => $showArchived ? null : app(AdminDashboard::class)->figures(),
             'classes' => $classes,
             'archivedCount' => Section::query()->whereNotNull('archived_at')->count(),
             'showArchived' => $showArchived,

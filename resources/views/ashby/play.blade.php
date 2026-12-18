@@ -42,14 +42,14 @@
     <x-slot:bar>
         {{-- Walk 11 Dec item 9: a long list of roles is cut off with the full text on hover, so the page never runs wider than the screen. --}}
         @php $seatText = $team['seats'] !== [] ? \App\Ashby\Game\Seats::label($team['seats'], $C['seats'], $C['seats_all'], $C['seats_none']) : ''; @endphp
+        {{-- Your team and class are in the menu, so the bar shows only your role (17 Dec clean-up). --}}
         <div class="soft ml-auto min-w-0 max-w-[min(60ch,55vw)] truncate text-sm" data-test="bar-who" title="{{ trim(($person['name'] !== '' ? $person['name'].' · ' : '').$person['class'].' · '.$team['name'].($seatText !== '' ? ' · '.$seatText : '')) }}">
-            @if ($person['name'] !== '') {{ $person['name'] }} · @endif{{ $person['class'] }} · {{ $team['name'] }}@if ($seatText !== '') · <b>{{ $seatText }}</b>@endif
-            @if ($team['rehearsal']) · <a href="{{ $team['rehearsal'] }}">{{ $C['rehearsal']['back'] }}</a> · <span class="pill">{{ $C['rehearsal']['note'] }}</span>@endif
-            @if (! empty($team['staff_real'])) · <span class="pill" data-test="playing-real">{{ $t($C['rehearsal']['real'], ['team' => $team['name']]) }}</span>@endif
+            @if ($seatText !== '')<span class="pill">{{ $seatText }}</span>@endif
+            @if ($team['rehearsal']) <a href="{{ $team['rehearsal'] }}">{{ $C['rehearsal']['back'] }}</a> · <span class="pill">{{ $C['rehearsal']['note'] }}</span>@endif
+            @if (! empty($team['staff_real'])) <span class="pill" data-test="playing-real">{{ $t($C['rehearsal']['real'], ['team' => $team['name']]) }}</span>@endif
         </div>
         {{-- Item 54: the minutes left live in the band on the meeting step, not up here too. --}}
         @unless ($viewOnly)
-            <a href="/play/readings" class="soft text-sm" data-test="bar-readings">{{ $words['readings']['help_link'] }}</a>
             <a href="/help" class="soft text-sm" data-tour="help">{{ $C['help'] }}</a>
         @endunless
     </x-slot:bar>
@@ -58,12 +58,13 @@
         <x-slot:menu>
             <nav class="play-steps" aria-label="Steps" data-tour="steps">
             @foreach ($C['steps'] as $i => $s)
+                @php $cls = ['play-step', 'on' => $i === $step, 'is-past' => $i < $step]; @endphp
                 @if ($i === 4 && ! $confirmed)
-                    <span class="play-step disabled" aria-disabled="true">{{ $i + 1 }}. {{ $s }}</span>
+                    <span class="play-step disabled" aria-disabled="true"><span class="play-step-n">{{ $i + 1 }}</span><span>{{ $s }}</span></span>
                 @elseif ($formStep)
-                    <button form="step-form" name="to_step" value="{{ $i }}" @class(['play-step', 'on' => $i === $step])>{{ $i + 1 }}. {{ $s }}</button>
+                    <button form="step-form" name="to_step" value="{{ $i }}" @class($cls) @if ($i === $step) aria-current="step" @endif><span class="play-step-n">{{ $i + 1 }}</span><span>{{ $s }}</span></button>
                 @else
-                    <a wire:navigate href="{{ $stepUrl($i) }}" @class(['play-step', 'on' => $i === $step])>{{ $i + 1 }}. {{ $s }}</a>
+                    <a wire:navigate href="{{ $stepUrl($i) }}" @class($cls) @if ($i === $step) aria-current="step" @endif><span class="play-step-n">{{ $i + 1 }}</span><span>{{ $s }}</span></a>
                 @endif
             @endforeach
         </nav>
@@ -98,9 +99,11 @@
             </div>
             @if ($step === 3)
                 {{-- RW-D61: jump to each card; a tick once it has saved on this visit. --}}
-                <nav class="decide-jump" aria-label="{{ $K['jump']['label'] }}" data-test="decide-jump" x-data="{ done: {} }" x-on:card-saved.window="done[$event.detail.card] = true">
+                {{-- 17 Dec (Vikram's pick, option 2): the jumps are tabs joined to the band; the card in view is underlined. --}}
+                <nav class="decide-jump" aria-label="{{ $K['jump']['label'] }}" data-test="decide-jump" x-data="{ done: {}, on: 'forecast' }" x-on:card-saved.window="done[$event.detail.card] = true"
+                    x-init="const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) on = e.target.id.replace('card-', ''); }), { rootMargin: '-45% 0px -50% 0px' }); ['forecast', 'governance', 'learning', 'talent', 'chro'].forEach((j) => { const el = document.getElementById('card-' + j); if (el) io.observe(el); });">
                     @foreach (['forecast', 'governance', 'learning', 'talent', 'chro'] as $j)
-                        <a href="#card-{{ $j }}">{{ $K['jump'][$j] }}<span class="ml-1" x-show="done.{{ $j }}" x-cloak aria-hidden="true">✓</span></a>
+                        <a href="#card-{{ $j }}" x-bind:class="{ 'is-on': on === '{{ $j }}' }" x-on:click="on = '{{ $j }}'">{{ $K['jump'][$j] }}<span class="decide-jump-tick" x-show="done.{{ $j }}" x-cloak aria-hidden="true">✓</span></a>
                     @endforeach
                 </nav>
             @endif
@@ -120,29 +123,51 @@
                 </div>
             </div>
         @endunless
-        @if (! empty($seatSet))
-            @php $SS = $C['seats_set']; @endphp
-            <details class="card mb-3" data-test="seat-set" @if ($errors->has('seats') || session('seats_saved')) open @endif>
-                <summary class="cursor-pointer font-bold">{{ $SS['title'] }}</summary>
-                <p class="soft mb-2 mt-2 text-[13px]">{{ $SS['lead'] }}</p>
-                @error('seats')<p class="error mb-2 text-[13px]" role="alert">{{ $message }}</p>@enderror
-                @if (session('seats_saved'))<p class="mb-2 text-[13px]" role="status">{{ session('seats_saved') }}</p>@endif
-                @foreach ($seatSet['people'] as $member)
-                    <form method="POST" action="/play/{{ $year }}/seats" class="mb-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[14px]">
-                        @csrf
-                        <input type="hidden" name="person" value="{{ $member['id'] }}">
-                        <span>{{ $member['name'] }} ·</span>
-                        @foreach (\App\Ashby\Game\Seats::ALL as $s)
-                            <label class="flex items-center gap-1">
-                                <input type="checkbox" name="seats[]" value="{{ $s }}" @checked(in_array($s, $member['seats'], true))>
-                                {{ $C['seats'][$s] }}
-                            </label>
-                        @endforeach
-                        <button class="btn">{{ $SS['save'] }}</button>
-                    </form>
-                @endforeach
-            </details>
-        @endif
+        @php
+            $SS = $C['seats_set'];
+            $seatsOpen = $errors->has('seats') || (bool) session('seats_saved');
+        @endphp
+        <div x-data="{ seats: @js($seatsOpen) }">
+            @if ($step >= 0 && $step <= 4)
+                {{-- The step's head: which of the five steps this is, who holds which role, and the step guide in a side panel. --}}
+                <div class="step-head" data-test="step-head">
+                    <span class="step-head-n" aria-hidden="true">{{ $step + 1 }}</span>
+                    <div class="min-w-0 flex-1">
+                        <p class="text-[11.5px] font-semibold tracking-wide text-slate-500 uppercase">{{ $t($C['step_of'], ['n' => $step + 1, 'total' => count($C['steps'])]) }}</p>
+                        <p class="text-[15px] font-semibold text-brand">{{ $C['steps'][$step] }}</p>
+                    </div>
+                    @if (! empty($seatSet))
+                        <button type="button" class="btn gap-1.5" x-on:click="seats = ! seats" x-bind:aria-expanded="seats" aria-controls="seat-set" data-test="seat-set-open">
+                            <svg class="size-4 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                            {{ $SS['title'] }}
+                        </button>
+                    @endif
+                    <x-page-guide :key="'step-'.$step" :guide="$C['page_help']['pages']['step_'.$step]" :labels="$C['page_help']['labels']" :button="$C['page_help']['labels']['step']" />
+                </div>
+            @endif
+            @if (! empty($seatSet))
+                <section id="seat-set" class="card mb-3" data-test="seat-set" @if ($step >= 0 && $step <= 4) x-show="seats" @unless ($seatsOpen) x-cloak @endunless @endif>
+                    <h2 class="mt-0 mb-1 text-base font-bold">{{ $SS['title'] }}</h2>
+                    <p class="soft mb-2 text-[13px]">{{ $SS['lead'] }}</p>
+                    @error('seats')<p class="error mb-2 text-[13px]" role="alert">{{ $message }}</p>@enderror
+                    @if (session('seats_saved'))<p class="mb-2 text-[13px]" role="status">{{ session('seats_saved') }}</p>@endif
+                    @foreach ($seatSet['people'] as $member)
+                        <form method="POST" action="/play/{{ $year }}/seats" class="mb-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[14px]">
+                            @csrf
+                            <input type="hidden" name="person" value="{{ $member['id'] }}">
+                            <span>{{ $member['name'] }} ·</span>
+                            @foreach (\App\Ashby\Game\Seats::ALL as $s)
+                                <label class="flex items-center gap-1">
+                                    <input type="checkbox" name="seats[]" value="{{ $s }}" @checked(in_array($s, $member['seats'], true))>
+                                    {{ $C['seats'][$s] }}
+                                </label>
+                            @endforeach
+                            <button class="btn">{{ $SS['save'] }}</button>
+                        </form>
+                    @endforeach
+                </section>
+            @endif
+        </div>
         @if ($viewOnly && ! empty($teaching))
             @php $TN = $teaching['words']; @endphp
             <aside class="card md:float-right md:ml-4 md:w-72" data-test="teaching-note" aria-label="{{ $TN['title'] }}">
@@ -157,7 +182,7 @@
         @if ($step === 0)
             {{-- 1. The year in brief --}}
             @if ($primer)
-                <div class="card mb-4 max-w-[70ch]" data-test="primer">
+                <div class="card mb-4" data-test="primer">
                     <h2 class="mt-0">{{ $primer['title'] }}</h2>
                     @foreach ($primer['lines'] as $line)<p>{{ $line }}</p>@endforeach
                 </div>
@@ -168,15 +193,24 @@
                 $yearTotal = count($years);
             @endphp
             @if ($yearNo === 0)
-                <div class="card mb-4 max-w-[70ch]" data-test="opening">
-                    <h2 class="mt-0">{{ $O['job_title'] }}</h2>
-                    <p>{{ $O['job'] }}</p>
-                    <h2>{{ $O['why_title'] }}</h2>
-                    <p>{{ $t($O['why_lead'], ['total' => $O['totals'][(string) $yearTotal] ?? $yearTotal]) }}</p>
-                    <ol class="list-decimal pl-6">@foreach ($O['why'] as $line)<li>{{ $line }}</li>@endforeach</ol>
-                    <h2>{{ $O['each_title'] }}</h2>
-                    <ol class="list-decimal pl-6">@foreach ($O['each'] as $line)<li>{{ $line }}</li>@endforeach</ol>
-                    <p class="mb-0">{{ $O['outside'] }}</p>
+                <div class="card mb-4" data-test="opening">
+                    {{-- The first year opens with the job, why and what you do, side by side on a wide screen. --}}
+                    <div class="grid gap-x-6 gap-y-3 lg:grid-cols-3">
+                        <div>
+                            <h2 class="mt-0">{{ $O['job_title'] }}</h2>
+                            <p class="mb-0">{{ $O['job'] }}</p>
+                        </div>
+                        <div class="lg:border-l lg:border-slate-200 lg:pl-6">
+                            <h2 class="mt-0">{{ $O['why_title'] }}</h2>
+                            <p class="mb-1">{{ $t($O['why_lead'], ['total' => $O['totals'][(string) $yearTotal] ?? $yearTotal]) }}</p>
+                            <ol class="mb-0 list-decimal pl-5">@foreach ($O['why'] as $line)<li>{{ $line }}</li>@endforeach</ol>
+                        </div>
+                        <div class="lg:border-l lg:border-slate-200 lg:pl-6">
+                            <h2 class="mt-0">{{ $O['each_title'] }}</h2>
+                            <ol class="mb-0 list-decimal pl-5">@foreach ($O['each'] as $line)<li>{{ $line }}</li>@endforeach</ol>
+                        </div>
+                    </div>
+                    <p class="soft mt-3 mb-0 border-t border-slate-200 pt-3 text-[14px]">{{ $O['outside'] }}</p>
                     @if ($readingsCount > 0)
                         <p class="mt-3 mb-0" data-test="opening-readings"><a href="/play/readings" target="_blank" class="underline">{{ $t($words['readings']['open_link'], ['count' => $readingsCount]) }}</a></p>
                     @endif
@@ -188,36 +222,44 @@
             @if ($yearMinutes)
                 <p class="soft">{{ $term ? $C['brief_time_term'] : $t($C['brief_time'], ['minutes' => $yearMinutes]) }}</p>
             @endif
-            @foreach ($words['brief']['paragraphs'] as $p)
-                <p>{{ $p }}</p>
-            @endforeach
-            @if (! empty($words['brief']['figures']))
-                <div class="play-kpis">
-                    @foreach ($words['brief']['figures'] as $f)
-                        <div class="play-kpi"><b>{{ $f[0] }}</b><span>{{ $f[1] }}</span></div>
-                    @endforeach
-                </div>
-            @endif
-            @if ($standing)
-                <p class="soft mb-1">{{ $t($R['stand'], ['year' => $standing['year']]) }}</p>
-                <p class="play-facts" data-test="fact-line">{{ $factLine($standing, true) }}</p>
-            @endif
-            <h2>{{ $words['signals_title'] }}</h2>
-            <ol class="list-decimal pl-6">
-                @foreach ($words['signals'] as $s)
-                    <li>{{ $s }}</li>
+            <div class="card mb-4" data-test="brief">
+                @foreach ($words['brief']['paragraphs'] as $p)
+                    <p>{{ $p }}</p>
                 @endforeach
-            </ol>
+                @if (! empty($words['brief']['figures']))
+                    <div class="play-kpis mb-0">
+                        @foreach ($words['brief']['figures'] as $f)
+                            <div class="play-kpi"><b>{{ $f[0] }}</b><span>{{ $f[1] }}</span></div>
+                        @endforeach
+                    </div>
+                @endif
+                @if ($standing)
+                    <p class="soft mt-3 mb-1">{{ $t($R['stand'], ['year' => $standing['year']]) }}</p>
+                    <p class="play-facts mb-0" data-test="fact-line">{{ $factLine($standing, true) }}</p>
+                @endif
+            </div>
+            <div class="grid gap-4 lg:grid-cols-2">
+                <section class="card my-0">
+                    <h2 class="mt-0">{{ $words['signals_title'] }}</h2>
+                    <ol class="mb-0 list-decimal pl-6">
+                        @foreach ($words['signals'] as $s)
+                            <li>{{ $s }}</li>
+                        @endforeach
+                    </ol>
+                </section>
+                @if (! empty($words['brief']['team']))
+                    <section class="card my-0">
+                        <h2 class="mt-0">{{ $words['brief']['team_title'] }}</h2>
+                        <p class="mb-0">{{ $words['brief']['team'] }}</p>
+                    </section>
+                @endif
+            </div>
             @if (! empty($yearReading))
                 {{-- RW-D63: one reading for the year, on an idea from the job. --}}
-                <div class="card mt-4 max-w-[70ch]" data-test="year-reading">
+                <div class="card mt-4" data-test="year-reading">
                     <p class="mb-1 font-semibold">{{ $words['readings']['year_reading'] }}</p>
                     @include('ashby.readings-list', ['items' => [$yearReading], 'list' => 'year-brief'])
                 </div>
-            @endif
-            @if (! empty($words['brief']['team']))
-                <h2>{{ $words['brief']['team_title'] }}</h2>
-                <p>{{ $words['brief']['team'] }}</p>
             @endif
             <div class="play-foot">
                 <span></span>
@@ -227,9 +269,9 @@
             {{-- 2. The table --}}
             <h1>{{ $C['table']['title'] }}</h1>
             {{-- Walk 11 Dec item 6e: the rules as three short lines. --}}
-            <ul class="mb-3 grid gap-1 pl-5" data-test="table-lead">
+            <ul class="step-tiles pl-0" data-test="table-lead">
                 @foreach ($C['table']['lead_lines'] as $line)
-                    <li class="list-disc">{{ $t($line, ['count' => count($people) > 3 ? $C['table']['five'] : $C['table']['three'], 'minutes' => $tableMinutes, 'checking' => $checkingMinutes]) }}</li>
+                    <li class="step-tile list-none">{{ $t($line, ['count' => count($people) > 3 ? $C['table']['five'] : $C['table']['three'], 'minutes' => $tableMinutes, 'checking' => $checkingMinutes]) }}</li>
                 @endforeach
             </ul>
             <livewire:ashby.table :team-id="$teamId" :year="$year" :view-only="$viewOnly" :person="(string) request('person', '')" />
@@ -248,6 +290,7 @@
                     $offersAll = round((float) ($cards['offers'] ?? 230)) >= 230 && ! empty($M['context_all']);
                 @endphp
                 {{-- Walk 11 Dec item 7: the title is in the line above, so the quote carries the name only. --}}
+                <div class="card">
                 <div class="play-quote"><p><b>{{ preg_replace('/,.*$/', '', (string) $M['who']) }}:</b> "{{ $staffed ? $M['says_staffed'] : $M['says'] }}"</p></div>
                 @if (! empty($M['context']) && $standing)
                     <p>{{ $t($offersAll ? $M['context_all'] : $M['context'], ['offers' => round((float) ($cards['offers'] ?? 230)), 'seniors' => round((float) $standing['delivery_levels'][1]), 'managers' => round((float) $standing['delivery_levels'][2])]) }}</p>
@@ -289,6 +332,7 @@
                         x-init="try { if ($el.value.trim() === '' && localStorage.getItem(key)) { $el.value = localStorage.getItem(key); } } catch (e) {}"
                         x-on:input="try { localStorage.setItem(key, $el.value); } catch (e) {}">{{ old('text', $moment) }}</textarea>
                 </fieldset>
+                </div>
                 <div class="play-foot">
                     @if ($locked)
                         <a wire:navigate href="{{ $stepUrl(1) }}" class="btn">{{ $C['back'] }}</a>
@@ -310,6 +354,10 @@
                     'tutor' => 'learning', 'mentoring' => 'learning', 'knowledge' => 'learning', 'transparency' => 'chro', 'share_gains' => 'chro',
                     'board_report' => 'chro', 'planning' => 'chro', 'forecast' => 'forecast'];
                 $autosave = ! $locked && ! $viewOnly;
+                // 17 Dec clean-up: the role on a small line above what the card decides, from the same words.
+                $bandTitle = fn (string $title): string => str_contains($title, ': ')
+                    ? '<span class="decide-role">'.e(\Illuminate\Support\Str::before($title, ': ')).'</span><span class="decide-what">'.e(\Illuminate\Support\Str::ucfirst(\Illuminate\Support\Str::after($title, ': '))).'</span>'
+                    : e($title);
             @endphp
             <form id="step-form" method="POST" action="{{ $action }}"
                 @if ($autosave)
@@ -339,8 +387,8 @@
                 <p>{{ $year === 2027 ? ($full ? $K['lead_first_one'] : $K['lead_first']) : ($full ? $K['lead_later_one'] : $K['lead_later']) }}</p>
                 <fieldset @disabled($locked)>
                     @php $odds = old('forecast', $forecast); @endphp
-                    <div class="card decide-card mb-4 max-w-[70ch]" id="card-forecast" data-test="forecast" x-data="{ o: @js(array_map('intval', $odds)) }">
-                        <h2 class="mt-0">{{ $K['forecast']['title'] }}</h2>
+                    <div class="card decide-card decide-odds mb-4" id="card-forecast" data-test="forecast" x-data="{ o: @js(array_map('intval', $odds)) }">
+                        <h2 class="decide-band mt-0"><span class="decide-role">{{ $K['jump']['forecast'] }}</span><span class="decide-what">{{ $K['forecast']['title'] }}</span></h2>
                         @if ($year === 2027)
                             <p class="soft">{{ $K['forecast']['hint'] }}</p>
                         @else
@@ -349,10 +397,17 @@
                             <details class="mb-3 text-[14px]"><summary class="soft cursor-pointer">{{ $K['forecast']['more'] }}</summary><p class="soft mt-1">{{ $K['forecast']['hint'] }}</p></details>
                         @endif
                         <div class="flex flex-wrap gap-4">
-                            @foreach ($futureNames as $f => $name)
-                                <label class="field">{{ $name }}
+                            @foreach (array_values(array_keys($futureNames)) as $n => $f)
+                                @php $name = $futureNames[$f]; @endphp
+                                <label class="field"><span class="flex items-center gap-1.5"><i class="odds-{{ $n }} inline-block size-2.5 rounded-full" aria-hidden="true"></i>{{ $name }}</span>
                                     <input type="number" name="forecast[{{ $f }}]" min="0" max="100" step="1" class="w-24" value="{{ (int) $odds[$f] }}" x-model.number="o.{{ $f }}">
                                 </label>
+                            @endforeach
+                        </div>
+                        {{-- 17 Dec clean-up: the three odds as one bar, so the split shows at a glance. --}}
+                        <div class="odds-bar mt-3" aria-hidden="true">
+                            @foreach (array_keys($futureNames) as $n => $f)
+                                <i class="odds-{{ $n }}" x-bind:style="'width:' + Math.max(0, Math.min(100, o.{{ $f }} || 0)) + '%'"></i>
                             @endforeach
                         </div>
                         <p class="mt-2 text-[13px]"><span class="soft" x-text="@js($K['forecast']['total']).replace('{total}', o.rapid + o.complement + o.constrained)"></span>
@@ -361,7 +416,7 @@
                         @if ($autosave)<p class="text-[13px]"><span class="soft" x-show="done.forecast" x-cloak>{{ $K['saved'] }}</span><span class="error" x-show="failed === 'forecast'" x-cloak>{{ $K['not_saved_odds'] }}</span></p>@endif
                     </div>
                     <section class="decide-panel decide-governance" id="card-governance" data-test="panel-governance">
-                    <h2 class="decide-band">{{ $K['governance']['title'] }} @if ($autosave)<span class="soft text-[13px] font-normal" data-test="saved" x-show="done.governance" x-cloak>{{ $K['saved'] }}</span><span class="error text-[13px] font-normal" x-show="failed === 'governance'" x-cloak>{{ $K['not_saved'] }}</span>@endif</h2>
+                    <h2 class="decide-band">{!! $bandTitle($K['governance']['title']) !!} @if ($autosave)<span class="soft text-[13px] font-normal" data-test="saved" x-show="done.governance" x-cloak>{{ $K['saved'] }}</span><span class="error text-[13px] font-normal" x-show="failed === 'governance'" x-cloak>{{ $K['not_saved'] }}</span>@endif</h2>
                     <p class="soft">{{ $K['governance']['hint'] }}</p>
                     @if ($guided)
                         <p data-test="guided-note">{{ $K['governance']['guided_note'] }}</p>
@@ -405,7 +460,7 @@
 
                     </section>
                     <section class="decide-panel decide-learning" id="card-learning" data-test="panel-learning">
-                    <h2 class="decide-band">{{ $K['learning']['title'] }} @if ($autosave)<span class="soft text-[13px] font-normal" data-test="saved" x-show="done.learning" x-cloak>{{ $K['saved'] }}</span><span class="error text-[13px] font-normal" x-show="failed === 'learning'" x-cloak>{{ $K['not_saved'] }}</span>@endif</h2>
+                    <h2 class="decide-band">{!! $bandTitle($K['learning']['title']) !!} @if ($autosave)<span class="soft text-[13px] font-normal" data-test="saved" x-show="done.learning" x-cloak>{{ $K['saved'] }}</span><span class="error text-[13px] font-normal" x-show="failed === 'learning'" x-cloak>{{ $K['not_saved'] }}</span>@endif</h2>
                     @include('ashby.play-range', ['name' => 'tutor', 'label' => $K['learning']['tutor_label'], 'hint' => $K['learning']['tutor_hint'], 'step' => 10])
                     @if (! collect(\App\Ashby\Game\Record::CLIENT)->contains(fn ($w) => in_array((string) ($cards['workflows'][$w] ?? 'people'), ['draft_check', 'alone'], true)))
                         {{-- Walk 11 Dec item 20 --}}
@@ -421,7 +476,7 @@
 
                     </section>
                     <section class="decide-panel decide-talent" id="card-talent" data-test="panel-talent">
-                    <h2 class="decide-band">{{ $K['talent']['title'] }} @if ($autosave)<span class="soft text-[13px] font-normal" data-test="saved" x-show="done.talent" x-cloak>{{ $K['saved'] }}</span><span class="error text-[13px] font-normal" x-show="failed === 'talent'" x-cloak>{{ $K['not_saved'] }}</span>@endif</h2>
+                    <h2 class="decide-band">{!! $bandTitle($K['talent']['title']) !!} @if ($autosave)<span class="soft text-[13px] font-normal" data-test="saved" x-show="done.talent" x-cloak>{{ $K['saved'] }}</span><span class="error text-[13px] font-normal" x-show="failed === 'talent'" x-cloak>{{ $K['not_saved'] }}</span>@endif</h2>
                     @if ($year === 2027)
                         <p>{{ $t($K['talent']['offers_line'], ['offers' => $cards['offers'] ?? 230]) }}</p>
                     @else
@@ -448,7 +503,7 @@
                     @endif
                     </section>
                     <section class="decide-panel decide-chro" id="card-chro" data-test="panel-chro">
-                    <h2 class="decide-band">{{ $K['chro']['title'] }} @if ($autosave)<span class="soft text-[13px] font-normal" data-test="saved" x-show="done.chro" x-cloak>{{ $K['saved'] }}</span><span class="error text-[13px] font-normal" x-show="failed === 'chro'" x-cloak>{{ $K['not_saved'] }}</span>@endif</h2>
+                    <h2 class="decide-band">{!! $bandTitle($K['chro']['title']) !!} @if ($autosave)<span class="soft text-[13px] font-normal" data-test="saved" x-show="done.chro" x-cloak>{{ $K['saved'] }}</span><span class="error text-[13px] font-normal" x-show="failed === 'chro'" x-cloak>{{ $K['not_saved'] }}</span>@endif</h2>
                     @include('ashby.play-seg', ['name' => 'transparency', 'label' => $K['chro']['transparency_label'], 'hint' => $K['chro']['transparency_hint'], 'options' => $yesNo])
                     @include('ashby.play-seg', ['name' => 'share_gains', 'label' => $K['chro']['gains_label'], 'hint' => $K['chro']['gains_hint'], 'options' => $yesNo])
                     @php array_push($shown, 'transparency', 'share_gains'); @endphp

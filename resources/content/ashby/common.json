@@ -230,7 +230,7 @@
         "menu": "Menu",
         "general": "General",
         "your_team": "Your team",
-        "home": "Home",
+        "home": "Dashboard",
         "year": "This year",
         "steps": "The five steps",
         "results": "Your results",
@@ -284,12 +284,169 @@
             ],
             "about": "What the simulation is, why you're doing it, and what you do each year.",
             "guide": "How each step works, and the questions participants ask.",
-            "home": "Where your team stands and what to do next.",
+            "home": "Your dashboard: where your team stands, what's next and the decisions coming up.",
             "year": "The year that is open now: its five steps.",
             "results": "How the firm stood after each year you confirmed.",
             "readings": "Articles and reports to read alongside each year.",
             "replay": "Your plan in all three futures, once every year is confirmed.",
             "pages": "This page."
+        },
+        "dash": {
+            "title": "Dashboard",
+            "lead": "Your class at a glance: where your team stands, what's next and the decisions coming up.",
+            "tiles": {
+                "year": "Year now",
+                "year_none": "None open yet",
+                "year_done": "All done",
+                "done": "Years confirmed",
+                "done_value": "{done} of {total}",
+                "roles": "Your roles",
+                "closes": "This year closes",
+                "closes_none": "When your instructor closes it",
+                "closes_wait": "Not open yet"
+            },
+            "classes_title": "Your classes",
+            "classes_lead": "Each class you're in, and where your team stands in it.",
+            "class_state": {
+                "open": "{year} is open",
+                "wait": "Waiting for {year} to open",
+                "done": "Every year confirmed",
+                "no_future": "Not started yet"
+            },
+            "class_go": "Go to your class",
+            "progress": "{done} of {total} years confirmed",
+            "upcoming_title": "Upcoming decisions",
+            "upcoming_lead": "Your team decides once each year. Times are in your class's time zone.",
+            "opens": "Opens {time}",
+            "closes": "Closes {time}",
+            "opens_hand": "Your instructor opens it",
+            "closes_hand": "Your instructor closes it",
+            "confirmed_note": "Your team's decision is in.",
+            "open_note": "Your team decides now."
         }
-    }
+    },
+    "page_help": {
+        "labels": {
+            "title": "About this page",
+            "step": "About this step",
+            "how": "How to use it",
+            "can": "What you can do here",
+            "columns": "What each part shows",
+            "check": "Before you move on",
+            "close": "Close"
+        },
+        "pages": {
+            "home": {
+                "purpose": "Your class at a glance. Start here each time you sign in.",
+                "steps": [
+                    "Read What to do next. It tells you the one thing to do now.",
+                    "Press the green button to go to the year that's open.",
+                    "Check your team and your roles.",
+                    "Look at Upcoming decisions to see when each year opens and closes."
+                ],
+                "buttons": [
+                    {
+                        "name": "Your results",
+                        "text": "shows how the firm stood after each year you confirmed."
+                    },
+                    {
+                        "name": "Readings",
+                        "text": "has short pieces to read before and during the years."
+                    },
+                    {
+                        "name": "Your years",
+                        "text": "opens any year again, to read it or see its results."
+                    }
+                ]
+            },
+            "step_0": {
+                "purpose": "What happened at Ashby Calder before this year, and what the firm needs from your team now.",
+                "steps": [
+                    "Read the brief from top to bottom.",
+                    "Look at the dials in the dark band. They show the firm as the year starts.",
+                    "Note the signals. They hint at what the year may bring.",
+                    "Go to step 2 when your team is ready to meet."
+                ],
+                "check": ["Everyone on your team has read the brief."]
+            },
+            "step_1": {
+                "purpose": "Your team meets the firm's leaders. Each one says what they want from HR this year.",
+                "steps": [
+                    "Read what each leader says, and why.",
+                    "Watch the minutes left in the dark band.",
+                    "Agree as a team what matters most this year.",
+                    "Go to step 3 when the meeting ends."
+                ],
+                "check": [
+                    "You know what each leader wants, and where they disagree."
+                ]
+            },
+            "step_2": {
+                "purpose": "A colleague brings your team one request that needs an answer now.",
+                "steps": [
+                    "Read the request.",
+                    "Talk it through with your team.",
+                    "Pick your answer and save it."
+                ],
+                "check": [
+                    "Your answer is saved. It carries into your decisions in step 4."
+                ]
+            },
+            "step_3": {
+                "purpose": "Your team makes this year's decisions, one card at a time.",
+                "steps": [
+                    "Use the links at the top to jump to each card.",
+                    "Read each card and choose. Each card saves on its own, and a tick shows when it's saved.",
+                    "When every card is done, your Chief HR Officer confirms the year for the team.",
+                    "Once confirmed, the year's decisions can't change."
+                ],
+                "check": [
+                    "Every card shows a tick.",
+                    "Your team agrees with each choice before the Chief HR Officer confirms."
+                ]
+            },
+            "step_4": {
+                "purpose": "How the firm did this year, and why each figure moved.",
+                "steps": [
+                    "Compare the dials with the start of the year.",
+                    "Read why each figure moved.",
+                    "Look at the firm's people and what lies ahead.",
+                    "Note what you'll do differently next year."
+                ]
+            },
+            "results": {
+                "purpose": "How the firm stood after each year you confirmed.",
+                "steps": [
+                    "Each card is one year, newest last.",
+                    "Each set of dials compares with the year before.",
+                    "Open a year to read it again and see why the figures moved."
+                ],
+                "buttons": [
+                    {
+                        "name": "Open",
+                        "text": "takes you back to that year's own results."
+                    }
+                ]
+            },
+            "readings": {
+                "purpose": "Short pieces from people working on the same questions you face at Ashby Calder.",
+                "steps": [
+                    "Start with Before you start.",
+                    "Each year adds a few readings of its own.",
+                    "Each link opens the publisher's own page. Use the saved copy if a link stops working.",
+                    "Readings for the debrief open after your last year."
+                ]
+            }
+        }
+    },
+    "tips": {
+        "label": "What is this?",
+        "home_next": "The one thing your team should do now. It changes as your instructor opens and closes years.",
+        "home_upcoming": "Each year opens for your team to decide, then closes. Times are in your class's time zone.",
+        "home_classes": "Each class you're in. Most people are in one.",
+        "results_year": "The firm at the end of this year. Each dial compares with the end of the year before.",
+        "readings_before": "Read these before your first year. They set out the questions the firm faces.",
+        "readings_year": "Readings that go with each year. They open as the years do."
+    },
+    "step_of": "Step {n} of {total}"
 }

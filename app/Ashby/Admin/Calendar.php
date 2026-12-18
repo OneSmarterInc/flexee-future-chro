@@ -156,6 +156,14 @@ final class Calendar
         return $row?->opens_at?->setTimezone($section->timezone)->format('D j M, g:i a T');
     }
 
+    /** When a year closes, as a participant reads it, in the class's zone. */
+    public static function closesLabel(Section $section, int $year): ?string
+    {
+        $row = $section->calendar()->where('year', $year)->first();
+
+        return $row?->closes_at?->setTimezone($section->timezone)->format('D j M, g:i a T');
+    }
+
     private function local(Section $section, ?string $value): ?CarbonImmutable
     {
         if ($value === null || trim($value) === '') {

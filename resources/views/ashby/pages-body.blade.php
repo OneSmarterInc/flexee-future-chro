@@ -1,4 +1,4 @@
-<h1 class="mb-1 text-3xl font-extrabold">{{ $title }}</h1>
+<h1 class="mb-1 text-2xl font-bold tracking-tight">{{ $title }}</h1>
 <p class="soft mb-5">{{ $lead }}</p>
 <div class="grid gap-4" data-test="all-pages">
     @foreach ($groups as $group)

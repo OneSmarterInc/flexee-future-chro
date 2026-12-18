@@ -1,6 +1,6 @@
 @php($a = app(\App\Ashby\Content\ContentPack::class)->file('common')['account'])
 <x-auth-frame :title="$a['sign_in']">
-    <h1 class="mb-1 text-3xl font-extrabold">{{ $a['sign_in'] }}</h1>
+    <h1 class="mb-1 text-2xl font-bold tracking-tight">{{ $a['sign_in'] }}</h1>
     <p class="soft mb-5">{{ $a['sign_in_lead'] }}</p>
     @if (session('status'))
         <p class="notice">{{ session('status') }}</p>

@@ -24,8 +24,8 @@ Route::post('join/{code}', [JoinController::class, 'store'])->middleware('thrott
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('dashboard', fn () => to_route(match (true) {
         (bool) request()->user()?->isStudent() => 'participant.home',
-        (bool) request()->user()?->isAdmin() => 'admin',
-        default => 'faculty',
+        (bool) request()->user()?->isAdmin() => 'admin.dashboard',
+        default => 'faculty.dashboard',
     }))->name('dashboard');
 
     Route::get('help', [HelpController::class, 'participant'])->name('help');
@@ -33,6 +33,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('faculty/pages', [HelpController::class, 'staffPages'])->name('faculty.pages');
     Route::post('help/tours/{tour}/done', [HelpController::class, 'tourDone'])->name('help.tour.done');
 
+    Route::get('faculty/dashboard', [FacultyController::class, 'dashboard'])->name('faculty.dashboard');
     Route::get('faculty', [FacultyController::class, 'home'])->name('faculty');
     Route::post('faculty/sample', [FacultyController::class, 'sample'])->middleware('throttle:6,1')->name('faculty.sample');
     Route::prefix('faculty/{section}')->whereNumber(['section', 'team', 'user'])->group(function () {
@@ -53,6 +54,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('export/{kind}.csv', [RosterController::class, 'export'])->whereIn('kind', ['results', 'gradebook'])->name('roster.export');
     });
 
+    Route::get('admin/dashboard', [AdminController::class, 'dashboard'])->name('admin.dashboard');
     Route::get('admin', [AdminController::class, 'index'])->name('admin');
     Route::get('admin/instructors', [AdminController::class, 'instructors'])->name('admin.instructors');
     Route::get('admin/archived', [AdminController::class, 'archived'])->name('admin.archived');

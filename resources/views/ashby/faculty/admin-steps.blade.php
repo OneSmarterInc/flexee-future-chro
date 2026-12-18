@@ -35,7 +35,7 @@
         </ol>
 
         <p class="text-xs font-semibold tracking-wider text-slate-500 uppercase">{{ $t($S['of'], ['n' => $at + 1]) }}</p>
-        <h1 class="mb-1 text-3xl font-extrabold">{{ $title }}</h1>
+        <h1 class="mb-1 text-2xl font-bold tracking-tight">{{ $title }}</h1>
         @foreach ($errors->all() as $e)
             <p class="error" role="alert">{{ $e }}</p>
         @endforeach

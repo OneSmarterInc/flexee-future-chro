@@ -14,14 +14,20 @@ class AdminPortalTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_classes_shows_the_figures_at_a_glance(): void
+    public function test_the_dashboard_shows_the_figures_and_every_class(): void
     {
         $admin = User::factory()->create(['role' => User::ROLE_ADMIN]);
         Section::query()->create(['name' => 'No lead yet', 'timezone' => 'UTC']);
-        $this->actingAs($admin)->get('/admin')->assertOk()
+        $this->actingAs($admin)->get('/admin/dashboard')->assertOk()
             ->assertSee('data-test="admin-dashboard"', false)
-            ->assertSee('No lead yet has no lead instructor.');
+            ->assertSee('data-test="dash-class"', false)
+            ->assertSee('No lead yet has no lead instructor.')
+            ->assertSee('aria-current="page"', false)
+            ->assertSee('data-test="nav-dashboard"', false);
+        // Classes is for managing them, so the figures live on the dashboard only.
+        $this->get('/admin')->assertOk()->assertDontSee('data-test="admin-dashboard"', false);
         $this->get('/admin/archived')->assertOk()->assertDontSee('data-test="admin-dashboard"', false);
+        $this->actingAs(User::factory()->create(['role' => User::ROLE_FACULTY]))->get('/admin/dashboard')->assertForbidden();
     }
 
     public function test_a_class_is_made_in_four_steps(): void

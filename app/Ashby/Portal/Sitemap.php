@@ -25,11 +25,15 @@ final class Sitemap
         $name = fn (string $key): string => (string) preg_replace('/^\d+\.\s*/', '', (string) $nav[$key]);
         $general = $user->isAdmin()
             ? [
+                $this->link($nav['dashboard'], (string) $f['portal']['dashboard']['lead'], '/admin/dashboard'),
                 $this->link($nav['admin'], (string) $f['admin']['lead'], '/admin'),
                 $this->link($nav['archived'], (string) $f['admin']['archived_page']['lead'], '/admin/archived'),
                 $this->link($nav['instructors'], (string) $f['admin']['instructors']['lead'], '/admin/instructors'),
             ]
-            : [$this->link($nav['classes'], (string) $f['lead'], '/faculty')];
+            : [
+                $this->link($nav['dashboard'], (string) $f['portal']['dashboard']['lead_faculty'], '/faculty/dashboard'),
+                $this->link($nav['classes'], (string) $f['lead'], '/faculty'),
+            ];
         $groups = [['title' => (string) $g['general'][0], 'about' => (string) $g['general'][1], 'links' => $general]];
         $sections = $user->isAdmin() ? Section::query()->current()->orderByDesc('id')->get() : $user->sections()->current()->orderByDesc('sections.id')->get();
         foreach ($sections as $section) {

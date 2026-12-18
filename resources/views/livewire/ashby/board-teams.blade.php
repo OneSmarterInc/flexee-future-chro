@@ -7,7 +7,7 @@
 @endphp
 <div wire:poll.15s>
     @if ($show === 'teams')
-    <h2 class="mt-7 mb-2 text-xl font-bold">{{ $t($F['teams']['title'], ['year' => $year]) }}</h2>
+    <h2 class="mt-7 mb-2 text-xl font-bold">{{ $t($F['teams']['title'], ['year' => $year]) }}<x-tip k="run_teams" /></h2>
     <div class="overflow-x-auto">
         <table class="play-table">
             <thead><tr>@foreach ($F['teams']['columns'] as $i => $c)<th @class(['n' => $i > 1])>{{ $c }}</th>@endforeach</tr></thead>
@@ -86,7 +86,7 @@
 
     @php($FD = $F['found'])
     @php($foundRows = collect($teams)->filter(fn ($r) => $r['found'] !== null)->sortBy(fn ($r) => count($r['found']['facts']) + count($r['found']['checks']))->values())
-    <h2 class="mt-7 mb-1 text-xl font-bold">{{ $t($FD['title'], ['year' => $year]) }}</h2>
+    <h2 class="mt-7 mb-1 text-xl font-bold">{{ $t($FD['title'], ['year' => $year]) }}<x-tip k="run_found" /></h2>
     <p class="soft mb-2 text-[13px]">{{ $FD['lead'] }}</p>
     <div class="overflow-x-auto" data-test="found">
         <table class="play-table">
@@ -118,7 +118,7 @@
     </div>
 
     @else
-    <h2 class="mt-2 mb-2 text-xl font-bold">{{ $t($F['panel']['title'], ['year' => $year]) }}</h2>
+    <h2 class="mt-2 mb-2 text-xl font-bold">{{ $t($F['panel']['title'], ['year' => $year]) }}<x-tip k="after_class" /></h2>
     <p class="soft mb-2 text-[13px]">{{ $F['panel']['lead'] }}</p>
     <div class="card">
         @if (! $panel['confirmed'])

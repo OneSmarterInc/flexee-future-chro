@@ -1,5 +1,5 @@
 @php($noticeKey = session('notice'))
-{{-- The body of a staff page: its notice and its page help. The frame draws the menu (see StaffMenu). --}}
+{{-- The body of a staff page: its notice and its page help. The frame draws the menu (see StaffMenu). A page with steps carries its own guide under its title (ashby.faculty._guide). --}}
 <div class="min-w-0">
     @if ($noticeKey && isset($notices[$noticeKey]))
         <div class="notice flex items-center justify-between gap-3" role="status" x-data="{ shown: true }" x-init="setTimeout(() => shown = false, 4000)" x-show="shown" x-transition.opacity.duration.500ms>
@@ -7,7 +7,7 @@
             <button type="button" class="soft cursor-pointer text-sm" x-on:click="shown = false" aria-label="{{ $notices['dismiss'] }}">×</button>
         </div>
     @endif
-    @if (isset($pageHelp['pages'][$here]))
+    @if (isset($pageHelp['pages'][$here]) && empty($pageHelp['pages'][$here]['steps']))
         @php($H = $pageHelp['pages'][$here])
         <div x-data="{ open: false }" data-test="page-help" class="lg:grid lg:gap-6" x-bind:class="open ? 'lg:grid-cols-[minmax(0,1fr)_21rem]' : ''">
             <div class="min-w-0 lg:col-start-1 lg:row-start-1">

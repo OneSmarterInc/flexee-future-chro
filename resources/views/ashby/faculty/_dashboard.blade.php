@@ -14,8 +14,13 @@
             </p>
         </div>
         <div class="{{ $tile }}"><p class="{{ $cap }}">{{ $W['people'] }}</p><p class="text-2xl font-bold text-brand" data-test="dash-people">{{ number_format($D['people']) }}</p></div>
-        <div class="{{ $tile }}"><p class="{{ $cap }}">{{ $W['instructors'] }}</p><p class="text-2xl font-bold text-brand">{{ $D['instructors'] }}</p></div>
-        <div class="{{ $tile }}"><p class="{{ $cap }}">{{ $W['ai'] }}</p><p class="text-2xl font-bold text-brand" data-test="dash-ai">${{ number_format($D['ai'], 2) }}</p></div>
+        @if ($forAdmin ?? true)
+            <div class="{{ $tile }}"><p class="{{ $cap }}">{{ $W['instructors'] }}</p><p class="text-2xl font-bold text-brand">{{ $D['instructors'] }}</p></div>
+            <div class="{{ $tile }}"><p class="{{ $cap }}">{{ $W['ai'] }}</p><p class="text-2xl font-bold text-brand" data-test="dash-ai">${{ number_format($D['ai'], 2) }}</p></div>
+        @else
+            <div class="{{ $tile }}"><p class="{{ $cap }}">{{ $W['teams'] }}</p><p class="text-2xl font-bold text-brand" data-test="dash-teams">{{ $D['teams'] }}</p></div>
+            <div class="{{ $tile }}"><p class="{{ $cap }}">{{ $W['running'] }}</p><p class="text-2xl font-bold text-brand">{{ $D['stages']['running'] }}</p></div>
+        @endif
     </div>
     <div class="grid gap-3 lg:grid-cols-2">
         <div class="{{ $tile }}" data-test="dash-attention">

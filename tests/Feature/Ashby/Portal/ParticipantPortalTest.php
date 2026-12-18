@@ -27,6 +27,10 @@ class ParticipantPortalTest extends TestCase
             ->assertSee('Go to 2027')
             ->assertSee('Head of Talent')
             ->assertSee('data-test="participant-menu"', false)
+            ->assertSee('data-test="home-tiles"', false)
+            ->assertSee('data-test="home-class"', false)
+            ->assertSee('0 of 3 years confirmed')
+            ->assertSee('Upcoming decisions')
             ->getContent();
         $this->assertSame(3, substr_count($html, 'data-test="year-tile"'));
         $this->assertStringContainsString('aria-current="page"', $html);

@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Ashby\Portal;
 
+use App\Ashby\Content\ContentPack;
 use App\Models\Section;
 use App\Models\Team;
 use App\Models\User;
@@ -38,6 +39,25 @@ class FacultyPortalTest extends TestCase
                 ->assertSee('data-test="user-menu"', false);
         }
         $this->get('/faculty')->assertOk()->assertDontSee('data-test="class-strip"', false);
+        $this->get("/faculty/{$section->id}")->assertSee('data-test="setup-steps"', false)->assertDontSee('<details', false);
+    }
+
+    public function test_every_class_page_has_a_guide_and_tips(): void
+    {
+        [$section, $instructor] = $this->aClass();
+        $this->actingAs($instructor);
+        $help = (array) app(ContentPack::class)->file('faculty')['page_help'];
+        $pages = ['' => 'start', '/setup' => 'setup', '/roster' => 'roster', '/2027' => 'run', '/teach' => 'teach', '/after' => 'after', '/replay' => 'replay'];
+        foreach ($pages as $path => $key) {
+            $guide = (array) $help['pages'][$key];
+            $response = $this->get("/faculty/{$section->id}{$path}")->assertOk()
+                ->assertSee('data-test="page-guide"', false)
+                ->assertSee($guide['purpose'])
+                ->assertSee($guide['steps'][0])
+                ->assertDontSee('x-bind:class="open ? \'lg:grid-cols-[minmax(0,1fr)_21rem]\' : \'\'"', false);
+            $this->assertNotEmpty($guide['steps'], $key);
+            $this->assertGreaterThan(0, substr_count((string) $response->getContent(), 'data-test="tip"'), "{$key} has no tip");
+        }
     }
 
     public function test_the_strip_says_where_the_class_stands(): void
@@ -67,5 +87,21 @@ class FacultyPortalTest extends TestCase
         $this->assertStringContainsString('aria-current="page"', $html);
         $student = User::factory()->create(['role' => User::ROLE_STUDENT]);
         $this->actingAs($student)->get('/faculty/pages')->assertForbidden();
+    }
+
+    public function test_an_instructor_has_a_dashboard_of_their_own_classes(): void
+    {
+        $instructor = User::factory()->create(['role' => User::ROLE_FACULTY]);
+        $mine = Section::query()->create(['name' => 'My workshop', 'timezone' => 'UTC']);
+        $mine->staff()->attach($instructor->id, ['role' => 'owner']);
+        Section::query()->create(['name' => 'Someone else', 'timezone' => 'UTC']);
+        $this->actingAs($instructor)->get('/faculty/dashboard')->assertOk()
+            ->assertSee('data-test="admin-dashboard"', false)
+            ->assertSee('data-test="dash-teams"', false)
+            ->assertDontSee('data-test="dash-ai"', false)
+            ->assertSee('My workshop')
+            ->assertDontSee('Someone else')
+            ->assertSee('data-test="nav-dashboard"', false);
+        $this->actingAs(User::factory()->create(['role' => User::ROLE_ADMIN]))->get('/faculty/dashboard')->assertRedirect('/admin/dashboard');
     }
 }

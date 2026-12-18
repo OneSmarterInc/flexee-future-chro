@@ -50,7 +50,7 @@ class FacultyBoardTest extends TestCase
         ['section' => $section, 'instructor' => $instructor, 'teams' => $teams] = $this->classOfFour();
         $board = "/faculty/{$section->id}";
 
-        $this->actingAs($instructor)->get('/dashboard')->assertRedirect('/faculty');
+        $this->actingAs($instructor)->get('/dashboard')->assertRedirect('/faculty/dashboard');
         $this->get('/faculty')->assertOk()->assertPage(fn (AssertableJson $p) => $p->has('sections', 1));
         $this->get($board)->assertOk()->assertPage(fn (AssertableJson $p) => $p->where('year', 2027)->where('years.0.state', 'not_open')->has('teams', 4));
 
